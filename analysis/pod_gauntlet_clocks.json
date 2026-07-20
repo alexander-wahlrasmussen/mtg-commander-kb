@@ -646,11 +646,11 @@
       0,
       1,
       6,
-      23,
-      50,
-      73,
+      24,
+      53,
+      75,
       93,
-      97,
+      98,
       99
     ],
     "table": [
@@ -659,20 +659,20 @@
       3,
       7,
       17,
-      36,
+      35,
       76,
       93,
       98
     ],
     "med": [
-      "T10",
+      "T9",
       "T11"
     ],
     "never": [
       1,
       2
     ],
-    "src": "lab ws_clock_lab @40k on creative-destruction-20260711.txt (Mazirek combo + land-sac drain; promoted 2026-07-11)"
+    "src": "lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)"
   },
   "mass_production": {
     "name": "Mass Production",

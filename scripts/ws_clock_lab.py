@@ -79,7 +79,7 @@ DECK_MG = ROOT / "decks" / "considering" / "world-shapers-merged-20260704.txt"
 DECK_TUNED = ROOT / "decks" / "considering" / "world-shapers-tuned-20260709.txt"
 # Promoted to the active roster 2026-07-11 as "Creative Destruction" (built from the tuned
 # list). The `creative` mode is the harvested active-deck clock (deck_registry lab pointer).
-DECK_CD = ROOT / "decks" / "creative-destruction-20260711.txt"
+DECK_CD = ROOT / "decks" / "creative-destruction-20260720.txt"
 SEED = 20260704
 TURNS = 16
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14, 16]
@@ -108,7 +108,8 @@ EXTRA_DROP = {"The Gitrog Monster": 1, "Oracle of Mul Daya": 1, "Icetill Explore
 GY_LAND_ENGINE = {"Crucible of Worlds", "Ramunap Excavator", "Conduit of Worlds",
                   "Icetill Explorer", "Walk-In Closet/Forgotten Cellar"}
 COMBO = {"Mazirek, Kraul Death Priest": 5, "Basking Broodscale": 2}
-CONVERTER_BD = {"Mayhem Devil": 3, "Jarad, Golgari Lich Lord": 4}
+CONVERTER_BD = {"Mayhem Devil": 3, "Jarad, Golgari Lich Lord": 4,
+                "Syr Konrad, the Grim": 5}   # 2026-07-20: Purphoros copy ceded (2 owned)
 GREEN_FODDER = {"Satyr Wayfinder", "Springbloom Druid", "Aftermath Analyst",
                 "Augur of Autumn", "Icetill Explorer", "Tireless Tracker",
                 "Groundskeeper", "Centaur Vinecrasher", "Elemental", "Beast"}
@@ -224,12 +225,21 @@ class Trial:
         if self.bd("The Gitrog Monster") and any(
                 ds.is_land(r) for n, r in self.g.yard if n in milled_names):
             self.g.draw(1)
+        if self.bd("Syr Konrad, the Grim"):      # creature card binned from library -> ping
+            n_creat = sum(1 for n, r in self.g.yard
+                          if n in milled_names and "Creature" in r.get("type_line", ""))
+            if n_creat:
+                self.tbl.hit_all(n_creat, self.T)
+                self.tag("Konrad death ping")
 
     def sacrifice(self, is_land):
         self.sac_this_turn = True
         if self.bd("Mayhem Devil"):
             self.tbl.hit_focus(1, self.T)
             self.tag("land-sac drain")
+        if not is_land and self.bd("Syr Konrad, the Grim"):
+            self.tbl.hit_all(1, self.T)          # creature death -> 1 to EACH opponent
+            self.tag("Konrad death ping")
         if self.bd("Korvold, Fae-Cursed King"):
             self.g.draw(1)
         if self.bd("All Will Be One") and self.bd("Mazirek, Kraul Death Priest"):
@@ -321,7 +331,8 @@ class Trial:
             if not self.g.pay(2):
                 return
         if (self.bd("Mayhem Devil") or self.bd("Jarad, Golgari Lich Lord")
-                or self.bd("All Will Be One") or self.g.has("Exsanguinate")):
+                or self.bd("All Will Be One") or self.g.has("Exsanguinate")
+                or self.bd("Syr Konrad, the Grim")):   # infinite Spawn deaths -> 1/opp each
             self.kill_src = "combo+converter"
             self.tbl.kill_all(self.T)
             return
