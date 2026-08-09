@@ -429,24 +429,24 @@
       14
     ],
     "decap": [
-      11,
-      28,
-      41,
-      55,
-      70,
+      12,
+      29,
+      42,
+      56,
+      71,
       83,
-      95,
+      96,
       99
     ],
     "table": [
-      11,
-      27,
+      12,
+      28,
       38,
       45,
       52,
       59,
-      71,
-      83
+      73,
+      84
     ],
     "med": [
       "T8",
@@ -454,9 +454,9 @@
     ],
     "never": [
       1,
-      17
+      16
     ],
-    "src": "lab lw_clock_lab @8k bestline (Backlog #11: burn race + Reiterate/Seething Song combo raced on ONE game; was race-only decap T10/table >T14, combo invisible) \u00b7 tutor-mana fix 2026-06-29 (T12 tail \u22121; med T8/T9 holds)"
+    "src": "lab lw_clock_lab @8k bestline (Backlog #11: burn race + Reiterate/Seething Song combo raced on ONE game; was race-only decap T10/table >T14, combo invisible) \u00b7 sets re-trued to the 20260706 list 2026-08-08 (Irma/Bonus Round/selection modelled, 6 dead names dropped; Turnabout partners Reiterate; med T8/T9 HELD \u2014 first real game 2026-08-08 closed T6, the curve's 28% front edge, but the kill is flagged rules-suspect in game_results.jsonl)"
   },
   "grand_design": {
     "name": "The Grand Design",

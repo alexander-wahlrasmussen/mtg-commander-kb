@@ -342,10 +342,14 @@ CLOCKS = {
         name="Lightning War", score="19", disrupt_class="warn",
         lab=("lw_clock_lab", "bestline"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[11, 28, 41, 55, 70, 83, 96, 99], table=[11, 27, 38, 45, 52, 59, 71, 83],
-        med=("T8", "T9"), never=(1, 17),
+        decap=[12, 29, 42, 56, 71, 83, 96, 99], table=[12, 28, 38, 45, 52, 59, 73, 84],
+        med=("T8", "T9"), never=(1, 16),
         src="lab lw_clock_lab @8k bestline (Backlog #11: burn race + Reiterate/Seething Song "
-            "combo raced on ONE game; was race-only decap T10/table >T14, combo invisible)"),
+            "combo raced on ONE game; was race-only decap T10/table >T14, combo invisible) "
+            "· sets re-trued to the 20260706 list 2026-08-08 (Irma/Bonus Round/selection "
+            "modelled, 6 dead names dropped; Turnabout partners Reiterate; med T8/T9 HELD — "
+            "first real game 2026-08-08 closed T6, the curve's 28% front edge, but the kill "
+            "is flagged rules-suspect in game_results.jsonl)"),
     "grand_design": dict(
         name="The Grand Design", score="18", disrupt_class="warn",
         lab=("gd_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),

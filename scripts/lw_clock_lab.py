@@ -7,11 +7,17 @@ and the same wipe against pre-chipped opponents (@20: 22% by T7), but never an
 unconditional kill-turn goldfish. This is that goldfish. Built on speed_lab_core.py.
 
 KILL SHAPE: burn/tempo — chip + copy-amplified X-spell. The deck races by
-PRESSURING with an evasive board + two pingers (Guttersnipe, Vivi) and finishing
-with a forked X-spell. v2 (2026-06-13, after user push-back) fixes a too-conservative
-v1 that swung only Azula (4 power) and ignored Vivi + Fated Firepower.
+PRESSURING with an evasive board + its pingers (Guttersnipe, Vivi, Irma copying
+one of them) and finishing with a forked X-spell. v2 (2026-06-13, after user
+push-back) fixed a too-conservative v1; v3 (2026-08-08) re-trued the card sets
+against the CURRENT list — the 0619/0621 rebuilds + the 0706 Irma swap had left
+six dead names in the model (Electrostatic Field, Fated Firepower, High Fae
+Trickster, Snap, Jeska's Will, Increasing Vengeance) while Irma, Bonus Round and
+the maindecked selection package (Brainstorm/Ponder/Preordain) went unmodelled.
+First real-game datapoint (game_results.jsonl 2026-08-08): table close T6 via the
+Azula+Narset+Turnabout loop — the lab curve's own 27% front edge.
 
-Oracle facts encoded (card_lookup.py 2026-06-13):
+Oracle facts encoded (card_lookup.py 2026-06-13, re-verified 2026-08-08):
   * Azula (cmd, 4 mana, 4/4): attacking adds {R}{R}; spells cast while she attacks
     are COPIED (the copy isn't "cast" — no re-trigger of Guttersnipe/Vivi, but it
     deals its own damage). Modelled as a x2 instance multiplier on the finisher.
@@ -22,14 +28,18 @@ Oracle facts encoded (card_lookup.py 2026-06-13):
   * Guttersnipe: each I/S you CAST -> 2 to EACH opponent. Vivi Ornitier: each
     NONCREATURE spell -> +1/+1 on Vivi AND 1 to EACH opponent; {0}: add its power
     in mana once/turn (a snowballing ramp + pinger).
-  * Fated Firepower: a source you control dealing damage to an opponent deals +X
-    (its fire counters) — an amplifier on EVERY ping, swing, and finisher instance.
-  * Beaters: Goldspan 4/4 haste-fly, Hullbreaker 7/8, Leyline Tyrant 4/4 fly,
-    Vendilion 3/1 fly, Opposition Agent 3/2, Storm-Kiln 2/2 (treasures/cast+copy).
+  * Irma, Part-Time Mutant {2}{U} 1/1: at your begin-combat, becomes a copy of a
+    creature you control (keeps the ability). Modelled as duplicating the best
+    LIVE pinger's per-cast chip from the turn after she lands (the copy persists,
+    so main-phase casts ping from her second turn on). Her copied Vivi mana tap /
+    counter growth is NOT modelled — conservative.
+  * Beaters: Goldspan 4/4 haste-fly, Hullbreaker 7/8, Storm-Kiln 2/2
+    (treasures/cast+copy); the rest enter generically via powmap.
 
 HEURISTIC, not a rules engine. Mana = lands + rocks floor + Azula's +2 in combat +
 banked Storm-Kiln Treasures + Vivi's tap + rituals in hand. Chip = (Guttersnipe 2 +
-Vivi 1)/noncreature-cast to all, plus the creature board (focus). Fated adds X per
+Vivi 1, Irma copying the best live pinger)/noncreature-cast to all, plus the
+creature board (focus). Torbran (injectable) adds +2 per
 damage instance. Finisher fires the turn its lethal X is affordable vs current life.
 No opposing interaction or blockers — and NONE of the deck's own disruption (8
 counters) is modelled, so against a real pod the deck is stronger than this goldfish.
@@ -51,7 +61,7 @@ ds = slc.ds
 _cspec = importlib.util.spec_from_file_location("lw_combo_lab", Path(__file__).parent / "lw_combo_lab.py")
 lcl = importlib.util.module_from_spec(_cspec); _cspec.loader.exec_module(lcl)
 
-DECK = ROOT / "decks" / "lightning-war-20260706.txt"         # current list (repointed 2026-06-28)
+DECK = ROOT / "decks" / "lightning-war-20260706.txt"         # current list (sets re-trued 2026-08-08)
 SEED = 20260613
 TURNS = 14
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14]
@@ -64,15 +74,23 @@ TORBRAN_REC = {"cmc": 4.0, "type_line": "Legendary Creature — Dwarf Noble",
 RIT_REC = {"cmc": 2.0, "type_line": "Instant", "face_types": ["Instant"],
            "color_identity": ("R",)}
 
+# Card sets re-trued against lightning-war-20260706.txt on 2026-08-08 (post-alias
+# membership check). Dropped as NO LONGER IN THE LIST: High Fae Trickster (enabler),
+# Increasing Vengeance (amp), Snap (cantrip), Jeska's Will (ritual) — dead names
+# since the 0619/0621 rebuilds; they never fired but modelled a stale shape.
 ROCKS ={"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Fellwar Stone": (2, 1),
          "Talisman of Dominance": (2, 1), "Talisman of Indulgence": (2, 1)}   # Sol Ring is maindeck (20260621)
-ENABLERS = {"Leyline of Anticipation", "Vedalken Orrery", "Borne Upon a Wind", "High Fae Trickster"}
-AMPS = {"Twinning Staff", "Galvanic Iteration", "Increasing Vengeance", "Reiterate"}
+ENABLERS = {"Leyline of Anticipation", "Vedalken Orrery", "Borne Upon a Wind"}
+# Amps are free-if-held (+1 finisher instance each; costs unmodelled — pre-existing
+# convention). Bonus Round is a main-phase sorcery whose "copy every I/S" persists
+# into combat, so it needs no flash enabler — same class as the removed Vengeance.
+AMPS = {"Twinning Staff", "Galvanic Iteration", "Reiterate", "Bonus Round"}
 TUTORS = {"Mystical Teachings", "Emeritus of Woe", "Sanar, Unfinished Genius"}
 SORCERY_FIN = {"Crackle with Power", "Banefire"}            # need a flash enabler in combat
 CANTRIPS = {"Consider": 1, "Faithless Looting": 1, "Frantic Search": 0, "Sink into Stupor": 2,
-            "Valakut Awakening": 5, "Waterlogged Teachings": 2, "Snap": 2}
-RITUALS = {"Dark Ritual": 2, "Desperate Ritual": 1, "Jeska's Will": 4}
+            "Valakut Awakening": 5, "Waterlogged Teachings": 2,
+            "Brainstorm": 1, "Ponder": 1, "Preordain": 1}   # selection package maindeck 20260621
+RITUALS = {"Dark Ritual": 2, "Desperate Ritual": 1, "Seething Song": 2}   # net mana; SS standalone is maindeck
 
 
 def _powmap(library, commander):
@@ -104,9 +122,8 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
     if g is None:                                    # bestline_kill injects a shared start
         g = slc.Goldfish(library, rng, rocks=ROCKS)
     tbl = slc.Table()
-    azula_turn = None
-    guttersnipe = stormkiln = goldspan = vivi = estatic = torbran_active = False
-    fated_x = 0
+    azula_turn = irma_turn = None
+    guttersnipe = stormkiln = goldspan = vivi = torbran_active = False
     rituals = {**RITUALS, **extra_rituals} if extra_rituals else RITUALS
     vivi_pow = 0
     treasure_bank = 0
@@ -152,18 +169,14 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
                     elif nm == "Storm-Kiln Artist": stormkiln = True
                     elif nm == "Goldspan Dragon": goldspan = True
                     elif nm == "Vivi Ornitier": vivi = True
-                    elif nm == "Electrostatic Field": estatic = True   # 0/4 pinger (no swing)
+                    elif nm == "Irma, Part-Time Mutant": irma_turn = T   # copies a pinger at combat
                     elif nm == "Torbran": torbran_active = True         # +2 to each red damage instance
                     elif is_xp: live_xp += 1                            # realistic added pinger
                     more = True
                     break
-        # Fated Firepower (amplifier): enters with X fire counters (+X to all damage)
-        if fated_x == 0 and g.has("Fated Firepower") and g.avail >= 5:
-            x = min(4, g.avail - 3)
-            g.cast("Fated Firepower", 3 + x); fated_x = x
-        # Torbran adds a FLAT +2 to every red damage instance to each opponent and
-        # stacks with Fated's +X. amp = the total per-instance bonus live this turn.
-        amp = fated_x + (2 if torbran_active else 0)
+        # Torbran (mode_amp injectable) adds a FLAT +2 to every red damage instance
+        # to each opponent. amp = the total per-instance bonus live this turn.
+        amp = 2 if torbran_active else 0
 
         # noncreature spell velocity (cantrips + a held burn/interaction cast)
         ncast = 0
@@ -176,10 +189,14 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
             vivi_pow += ncast
         if stormkiln:
             treasure_bank += ncast
-        # pinger chip (Guttersnipe 2 + Vivi 1 + Electrostatic Field 1 per cast, each
-        # amplified by Fated). extra_pingers = FURTHER Firebrand-class adds (1/each).
-        per_cast = ((2 + amp if guttersnipe else 0) + (1 + amp if vivi else 0)
-                    + (1 + amp if estatic else 0)
+        # pinger chip (Guttersnipe 2 + Vivi 1 per cast, each amplified). Irma is a
+        # persistent copy of the best LIVE pinger from the turn after she lands
+        # (begin-combat copy on her first turn misses that turn's main-phase casts).
+        # extra_pingers = FURTHER Firebrand-class adds (1/each).
+        gut_v = 2 + amp if guttersnipe else 0
+        vivi_v = 1 + amp if vivi else 0
+        irma_v = max(gut_v, vivi_v) if (irma_turn is not None and T > irma_turn) else 0
+        per_cast = (gut_v + vivi_v + irma_v
                     + (live_xp + extra_pingers) * (1 + amp))
         if per_cast and ncast:
             tbl.hit_all(per_cast * ncast, T)
@@ -188,7 +205,7 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
 
         # ---- combat (Azula online, cast on a prior turn) -----------------------
         if azula_turn is not None and T > azula_turn:
-            swing = board + ncre * amp                       # Fated/Torbran add per attacker
+            swing = board + ncre * amp                       # Torbran adds per attacker
             if swing > 0:
                 tbl.hit_focus(swing, T)
                 if tbl.done:
@@ -258,8 +275,8 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
 
 def mode_clock(index, aliases, trials):
     print(f"\n### CLOCK — Lightning War kill-turn goldfish (v2)   trials={trials} seed={SEED}")
-    print("    decap = first opponent dead (40) · table = all three. Board + 3 pingers")
-    print("    (Guttersnipe/Vivi/Electrostatic Field) chip; a copy-amped X-spell forks.\n")
+    print("    decap = first opponent dead (40) · table = all three. Board + the pingers")
+    print("    (Guttersnipe/Vivi, Irma copying one) chip; a copy-amped X-spell forks.\n")
     library, commander = slc.load_parsed(DECK, index, aliases)
     powmap = _powmap(library, commander)
     rng = random.Random(SEED)
@@ -413,7 +430,7 @@ def mode_chipsweep(index, aliases, trials):
 
 def mode_optimize(index, aliases, trials):
     print(f"\n### OPTIMIZE — REAL (draw+cast) vs ALWAYS-ON pinger   trials={trials} seed={SEED}")
-    print("    The deck already runs 3 pingers (Guttersnipe/Vivi/Electrostatic). A REAL added")
+    print("    The deck already runs Guttersnipe/Vivi + Irma copying one. A REAL added")
     print("    pinger is a drawn+cast singleton (-1 filler); an ALWAYS-ON one chips from T1 for")
     print("    free (optimistic ceiling). The gap between them is the draw/cast tax.\n")
     library, commander = slc.load_parsed(DECK, index, aliases)
@@ -422,7 +439,7 @@ def mode_optimize(index, aliases, trials):
     print("  P(kill <= turn T) %".ljust(42) + "".join(f"{t:>6}" for t in SHOW))
     for rate, lab in [(3, "moderate chip (3/turn, @28 T6)"), (0, "static @40 (no table chip)")]:
         print(f"  == {lab} ==")
-        _report("  current deck (3 pingers)", _run(library, commander, powmap, trials, chip_rate=rate), trials)
+        _report("  current deck (own pingers)", _run(library, commander, powmap, trials, chip_rate=rate), trials)
         _report("  +1 REAL pinger (draw+cast)", _run(lib1, commander, powmap, trials, chip_rate=rate), trials)
         _report("  +1 ALWAYS-ON (ceiling)", _run(library, commander, powmap, trials, chip_rate=rate, extra_pingers=1), trials)
 

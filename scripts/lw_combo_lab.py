@@ -6,10 +6,21 @@ race doesn't: assembling Azula's infinite/draw-deck combos (BDD review,
 reference_bdd_azula_b4_combo). It runs on any Azula list, so it doubles as the
 benchmark for "how fast are BDD's dedicated combo lists vs ours?".
 
-COMBOS (Azula attacking copies the spell):
-  A  Narset's Reversal + (Frantic Search OR Turnabout) -> draw the deck / infinite mana.
-     All halves are INSTANTS/SORCERIES -> instant-tutors reach them.
+COMBOS (Azula attacking copies the spell; CSB ids from find_combos 2026-08-08 —
+the deck holds 13 complete combos, all clustering on these pieces):
+  A  Narset's Reversal + (Frantic Search OR Turnabout) -> draw the deck / infinite
+     mana (CSB 11-2196-7089 / 11-4276-7089). All halves are INSTANTS/SORCERIES ->
+     instant-tutors reach them. OBSERVED LIVE 2026-08-08: the Turnabout variant
+     closed a real 4-pod at T6 (game_results.jsonl) — the bestline curve's ~28%
+     front edge. CAVEAT: legality unconfirmed — the loop needs Azula ATTACKING
+     (Staff/Reversal copies aren't CAST, so they never ping Vivi), and nobody
+     recalls her attacking; the record is flagged rules-suspect, so this is a
+     consistent-with datapoint, not a validation.
   B  Reiterate + a Seething Song SOURCE -> infinite red mana -> Comet Storm/Crackle.
+     Turnabout ALSO partners Reiterate (CSB 3368-4276, buyback-copy the untapper —
+     no Azula needed, though the model still gates on her being online like the
+     rest; conservative). Unmodelled deeper web (floor, not ceiling): Narset's
+     Reversal + Reiterate, Storm-Kiln / Bonus Round converter variants.
      The CURRENT deck (20260621) runs TWO sources: a standalone Seething Song (an
      INSTANT every I/S tutor reaches) AND Blazing Firesinger // Seething Song (a prepare
      CREATURE whose Seething Song half is only castable AFTER the creature is in play
@@ -129,13 +140,15 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
             w.append(A_PARTNERS[0])                               # need a partner
         if not have(REIT):
             w.append(REIT)
-        if not ss_ready() and not (has_ss_card and have(SS)):
+        # Turnabout partners Reiterate too (CSB 3368-4276) — don't burn a tutor on
+        # a Seething Song source when a held Turnabout already completes Combo B.
+        if not (ss_ready() or have("Turnabout")):
             w.append(SS if has_ss_card else BF)                   # creature in our deck
         return w
 
     def ready():
         a_seen = have(NARSET) and any(have(p) for p in A_PARTNERS)
-        b_seen = have(REIT) and ss_ready()
+        b_seen = have(REIT) and (ss_ready() or have("Turnabout"))   # CSB 3368-4276
         total = g.avail + 2 + treasure * (2 if goldspan else 1) \
             + sum(v for r, v in RITUALS.items() if g.has(r))
         return (a_seen or b_seen), ((a_seen and total >= NEED_A) or (b_seen and total >= NEED_B))
