@@ -41,6 +41,29 @@ Reskin cards are mechanically identical to an existing MTG card but printed unde
 | Morgul-Knife | Shadowspear |
 | Fangorn Forest | Yavimaya, Cradle of Growth |
 
+### Teenage Mutant Ninja Turtles
+
+| Reskin name | Original MTG card |
+|---|---|
+| Donnie's Bō | Shadowspear |
+
+> Donnie's Bō is the `pza` (2026-03-06) alternate-name printing; Scryfall's bulk
+> oracle file indexes it only under Shadowspear. Confirmed via Scryfall API fuzzy
+> lookup 2026-11-28 (Indoraptor external list evaluation).
+
+### Marvel
+
+| Reskin name | Original MTG card |
+|---|---|
+| S.H.I.E.L.D. Spy Satellite | Fellwar Stone |
+| Thrum of the Vestige | Lightning Bolt |
+| Widow-Making Infiltrator | Dauthi Voidwalker |
+
+> Marvel Super Heroes Commander / Marvel Universe flavor-name printings. Scryfall's bulk
+> oracle file indexes them only under the original name. Each was confirmed by a Scryfall
+> API fuzzy lookup (`flavor_name` field) on 2026-11-28, during the Great Goblin external
+> list evaluation.
+
 ### Secret Lair alternate-name printings
 
 | Reskin name | Original MTG card |

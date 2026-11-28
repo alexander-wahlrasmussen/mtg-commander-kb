@@ -22,7 +22,8 @@ build scratch in `../archive/build_scratch/`.
 
 | File | Status | Note |
 |---|---|---|
-| `PROP_Magda_Dwarven_Hoard.md` | PIPELINE | **Candidate (2026-11-28).** Mono-R Magda Treasure-loop combo, two lists: the **hybrid** (recommended: T5/T5, about 88% vs the roster, €93 to buy, 0 contended) and the external $100 list (T6/T6, more engaging). Evidence: `../analysis/Magda_External_Budget_Eval_2026-11-28.md`. |
+| `PROP_Magda_Dwarven_Hoard.md` | PIPELINE | **Buy decided (2026-11-28): hybrid list.** Mono-R Magda Treasure-loop combo, two lists: the **hybrid** (recommended: T5/T5, about 88% vs the roster, €93 to buy, 0 contended) and the external $100 list (T6/T6, more engaging). Evidence: `../analysis/Magda_External_Budget_Eval_2026-11-28.md`. |
+| `PROP_Great_Goblin_Collateral_Damage.md` | PIPELINE | **Buy decided (2026-11-28)**, with Magda hybrid. A BR Great Goblin Redcap-persist / Goblin-pile combo: Budget Pub Stomper's list with 12 lab-tested swaps. T7/T7, 80% vs the measured pod, 0 GC. Evidence: `../analysis/BPS_Alternatives_vs_Magda_2026-11-28.md`. |
 | `PROP_World_Shapers_Hearthhull.md` | PIPELINE | **Active candidate** — Creative Destruction (Hearthhull) lands/graveyard; queued awaiting the precon. Tuned list = Tier C #12 + 69% vs Ur-Dragon; see `../Build_And_Swap_Tracker.md`. |
 | `PROP_The_Wandering_Minstrel.md` | PIPELINE | 5C Town tribal; **deferred** — Earthcraft contention with Najeela; not on the `Deck_Index` shortlist. |
 

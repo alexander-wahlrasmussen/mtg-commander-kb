@@ -1,0 +1,84 @@
+1 _____ Goblin
+1 Abrade
+1 An Offer You Can't Refuse
+1 Arcane Denial
+1 Arcane Signet
+1 Ash Barrens
+1 Blazing Firesinger
+1 Brainstorm
+1 Cascade Bluffs
+1 Chart a Course
+1 Combat Celebrant
+1 Command Tower
+1 Consider
+1 Counterspell
+1 Curse-Marred Demon
+1 Desperate Ritual
+1 Dire Fleet Daredevil
+1 Dispel
+1 Diviner of Victory
+1 Drift of Phantasms
+1 Dualcaster Mage
+1 Dwarven Ruins
+1 Electroduplicate
+1 Everflowing Chalice
+1 Exotic Orchard
+1 Expel from Orazca
+1 Fabled Passage
+1 Faithless Looting
+1 Fear of Missing Out
+1 Fellwar Stone
+1 Ferrous Lake
+1 Frantic Search
+1 Frostboil Snarl
+1 Geist of Saint Thalia
+1 Gogo, Mysterious Mime
+1 Goldhound
+1 Harmonized Trio
+1 High Tide
+1 Humble Defector
+1 Imperial Recruiter
+11 Island
+1 Izzet Signet
+1 Jeweled Amulet
+1 Lightning Bolt
+1 Lose Focus
+1 Malcolm, Keen-Eyed Navigator
+1 Mana Leak
+1 Memory Lapse
+1 Mind Stone
+1 Miscast
+1 Mogg Salvage
+9 Mountain
+1 Muddle the Mixture
+1 Negate
+1 Pinnacle Monk
+1 Port Razer
+1 Professional Face-Breaker
+1 Pyretic Ritual
+1 Reckless Barbarian
+1 Rionya, Fire Dancer
+1 Rite of Flame
+1 Run Away Together
+1 Saprazzan Skerry
+1 Shivan Reef
+1 Simian Spirit Guide
+1 Siren Stormtamer
+1 Skirk Prospector
+1 Snap
+1 Snapback
+1 Sol Ring
+1 Solve the Equation
+1 Spell Pierce
+1 Spell Snare
+1 Spire of Industry
+1 Springleaf Drum
+1 Strike It Rich
+1 Strix Serenade
+1 Submerge
+1 Sulfur Falls
+1 Talisman of Creativity
+1 Twinflame
+1 Yusri, Fortune's Flame
+
+1 Gray and Adira, Forever Joined

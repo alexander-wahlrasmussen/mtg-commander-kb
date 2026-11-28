@@ -124,24 +124,103 @@ CANDS = {
                         # Pyro + REB + Swat + Redirect + Malfunction + Greaves + Cavern.
                         protect=0.30),
 }
+# --- Budget Pub Stomper alternatives (2026-11-28), clocks from bps_clock_lab. Card text read
+# 2026-11-28 via card_lookup. Conventions as above: pitch / alt-cost spells at 0 (Daze returns
+# an Island; Snapback exiles a blue card; Snap untaps two lands), conditional-free spells at a
+# compromise cost (Submerge free vs a Forest -> 2; Mogg Salvage free vs an Island -> 3 face,
+# artifacts only). Bounce = R (tempo, not a kill — same footing as Chaos Warp). Narrow counters
+# (Minor Misstep MV<=1, Spell Snare MV2, Strix Serenade creature/artifact/PW) credited at face.
+bps = _load("bps_clock_lab")
+UR_COUNTERS = {
+    "Counterspell": ({"C"}, 2, {"ios", "ublue"}), "Arcane Denial": ({"C"}, 2, {"ios", "ublue"}),
+    "An Offer You Can't Refuse": ({"C"}, 1, {"ios", "ublue"}), "Mana Leak": ({"C"}, 2, {"ios", "ublue"}),
+    "Miscast": ({"C"}, 1, {"ios", "ublue"}), "Muddle the Mixture": ({"C"}, 2, {"ios", "ublue"}),
+    "Spell Pierce": ({"C"}, 1, {"ios", "ublue"}), "Spell Snare": ({"C"}, 1, {"ios", "ublue"}),
+    "Dispel": ({"C"}, 1, {"ios", "ublue"}),
+    "Lightning Bolt": ({"R", "P"}, 1, {"ios"}), "Abrade": ({"R", "P"}, 2, {"ios"}),
+    "Snapback": ({"R", "P"}, 0, {"ios", "ublue"}), "Run Away Together": ({"R", "P"}, 2, {"ios", "ublue"}),
+    "Mogg Salvage": ({"R", "P"}, 3, {"ios"}),
+}
+SANAR_ANS = dict(UR_COUNTERS, **{
+    "Daze": ({"C"}, 0, {"ios", "ublue"}), "Delay": ({"C"}, 2, {"ios", "ublue"}),
+    "Minor Misstep": ({"C"}, 1, {"ios", "ublue"}),
+    "Into the Flood Maw": ({"R", "P"}, 1, {"ios", "ublue"}),
+    "Rapid Hybridization": ({"R", "P"}, 1, {"ios", "ublue"}),
+    "Ghostfire Slice": ({"R", "P"}, 3, {"ios"}),      # 4 dmg; {2} less vs a multicolour permanent
+})
+GRAY_ANS = dict(UR_COUNTERS, **{
+    "Lose Focus": ({"C"}, 2, {"ios", "ublue"}), "Memory Lapse": ({"C"}, 2, {"ios", "ublue"}),
+    "Negate": ({"C"}, 2, {"ios", "ublue"}), "Strix Serenade": ({"C"}, 1, {"ios", "ublue"}),
+    "Snap": ({"R", "P"}, 0, {"ios", "ublue"}), "Expel from Orazca": ({"R", "P"}, 2, {"ios", "ublue"}),
+    "Submerge": ({"R", "P"}, 2, {"ios", "ublue"}),
+})
+GOBLIN_ANS = {
+    "Thrum of the Vestige": ({"R", "P"}, 1, {"ios"}),     # = Lightning Bolt (Marvel reskin)
+    "Abrade": ({"R", "P"}, 2, {"ios"}), "Fatal Push": ({"R", "P"}, 1, {"ios"}),
+    "Fire Covenant": ({"R", "P"}, 3, {"ios"}), "Long Goodbye": ({"R", "P"}, 2, {"ios"}),
+    "Mogg Salvage": ({"R", "P"}, 3, {"ios"}),
+    "Red Elemental Blast": ({"C"}, 1, {"ios"}),
+    "Ricochet Trap": ({"R", "P"}, 4, {"ios"}),            # {R} if an opponent cast a blue spell
+    "Goblin Cratermaker": ({"P"}, 2, set()),              # creature: own-turn preempt only
+    "Gleeful Demolition": ({"P"}, 1, set()),              # sorcery, artifacts
+}
+# PROTECT on pod_gauntlet's roster scale (verified counter count + a bump for a counter-immune
+# kill; Lightning War = 8 counters + uncounterable Banefire = 0.65, Replication Crisis = 7 +
+# combat kill = 0.55, Creative Destruction = Veil + Swat + ability kill = 0.25). Re-set
+# 2026-11-28 (first pass used 0.30 / 0.15 / 0.25, off-scale low for the two counter decks).
+CANDS.update({
+    # 12 counters (Daze free) + Shore Up; kill mixes counterable spells (Twinflame, Dragonstorm)
+    # with ability loops (Marvin/Ioreth, Kitsa) and an uncounterable Niv-Mizzet, Parun
+    "sanar": dict(name="Sanar (BPS UR storm)", answers=SANAR_ANS, protect=0.65, lab=bps),
+    # REB + Ricochet Trap only; Redcap persist loop / Snoop pile are trigger/ability kills
+    "goblin": dict(name="Great Goblin (BPS BR)", answers=GOBLIN_ANS, protect=0.25, lab=bps),
+    # 12 counters + Siren Stormtamer; infinite-combat kill is a trigger loop once Celebrant lands
+    "gray": dict(name="Gray & Adira (BPS UR)", answers=GRAY_ANS, protect=0.65, lab=bps),
+})
+# Tuned Great Goblin (2026-11-28, decks/considering/great-goblin-tuned-20261128.txt): -Mogg
+# Salvage -Gleeful Demolition, +Tibalt's Trickery (hard counter) +Untimely Malfunction
+# (destroy artifact / redirect). Imp's Mischief / Undying Evil protect our own kill only.
+GOBLIN_TUNED_ANS = {k: v for k, v in GOBLIN_ANS.items()
+                    if k not in ("Mogg Salvage", "Gleeful Demolition")}
+GOBLIN_TUNED_ANS.update({
+    "Tibalt's Trickery": ({"C"}, 2, {"ios"}),
+    "Untimely Malfunction": ({"R", "P"}, 2, {"ios"}),
+})
+CANDS.update({
+    # REB + Ricochet + Tibalt's + Malfunction + Imp's Mischief + Undying Evil + Conqueror's
+    # Flail (opponents can't cast spells on our turn while equipped); trigger/ability kill.
+    # Six pieces + an our-turn shield sits between Creative Destruction (0.25) and
+    # Replication Crisis (0.55) -> 0.45. goblin_tuned_p30 holds the prior near the
+    # original's to separate the list's effect from the prior's.
+    "goblin_tuned": dict(name="Great Goblin (tuned)", answers=GOBLIN_TUNED_ANS, protect=0.45,
+                         lab=bps),
+    "goblin_tuned_p30": dict(name="Great Goblin (tuned, prior 0.30)", answers=GOBLIN_TUNED_ANS,
+                             protect=0.30, lab=bps, lab_key="goblin_tuned"),
+})
 PROTECT_SWEEP = [0.0, 0.15, 0.30, 0.45]
 
 
+def lab_for(key):
+    """The clock lab that owns a candidate: hob_clock_lab (Magda) unless CANDS names one."""
+    return CANDS[key].get("lab", hob)
+
+
 def harvest(key, index, aliases, trials):
-    """Goldfish table/decap CDFs from hob_clock_lab, in pod_gauntlet's clock-row shape."""
-    res, _n, _why = hob.run(key, index, aliases, trials)
-    grid = list(range(1, hob.TURNS + 1))
+    """Goldfish table/decap CDFs from the candidate's clock lab, in pod_gauntlet's clock-row shape."""
+    lab = lab_for(key)
+    res, _n, _why = lab.run(CANDS[key].get("lab_key", key), index, aliases, trials)
+    grid = list(range(1, lab.TURNS + 1))
     table = slc.cum(res, 1, grid)
     decap = slc.cum(res, 0, grid)
     return dict(name=CANDS[key]["name"], grid=grid,
                 table=[table[t] for t in grid], decap=[decap[t] for t in grid],
                 med=(slc.median(res, 0), slc.median(res, 1)),
-                never=(100 - decap[hob.TURNS], 100 - table[hob.TURNS]))
+                never=(100 - decap[lab.TURNS], 100 - table[lab.TURNS]))
 
 
 def measure_interact(key, index, aliases, trials):
     """delay_lab drawn composed P(disrupt their T6/T7) across the Abolisher a-grid."""
-    path, _cmdr = hob.DECKS[key]
+    path, _cmdr = lab_for(key).DECKS[CANDS[key].get("lab_key", key)]
     lib, _ = slc.load_parsed(path, index, aliases, warn=False)
     spec = {"answers": CANDS[key]["answers"], "tutors": {}}
     dl.check_names(key, lib, spec)
@@ -212,9 +291,57 @@ def h2h(cand_key, opp, tcdf, dura, trials, tax, t_grind, rng):
     return 100.0 * w0 / trials, 100.0 * w1 / trials
 
 
+def pod_measured(keys, index, aliases, lab_trials, trials, seed):
+    """P(win) vs the user's REAL pod (pod_gauntlet MEASURED profile: Acererak / Ur-Dragon /
+    Hidetsugu&Kairi / Henzie, observed-rotation weights). pod_gauntlet.simulate_vs per opponent:
+    our decap clock vs their measured kill curve; their per-attempt answer rate (reduced by our
+    PROTECT) costs us a reload turn; our measured delay_lab interaction disrupts their attempts.
+    Roster decks are printed alongside for scale."""
+    pg.set_profile(True)
+    opps = pg.OPPONENTS
+    wsum = sum(o["weight"] for o in opps.values())
+    print(f"\n{'=' * 96}\nVS THE MEASURED POD (pod_gauntlet --measured model; decap clock; "
+          f"trials={trials})")
+    print("  " + "deck".ljust(28) + "".join(f"{o['name'][:14]:>16}" for o in opps.values())
+          + f"{'weighted':>10}")
+
+    def row(slug, name, F):
+        per = []
+        for o in opps.values():
+            w, _g = pg.simulate_vs(slug, F, o, None, trials, random.Random(seed))
+            per.append(w)
+        tot = sum(w * o["weight"] for w, o in zip(per, opps.values())) / wsum
+        print("  " + name[:28].ljust(28) + "".join(f"{100 * w:15.0f}%" for w in per)
+              + f"{100 * tot:9.0f}%")
+        return tot
+    for key in keys:
+        clock = harvest(key, index, aliases, lab_trials)
+        pg.MEASURED[key] = measure_interact(key, index, aliases, lab_trials)
+        pg.PROTECT[key] = CANDS[key]["protect"]
+        row(key, clock["name"] + "  *", pg.build_cdf(clock["grid"], clock["decap"]))
+    C = pg.merged_clocks()
+    ref = []
+    for s in dl.ROSTER:
+        if s in C and s in pg.MEASURED:
+            F = pg.build_cdf(C[s]["grid"], C[s]["decap"])
+            ref.append((s, C[s]["name"], F))
+    print("  " + "-" * 40 + " roster (top 4 by weighted)")
+    scored = []
+    import contextlib
+    import io
+    with contextlib.redirect_stdout(io.StringIO()):
+        for s, n, F in ref:
+            scored.append((row(s, n, F), s, n, F))
+    for _t, s, n, F in sorted(scored, reverse=True)[:4]:
+        row(s, n, F)
+    pg.set_profile(False)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pod", action="store_true",
+                    help="only the vs-the-measured-pod table (pod_gauntlet.simulate_vs)")
     ap.add_argument("--lab-trials", type=int, default=20000, help="hob_clock_lab goldfish trials")
     ap.add_argument("--trials", type=int, default=40000, help="pod / h2h Monte-Carlo trials")
     ap.add_argument("--tax", type=float, default=im.TAX)
@@ -224,6 +351,9 @@ def main():
     args = ap.parse_args()
     index = slc.ds.load_oracle_index()
     aliases = slc.ds.load_reskin_aliases()
+    if args.pod:
+        pod_measured(args.cands.split(","), index, aliases, args.lab_trials, args.trials, args.seed)
+        return
 
     summary = {}
     for key in args.cands.split(","):

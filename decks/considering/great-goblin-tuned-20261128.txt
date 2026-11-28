@@ -1,0 +1,82 @@
+1 _____ Goblin
+1 Abrade
+1 Arcane Signet
+1 Battle Hymn
+1 Blackcleave Cliffs
+1 Boggart Harbinger
+1 Boggart Trawler
+1 Braids, Arisen Nightmare
+1 Brightstone Ritual
+1 Command Tower
+1 Conqueror's Flail
+1 Conspicuous Snoop
+1 Dark Ritual
+1 Deadly Dispute
+1 Diabolic Intent
+1 Dimir Machinations
+1 Doomsday
+1 Dragonskull Summit
+1 Dualcaster Mage
+1 Electroduplicate
+1 Exotic Orchard
+1 Fatal Push
+1 Fire Covenant
+1 Flare of Duplication
+1 Foreboding Ruins
+1 Gev, Scaled Scorch
+1 Goblin Bombardment
+1 Goblin Chirurgeon
+1 Goblin Cratermaker
+1 Goblin Instigator
+1 Goblin Matron
+1 Goblin Recruiter
+1 Goblin Warchief
+1 Goldhound
+1 Gorbag of Minas Morgul
+1 Graven Cairns
+1 Grim Tutor
+1 Heat Shimmer
+1 Imp's Mischief
+1 Imperial Recruiter
+1 Infernal Plunge
+1 Kiki-Jiki, Mirror Breaker
+1 Lively Dirge
+1 Long Goodbye
+1 Mausoleum Secrets
+1 Mayhem Devil
+1 Metallic Mimic
+1 Mogg Fanatic
+1 Mogg War Marshal
+1 Moggcatcher
+11 Mountain
+1 Murderous Redcap
+1 Peat Bog
+1 Putrid Goblin
+1 Rakdos Signet
+1 Red Elemental Blast
+1 Ricochet Trap
+1 S.H.I.E.L.D. Spy Satellite
+1 Shadowblood Ridge
+1 Shred Memory
+1 Skirk Prospector
+1 Skullclamp
+1 Sling-Gang Lieutenant
+1 Sol Ring
+1 Songs of the Damned
+1 Springleaf Drum
+1 Sulfurous Springs
+10 Swamp
+1 Tainted Peak
+1 Talisman of Indulgence
+1 Thran Vigil
+1 Thrum of the Vestige
+1 Tibalt's Trickery
+1 Torch Courier
+1 Twinflame
+1 Undying Evil
+1 Untimely Malfunction
+1 Viscera Seer
+1 Wishclaw Talisman
+1 Zealous Conscripts
+
+1 The Great Goblin

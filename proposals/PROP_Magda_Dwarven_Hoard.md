@@ -1,6 +1,6 @@
 # Proposal: "Dwarven Hoard": Magda, Brazen Outlaw (mono-R Treasure loop combo)
 
-*Status: **PIPELINE**, a candidate drafted 2026-11-28. Two lists are on file; nothing is built or bought.*
+*Status: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
 
 | List | Role |
 |---|---|
@@ -44,6 +44,6 @@ Labs, all in `../scripts/`: `hob_clock_lab.py --mode magda_hybrid|magda_ext|hybr
 
 ## Before building
 
-- [ ] Fresh Moxfield export, then re-run `free_pool --check` and `deck_price_en.py`. Ownership is as of 2026-07-11.
+- [ ] Fresh Moxfield export, then re-run `buy_list.py` on both new lists (see the Goblin proposal). Ownership is as of 2026-07-11. Shared with the Goblin build: Red Elemental Blast and Springleaf Drum (one spare copy each, so buy one more), plus Metallic Mimic, Lightning Bolt and Ricochet Trap (unowned, so buy two).
 - [ ] **Tell the pod:** this is cEDH speed (T5) against a roster that tops out at T8.
 - [ ] If promoted: a registry entry, a Summary from `TPL_Deck_Summary.md`, and the opponent-facing labs (pod_gauntlet / delay_lab).
