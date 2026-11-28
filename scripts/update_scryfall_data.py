@@ -11,6 +11,7 @@ Downloads to:
 Overwrites existing files in place.
 """
 
+import gzip
 import json
 import sys
 import urllib.request
@@ -33,11 +34,17 @@ def fetch_json(url):
 
 
 def find_uris(bulk_data):
+    """Map bulk type -> (uri, size_bytes). Scryfall dropped the plain-JSON
+    `download_uri` (seen 2026-11-23) in favour of gzipped JSONL
+    (`jsonl_download_uri`); prefer the legacy field if it ever comes back."""
     uris = {}
     for entry in bulk_data.get("data", []):
         t = entry.get("type")
-        if t in TARGETS:
-            uris[t] = (entry["download_uri"], entry.get("size", 0))
+        if t not in TARGETS:
+            continue
+        uri = entry.get("download_uri") or entry.get("jsonl_download_uri")
+        if uri:
+            uris[t] = (uri, entry.get("size") or entry.get("compressed_size") or 0)
     missing = set(TARGETS) - set(uris)
     if missing:
         sys.exit(f"ERROR: Could not find bulk data entries for: {missing}")
@@ -78,6 +85,23 @@ def download_with_progress(url, dest):
     return tmp
 
 
+def load_bulk(path):
+    """Parse a downloaded bulk file into a list of objects, whatever the wire format:
+    plain JSON array, or JSONL (one object per line), optionally gzipped. Gzip is
+    detected by magic bytes, not the URL, since urllib does not auto-decompress."""
+    with path.open("rb") as f:
+        gz = f.read(2) == b"\x1f\x8b"
+    opener = gzip.open if gz else open
+    with opener(path, "rt", encoding="utf-8") as f:
+        head = f.read(1)
+        while head and head.isspace():
+            head = f.read(1)
+        if head == "[":
+            return json.loads(head + f.read())
+        rest = head + f.read()
+    return [json.loads(line) for line in rest.splitlines() if line.strip()]
+
+
 def main():
     print("Fetching Scryfall bulk data index...")
     bulk_data = fetch_json(BULK_DATA_API)
@@ -93,12 +117,18 @@ def main():
 
         print("Verifying...")
         try:
-            with tmp.open(encoding="utf-8") as f:
-                data = json.load(f)
-        except (OSError, ValueError) as e:        # ValueError covers json.JSONDecodeError
+            data = load_bulk(tmp)
+            if not isinstance(data, list) or not data:
+                raise ValueError("expected a non-empty list of objects")
+        except (OSError, ValueError, EOFError) as e:  # ValueError covers JSONDecodeError
             tmp.unlink(missing_ok=True)
-            sys.exit(f"ERROR: downloaded {dest.name} is not valid JSON ({e}); kept the existing file.")
-        tmp.replace(dest)                          # atomic swap only after verification
+            sys.exit(f"ERROR: downloaded {dest.name} is not valid bulk data ({e}); kept the existing file.")
+        # Consumers read a JSON array; normalise to that, then atomic-swap.
+        out = dest.with_name(dest.name + ".new")
+        with out.open("w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False)
+        tmp.unlink(missing_ok=True)
+        out.replace(dest)                          # atomic swap only after verification
         print(f"OK — {len(data):,} entries in {dest.name}\n")
 
 

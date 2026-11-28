@@ -69,3 +69,20 @@ def test_successful_download_writes_part_not_dest(tmp_path, monkeypatch):
     assert tmp.read_bytes() == payload
     assert dest.read_text(encoding="utf-8") == '["OLD"]'
     tmp.unlink()
+
+
+def test_load_bulk_handles_gzipped_jsonl_and_plain_array(tmp_path):
+    # REGRESSION (2026-11-23): Scryfall's bulk index dropped `download_uri` for
+    # gzipped JSONL (`jsonl_download_uri`); find_uris KeyError'd and the refresh died.
+    import gzip
+    gz = tmp_path / "x.part"
+    with gzip.open(gz, "wt", encoding="utf-8") as f:
+        f.write('{"name": "A"}\n{"name": "B"}\n')
+    assert [c["name"] for c in u.load_bulk(gz)] == ["A", "B"]
+    plain = tmp_path / "y.part"
+    plain.write_text('[{"name": "C"}]', encoding="utf-8")
+    assert u.load_bulk(plain) == [{"name": "C"}]
+    uris = u.find_uris({"data": [
+        {"type": "oracle_cards", "jsonl_download_uri": "http://o", "compressed_size": 5},
+        {"type": "rulings", "download_uri": "http://r", "size": 7}]})
+    assert uris == {"oracle_cards": ("http://o", 5), "rulings": ("http://r", 7)}
