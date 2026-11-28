@@ -63,6 +63,11 @@ Flagged for consideration, not yet built:
 - ~~**Hashaton, Scarab's Fist** (Esper)~~ — **DROPPED 2026-06-27.** Was the sole Thassa's Oracle deck; user is **not building a Thoracle deck** (neither Hashaton nor the old Calamity-hybrid). Thoracle is out of the roster entirely. Proposal kept for record: `proposals/PROP_Hashaton_Scarabs_Fist.md`. The build slot went to **Forced Liquidation (Kefka)** — wheel-burn, no Thoracle, no pod approval — now cards-on-order in the active roster.
 - ~~**Najeela, the Blade-Blossom** (5C)~~ — **DROPPED 2026-06-14** (user done with the Berta/Najeela round). Warrior tribal + infinite-combat combo; `proposals/PROP_Najeela_Blade_Blossom.md`. Not falsified — clock lab 2026-06-13 had it at median T10 (reliable combo, not a T6–7 racer), the stronger of the two candidates, so it's the better starting point if ever revisited. See `analysis/Candidate_Clock_Labs_Berta_Najeela_2026-06-13.md`.
 - ~~**Winota, Joiner of Forces** (RW)~~ — **CLOSED 2026-07-01 — not building.** Go-wide Human-flood racer; genuine clock (decap **T6–7** / table **T9–11**) once the command-zone engine bug was fixed. The 2026-07-01 owned-buildability check (owned-only + no-new-purchase variants) confirmed it's buildable from the collection at only a slight clock cost, but that was never the blocker: it's a **peer, not an upgrade**, of the existing T6–7 racers (Genome/Radiation/Replication), and adding it deepens the race plan when the goal is to diversify *away* from racing. Worked record + closure table: `proposals/PROP_Winota_Joiner_of_Forces.md`; lab `scripts/winota_clock_lab.py`.
+- **Magda, Brazen Outlaw** (R), "Dwarven Hoard". **PIPELINE 2026-11-28.** A mono-R Treasure-loop combo picked from the Hobbit-set bake-off.
+  - Two lists in `decks/considering/`: the **hybrid** (recommended) and the external $100 list.
+  - Hybrid: `Clock: T5 decap / T5 table (lab 2026-11-28)`, #1 of 18 vs the roster (about 88%), 0 GC, about €93 to buy, no cards pulled from active decks.
+  - It is far faster than anything on the roster, so tell the pod before it lands.
+  - Record: `proposals/PROP_Magda_Dwarven_Hoard.md`.
 - Hinata
 - Krark + Sakashima (pairs / partner shell)
 
