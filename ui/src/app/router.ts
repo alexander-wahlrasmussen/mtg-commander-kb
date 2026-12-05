@@ -6,8 +6,9 @@
 //   #/decks                    Decks index
 //   #/decks/<slug>             one deck page
 //   #/decks/<slug>/<section>   one deck page, scrolled to a section (e.g. decklist)
-//   #/lab/<tab>                an owner lab view (gauntlet, matchups, doctor, ...)
-//   #/collection, #/wishlist   owner-only pages (live server only)
+//   #/lab                      the lab overview (owner's results summary)
+//   #/lab/<tab>                an owner lab view (gauntlet, matchups, doctor, ...);
+//                              collection + wishlist exist only with the live server
 import { useEffect, useState } from "react";
 
 export interface Route {
@@ -16,11 +17,12 @@ export interface Route {
   section: string | null; // a deck-page section id to scroll to
 }
 
-/** Tabs that live under the lab prefix. */
+/** Tabs that live under the lab prefix ("lab" itself is the overview). */
 export const LAB_TABS = new Set([
-  "gauntlet", "clocks", "locks", "matchups", "championship", "tiers", "autobrew", "doctor",
+  "lab", "gauntlet", "clocks", "locks", "matchups", "championship", "tiers", "autobrew",
+  "doctor", "collection", "wishlist",
 ]);
-const TOP_TABS = new Set(["home", "decks", "collection", "wishlist"]);
+const TOP_TABS = new Set(["home", "decks"]);
 
 const HOME: Route = { tab: "home", deck: null, section: null };
 
@@ -31,13 +33,14 @@ export function parseHash(hash: string): Route {
   if (head === "decks") {
     return a ? { tab: "decks", deck: a, section: b ?? null } : { tab: "decks", deck: null, section: null };
   }
-  if (head === "lab" && a && LAB_TABS.has(a)) return { tab: a, deck: null, section: null };
+  if (head === "lab") return { tab: a && LAB_TABS.has(a) ? a : "lab", deck: null, section: null };
   if (TOP_TABS.has(head)) return { tab: head, deck: null, section: null };
   return HOME; // unknown or legacy (e.g. a bare "#decklist") -> Home
 }
 
 export function tabHref(tab: string): string {
   if (tab === "home") return "#/";
+  if (tab === "lab") return "#/lab";
   return LAB_TABS.has(tab) ? `#/lab/${tab}` : `#/${tab}`;
 }
 

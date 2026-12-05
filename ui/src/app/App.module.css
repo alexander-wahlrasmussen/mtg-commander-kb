@@ -7,27 +7,70 @@
 }
 .topbar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s5);
-  flex-wrap: wrap;
-  padding: var(--s4) var(--s6);
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s4) var(--s6) var(--s3);
   border-bottom: 1.5px solid var(--ink);
   background: var(--paper);
   position: sticky;
   top: 0;
   z-index: 20;
 }
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s5);
+  flex-wrap: wrap;
+}
 .brand {
   display: flex;
   align-items: center;
   gap: var(--s3);
+  color: inherit;
+  text-decoration: none;
+}
+.brand:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+}
+.subRow {
+  border-top: 1px solid var(--hair);
+  padding-top: var(--s1);
+  margin-bottom: calc(-1 * var(--s1));
+}
+/* deck pages: where you are, and the way back */
+.crumbs {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px solid var(--hair);
+  padding-top: var(--s2);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  min-width: 0;
+}
+.crumbs a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumbs [aria-current] {
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .logo {
   font-size: 34px;
   filter: none;
 }
 .h1 {
+  display: block;
   margin: 0;
   font-family: var(--disp);
   font-size: var(--fs-xl);
@@ -36,6 +79,7 @@
   letter-spacing: 0.01em;
 }
 .subtitle {
+  display: block;
   margin: 3px 0 0;
   color: var(--muted);
   font-family: var(--mono);
@@ -130,8 +174,19 @@
   }
 }
 @media (max-width: 640px) {
+  /* compact header: the sticky bar must not eat the phone screen */
   .topbar {
-    padding: 12px 14px;
+    padding: 8px 12px 6px;
+    gap: 6px;
+  }
+  .topRow {
+    gap: 6px;
+  }
+  .logo {
+    font-size: 20px;
+  }
+  .h1 {
+    font-size: 17px;
   }
   .subtitle {
     display: none;

@@ -128,13 +128,15 @@
 /* ---- Home ---- */
 .homeGrid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr;
+  /* minmax(0, …): a chart's min-content must not widen the column past the screen */
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   gap: var(--s5);
 }
 .col {
   display: flex;
   flex-direction: column;
   gap: var(--s5);
+  min-width: 0;
 }
 .rosterRow {
   text-decoration: none;
@@ -1190,7 +1192,9 @@
 }
 
 @media (max-width: 1050px) {
-  .homeGrid,
+  .homeGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .colLayout,
   .twoCol,
   .builds,
@@ -1485,7 +1489,7 @@
 
 .scoutNav {
   position: sticky;
-  top: 74px;       /* sits under the app's sticky topbar (~73px tall) */
+  top: var(--header-h, 74px);   /* sits right under the app's sticky header */
   z-index: 5;
   display: flex;
   align-items: center;

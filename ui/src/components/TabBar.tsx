@@ -12,12 +12,16 @@ export interface TabBarProps {
   onChange?: (id: string) => void;
   /** Give each tab an address; tabs then render as links (shareable, open-in-new-tab). */
   hrefFor?: (id: string) => string;
+  /** "primary" = the main section pills; "sub" = a lighter row of pages inside a section. */
+  variant?: "primary" | "sub";
+  /** Accessible name for the nav landmark when a page has more than one. */
+  label?: string;
 }
 
 /** The top-level pill navigation between dashboard views. */
-export function TabBar({ tabs, active, onChange, hrefFor }: TabBarProps) {
+export function TabBar({ tabs, active, onChange, hrefFor, variant = "primary", label }: TabBarProps) {
   return (
-    <nav className={styles.tabs}>
+    <nav className={`${styles.tabs} ${variant === "sub" ? styles.sub : ""}`} aria-label={label}>
       {tabs.map((t) => {
         const cls = `${styles.tab} ${active === t.id ? styles.active : ""}`;
         const current = active === t.id ? "page" : undefined;

@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { tabHref, useRoute } from "./router";
+import { useEffect, useRef, useState } from "react";
+import { LAB_TABS, tabHref, useRoute } from "./router";
 import { TabBar, ProgressBar } from "../components";
-import { initMode, mode } from "./data";
+import { getRoster, initMode, mode } from "./data";
 import { useBusy } from "./inflight";
 import { Home } from "./panels/Home";
 import { Gauntlet } from "./panels/Gauntlet";
@@ -18,8 +18,16 @@ import { Wishlist } from "./panels/Wishlist";
 import { DeckPage } from "./panels/DeckPage";
 import styles from "./App.module.css";
 
-const TABS = [
+// Main sections. The pod comes for the decks; the lab is the owner's bench.
+const MAIN_TABS = [
   { id: "home", label: "Home" },
+  { id: "decks", label: "Decks" },
+  { id: "lab", label: "Lab" },
+];
+
+// Pages inside the Lab section (second row, only shown while in the Lab).
+const LAB_PAGES = [
+  { id: "lab", label: "Overview" },
   { id: "gauntlet", label: "Gauntlet" },
   { id: "clocks", label: "Clocks" },
   { id: "locks", label: "Locks" },
@@ -27,7 +35,6 @@ const TABS = [
   { id: "championship", label: "Championship" },
   { id: "tiers", label: "Tier List" },
   { id: "autobrew", label: "Auto-Brewer" },
-  { id: "decks", label: "Decks" },
   { id: "doctor", label: "Doctor" },
   { id: "collection", label: "Collection" },
   { id: "wishlist", label: "Wishlist" },
@@ -39,6 +46,7 @@ const PRIVATE_TABS = new Set(["collection", "wishlist"]);
 
 const SUBTITLES: Record<string, string> = {
   home: "the hub — roster, champion, kill-clocks, season awards",
+  lab: "the owner's bench — results across the whole roster",
   gauntlet: "P(beat the pod) — the race lab",
   clocks: "harvested decap / table kill-curves",
   locks: "deck × lock win-probability lift",
@@ -56,10 +64,30 @@ export function App() {
   const [ready, setReady] = useState(false);
   const { tab, deck, section } = useRoute();
   const busy = useBusy();
+  const [deckNames, setDeckNames] = useState<Record<string, string>>({});
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     initMode().then(() => setReady(true));
   }, []);
+
+  // deck names for the breadcrumb (the roster bundle is small and cached)
+  useEffect(() => {
+    if (!ready) return;
+    getRoster()
+      .then((r) => setDeckNames(Object.fromEntries(r.decks.map((d) => [d.slug, d.name]))))
+      .catch(() => { /* breadcrumb falls back to the slug */ });
+  }, [ready]);
+
+  // publish the sticky header's height so sticky bars below it can sit under it
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() =>
+      document.documentElement.style.setProperty("--header-h", `${el.offsetHeight}px`));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ready]);
 
   // a new page starts at the top (a deck section link scrolls itself, in DeckPage)
   useEffect(() => {
@@ -68,26 +96,40 @@ export function App() {
 
   if (!ready) return <div className={styles.boot}>loading…</div>;
 
-  const tabs = mode.static ? TABS.filter((t) => !PRIVATE_TABS.has(t.id)) : TABS;
+  const inLab = !deck && LAB_TABS.has(tab);
+  const labPages = mode.static ? LAB_PAGES.filter((t) => !PRIVATE_TABS.has(t.id)) : LAB_PAGES;
+  const mainActive = deck ? "decks" : inLab ? "lab" : tab;
 
-  const subtitle = deck
-    ? "scouting report"
-    : mode.static
-      ? `static build · precomputed ${mode.manifest?.generated ?? ""}`
-      : SUBTITLES[tab] ?? "control room for the lab stack";
+  const subtitle = inLab && mode.static
+    ? `static build · precomputed ${mode.manifest?.generated ?? ""}`
+    : SUBTITLES[tab] ?? "";
 
   return (
     <>
       <ProgressBar active={busy} />
-      <header className={styles.topbar}>
-        <div className={styles.brand}>
-          <span className={styles.logo}>🏟️</span>
-          <div>
-            <h1 className={styles.h1}>The Pod Gauntlet</h1>
-            <p className={styles.subtitle}>{subtitle}</p>
-          </div>
+      <header ref={headerRef} className={styles.topbar}>
+        <div className={styles.topRow}>
+          <a className={styles.brand} href={tabHref("home")}>
+            <span className={styles.logo} aria-hidden="true">🏟️</span>
+            <span>
+              <span className={styles.h1}>The Pod Gauntlet</span>
+              {subtitle && !deck && <span className={styles.subtitle}>{subtitle}</span>}
+            </span>
+          </a>
+          <TabBar tabs={MAIN_TABS} active={mainActive} hrefFor={tabHref} label="Sections" />
         </div>
-        <TabBar tabs={tabs} active={deck ? "" : tab} hrefFor={tabHref} />
+        {inLab && (
+          <div className={styles.subRow}>
+            <TabBar tabs={labPages} active={tab} hrefFor={tabHref} variant="sub" label="Lab pages" />
+          </div>
+        )}
+        {deck && (
+          <nav className={styles.crumbs} aria-label="Breadcrumb">
+            <a href={tabHref("decks")}>Decks</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">{deckNames[deck] ?? deck}</span>
+          </nav>
+        )}
       </header>
 
       <main className={styles.main}>
@@ -96,6 +138,7 @@ export function App() {
         ) : (
           <>
             {tab === "home" && <Home />}
+            {tab === "lab" && <Home />}
             {tab === "gauntlet" && <Gauntlet />}
             {tab === "clocks" && <Clocks />}
             {tab === "locks" && <Locks />}
