@@ -209,6 +209,25 @@ def _label_pips(label):
     return _sort_pips(raw)
 
 
+_COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"}
+
+
+def colour_name(label):
+    """A colour label the pod can read. Guild/shard names and Colorless pass through; a raw
+    letter string ('WUBG', from Deck_Index) becomes a name: four colours are named by the
+    one they leave out ("Four-colour, no red"), five are "Five-colour" (critique F25)."""
+    key = (label or "").strip()
+    if not key or key.lower() in ("colorless", "colourless"):
+        return key
+    pips = _label_pips(key)
+    if len(pips) == 5:
+        return "Five-colour"
+    if len(pips) == 4:
+        missing = next(c for c in _COLOR_WORD if c not in pips)
+        return f"Four-colour, no {_COLOR_WORD[missing]}"
+    return key
+
+
 def _commander_pips(commander, label=""):
     """Colour-identity letters (WUBRG order): Scryfall if present, else label."""
     rec = _resolve(commander)
@@ -271,7 +290,7 @@ def roster():
         med = ck.get("med", [None, None])
         out.append(dict(
             slug=slug, name=d["name"], commander=d["commander"],
-            colors=ix.get("colors", ""),
+            colors=colour_name(ix.get("colors", "")),
             pips=_commander_pips(d["commander"], ix.get("colors", "")),
             score=d["cc"], archetype=ix.get("archetype", ""),
             tier=_tier(d["cc"]), status=ix.get("status", ""),
@@ -1015,9 +1034,11 @@ def _plain_page_clocks(payload):
     copy still uses the lab shorthand): kill-line clocks and the vital signs."""
     for line in payload.get("briefKills", []):
         line["clock"] = plain_clock(line.get("clock", ""))
-    for v in payload.get("vitals", []):
-        if v.get("label") == "Clock":
-            v["label"] = "Kill turn"
+    # the kill turns live once, in the Tale of the Tape card: a vital sign that repeats them
+    # (the derived pair, or an override's "Clock") is dropped (critique F13)
+    payload["vitals"] = [v for v in payload.get("vitals", [])
+                         if v.get("label") not in ("Clock", "Kills the table", "Kills one player")]
+    for v in payload["vitals"]:
         v["sub"] = plain_clock(v.get("sub", ""))
 
 
@@ -1196,8 +1217,8 @@ def deck(slug):
 
     game_plan = _game_plan(secs, (d.get("win_line") or {}).get("line", ""))
 
-    colors = ix.get("colors", "")
-    pips = _commander_pips(d["commander"], colors)
+    pips = _commander_pips(d["commander"], ix.get("colors", ""))
+    colors = colour_name(ix.get("colors", ""))
     score = d["cc"]
     clock = dict(
         decap=(ck.get("med") or [None, None])[0],
@@ -1228,7 +1249,7 @@ def deck(slug):
         tagline=(d.get("win_line") or {}).get("line", ""),
         colorLine=(f"{colors} · {''.join(pips)}" if colors else "".join(pips)),
         idea=deck_idea(slug),
-        vitals=_vitals(clock, gc_used),
+        vitals=[],  # derived vitals repeated the clock and the hero's GC line (F13); overrides may add
         briefKillsCaption="the lines that win",
         briefKills=_brief_kills(kill_tree, finishers),
         beat=deck_registry.HOW_TO_BEAT.get(slug, []),

@@ -12,11 +12,10 @@ import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import s from "../pages.module.css";
-import { LoadFailed } from "../pagekit";
+import { LoadFailed, Pips } from "../pagekit";
 import { deckHref, replaceHash } from "../router";
 
 // round newsprint mana pips (the design's hero pips)
-const PIP: Record<string, string> = { W: "#e8e0c8", U: "#0a6c87", B: "#3a3340", R: "#b8331f", G: "#4f6b1e", C: "#8b8273" };
 // composition legend — red marks the wincon bucket, everything else a muted ramp
 const MUTED = ["var(--spot)", "#946112", "#6f5577", "#08505f", "#4f6b1e", "#a8662e", "#5b544a", "#0a6c87", "#8b8273", "#b57614", "#7a6f5c", "#2a251d"];
 
@@ -87,16 +86,6 @@ function CardPreview({ p }: { p: PreviewState }) {
     <img src={p.src} alt={p.name} width={W} height={H}
       style={{ position: "fixed", left: x, top: y, width: W, height: H, zIndex: 60, pointerEvents: "none",
                borderRadius: 12, background: "var(--ink)", boxShadow: "0 10px 28px rgba(22,19,15,.45)" }} />
-  );
-}
-
-function Pips({ letters, size = 15 }: { letters: string[]; size?: number }) {
-  return (
-    <span style={{ display: "flex", gap: 5 }}>
-      {letters.map((p, i) => (
-        <i key={i} style={{ width: size, height: size, borderRadius: "50%", border: "1.5px solid var(--ink)", background: PIP[p] ?? PIP.C, display: "inline-block" }} />
-      ))}
-    </span>
   );
 }
 
@@ -603,7 +592,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
         <div style={{ minWidth: 0 }}>
           <h1 className={s.scoutTitle}>{d.name}</h1>
           <div style={{ display: "flex", alignItems: "center", gap: 11, flexWrap: "wrap" }}>
-            <Pips letters={d.pips} />
+            <Pips letters={d.pips} size={15} />
             <span style={{ fontFamily: "var(--mono)", fontSize: 12.5, color: "var(--ink2)" }}>{d.commander} · {d.archetype}</span>
           </div>
           <p className={s.scoutTerms}>
@@ -655,7 +644,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
         </summary>
 
         {/* vital signs */}
-        <div className={s.scoutVitals}>
+        {d.vitals.length > 0 && <div className={s.scoutVitals} style={{ gridTemplateColumns: `repeat(${d.vitals.length}, 1fr)` }}>
           {d.vitals.map((v, i) => (
             <div key={i} className={s.scoutVital}>
               <div style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--ink3)", marginBottom: 7 }}>{v.label}</div>
@@ -663,7 +652,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
               <div style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--ink3)", marginTop: 6, letterSpacing: ".03em" }}>{v.sub}</div>
             </div>
           ))}
-        </div>
+        </div>}
 
         {/* clock */}
         <div id="clock" className={s.scoutClockBar}>

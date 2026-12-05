@@ -41,4 +41,5 @@ def test_no_lab_shorthand_in_page_clocks():
     }
     kb._plain_page_clocks(payload)
     assert [l["clock"] for l in payload["briefKills"]] == ["Kills the table: T9", "Kills one player: T7"]
-    assert payload["vitals"][0] == {"label": "Kill turn", "sub": "Kills one player: T9 · kills the table: T11"}
+    # the kill turns show once, in Tale of the Tape: the repeated "Clock" vital is dropped (F13)
+    assert payload["vitals"] == [{"label": "Win by", "sub": "x"}]

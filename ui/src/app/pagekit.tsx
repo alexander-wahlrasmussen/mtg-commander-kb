@@ -16,11 +16,19 @@ export function tierColor(tier: string): string {
   return "var(--faint)";
 }
 
+/** Colour-identity pip fills: the colours as players know them (white is cream, black is
+ *  near-black), each ringed in ink so the pale ones hold on paper. WUBRG above stays the
+ *  chart palette, where a cream fill would vanish. One pip system site-wide (critique F15). */
+const PIP_FILL: Record<string, string> = {
+  W: "#e8e0c8", U: "#0a6c87", B: "#3a3340", R: "#b8331f", G: "#4f6b1e", C: "#8b8273",
+};
+const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
+
 export function Pips({ letters, size = 14 }: { letters: string[]; size?: number }) {
   return (
-    <span className={s.pips}>
+    <span className={s.pips} role="img" aria-label={letters.map((l) => COLOUR_WORD[l] ?? l).join(", ")}>
       {letters.map((l, i) => (
-        <i key={i} style={{ width: size, height: size, background: WUBRG[l] ?? WUBRG.C }} />
+        <i key={i} style={{ width: size, height: size, background: PIP_FILL[l] ?? PIP_FILL.C }} />
       ))}
     </span>
   );

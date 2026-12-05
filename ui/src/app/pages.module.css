@@ -66,13 +66,14 @@
 }
 .pips {
   display: inline-flex;
-  gap: 3px;
+  gap: 4px;
   align-items: center;
 }
 .pips i {
   display: inline-block;
   border-radius: 50%;
-  border: 1px solid rgba(22, 19, 15, 0.3);
+  border: 1.5px solid var(--ink);
+  box-sizing: border-box;
   flex: none;
 }
 .linkBtn {
