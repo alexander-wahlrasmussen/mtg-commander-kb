@@ -92,6 +92,16 @@ export function App() {
     return () => ro.disconnect();
   }, [ready]);
 
+  // every page names itself in the browser tab (and in a shared link's preview), deck
+  // pages by the deck (critique F19)
+  useEffect(() => {
+    const page = deck
+      ? deckNames[deck] ?? "Deck"
+      : [...MAIN_TABS, ...LAB_PAGES].find((t) => t.id === tab)?.label;
+    const inLabPage = !deck && LAB_TABS.has(tab) && tab !== "lab";
+    document.title = page ? `${inLabPage ? `Lab: ${page}` : page} · The Pod Gauntlet` : "The Pod Gauntlet";
+  }, [tab, deck, deckNames]);
+
   // a new page starts at the top (a deck section link scrolls itself, in DeckPage)
   useEffect(() => {
     if (!section) window.scrollTo(0, 0);

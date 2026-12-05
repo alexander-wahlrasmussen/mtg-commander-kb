@@ -2232,3 +2232,23 @@
     mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
   }
 }
+
+/* section titles are real headings (critique F16); they keep the band's look */
+h2.scoutBandTitle,
+h2.scoutKicker { margin: 0; font-weight: inherit; }
+h2.scoutBandTitle { font-weight: 600; }
+
+/* a card name that shows its card: dotted underline, a tab stop for the keyboard (F17) */
+.scout [data-card] {
+  cursor: zoom-in;
+  text-decoration: underline dotted var(--ink3);
+  text-underline-offset: 3px;
+}
+.scout [data-card]:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+/* touch: section nav, copy button at least 44px tall (F18) */
+@media (pointer: coarse) {
+  .nv { display: inline-flex; align-items: center; min-height: 44px; }
+  .scoutNav { padding-top: 0; padding-bottom: 0; }
+  .copyBtn { min-height: 44px; }
+}

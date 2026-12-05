@@ -54,6 +54,14 @@ export function go(href: string): void {
   if (window.location.hash !== href) window.location.hash = href;
 }
 
+/** Change the address without adding a history entry (moving within one page), and
+ *  tell useRoute: replaceState fires no hashchange of its own. */
+export function replaceHash(href: string): void {
+  if (window.location.hash === href) return;
+  history.replaceState(history.state, "", href);
+  window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
 /** The current route, kept in step with the address bar. */
 export function useRoute(): Route {
   const [route, setRoute] = useState(() => parseHash(window.location.hash));

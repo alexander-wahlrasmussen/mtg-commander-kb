@@ -21,7 +21,7 @@ export function Decks() {
   return (
     <div className={s.chooserPage}>
       <header className={s.chooserIntro}>
-        <h2 className={s.chooserTitle}>All decks, side by side</h2>
+        <h1 className={s.chooserTitle}>All decks, side by side</h1>
         <p className={s.chooserLede}>
           Kill turns are the median turn each deck wins in its simulations, with no one
           interfering: real games run slower.

@@ -13,7 +13,7 @@ import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import s from "../pages.module.css";
 import { LoadFailed } from "../pagekit";
-import { deckHref } from "../router";
+import { deckHref, replaceHash } from "../router";
 
 // round newsprint mana pips (the design's hero pips)
 const PIP: Record<string, string> = { W: "#e8e0c8", U: "#0a6c87", B: "#3a3340", R: "#b8331f", G: "#4f6b1e", C: "#8b8273" };
@@ -32,23 +32,47 @@ function brk(text: string) {
  *  any element showing a card name; it returns {} when no image exists (bulk absent
  *  at bake time, or an unresolved spelling), so previews degrade silently. Mouse =
  *  hover; touch = tap to toggle. */
-type PreviewState = { src: string; x: number; y: number } | null;
+type PreviewState = { src: string; name: string; x: number; y: number } | null;
 type Bind = (name: string) => React.HTMLAttributes<HTMLElement>;
 
 function useCardPreview(images: Record<string, string> | null | undefined): { bind: Bind; preview: PreviewState } {
   const [preview, setPreview] = useState<PreviewState>(null);
+  // the preview is pinned to the screen, so it closes when the page moves under it
+  useEffect(() => {
+    if (!preview) return;
+    const close = () => setPreview(null);
+    window.addEventListener("scroll", close, { passive: true, once: true });
+    return () => window.removeEventListener("scroll", close);
+  }, [preview]);
   const bind: Bind = (name) => {
     const src = images?.[name];
     if (!src) return {};
+    // keyboard: a previewable name is a tab stop; focus shows the card beside it, Escape hides it
+    const atEl = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return { src, name, x: r.right, y: r.top + r.height / 2 };
+    };
     return {
-      style: { cursor: "zoom-in" },
-      onPointerEnter: (e) => { if (e.pointerType === "mouse") setPreview({ src, x: e.clientX, y: e.clientY }); },
-      onPointerMove: (e) => { if (e.pointerType === "mouse") setPreview({ src, x: e.clientX, y: e.clientY }); },
+      "data-card": "",
+      tabIndex: 0,
+      "aria-label": `${name} (show card)`,
+      onPointerEnter: (e) => { if (e.pointerType === "mouse") setPreview({ src, name, x: e.clientX, y: e.clientY }); },
+      onPointerMove: (e) => { if (e.pointerType === "mouse") setPreview({ src, name, x: e.clientX, y: e.clientY }); },
       onPointerLeave: () => setPreview(null),
       onPointerDown: (e) => {
-        if (e.pointerType !== "mouse") setPreview((p) => (p?.src === src ? null : { src, x: e.clientX, y: e.clientY }));
+        if (e.pointerType !== "mouse") setPreview((p) => (p?.src === src ? null : { src, name, x: e.clientX, y: e.clientY }));
       },
-    };
+      onFocus: (e) => { if (e.currentTarget.matches(":focus-visible")) setPreview(atEl(e.currentTarget)); },
+      onBlur: () => setPreview(null),
+      onKeyDown: (e) => {
+        if (e.key === "Escape") setPreview(null);
+        else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          const el = e.currentTarget;
+          setPreview((p) => (p?.src === src ? null : atEl(el)));
+        }
+      },
+    } as React.HTMLAttributes<HTMLElement>;
   };
   return { bind, preview };
 }
@@ -60,7 +84,7 @@ function CardPreview({ p }: { p: PreviewState }) {
   const x = right ? p.x + off : Math.max(pad, p.x - off - W);
   const y = Math.min(Math.max(pad, p.y - H / 2), Math.max(pad, window.innerHeight - H - pad));
   return (
-    <img src={p.src} alt="" width={W} height={H}
+    <img src={p.src} alt={p.name} width={W} height={H}
       style={{ position: "fixed", left: x, top: y, width: W, height: H, zIndex: 60, pointerEvents: "none",
                borderRadius: 12, background: "var(--ink)", boxShadow: "0 10px 28px rgba(22,19,15,.45)" }} />
   );
@@ -196,14 +220,14 @@ function KillIdx({ mode, i }: { mode: string; i: number }) {
 const SectionBand = ({ id, title, hint, paper2 }: { id?: string; title: string; hint?: string; paper2?: boolean }) => (
   <div id={id} className={s.scoutBand} style={paper2 ? { background: "var(--paper2)" } : undefined}>
     <span className={s.scoutTick} />
-    <span className={s.scoutBandTitle}>{title}</span>
+    <h2 className={s.scoutBandTitle}>{title}</h2>
     {hint && <span className={s.scoutBandHint}>{hint}</span>}
   </div>
 );
 
 const KickerBand = ({ id, kicker, hint, paper2 }: { id?: string; kicker: string; hint?: string; paper2?: boolean }) => (
   <div id={id} className={s.scoutBand} style={paper2 ? { background: "var(--paper2)" } : undefined}>
-    <span className={s.scoutKicker}>{kicker}</span>
+    <h2 className={s.scoutKicker}>{kicker}</h2>
     <span style={{ flex: 1, height: 1, background: "var(--hair)" }} />
     {hint && <span className={s.scoutBandHint}>{hint}</span>}
   </div>
@@ -295,6 +319,8 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
   const dl = d.decklist;
   const [copied, setCopied] = useState(false);
   const [view, setView] = useState<"role" | "type">("role");
+  // no hover on a touch screen: the hint says tap
+  const touch = useMemo(() => window.matchMedia?.("(hover: none)").matches ?? false, []);
   if (!dl) return null;
   const cb = bind(dl.commander.n);
   const buckets = view === "type" && dl.groupsByType ? dl.groupsByType : dl.groups;
@@ -306,7 +332,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
   );
   return (
     <>
-      <SectionBand id="decklist" title="The Decklist" hint={`${dl.total} cards · ${d.images ? "hover a name to preview" : "pick up & play"}`} />
+      <SectionBand id="decklist" title="The Decklist" hint={`${dl.total} cards · ${d.images ? `${touch ? "tap" : "hover"} a name to see the card` : "pick up & play"}`} />
       <div className={s.scoutBody}>
         <div className={s.scoutDlControls}>
           {dl.groupsByType && (
@@ -366,7 +392,7 @@ function HowItKills({ d }: { d: DeckPageData }) {
   const mode = kt?.mode ?? "ladder";
   return (
     <>
-      <SectionBand id="kills" title="How It Kills" hint={kt?.caption ?? "how it wins"} />
+      <SectionBand id="ladder" title="How It Kills" hint={kt?.caption ?? "how it wins"} />
       <div style={{ padding: "18px 26px 8px" }}>
         {kt && (
           <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 11, alignItems: "start", marginBottom: 14 }}>
@@ -518,6 +544,24 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
   useEffect(() => {
     if (d && section) scrollToSection(section);
   }, [d, section, labOpen]);
+  // the nav marks the section being read, tracked from the scroll position (critique F29):
+  // the last section whose top has passed the band just under the sticky bars
+  const [active, setActive] = useState<string | null>(section);
+  useEffect(() => {
+    if (!d) return;
+    const onScroll = () => {
+      const line = (document.querySelector(`.${s.scoutNav}`)?.getBoundingClientRect().bottom ?? 0) + 24;
+      let cur: string | null = null;
+      for (const [id] of NAV) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) cur = id;
+      }
+      setActive(cur);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [d, labOpen]);
   // on a phone the section nav scrolls sideways: keep the current section's link in view
   const navRef = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -525,7 +569,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
     const cur = nav?.querySelector<HTMLElement>("[aria-current]");
     if (!nav || !cur) return;
     nav.scrollTo({ left: cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2 });
-  }, [d, section]);
+  }, [d, active]);
 
   if (error) return <LoadFailed what="deck" error={error} />;
   if (!d) return <div className={s.loading}>loading deck…</div>;
@@ -543,8 +587,14 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
       <nav ref={navRef} className={s.scoutNav} aria-label="On this page">
         {NAV.map(([id, label]) => (
           <a key={id} className={s.nv} href={deckHref(slug, id)}
-             aria-current={section === id ? "location" : undefined}
-             onClick={() => { if (section === id) scrollToSection(id); }}>{label}</a>
+             aria-current={active === id ? "location" : undefined}
+             onClick={(e) => {
+               // jumping within the page replaces the address, so Back leaves the deck
+               // instead of walking back through its sections (critique F20)
+               e.preventDefault();
+               if (section === id) scrollToSection(id);
+               else replaceHash(deckHref(slug, id));
+             }}>{label}</a>
         ))}
       </nav>
 
