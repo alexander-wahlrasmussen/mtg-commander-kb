@@ -55,9 +55,19 @@ def deployed_from_decks(deck_dir: Path, exclude: Path | None = None):
     return dep
 
 
+# Layouts that aren't real playable cards. Scryfall's bulk ships an "art_series"
+# entry named "<Card> // <Card>" for ~2100 cards; norm() takes the front face, so
+# those collide with the real card and — because the index is first-write-wins —
+# shadow it 1048 times. The art entry is type "Card // Card" / commander not_legal,
+# so every shadowed card silently vanished from the free pool.
+JUNK_LAYOUTS = {"art_series", "double_faced_token", "token", "emblem"}
+
+
 def load_oracle(path: Path):
     idx = {}
     for c in json.loads(path.read_text(encoding="utf-8")):
+        if c.get("layout") in JUNK_LAYOUTS:
+            continue
         for key in {norm(c["name"]), c["name"].strip().lower()}:
             idx.setdefault(key, c)
     return idx

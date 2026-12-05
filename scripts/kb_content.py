@@ -992,35 +992,34 @@ OVERRIDES = {
                              "clock in the sweep. Manage threat perception so you aren’t ganged up before it matters."},
         "killTree": {"stallLabel": "The long game"},
     },
+    # 2026-08-08 REBUILD: Wanderer (Temur) -> Zhulodok colorless double-cascade.
     "eldrazi_stampede": {
-        "kicker": "In the Temur corner", "corner": "Bracket 3 · Temur",
-        "tagline": "Build the curve, then swing — Craterhoof turns a wide board into a one-turn table kill",
-        "colorLine": "Temur · GUR",
-        "idea": "Ramp hard, cheat huge creatures into play with haste, and turn the board sideways. "
-                "There is no combo to assemble — you build a damage curve and, once the board is wide "
-                "enough, one alpha strike ends the table.",
+        "kicker": "In the colorless corner", "corner": "Bracket 3 · Colorless",
+        "tagline": "Every titan is three spells — Zhulodok double-cascades the whole top end",
+        "colorLine": "Colorless · Wastes",
+        "idea": "Ramp on rocks and Eldrazi lands to Zhulodok, then every 7+ mana colorless spell "
+                "cast from hand cascades twice — a titan plus two free spells, every turn. "
+                "Annihilator titans focus-fire the decap; Bahamut's Mega Flare and Fleshraker "
+                "chip close the table.",
         "vitals": [
-            {"label": "Clock", "value": "T8–12", "accent": True, "sub": "decap T8 · table T12"},
-            {"label": "Win by", "value": "Alpha strike", "sub": "Craterhoof / wide swing"},
-            {"label": "Watch", "value": "Wraths & combo", "sub": "no counters · Rift resets you"},
+            {"label": "Clock", "value": "T9–11", "accent": True, "sub": "decap T9 · table T11"},
+            {"label": "Win by", "value": "Titan swings", "sub": "double-cascade · Mega Flare"},
+            {"label": "Watch", "value": "Exile wipes & combo", "sub": "sorcery-speed answers only"},
         ],
-        "briefKillsCaption": "ramp, then one big swing",
+        "briefKillsCaption": "ramp, then chain bombs",
         "openings": [
-            "No hard counterspells despite blue — combo decks that go off T4–6 pre-empt your T6–8 window.",
-            "Cyclonic Rift / Farewell are devastating — thin recursion, a 3–4 turn rebuild.",
-            "Politically loud — Annihilator and 12/12 Eldrazi draw the table’s fire; expect to be the early target.",
-            "Weakest axes — Durability & Interaction (3/3): the deck dominates the board but answers little.",
+            "Cannot race combo — T≤7 decap is 23%; disrupt with Thought-Knot / Void Winnower instead.",
+            "Farewell-class mass exile is the one true reset — indestructible and self-shuffle don't help.",
+            "Everything is telegraphed 7+ mana sorcery-speed — a held wipe on the swing turn costs 2+ turns.",
+            "Politically loud — annihilator triggers draw the table's fire; expect to be the early target.",
         ],
-        # mull: sourced from the Summary's Piloting Notes (mulligan audit 2026-07-03)
-        "clock": {"sub": "measured kill-clock", "noteLabel": "slow build",
-                  "note": "Does not race the pod — a T≤7 decap lands only ~26% of games; the table kill "
-                          "needs Craterhoof, 8 mana, and a wide board at once.",
-                  "caption": "The Craterhoof alpha is the real table kill — trample + X/X across a wide "
-                             "board ends three opponents at once. The Wanderer cascades are the fast decap."},
-        "killTree": {"stallLabel": "When you stall",
-                     "curve": [{"t": 3, "p": 5}, {"t": 4, "p": 11}, {"t": 5, "p": 19},
-                               {"t": 6, "p": 30}, {"t": 7, "p": 44}, {"t": 8, "p": 60}],
-                     "lethalAt": 40, "lethalLabel": "wide alpha = lethal"},
+        # mull: sourced from the Summary's Piloting Notes (rebuild 2026-08-08)
+        "clock": {"sub": "measured kill-clock", "noteLabel": "big-mana build",
+                  "note": "Mana-gated, not payload-gated — 26 interchangeable bombs mean you always "
+                          "have threats; the clock is reaching 7+ mana with Zhulodok down.",
+                  "caption": "Titan focus-fire is the decap; Summon: Bahamut's Mega Flare (total MV "
+                             "of your other permanents to EACH opponent) is the table close."},
+        "killTree": {"stallLabel": "When you stall"},
     },
 }
 

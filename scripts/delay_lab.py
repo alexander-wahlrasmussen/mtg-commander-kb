@@ -414,9 +414,14 @@ BUMBLE = _A(  # Ms. Bumbleflower (Bant) — white removal + a counter
     ("Pongify", ({"R", "P"}, 1, {"ios"})),
     ("Snap", ({"R", "P"}, 2, {"ios"})))                 # bounce, tempo
 
-ELDRAZI = _A(  # Maelstrom Wanderer (Temur big-mana) — minimal interaction
-    ("Beast Within", ({"R", "P"}, 3, {"ios"})),
-    ("Chaos Warp", ({"R", "P"}, 3, {"ios"})))
+ELDRAZI = _A(  # Zhulodok colorless rebuild (2026-08-08) — still minimal interaction.
+    # Kozilek's Command: instant, exile creature MV<=X; cost ~X+2 vs the pod's
+    # combo pieces. EXCLUDED per lab rules: Not of This World (protect-own),
+    # Warping Wail (sorcery-only counter — pod combo wins through permanents),
+    # All Is Dust / Ugins (sorcery-speed P-only riders on 7-8 MV — too slow to
+    # credit vs a T6-7 combo turn; a missed answer understates, but crediting
+    # 8-mana sorceries as combo answers would overstate worse).
+    ("Kozilek's Command", ({"R", "P"}, 5, {"ios"})))
 
 DARKLORD = _A(  # Sauron 6 -> FG/Rollick full cost; Grixis control, deep suite
     ("Counterspell", ({"C"}, 2, {"ios", "ublue"})),
@@ -474,7 +479,7 @@ ROSTER = {
     "zero_sum_game": ("zero-sum-game-20260707.txt", ZEROSUM),
     "curse_of_the_scarab": ("curse-of-the-scarab-20260510-215526.txt", CURSE),
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
-    "eldrazi_stampede": ("eldrazi-stampede-chaos-20260306-133311.txt", ELDRAZI),
+    "eldrazi_stampede": ("eldrazi-stampede-chaos-20260808.txt", ELDRAZI),
     "dark_lords_army": ("the-dark-lords-army-20260630.txt", DARKLORD),
     "crystal_sickness": ("crystal-sickness-20260322-152311.txt", CRYSTAL),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),

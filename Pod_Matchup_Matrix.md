@@ -99,7 +99,7 @@ Rows ordered by blended **P(win)**. Each deck raced separately vs Acererak / H&K
 | 11 | The Grand Design | 18 | T9 / >T12 | 40% | 41% | 33% | 30% | **36%** | **Anti-Acererak CONTROLLER — the race number under-rates it.** →**45% blend / 59% vs Acererak** with its Elesh Norn ETB-lock (`--vs-lock`); best vs Acererak + the 5C tail (own Abolisher); weakest vs H&K (lock inert vs death). |
 | 12 | Zero-Sum Game | — | T9 / T9 | 30% | 35% | 33% | 32% | **33%** | **Even (unaudited).** Board-independent, Abolisher-proof lifeloop kill. |
 | 13 | Croak and Dagger | 18 | T9 / T9 | 50% | 35% | 31% | 29% | **33%** | **Even — mid-pack combo-control.** Promoted 2026-07-01 to the Sensei's Top → Aetherflux inevitability combo (T9, counter-immune kill). Was 5% as the grind fortress; now a fair table share. Protect-heavy for the Abolisher meta, not a top-tier crusher. |
-| 14 | Eldrazi Stampede Chaos | 14 | T8 / T12 | 10% | 28% | 24% | 24% | **26%** | **Underdog.** combat kill, ~no protect. |
+| 14 | Eldrazi Stampede Chaos | 15 | T9 / T11 | 10% | 28% | 24% | 24% | **26%** | **Underdog.** combat kill, ~no protect. *(Clock/CC = 2026-08-08 Zhulodok rebuild; P(win) cells are Wanderer-era — gauntlet re-harvest pending.)* |
 | 15 | The Dark Lord's Army | 19 | T9 / T12 | 45% | 28% | 24% | 23% | **26%** | **Underdog vs combo.** 7 counters but clock-bound T9; self-meta #1 (opponent-fed). |
 | 16 | Diminishing Returns | 17 | T9 / >T14 | 10% | 19% | 16% | 14% | **17%** | **Underdog.** slow death-combo, no counters; self-meta strong. |
 | 17 | Crystal Sickness | 17 | T11 / T13 | 30% | 9% | 8% | 8% | **9%** | **Underdog.** slow clock (T11). |

@@ -50,7 +50,10 @@ _spec = importlib.util.spec_from_file_location("speed_lab_core", Path(__file__).
 slc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(slc)
 ds = slc.ds
 
-DECK = ROOT / "decks" / "eldrazi-stampede-chaos-20260306-133311.txt"
+# HISTORICAL (2026-08-08): the deck was rebuilt as colorless Zhulodok — see
+# zhu_clock_lab.py. This lab models the WANDERER build; pinned to the archived
+# list (dr_clock_lab precedent).
+DECK = ROOT / "archive" / "old_decklists" / "eldrazi-stampede-chaos-20260306-133311.txt"
 SEED = 20260613
 TURNS = 14
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14]

@@ -33,10 +33,17 @@ def owned_names():
             out[n] = out.get(n, 0) + int(r["Count"] or 1)
     return out
 
+JUNK_LAYOUTS = {"art_series", "double_faced_token", "token", "emblem"}
+
+
 def load_oracle():
     data = json.load(open(ORACLE, encoding="utf-8"))
     by = {}
     for c in data:
+        # skip art-series "<Card> // <Card>" entries — they shadow the real card
+        # on the front-face key (see free_pool.JUNK_LAYOUTS)
+        if c.get("layout") in JUNK_LAYOUTS:
+            continue
         by[c["name"].lower()] = c
         if "//" in c["name"]:
             by.setdefault(c["name"].split("//")[0].strip().lower(), c)

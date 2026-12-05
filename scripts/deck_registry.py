@@ -139,12 +139,18 @@ DECKS = {
                      "line": "Jolrael alpha / Approach 2nd-cast / Alarm-loop — plural quiet exits (2026-07-03)"},
         "bottleneck": "BOARD", "min_lands": 2, "max_lands": 4, "hi_curve": False, "mixed": None,
     },
+    # 2026-08-08 REBUILD: Maelstrom Wanderer (Temur) -> Zhulodok, Void Gorger
+    # (100% colorless Eldrazi double-cascade). esc_clock_lab is the historical
+    # Wanderer lab (pinned to the archived list); zhu_clock_lab is current.
+    # Pod-overlay oracles (pod_gauntlet/bakeoff/self_meta/vs_dragon/delay/lock)
+    # still hold WANDERER-era harvests — re-harvest pending (Mass Production
+    # precedent: noted, not silently reused).
     "eldrazi_stampede": {
         "name": "Eldrazi Stampede Chaos", "stem": "eldrazi-stampede-chaos",
-        "commander": "Maelstrom Wanderer", "lab": ("esc_clock_lab", "clock"),
-        "cc": 14, "cc_axes": (4, 4, 3, 3),
-        "win_line": {"pieces": ["Craterhoof Behemoth"], "fuzzy": True,
-                     "line": "Craterhoof alpha over an Eldrazi/ramp board"},
+        "commander": "Zhulodok, Void Gorger", "lab": ("zhu_clock_lab", "clock"),
+        "cc": 15, "cc_axes": (4, 4, 4, 3),
+        "win_line": {"pieces": ["Ulamog, the Ceaseless Hunger"], "fuzzy": True,
+                     "line": "titan double-cascade focus-fire; Bahamut Mega Flare table close"},
         "bottleneck": "MANA", "min_lands": 2, "max_lands": 5, "hi_curve": True, "mixed": None,
     },
     "dark_lords_army": {

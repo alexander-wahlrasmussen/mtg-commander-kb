@@ -326,11 +326,13 @@ CLOCKS = {
             "+Wizard Class on this-bunny-goes-to-market-20260703.txt; close-mixture "
             "60% combat / 32% Approach / 8% Alarm)"),
     "eldrazi_stampede": dict(
-        name="Eldrazi Stampede Chaos", score="14", disrupt_class="none",
-        lab=("esc_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
+        name="Eldrazi Stampede Chaos", score="15", disrupt_class="none",
+        lab=("zhu_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[3, 10, 27, 52, 74, 87, 96, 99], table=[0, 0, 1, 4, 11, 26, 67, 92],
-        med=("T8", "T12"), never=(1, 8), src="lab esc_clock_lab @8k"),
+        decap=[1, 7, 23, 48, 71, 84, 95, 99], table=[0, 0, 1, 3, 12, 30, 72, 92],
+        med=("T9", "T11"), never=(1, 8),
+        src="lab zhu_clock_lab @40k (2026-08-08 Zhulodok colorless rebuild on "
+            "eldrazi-stampede-chaos-20260808.txt; Wanderer-era esc_clock_lab retired)"),
     "dark_lords_army": dict(
         name="The Dark Lord's Army", score="19", disrupt_class="warn",
         lab=("dla_clock_lab", "pod"), sel=("MID pod", None),
