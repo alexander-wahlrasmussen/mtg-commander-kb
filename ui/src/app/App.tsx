@@ -135,7 +135,7 @@ export function App() {
 
       <main className={styles.main}>
         {deck ? (
-          <DeckPage slug={deck} section={section} />
+          <DeckPage key={deck} slug={deck} section={section} />
         ) : (
           <>
             {tab === "home" && <Home />}
