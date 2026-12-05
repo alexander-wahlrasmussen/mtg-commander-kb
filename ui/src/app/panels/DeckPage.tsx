@@ -98,7 +98,7 @@ function ClockChart({ clock }: { clock: DeckPageData["clock"] }) {
       {clock.ticks.map((t, i) => (
         <g key={`t${i}`}>
           <line x1={x(t)} y1={109} x2={x(t)} y2={115} stroke="#8b8273" strokeWidth={0.8} />
-          <text x={x(t)} y={130} fontSize={10} fontFamily="'IBM Plex Mono',monospace" fill="#8b8273" textAnchor="middle">T{t}</text>
+          <text x={x(t)} y={130} fontSize={10} fontFamily="'IBM Plex Mono',monospace" fill="var(--ink3)" textAnchor="middle">T{t}</text>
         </g>
       ))}
       {clock.bands.map((b, i) => {
@@ -165,7 +165,7 @@ function KillCurve({ kt }: { kt: KillTree }) {
       {c.map((p, i) => (
         <g key={i}>
           <circle cx={x(p.t)} cy={y(p.p)} r={2.8} fill="var(--spot2)" />
-          <text x={x(p.t)} y={base + 14} fontSize={9} fontFamily="'IBM Plex Mono',monospace" fill="#8b8273" textAnchor="middle">T{p.t}</text>
+          <text x={x(p.t)} y={base + 14} fontSize={9} fontFamily="'IBM Plex Mono',monospace" fill="var(--ink3)" textAnchor="middle">T{p.t}</text>
         </g>
       ))}
     </svg>

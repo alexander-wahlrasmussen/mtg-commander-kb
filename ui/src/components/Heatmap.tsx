@@ -18,13 +18,15 @@ export interface HeatmapProps {
 }
 
 // Newsprint diverging ramp: vermillion (negative) → paper (mid) → olive-good (positive).
-const NEG = [198, 58, 27];    // --acc #c63a1b
+const NEG = [183, 54, 25];    // --acc #b73619
 const MID = [241, 236, 223];  // --paper2 #f1ecdf
 const POS = [79, 107, 30];    // --good #4f6b1e
+const RAMP_MAX = 0.65;
 const lerp = (a: number[], b: number[], t: number) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
 function diverging(v: number, maxabs: number) {
   const t = Math.max(0, Math.min(1, (v + maxabs) / (2 * maxabs)));
-  const c = t < 0.5 ? lerp(NEG, MID, t / 0.5) : lerp(MID, POS, (t - 0.5) / 0.5);
+  // Stops at a 65% tint of each end so ink cell numbers stay at 5.5:1 or better.
+  const c = t < 0.5 ? lerp(MID, NEG, RAMP_MAX * (1 - t / 0.5)) : lerp(MID, POS, RAMP_MAX * (t - 0.5) / 0.5);
   return `rgb(${c[0]} ${c[1]} ${c[2]})`;
 }
 
