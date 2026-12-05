@@ -33,3 +33,9 @@ def test_roster_idea_matches_deck_page_source():
 def test_override_idea_wins():
     # lightning_war has an authored Idea in OVERRIDES; the roster must use it verbatim
     assert kb.deck_idea("lightning_war") == kb.OVERRIDES["lightning_war"]["idea"]
+
+
+def test_colorless_label_is_not_read_as_red():
+    # "Colorless" contains an R; picking WUBRG letters out of the word gave Zhulodok a red pip
+    assert kb._label_pips("Colorless") == ["C"]
+    assert kb._label_pips("Grixis") == ["U", "B", "R"]

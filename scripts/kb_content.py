@@ -201,6 +201,8 @@ def _sort_pips(letters):
 def _label_pips(label):
     """WUBRG letters from a guild/shard name or a raw 'WUBG'-style colour string."""
     key = (label or "").strip().lower()
+    if key in ("colorless", "colourless", "c"):
+        return ["C"]  # NOT the letters of the word: "coloRless" would read as red
     if key in _COLOR_LABELS:
         return _sort_pips(_COLOR_LABELS[key])
     raw = [c for c in (label or "").upper() if c in _ORDER]
@@ -210,8 +212,9 @@ def _label_pips(label):
 def _commander_pips(commander, label=""):
     """Colour-identity letters (WUBRG order): Scryfall if present, else label."""
     rec = _resolve(commander)
-    ci = rec.get("color_identity", []) if rec else []
-    return _sort_pips(ci) if ci else _label_pips(label)
+    if rec:
+        return _sort_pips(rec.get("color_identity", [])) or ["C"]  # [] = colorless
+    return _label_pips(label)
 
 
 def _tier(score):
