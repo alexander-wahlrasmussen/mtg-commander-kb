@@ -3,7 +3,7 @@
 import { getRoster } from "../data";
 import type { RosterData } from "../data";
 import { usePageData } from "../hooks";
-import { Pips } from "../pagekit";
+import { LoadFailed, Pips } from "../pagekit";
 import { deckHref, tabHref } from "../router";
 import s from "../pages.module.css";
 
@@ -12,7 +12,7 @@ const byName = (n: string) => n.replace(/^the\s+/i, "").toLowerCase();
 
 export function Home() {
   const { data, error } = usePageData<RosterData>(getRoster);
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="deck list" error={error} />;
   if (!data) return <div className={s.loading}>loading decks…</div>;
 
   const decks = [...data.decks].sort((a, b) => byName(a.name).localeCompare(byName(b.name)));

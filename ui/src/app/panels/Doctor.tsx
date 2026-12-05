@@ -18,7 +18,7 @@ const SEV_COLOR: Record<string, string> = {
 };
 
 const mono9 = {
-  fontFamily: "var(--mono)", fontSize: 9.5, letterSpacing: ".06em",
+  fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".06em",
   textTransform: "uppercase",
 } as const;
 

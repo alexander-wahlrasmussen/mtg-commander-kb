@@ -2,6 +2,7 @@
 // pips, tier colours. Token-styled (Tale of the Tape); no component-library deps.
 import type { ReactNode } from "react";
 import s from "./pages.module.css";
+import { tabHref } from "./router";
 
 /** WUBRG mana-pip fills (earthy newsprint inks, not screen-bright). */
 export const WUBRG: Record<string, string> = {
@@ -44,6 +45,33 @@ export function SectionRule({ title, right }: { title: string; right?: ReactNode
     <div className={s.sectionRule}>
       <h3 className={s.sectionTitle}>{title}</h3>
       {right && <span className={s.sectionRight}>{right}</span>}
+    </div>
+  );
+}
+
+/** A page that could not load: says what failed and offers a way on (F20).
+ *  `missing` is for an address that names nothing, such as a mistyped deck. */
+export function LoadFailed({ what, error }: { what: string; error: string }) {
+  const missing = /HTTP 404|Unexpected token|not valid JSON/i.test(error);
+  return (
+    <div className={s.failed} role="alert">
+      <h2 className={s.failedTitle}>
+        {missing ? `There's no ${what} at this address.` : `The ${what} didn't load.`}
+      </h2>
+      <p className={s.failedBody}>
+        {missing
+          ? "The link may be mistyped or out of date. Every deck is listed on the Decks page."
+          : "Check your connection and try again."}
+      </p>
+      <p className={s.failedActions}>
+        {!missing && (
+          <button type="button" className={s.failedRetry} onClick={() => location.reload()}>
+            Try again
+          </button>
+        )}
+        <a href={tabHref("decks")}>← All decks</a>
+      </p>
+      {!missing && <p className={s.failedDetail}>{error}</p>}
     </div>
   );
 }

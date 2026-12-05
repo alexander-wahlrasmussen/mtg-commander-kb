@@ -106,7 +106,7 @@
 .kpiLabel {
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -216,7 +216,7 @@
 }
 .awardLabel {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -243,7 +243,7 @@
   align-items: center;
   gap: 6px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -263,7 +263,7 @@
   text-align: left;
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -345,7 +345,7 @@
 .filterHead {
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -410,7 +410,7 @@
   top: 7px;
   left: 8px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   background: var(--paper);
   border: 1px solid var(--hair);
@@ -430,7 +430,7 @@
   left: 8px;
   bottom: 7px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--faint);
 }
 .cardName {
@@ -446,7 +446,7 @@
 }
 .cardSet {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--faint);
 }
 .roleTag {
@@ -454,7 +454,7 @@
   align-items: center;
   gap: 5px;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -518,7 +518,7 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -590,7 +590,7 @@
 }
 .buildStatLabel {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -698,7 +698,7 @@
 }
 .gamePlanHead {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--acc);
@@ -734,7 +734,7 @@
 }
 .tapeBarHint {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   opacity: 0.85;
@@ -752,7 +752,7 @@
 }
 .clockColLabel {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -769,7 +769,7 @@
 }
 .clockSub {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--faint);
   margin-top: 4px;
   text-transform: uppercase;
@@ -789,7 +789,7 @@
   display: flex;
   justify-content: flex-end;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--faint);
   letter-spacing: 0.06em;
   margin: 8px 2px 0;
@@ -835,7 +835,7 @@
 .subHint {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -866,7 +866,7 @@
 .finTag {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--acc);
   flex: none;
 }
@@ -901,7 +901,7 @@
 }
 .recordKicker {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -941,7 +941,7 @@
   align-items: center;
   gap: 7px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -968,7 +968,7 @@
 }
 .axisLabel {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -1002,7 +1002,7 @@
 .gcBadge {
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--gold);
   border: 1.5px solid var(--gold);
@@ -1033,7 +1033,7 @@
 }
 .copyBtn {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -1057,7 +1057,7 @@
 }
 .dlCmdTag {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--acc);
@@ -1074,7 +1074,7 @@
 }
 .curveTitle {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -1097,7 +1097,7 @@
 }
 .curveN {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink);
   height: 12px;
@@ -1117,7 +1117,7 @@
 }
 .curveX {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink2);
 }
 .dlColumns {
@@ -1144,7 +1144,7 @@
 }
 .dlGroupName {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -1152,7 +1152,7 @@
 .dlGroupCount {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -1170,7 +1170,7 @@
 .dlGc {
   font-family: var(--mono);
   font-weight: 600;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--gold);
   border: 1px solid var(--gold);
@@ -1259,7 +1259,7 @@
 }
 .tierBandCount {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--faint);
@@ -1332,14 +1332,14 @@
 .ktMeta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
 .ktKindTag {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--paper2);
   background: var(--kk);
   padding: 1px 6px;
 }
-.ktClock { font-family: var(--mono); font-size: 10.5px; color: var(--ink2); }
+.ktClock { font-family: var(--mono); font-size: 11px; color: var(--ink2); }
 .ktBg { margin-top: 7px; border-left-style: dashed; }
 .ktStall {
   margin-top: 9px;
@@ -1349,7 +1349,7 @@
 }
 .ktStallTag {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1382,7 +1382,7 @@
 .mtCardName { font-size: 12.5px; color: var(--ink); }
 .mtTag {
   font-family: var(--mono);
-  font-size: 8.5px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--acc);
   border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent);
@@ -1472,7 +1472,7 @@
   padding: 11px 26px;
   border-bottom: 1.5px solid var(--ink);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink2);
@@ -1571,14 +1571,14 @@
 .scoutBandHint {
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink3);
 }
 .scoutKicker {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--acc);
@@ -1618,7 +1618,7 @@
   padding: 11px 26px;
   border-top: 1.5px solid var(--ink);
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -1655,7 +1655,7 @@
 .abTypeRow { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .abTypeChip {
   font-family: var(--mono);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1686,7 +1686,7 @@
 .abTypeCell { display: flex; justify-content: flex-end; }
 .abTypeTag {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1696,14 +1696,14 @@
 }
 .abNoCombo {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--faint);
 }
 .abQuick {
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11px;
   color: var(--ink2);
   white-space: nowrap;
   text-align: right;
@@ -1734,7 +1734,7 @@
 .abArrow { font-family: var(--mono); color: var(--ink3); margin: 0 6px; }
 .abProduce {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.03em;
   color: var(--ink2);
   background: var(--hair2);
@@ -1744,7 +1744,7 @@
 .abStat { display: flex; flex-direction: column; gap: 2px; }
 .abStatLabel {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--faint);
@@ -1759,19 +1759,19 @@
 .abAxis { display: grid; grid-template-columns: 82px 1fr 46px; align-items: center; gap: 8px; }
 .abAxisLabel {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--ink2);
 }
 .abAxisBar { height: 6px; background: var(--hair2); overflow: hidden; }
 .abAxisFill { display: block; height: 100%; background: var(--ink); }
-.abAxisVal { font-family: var(--mono); font-size: 10px; color: var(--ink2); text-align: right; }
+.abAxisVal { font-family: var(--mono); font-size: 11px; color: var(--ink2); text-align: right; }
 .abAxisVal i { color: var(--faint); font-style: normal; }
 .abPkg { display: flex; flex-wrap: wrap; gap: 4px; }
 .abPkgCard {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   color: var(--ink2);
   border: 1px solid var(--hair);
   padding: 2px 6px;
@@ -2160,3 +2160,50 @@
     text-align: right;
   }
 }
+
+/* Opening hands: seven across on wide screens, four then three on phones (F24). */
+.handGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.handGrid > * { overflow-wrap: break-word; hyphens: auto; }
+/* For the record: composition beside the Judges' Card; stacked on phones. */
+.buildGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  background: var(--paper2);
+  color: var(--ink2);
+}
+.buildComp { padding: 18px 22px 22px 26px; border-right: 1px solid var(--hair); }
+@media (max-width: 640px) {
+  .handGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .buildGrid { grid-template-columns: minmax(0, 1fr); }
+  .buildComp { border-right: 0; border-bottom: 1px solid var(--hair); }
+}
+
+/* Load failure (pagekit LoadFailed). */
+.failed { padding: var(--s6) var(--s5); max-width: 60ch; }
+.failedTitle {
+  font-family: var(--disp);
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+.failedBody { margin: 0 0 14px; color: var(--ink2); font-size: 15px; line-height: 1.5; }
+.failedActions { display: flex; gap: 18px; align-items: center; margin: 0; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+.failedActions a { color: var(--ink); text-underline-offset: 3px; }
+.failedRetry {
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.failedRetry:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.failedDetail { margin: 14px 0 0; font-family: var(--mono); font-size: 11px; color: var(--ink3); }

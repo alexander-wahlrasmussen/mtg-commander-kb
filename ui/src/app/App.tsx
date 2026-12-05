@@ -120,9 +120,9 @@ export function App() {
           <TabBar tabs={MAIN_TABS} active={mainActive} hrefFor={tabHref} label="Sections" />
         </div>
         {inLab && (
-          <div className={styles.subRow}>
-            <TabBar tabs={labPages} active={tab} hrefFor={tabHref} variant="sub" label="Lab pages" />
-          </div>
+            <div className={styles.subRow}>
+              <TabBar tabs={labPages} active={tab} hrefFor={tabHref} variant="sub" label="Lab pages" />
+            </div>
         )}
         {deck && (
           <nav className={styles.crumbs} aria-label="Breadcrumb">
@@ -155,12 +155,15 @@ export function App() {
         )}
       </main>
 
-      <footer className={styles.discipline}>
-        <strong>Read shapes, not decimals.</strong> Clock curves are unblocked goldfish ceilings;
-        disruption is availability, not effectiveness; the durability tiebreak and T_grind are
-        judgment. Roster, clocks and scores are read from the knowledge base; the sim tabs run the
-        live lab stack.
-      </footer>
+      {/* the lab caveat belongs to the lab pages only; the pod pages carry their own wording */}
+      {inLab && (
+        <footer className={styles.discipline}>
+          <strong>Read shapes, not decimals.</strong> Clock curves are unblocked goldfish ceilings;
+          disruption is availability, not effectiveness; the durability tiebreak and T_grind are
+          judgment. Roster, clocks and scores are read from the knowledge base; the sim tabs run the
+          live lab stack.
+        </footer>
+      )}
     </>
   );
 }
