@@ -1778,3 +1778,122 @@
   .abQuick, .abColorCell { display: none; }
   .abDetail { padding-left: 12px; }
 }
+
+/* ===== Home: the deck chooser (the pod's front door) ============================
+   A newspaper index, not a card grid: ruled entries in two columns on desktop,
+   one on phones. Name in the display face, commander in the serif, the deck's
+   one-line Idea as the body. Every entry is one link to its deck page. */
+.chooserPage {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-top: var(--s3);
+}
+.chooserIntro {
+  padding-bottom: var(--s5);
+  border-bottom: 2px solid var(--ink);
+}
+.chooserTitle {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.chooserLede {
+  margin: var(--s3) 0 0;
+  max-width: 58ch;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.chooser {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+}
+.chooser li {
+  border-bottom: 1px solid var(--hair);
+  min-width: 0;
+}
+.entry {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px 0 20px;
+  color: inherit;
+  text-decoration: none;
+}
+.entryHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.entryName {
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+.entryMeta {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.entryIdea {
+  margin-top: 4px;
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-size: 15.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+@media (hover: hover) {
+  .entry:hover .entryName {
+    text-decoration-color: currentColor;
+  }
+}
+.entry:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 4px;
+}
+.entry:focus-visible .entryName {
+  text-decoration-color: currentColor;
+}
+.chooserFoot {
+  margin: var(--s5) 0 var(--s4);
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink2);
+}
+.chooserFoot a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .chooser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entryName {
+    font-size: 20px;
+  }
+  .entryIdea {
+    font-size: 15px;
+  }
+}

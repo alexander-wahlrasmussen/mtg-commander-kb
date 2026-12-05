@@ -4,6 +4,7 @@ import { TabBar, ProgressBar } from "../components";
 import { getRoster, initMode, mode } from "./data";
 import { useBusy } from "./inflight";
 import { Home } from "./panels/Home";
+import { LabOverview } from "./panels/LabOverview";
 import { Gauntlet } from "./panels/Gauntlet";
 import { Clocks } from "./panels/Clocks";
 import { Locks } from "./panels/Locks";
@@ -45,7 +46,7 @@ const LAB_PAGES = [
 const PRIVATE_TABS = new Set(["collection", "wishlist"]);
 
 const SUBTITLES: Record<string, string> = {
-  home: "the hub — roster, champion, kill-clocks, season awards",
+  home: "every deck, and how it plays",
   lab: "the owner's bench — results across the whole roster",
   gauntlet: "P(beat the pod) — the race lab",
   clocks: "harvested decap / table kill-curves",
@@ -138,7 +139,7 @@ export function App() {
         ) : (
           <>
             {tab === "home" && <Home />}
-            {tab === "lab" && <Home />}
+            {tab === "lab" && <LabOverview />}
             {tab === "gauntlet" && <Gauntlet />}
             {tab === "clocks" && <Clocks />}
             {tab === "locks" && <Locks />}

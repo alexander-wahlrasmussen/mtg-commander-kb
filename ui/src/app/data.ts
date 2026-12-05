@@ -154,6 +154,7 @@ export interface RosterDeck {
   slug: string; name: string; commander: string; colors: string; pips: string[];
   score: number | null; archetype: string; tier: string; status: string;
   decap: string | null; table: string | null; gc: number | null;
+  idea: string;   // the deck page's one-line Idea
 }
 export interface RosterData { decks: RosterDeck[]; }
 

@@ -6,7 +6,8 @@ import { SectionRule, tierColor } from "../pagekit";
 import s from "../pages.module.css";
 import { deckHref, tabHref } from "../router";
 
-export function Home() {
+/** The owner's results summary: KPIs, champion, kill clocks, top decks, awards. */
+export function LabOverview() {
   const { data, error } = usePageData<HomeData>(getHome);
   if (error) return <div className={s.error}>error: {error}</div>;
   if (!data) return <div className={s.loading}>loading dashboard…</div>;
