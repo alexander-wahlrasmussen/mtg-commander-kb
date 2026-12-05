@@ -76,11 +76,16 @@ function Pips({ letters, size = 15 }: { letters: string[]; size?: number }) {
   );
 }
 
+// Kill-line kinds in the pod's words (the registry tags are lab shorthand: "decap" = the
+// line kills one player in combat, "enabler" = it sets up another line).
+const CHIP_LABEL: Record<string, string> = {
+  decap: "Combat", table: "Whole table", combo: "Combo", enabler: "Setup",
+};
 function Chip({ text, primary }: { text: string; primary?: boolean }) {
   const c = primary ? "var(--acc)" : "var(--spot)";
   if (!text) return null;
   return (
-    <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", color: c, border: `1px solid ${c}`, padding: "1px 6px" }}>{text}</span>
+    <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", color: c, border: `1px solid ${c}`, padding: "1px 6px" }}>{CHIP_LABEL[text] ?? text}</span>
   );
 }
 
@@ -234,9 +239,10 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
       <SectionBand title="Mulligan Trainer" hint="keep or mull?" paper2 />
       <div style={{ background: "var(--paper2)", padding: "16px 26px 6px" }}>
         <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--ink2)", maxWidth: "65ch", margin: "0 0 14px", textWrap: "pretty" }}>
-          Keep or mulligan each hand, then see what the simulator would do. It keeps hands with{" "}
-          <strong style={{ color: "var(--ink)" }}>{m.minLands}–{m.maxLands} lands</strong>, and its rule for this
-          deck is: <strong style={{ color: "var(--ink)" }}>{m.axisGloss[m.bottleneck] ?? m.bottleneck}</strong>.
+          Keep or mulligan each hand, then see what the simulator would do. It keeps a hand with{" "}
+          <strong style={{ color: "var(--ink)" }}>{m.minLands}–{m.maxLands} lands</strong> that also has{" "}
+          <strong style={{ color: "var(--ink)" }}>{[m.bottleneck, ...m.also].map((ax) => plainAxis(ax, m.axisGloss[ax])).join(", or ")}</strong>.
+          That's a simpler rule than the advice above; when they disagree, go with the advice.
         </p>
         <div className={s.handGrid} style={{ marginBottom: 14 }}>
           {hand.cards.map((c, i) => (
@@ -245,7 +251,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
               <span style={{ fontFamily: "var(--disp)", fontWeight: 500, fontSize: 11, lineHeight: 1.08, textTransform: "uppercase", flex: 1 }}>{c.n}</span>
               <span style={{ display: "flex", flexWrap: "wrap", gap: 3 }}>
                 {c.tags.filter((t) => t !== "LAND").map((t) => (
-                  <span key={t} style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".04em", color: "var(--ink3)", border: "1px solid var(--hair)", padding: "1px 3px" }}>{t}</span>
+                  <span key={t} style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".04em", color: "var(--ink3)", border: "1px solid var(--hair)", padding: "1px 3px" }}>{TAG_LABEL[t] ?? t}</span>
                 ))}
               </span>
             </div>
@@ -260,14 +266,14 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
         ) : (
           <div style={{ border: "1.5px solid var(--ink)", padding: "13px 15px" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap", marginBottom: 9 }}>
-              <span style={{ fontFamily: "var(--disp)", fontWeight: 700, fontSize: 15, letterSpacing: ".08em", textTransform: "uppercase", color: hand.keep ? "var(--good)" : "var(--acc)" }}>model: {hand.keep ? "KEEP" : "MULL"}</span>
-              <span style={{ fontFamily: "var(--mono)", fontSize: 11, fontWeight: 600, color: guess === hand.keep ? "var(--good)" : "var(--acc)" }}>{guess === hand.keep ? "✓ you agreed" : `✗ you said ${guess ? "KEEP" : "MULL"}`}</span>
+              <span style={{ fontFamily: "var(--disp)", fontWeight: 700, fontSize: 15, letterSpacing: ".08em", textTransform: "uppercase", color: hand.keep ? "var(--good)" : "var(--acc)" }}>Simulator: {hand.keep ? "keep" : "mulligan"}</span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: 11, fontWeight: 600, color: guess === hand.keep ? "var(--good)" : "var(--acc)" }}>{guess === hand.keep ? "✓ you agreed" : `✗ you said ${guess ? "keep" : "mulligan"}`}</span>
               <button onClick={next} style={{ marginLeft: "auto", fontFamily: "var(--mono)", fontSize: 11, textTransform: "uppercase", letterSpacing: ".06em", background: "var(--ink)", color: "var(--paper)", border: "none", padding: "7px 13px", cursor: "pointer" }}>next hand →</button>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
               {hand.reasons.map((r, i) => (
                 <div key={i} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 8, fontSize: 12.5, lineHeight: 1.4, color: "var(--ink2)" }}>
-                  <span style={{ fontFamily: "var(--mono)", color: "var(--ink3)" }}>·</span><span>{r}</span>
+                  <span style={{ fontFamily: "var(--mono)", color: "var(--ink3)" }}>·</span><span>{plainReason(r)}</span>
                 </div>
               ))}
             </div>
@@ -437,15 +443,38 @@ function scrollToSection(id: string) {
 }
 
 /** The pod's kill-line list: what the deck needs, and how it wins with it. */
+// The mulligan model speaks in lab shorthand ("lands 2 vs band 2-4 → ok", "BOARD (…):
+// satisfied"); the pod reads sentences. Keyed on mulligan_trainer.verdict()'s exact formats,
+// so an unknown reason falls through unchanged rather than being guessed at.
+const PLAIN_AXIS: Record<string, string> = {
+  FINDING: "a key piece, a tutor, or two or more cards that dig for one",
+  MANA: "ramp (or enough lands for a top-heavy hand)",
+  BOARD: "an early play costing 3 or less, with the commander castable about on time",
+};
+const plainAxis = (ax: string, gloss?: string) => PLAIN_AXIS[ax] ?? gloss ?? ax;
+function plainReason(r: string): string {
+  let m = r.match(/^lands (\d+) vs band (\d+)-(\d+) → (ok|OUT OF BAND)$/);
+  if (m) return m[4] === "ok"
+    ? `${m[1]} lands: inside the ${m[2]}–${m[3]} it wants.`
+    : `${m[1]} lands: outside the ${m[2]}–${m[3]} it wants.`;
+  if (r === "band fails → ship regardless of plan") return "Wrong number of lands, so it mulligans whatever else is in hand.";
+  if (r === "no plan axis advanced → ship") return "Nothing here moves the plan forward, so it mulligans.";
+  m = r.match(/^([A-Z]+) \((.*)\): (satisfied|no)$/);
+  if (m) return m[3] === "satisfied" ? `Has ${plainAxis(m[1], m[2])}.` : `No ${plainAxis(m[1], m[2])}.`;
+  return r;
+}
+// hand-card tags from the model's buckets; "DIG" is card selection
+const TAG_LABEL: Record<string, string> = { DIG: "DRAW", KEY: "KEY", TUTOR: "TUTOR", RAMP: "RAMP" };
+
 function HowItWins({ d }: { d: DeckPageData }) {
   return (
     <>
       <SectionBand id="kills" title="How It Wins" hint={d.briefKillsCaption} />
       <div className={s.scoutBody}>
-        {d.killTree?.root && (
+        {d.killTree && (d.killTree.pod?.engine || d.killTree.root) && (
           <p className={s.scoutEngine}>
             <span className={s.scoutEngineLabel}>The engine</span>
-            <span>{brk(d.killTree.root)}</span>
+            <span>{d.killTree.pod?.engine ?? brk(d.killTree.root)}</span>
           </p>
         )}
         <ol className={s.scoutKills}>
@@ -462,6 +491,10 @@ function HowItWins({ d }: { d: DeckPageData }) {
             </li>
           ))}
         </ol>
+        <p className={s.scoutKillsNote}>
+          Each line's turn is the simulated median when that line is the one that comes together,
+          with no one interfering, so it can differ from the deck's overall kill turn on the Decks page.
+        </p>
       </div>
     </>
   );
@@ -516,6 +549,11 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
             <Pips letters={d.pips} />
             <span style={{ fontFamily: "var(--mono)", fontSize: 12.5, color: "var(--ink2)" }}>{d.commander} · {d.archetype}</span>
           </div>
+          <p className={s.scoutTerms}>
+            <strong>Bracket {d.bracket}</strong> is the pod's agreed power level.{" "}
+            <strong>{d.gc.length} of 3 Game Changers</strong>: high-impact cards on the official list, and a
+            deck may run up to three.
+          </p>
         </div>
         <div className={s.scoutIdea}>
           <div className={s.scoutIdeaHead}>The Idea</div>
@@ -662,8 +700,8 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
               })}
             </div>
             <div style={{ display: "flex", gap: 10, alignItems: "baseline", fontFamily: "var(--serif)", fontSize: 13, lineHeight: 1.45, color: "var(--ink2)" }}>
-              <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink)", flex: "none" }}>Model's keep reasons</span>
-              <span>{sample.reasons.join(" · ")}</span>
+              <span style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".08em", textTransform: "uppercase", color: "var(--ink)", flex: "none" }}>Why the simulator keeps it</span>
+              <span>{sample.reasons.map(plainReason).join(" ")}</span>
             </div>
           </div>
         )}

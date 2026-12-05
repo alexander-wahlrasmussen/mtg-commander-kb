@@ -794,6 +794,8 @@ def _kill_tree(slug):
         title=sp["title"], root=sp["root"], stall=sp["stall"], src=sp["src"],
         mode=mode, caption=_KILL_MODE_CAPTION.get(mode, _KILL_MODE_CAPTION["ladder"]),
         stallLabel="When nothing’s up",
+        # the pod-facing plain-language engine + top two lines (deck_registry.KILL_TREE_POD)
+        pod=deck_registry.KILL_TREE_POD.get(slug),
         background=(dict(need=bg[0], kill=bg[1], clock=bg[2], kind=bg[3],
                          tag=_KILL_TAG.get(bg[3], bg[3])) if bg else None),
         lines=[dict(id=l[0], need=l[1], kill=l[2], clock=l[3], kind=l[4],
@@ -918,6 +920,8 @@ def kill_tree_card_gaps(slug):
     parts = [kt["root"], kt["stall"]] + [x for l in kt["lines"] for x in (l["need"], l["kill"])]
     if kt["background"]:
         parts += [kt["background"]["need"], kt["background"]["kill"]]
+    if kt.get("pod"):
+        parts += [kt["pod"]["engine"], *kt["pod"]["lines"]]
     text = _norm(re.sub(r"<br\s*/?>", " ", " ".join(parts)))
     hits = sorted(n for n in pool if n in text)
     hits = [h for h in hits if not any(h != o and h in o for o in hits)]  # longest name wins
@@ -930,7 +934,8 @@ def content_problems(slugs=None):
 
     - the Summary has no Pitch, or it doesn't end as a sentence;
     - a Don't-Miss ruling stops mid-sentence (a wrapped bullet the parser didn't join);
-    - a kill tree names a card that isn't in the deck's dated .txt (needs the Scryfall bulk);
+    - a kill tree (or its plain pod version) names a card that isn't in the deck's dated .txt
+      (needs the Scryfall bulk), or the plain pod version is missing;
     - more than half the deck lands in the decklist's catch-all "Other" group."""
     out = []
     for slug in slugs or DECKS:
@@ -945,6 +950,14 @@ def content_problems(slugs=None):
             text = (r["note"] or r["name"]).strip()
             if text and not text.endswith(_SENTENCE_END):
                 out.append(f"{slug}: ruling stops mid-sentence: …{text[-50:]!r}")
+        kt = _kill_tree(slug)
+        pod = (kt or {}).get("pod") or {}
+        if kt and (not pod.get("engine") or len(pod.get("lines") or []) < min(2, len(kt["lines"]))):
+            out.append(f"{slug}: no plain-language How it wins (deck_registry.KILL_TREE_POD: "
+                       f"an engine sentence + one per top kill line)")
+        for text in [pod.get("engine", ""), *(pod.get("lines") or [])]:
+            if text and not text.endswith(_SENTENCE_END):
+                out.append(f"{slug}: plain How it wins text doesn't end as a sentence: …{text[-40:]!r}")
         for name in kill_tree_card_gaps(slug):
             out.append(f"{slug}: kill tree names {name!r}, which isn't in "
                        f"{_newest_txt(d['stem']).name} (stale line, or add it to KILL_TREE_MENTIONS)")
@@ -1040,10 +1053,12 @@ def _brief_kills(kill_tree, finishers):
     """The two kill lines that win, for BRIEF mode — the top kill-tree lines (or finishers)."""
     out = []
     if kill_tree and kill_tree.get("lines"):
+        plain = (kill_tree.get("pod") or {}).get("lines") or []
         for i, l in enumerate(kill_tree["lines"][:2]):
+            line = plain[i] if i < len(plain) else f"{_flatbr(l['need'])} → {_flatbr(l['kill'])}"
             out.append(dict(idx=f"{i + 1:02d}", tag=l.get("tag", ""),
                             primary=l.get("primary", i == 0), clock=l.get("clock", ""),
-                            line=f"{_flatbr(l['need'])} → {_flatbr(l['kill'])}"))
+                            line=line))
     else:
         for i, f in enumerate(finishers[:2]):
             line = f"{f['name']} — {f['note']}" if f.get("note") else f["name"]

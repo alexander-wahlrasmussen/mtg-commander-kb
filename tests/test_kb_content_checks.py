@@ -78,3 +78,21 @@ def test_kill_tree_check_catches_a_retired_build(monkeypatch):
 def test_kill_tree_mentions_allow_deliberate_names():
     """Grand Abolisher is the opponent's card two kill trees are built to beat."""
     assert "Grand Abolisher" not in k.kill_tree_card_gaps("forced_liquidation")
+
+
+# Step 2 "plain language" (F4/F11): the pod reads a plain How it wins, not lab notation.
+def test_every_kill_tree_has_a_plain_pod_version():
+    for reg in k._KILL_TREES_BY_REG:
+        pod = k.deck_registry.KILL_TREE_POD.get(reg)
+        assert pod and pod["engine"] and len(pod["lines"]) >= 2, reg
+
+
+def test_missing_pod_text_is_a_content_problem(monkeypatch):
+    reg = next(iter(k.deck_registry.KILL_TREE_POD))
+    monkeypatch.delitem(k.deck_registry.KILL_TREE_POD, reg)
+    assert any("plain-language How it wins" in p for p in k.content_problems())
+
+
+def test_plain_clock_wording():
+    assert k.plain_clock("table T9") == "Kills the table: T9"
+    assert k.plain_clock("decap T7 / table T8") == "Kills one player: T7 / kills the table: T8"
