@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-20 21:08",
+  "generated": "2026-12-05 20:41",
   "clocks": true,
   "gauntlet": {
     "pod": [
@@ -102,9 +102,9 @@
       "bumbleflower",
       "forced_liquidation",
       "genome_project",
+      "eldrazi_stampede",
       "creative_destruction",
-      "mass_production",
-      "eldrazi_stampede"
+      "mass_production"
     ]
   },
   "matchup": {

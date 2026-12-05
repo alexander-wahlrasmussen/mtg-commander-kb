@@ -273,6 +273,7 @@ def roster():
             score=d["cc"], archetype=ix.get("archetype", ""),
             tier=_tier(d["cc"]), status=ix.get("status", ""),
             decap=med[0], table=med[1], gc=_gc_count(d["stem"]),
+            idea=deck_idea(slug),
         ))
     out.sort(key=lambda r: (r["score"] is None, -(r["score"] or 0)))
     return out
@@ -820,6 +821,18 @@ def _idea(game_plan):
     return _demph(_strip_links(_first_sentence(game_plan) or game_plan or ""))
 
 
+def deck_idea(slug):
+    """The deck's one-line Idea, exactly as its deck page shows it (OVERRIDES first,
+    else the Summary game plan's first sentence). Shared by roster() so the Home deck
+    chooser and the deck page can never disagree."""
+    ov = OVERRIDES.get(slug) or {}
+    if ov.get("idea"):
+        return ov["idea"]
+    d = DECKS[slug]
+    secs = _summary_sections(_summary_path(d["name"]))
+    return _idea(_game_plan(secs, (d.get("win_line") or {}).get("line", "")))
+
+
 def _vitals(clock, gc):
     """Three derived vital signs (measured, not editorial): clock, decap, GC count."""
     decap, table = clock.get("decap"), clock.get("table")
@@ -1080,7 +1093,7 @@ def deck(slug):
         corner=(f"Bracket 3 · {colors}" if colors else "Bracket 3"),
         tagline=(d.get("win_line") or {}).get("line", ""),
         colorLine=(f"{colors} · {''.join(pips)}" if colors else "".join(pips)),
-        idea=_idea(game_plan),
+        idea=deck_idea(slug),
         vitals=_vitals(clock, gc_used),
         briefKillsCaption="the lines that win",
         briefKills=_brief_kills(kill_tree, finishers),
