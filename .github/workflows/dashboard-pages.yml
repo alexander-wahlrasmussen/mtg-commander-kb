@@ -10,7 +10,9 @@
 # Then push to master; the site publishes at the URL shown in the run summary.
 # NOTE: a GitHub Pages site is PUBLIC even from a private repo (free/Pro). The baked JSON
 # holds deck names, win-probabilities, and the per-deck DECKLISTS (the deck pages double as
-# an external pilot reference for other players) — but NOT the collection / ownership data.
+# an external pilot reference for other players) — but NOT the collection / ownership data:
+# collection.json + wishlist.json are never baked (live server only), and the build step
+# below fails if either ever appears in dist/.
 # Use Netlify with access control if you need it private (see dashboard/README.md).
 #
 # To refresh the data without a code change, re-run `python scripts/dashboard_export.py`
@@ -50,6 +52,12 @@ jobs:
           cache-dependency-path: ui/package-lock.json
       - run: npm ci
       - run: npm run build
+      # Privacy guard: ownership data must never reach the public site.
+      - name: Fail if collection or wishlist data is in the build
+        run: |
+          for f in dist/data/collection.json dist/data/wishlist.json; do
+            if [ -e "$f" ]; then echo "::error::$f would be published"; exit 1; fi
+          done
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

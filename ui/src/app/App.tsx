@@ -32,6 +32,10 @@ const TABS = [
   { id: "wishlist", label: "Wishlist" },
 ];
 
+// Ownership pages: their data is never baked (the static build is a public site),
+// so they only exist when the live local server is answering.
+const PRIVATE_TABS = new Set(["collection", "wishlist"]);
+
 const SUBTITLES: Record<string, string> = {
   home: "the hub — roster, champion, kill-clocks, season awards",
   gauntlet: "P(beat the pod) — the race lab",
@@ -59,6 +63,8 @@ export function App() {
 
   if (!ready) return <div className={styles.boot}>loading…</div>;
 
+  const tabs = mode.static ? TABS.filter((t) => !PRIVATE_TABS.has(t.id)) : TABS;
+
   const openDeck = (slug: string) => {
     setDeck(slug);
     window.scrollTo(0, 0);
@@ -85,7 +91,7 @@ export function App() {
             <p className={styles.subtitle}>{subtitle}</p>
           </div>
         </div>
-        <TabBar tabs={TABS} active={deck ? "" : tab} onChange={nav} />
+        <TabBar tabs={tabs}active={deck ? "" : tab} onChange={nav} />
       </header>
 
       <main className={styles.main}>
@@ -103,8 +109,8 @@ export function App() {
             {tab === "autobrew" && <AutoBrewer />}
             {tab === "decks" && <Decks onOpenDeck={openDeck} />}
             {tab === "doctor" && <Doctor />}
-            {tab === "collection" && <Collection />}
-            {tab === "wishlist" && <Wishlist />}
+            {tab === "collection" && !mode.static && <Collection />}
+            {tab === "wishlist" && !mode.static && <Wishlist />}
           </>
         )}
       </main>

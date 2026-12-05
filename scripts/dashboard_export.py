@@ -33,6 +33,10 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dashboard" / "data"
 UI_OUT = ROOT / "ui" / "public" / "data"   # the React build reads its baked JSON here too
 ORACLE_CARDS = ROOT / "collection" / "oracle-cards.json"   # heavy Scryfall dump (locks step only)
+# Ownership data (what the owner has / wants to buy). Live-server only: the baked
+# bundle is published as a PUBLIC GitHub Pages site, so these are never written to
+# OUT / UI_OUT and are deleted from them if found.
+PRIVATE_BUNDLES = ("collection.json", "wishlist.json")
 
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
@@ -166,8 +170,10 @@ def main():
         print("content ...", end="", flush=True)
         roster = ds.compute_roster()
         (OUT / "roster.json").write_text(json.dumps(roster), encoding="utf-8")
-        (OUT / "wishlist.json").write_text(json.dumps(ds.compute_wishlist()), encoding="utf-8")
-        (OUT / "collection.json").write_text(json.dumps(ds.compute_collection()), encoding="utf-8")
+        # Collection + wishlist are ownership data: NEVER baked. The baked bundle is
+        # published by the public Pages build, so these two pages are live-server only
+        # (/api/collection, /api/wishlist). PRIVATE_BUNDLES are also swept from both
+        # data dirs below so an old copy can't ride along.
         (OUT / "home.json").write_text(json.dumps(ds.compute_home(GSEED)), encoding="utf-8")
         (OUT / "tierlist.json").write_text(json.dumps(ds.compute_tierlist(
             trials=40000, t_grind=ds.sm.T_GRIND, tax=ds.tl.im.TAX, seed=ds.sm.SEED, legacy=False)),
@@ -223,11 +229,16 @@ def main():
             matchup=dict(strict=[k_strict(s) for s in MATCHUP_STRICT], trials=MATCHUP_TRIALS),
         ))
     if do_content:
-        manifest["content"] = dict(roster=True, home=True, wishlist=True,
-                                   collection=True, tierlist=True, doctor=True,
+        manifest["content"] = dict(roster=True, home=True, wishlist=False,
+                                   collection=False, tierlist=True, doctor=True,
                                    autobrew=(OUT / "autobrew.json").is_file(),
                                    decks=slugs)
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+
+    # privacy sweep: ownership bundles must never sit in a published data dir
+    for d in (OUT, UI_OUT):
+        for name in PRIVATE_BUNDLES:
+            (d / name).unlink(missing_ok=True)
 
     # mirror the whole bake into the React app's public/data (its static fallback)
     UI_OUT.mkdir(parents=True, exist_ok=True)

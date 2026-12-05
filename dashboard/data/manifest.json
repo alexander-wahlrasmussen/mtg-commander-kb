@@ -82,8 +82,8 @@
   "content": {
     "roster": true,
     "home": true,
-    "wishlist": true,
-    "collection": true,
+    "wishlist": false,
+    "collection": false,
     "tierlist": true,
     "doctor": true,
     "autobrew": true,
