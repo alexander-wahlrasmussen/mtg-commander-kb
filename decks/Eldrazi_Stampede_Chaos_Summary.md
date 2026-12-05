@@ -10,8 +10,8 @@
 | **Bracket** | 3 by GC count (3/3); Bracket-4-in-spirit per house rules. One incidental 2-card infinite (documented below) — infinites accepted in pod 2026-06-19 |
 | **Game Changers** | Ancient Tomb, Mana Vault, The One Ring (3 of 3) |
 | **Conversion Check** | **15/20 (4/4/4/3)** · audited 2026-08-08 |
-| **Kill Window** | Clock: **T9 decap / T11 table** (lab `zhu_clock_lab.py` 2026-08-08) |
-| **Status** | built (all 100 verified free via `free_pool.py --check` 2026-08-08) — `eldrazi-stampede-chaos-20260808.txt` |
+| **Kill Window** | Clock: **T9 decap / T11 table** (lab `zhu_clock_lab.py` 2026-12-05) |
+| **Status** | assembling (2026-12-05 physical-build swaps) — `eldrazi-stampede-chaos-20261205.txt` |
 
 **2026-08-08 REBUILD:** the Temur Maelstrom Wanderer build was converted to full colorless
 Zhulodok on user direction ("lean fully into the cascade Timmy style"). The Wanderer-era
@@ -105,7 +105,7 @@ clock is measured.
 
 | Axis | Score | Rationale |
 |---|---|---|
-| **Core Loop** | **4/5** | "Ramp → Zhulodok → every bomb is three spells" is denser and more machined than the Wanderer build: 26/62 nonland cards are payload, 17 are mana, 4 are reducers, and 100% colorless means zero dead cascade colors. Not 5: the chaining is still probabilistic (random cascade hits), no tutor web. |
+| **Core Loop** | **4/5** | "Ramp → Zhulodok → every bomb is three spells" is denser and more machined than the Wanderer build: 26/62 nonland cards are payload, 18 are mana, 4 are reducers, and 100% colorless means zero dead cascade colors. Not 5: the chaining is still probabilistic (random cascade hits), no tutor web. |
 | **Kill Reliability** | **4/5** | Three distinct lines; payload redundancy is extreme (any titan = the kill). Mega Flare is a non-combat table close. Not 5: everything is board-based and telegraphed; a timely wipe before the swing resets it. |
 | **Durability** | **4/5** | Ulamogs indestructible, Defiler ward-2-permanents, Sire ward-7-life, Breaker hexproof-from-each-color; Gyre/Butcher self-shuffle from the yard; All Is Dust is fully one-sided (our board is colorless); Spine of Ish Sah recurs; Buried Ruin. Commander is cheap enough to re-deploy. Not 5: mass **exile** (Farewell) still ends us; targeted recursion is thin. |
 | **Interaction** | **3/5** | More real answers than the old build — Kozilek's Command (instant, scalable exile), Warping Wail, All Is Dust, two Ugins, Spine, Cityscape, Devourer, Thought-Knot, O-Stone, Blast Zone, Void Winnower's even-MV lock, Kozilek GD's discard-counter. Not 4: nearly all of it is sorcery-speed or riding 7-10 MV spells; no cheap hard counter; a stack-based combo still resolves. |
@@ -218,8 +218,11 @@ All verified via `card_lookup.py` + official rulings 2026-08-08.
   — those abilities belong to the *spell on the stack*, not a creature permanent
   (CR 109.2; MTG Salvation rulings thread 2026 check). It DOES double battlefield
   triggers: annihilator, Ulamog CH's attack-mill, Fleshraker's spawn+ping, ETB/LTB.
-- **Strionic Resonator / Lithoform Engine DO copy cascade triggers** (any triggered
-  ability on the stack) — {2} for a third free spell off a titan.
+- **Lithoform Engine DOES copy cascade triggers** (any triggered ability on the
+  stack) — {2}{T} for a third free spell off a titan.
+- **Vanquisher's Banner (name Eldrazi) draws on cascade hits too** — cascade *casts*
+  the free spell, so each Eldrazi creature hit is a cast trigger. A titan from hand can
+  draw 2-3.
 - **Darksteel Monolith's {0} cast still cascades** — alternative cost, printed MV, from
   hand. One free double-cascade every turn.
 - **Not of This World usually costs {0}** protecting a 7-power creature — and if hardcast
@@ -245,7 +248,7 @@ All verified via `card_lookup.py` + official rulings 2026-08-08.
 
 ## Decklist (100 cards)
 
-Ground truth: `decks/eldrazi-stampede-chaos-20260808.txt`.
+Ground truth: `decks/eldrazi-stampede-chaos-20261205.txt`.
 
 ### Commander (1)
 
@@ -261,10 +264,10 @@ Ground truth: `decks/eldrazi-stampede-chaos-20260808.txt`.
   Summon: Bahamut · Ugin, Eye of the Storms · Ugin, the Spirit Dragon · Ulamog, the
   Ceaseless Hunger · Ulamog, the Defiler · Ulamog, the Infinite Gyre · Void Winnower
 
-### Support creatures & tribal engines (8)
+### Support creatures & tribal engines (7)
 
 - Anticausal Vestige · Conduit of Ruin · Crashing Drawbridge · Glaring Fleshraker ·
-  It That Heralds the End · Roaming Throne · Thought-Knot Seer · Ultima, Origin of Oblivion
+  It That Heralds the End · Roaming Throne · Thought-Knot Seer
 
 ### Interaction (3)
 
@@ -272,7 +275,8 @@ Ground truth: `decks/eldrazi-stampede-chaos-20260808.txt`.
 
 ### Draw & engines (5)
 
-- Coveted Jewel · Lithoform Engine · Scroll Rack · Strionic Resonator · The One Ring *(GC)*
+- Coveted Jewel · Lithoform Engine · Scroll Rack · The One Ring *(GC)* ·
+  Vanquisher's Banner *(naming Eldrazi)*
 
 ### Haste & protection (2)
 
@@ -282,11 +286,11 @@ Ground truth: `decks/eldrazi-stampede-chaos-20260808.txt`.
 
 - Urza's Incubator *(naming Eldrazi)*
 
-### Ramp — rocks & dorks (12)
+### Ramp — rocks & dorks (13)
 
 - Basalt Monolith · Everflowing Chalice · Gilded Lotus · Hedron Archive · Mana Vault *(GC)* ·
-  The Mightstone and Weakstone · Mind Stone · Palladium Myr · Sol Ring · Thought Vessel ·
-  Thran Dynamo · Worn Powerstone
+  The Mightstone and Weakstone · Mind Stone · Ornithopter of Paradise · Palladium Myr ·
+  Sol Ring · Thought Vessel · Thran Dynamo · Worn Powerstone
 
 ### Ramp — fetch & doubling (5)
 
@@ -294,13 +298,14 @@ Ground truth: `decks/eldrazi-stampede-chaos-20260808.txt`.
 
 ### Lands (37)
 
-- 13 Wastes
+- 10 Wastes
 - Ancient Tomb *(GC)* · Ash Barrens · Blast Zone · Bonders' Enclave · Buried Ruin ·
   Cavern of Souls · Crystal Vein · Darksteel Citadel · Eldrazi Temple · Eye of Ugin ·
-  Inventors' Fair · Mikokoro, Center of the Sea · Myriad Landscape · Path of Ancestry ·
+  Inventors' Fair · Myriad Landscape · Path of Ancestry ·
   Reliquary Tower · Rogue's Passage · Sanctum of Ugin · Scavenger Grounds · Shrine of the
   Forsaken Gods · Temple of the False God · Tomb of the Spirit Dragon · Ugin's Labyrinth ·
-  Urza's Saga · Zhalfirin Void
+  Urza's Mine · Urza's Power Plant · Urza's Saga · Urza's Tower · Urza's Workshop ·
+  Zhalfirin Void
 
 -----
 
@@ -327,6 +332,14 @@ you nothing; cast it the turn before the alpha, not after theirs.
 
 ## Changelog
 
+- **2026-12-05:** **Physical-build swaps** (cards not found / contended at sleeve-up):
+  −3 Wastes −Mikokoro → +Urza's Tower/Mine/Power Plant/Workshop (all free; Expedition Map
+  now finds the missing Tron piece; Workshop counts Urza's Saga, needs 3+ artifacts);
+  −Ultima, Origin of Oblivion → +Ornithopter of Paradise (cheaper ramp);
+  −Strionic Resonator (both copies deployed elsewhere) → +Vanquisher's Banner naming
+  Eldrazi (draws on cascade casts). Lab re-run 40k: **decap T9 / table T11 held**
+  (none of the six in/out cards except Ornithopter-as-rock is modelled — quality swap,
+  not a speed claim). List `eldrazi-stampede-chaos-20261205.txt`; 20260808 archived.
 - **2026-08-08:** **FULL REBUILD — Maelstrom Wanderer (Temur) → Zhulodok, Void Gorger
   (100% colorless), user-directed cascade-Timmy conversion.** All 99 verified free
   (`free_pool.py --check`; 7 first-draft conflicts swapped out: Sensei's Top→Scroll Rack,

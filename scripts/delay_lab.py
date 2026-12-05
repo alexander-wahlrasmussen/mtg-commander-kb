@@ -479,7 +479,7 @@ ROSTER = {
     "zero_sum_game": ("zero-sum-game-20260707.txt", ZEROSUM),
     "curse_of_the_scarab": ("curse-of-the-scarab-20260510-215526.txt", CURSE),
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
-    "eldrazi_stampede": ("eldrazi-stampede-chaos-20260808.txt", ELDRAZI),
+    "eldrazi_stampede": ("eldrazi-stampede-chaos-20261205.txt", ELDRAZI),
     "dark_lords_army": ("the-dark-lords-army-20260630.txt", DARKLORD),
     "crystal_sickness": ("crystal-sickness-20260322-152311.txt", CRYSTAL),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),

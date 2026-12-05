@@ -1,7 +1,7 @@
 # Eldrazi Stampede Chaos — physical rebuild sheet (Wanderer → Zhulodok)
 
 Old list: `archive/old_decklists/eldrazi-stampede-chaos-20260306-133311.txt`  
-New list: `decks/eldrazi-stampede-chaos-20260808.txt`
+New list: `decks/eldrazi-stampede-chaos-20261205.txt` (was 20260808; 6 swaps 2026-12-05, see §4)
 
 Grouped by card type (Artifact Creatures file under Creature).
 
@@ -129,58 +129,58 @@ Grouped by card type (Artifact Creatures file under Creature).
 ## 3. Pull from the binder → into the deck (77)
 
 ### Creature (16)
-- [ ] 1 Anticausal Vestige
-- [ ] 1 Burnished Hart
-- [ ] 1 Crashing Drawbridge
-- [ ] 1 Emrakul, the Promised End
-- [ ] 1 Emrakul, the World Anew
-- [ ] 1 Glaring Fleshraker
-- [ ] 1 It That Heralds the End
-- [ ] 1 Palladium Myr
-- [ ] 1 Pathrazer of Ulamog
-- [ ] 1 Roaming Throne
-- [ ] 1 Sandstone Oracle
-- [ ] 1 Spawnbed Protector
-- [ ] 1 Thought-Knot Seer
-- [ ] 1 Ulamog, the Defiler
-- [ ] 1 Ultima, Origin of Oblivion
-- [ ] 1 Zhulodok, Void Gorger
+- [x] 1 Anticausal Vestige
+- [x] 1 Burnished Hart
+- [x] 1 Crashing Drawbridge
+- [x] 1 Emrakul, the Promised End
+- [x] 1 Emrakul, the World Anew
+- [x] 1 Glaring Fleshraker
+- [x] 1 It That Heralds the End
+- [x] 1 Palladium Myr
+- [x] 1 Pathrazer of Ulamog
+- [x] 1 Roaming Throne
+- [x] 1 Sandstone Oracle
+- [x] 1 Spawnbed Protector
+- [x] 1 Thought-Knot Seer
+- [x] 1 Ulamog, the Defiler
+- ~~1 Ultima, Origin of Oblivion~~ *(not found → Ornithopter of Paradise, §4)*
+- [x] 1 Zhulodok, Void Gorger
 
 ### Planeswalker (2)
-- [ ] 1 Ugin, Eye of the Storms
-- [ ] 1 Ugin, the Spirit Dragon
+- [x] 1 Ugin, Eye of the Storms
+- [x] 1 Ugin, the Spirit Dragon
 
 ### Instant (2)
-- [ ] 1 Not of This World
-- [ ] 1 Warping Wail
+- [x] 1 Not of This World
+- [x] 1 Warping Wail
 
 ### Sorcery (1)
-- [ ] 1 All Is Dust
+- [x] 1 All Is Dust
 
 ### Artifact (23)
-- [ ] 1 Basalt Monolith
-- [ ] 1 Coveted Jewel
-- [ ] 1 Darksteel Citadel
-- [ ] 1 Darksteel Monolith
-- [ ] 1 Everflowing Chalice
-- [ ] 1 Expedition Map
-- [ ] 1 Forsaken Monument
+- [x] 1 Basalt Monolith
+- [x] 1 Coveted Jewel
+- [x] 1 Darksteel Citadel
+- [x] 1 Darksteel Monolith
+- [x] 1 Everflowing Chalice
+- [x] 1 Expedition Map
+- [x] 1 Forsaken Monument
 - [x] 1 Gilded Lotus
-- [ ] 1 Hedron Archive
+- [x] 1 Hedron Archive
 - [x] 1 Lightning Greaves
-- [ ] 1 Lithoform Engine
-- [ ] 1 Mind Stone
-- [ ] 1 Oblivion Stone
-- [ ] 1 Scroll Rack
-- [ ] 1 Spine of Ish Sah
-- [ ] 1 Strionic Resonator
-- [ ] 1 Swiftfoot Boots
-- [ ] 1 The Mightstone and Weakstone
-- [ ] 1 The One Ring
-- [ ] 1 Thought Vessel
-- [ ] 1 Urza's Incubator
-- [ ] 1 Wayfarer's Bauble
-- [ ] 1 Worn Powerstone
+- [x] 1 Lithoform Engine
+- [x] 1 Mind Stone
+- [x] 1 Oblivion Stone
+- [x] 1 Scroll Rack
+- [x] 1 Spine of Ish Sah
+- ~~1 Strionic Resonator~~ *(both copies deployed → Vanquisher's Banner, §4)*
+- [x] 1 Swiftfoot Boots
+- [x] 1 The Mightstone and Weakstone
+- [x] 1 The One Ring
+- [x] 1 Thought Vessel
+- [x] 1 Urza's Incubator
+- [x] 1 Wayfarer's Bauble
+- [x] 1 Worn Powerstone
 
 ### Enchantment (1)
 - [x] 1 Urza's Saga
@@ -195,7 +195,7 @@ Grouped by card type (Artifact Creatures file under Creature).
 - [x] 1 Eldrazi Temple
 - [x] 1 Eye of Ugin
 - [x] 1 Inventors' Fair
-- [ ] 1 Mikokoro, Center of the Sea
+- ~~1 Mikokoro, Center of the Sea~~ *(not found → Urza's land, §4)*
 - [x] 1 Path of Ancestry
 - [x] 1 Rogue's Passage
 - [x] 1 Sanctum of Ugin
@@ -207,7 +207,23 @@ Grouped by card type (Artifact Creatures file under Creature).
 - [x] 1 Zhalfirin Void
 
 ### Basic Land (13)
-- [ ] 13 Wastes
+- [x] 10 Wastes *(3 not found → Urza's lands, §4)*
+
+## 4. Swaps for cards not found (2026-12-05) — pull these instead
+
+### Creature (1)
+- [ ] 1 Ornithopter of Paradise *(for Ultima)*
+
+### Artifact (1)
+- [ ] 1 Vanquisher's Banner *(for Strionic Resonator; name Eldrazi)*
+
+### Land (4)
+- [ ] 1 Urza's Mine *(for a Wastes)*
+- [ ] 1 Urza's Power Plant *(for a Wastes)*
+- [ ] 1 Urza's Tower *(for a Wastes)*
+- [ ] 1 Urza's Workshop *(for Mikokoro)*
+
+All six verified free (`free_pool.py --colors C`, 2026-12-05).
 
 ## Contention note
 All 100 new cards verified free with `free_pool.py --check` on 2026-12-05 (zero buys). Blast Zone, Inventors' Fair and Roaming Throne go into this deck; the Magda hybrid list also counted on them as free.

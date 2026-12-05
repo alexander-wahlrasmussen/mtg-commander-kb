@@ -68,7 +68,7 @@ slc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(slc)
 ds = slc.ds
 
 # --- spec ------------------------------------------------------------------
-DECK = ROOT / "decks" / "eldrazi-stampede-chaos-20260808.txt"
+DECK = ROOT / "decks" / "eldrazi-stampede-chaos-20261205.txt"
 SEED = 20260808
 TURNS = 14
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14]
