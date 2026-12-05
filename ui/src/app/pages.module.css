@@ -2040,3 +2040,122 @@
     justify-items: start;
   }
 }
+
+/* ===== Decks: the roster side by side (a plain index table) ===== */
+.indexTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.indexTable th {
+  text-align: left;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink2);
+  padding: 14px 12px 10px 0;
+  border-bottom: 1.5px solid var(--ink);
+  vertical-align: bottom;
+}
+.indexTable td {
+  padding: 13px 12px 13px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  font-family: var(--serif);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+.indexTable .num {
+  text-align: right;
+  white-space: nowrap;
+  font-family: var(--mono);
+}
+.indexRow {
+  cursor: pointer;
+}
+.indexName {
+  display: block;
+  font-family: var(--disp);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.18s var(--ease);
+}
+@media (hover: hover) {
+  .indexRow:hover .indexName {
+    text-decoration-color: currentColor;
+  }
+}
+.indexName:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  text-decoration-color: currentColor;
+}
+.indexCmdr {
+  display: block;
+  margin-top: 3px;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.indexColours {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+/* phones: each deck becomes a short stacked entry, labels from data-label */
+@media (max-width: 720px) {
+  .indexTable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .indexTable,
+  .indexTable tbody,
+  .indexTable tr,
+  .indexTable td {
+    display: block;
+    width: 100%;
+  }
+  .indexTable tr {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .indexTable td {
+    padding: 2px 0;
+    border: none;
+  }
+  .indexTable td[data-label="Deck"] {
+    padding-bottom: 8px;
+  }
+  .indexTable td:not([data-label="Deck"]) {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+  }
+  .indexTable td:not([data-label="Deck"])::before {
+    content: attr(data-label);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    padding-top: 2px;
+  }
+  .indexTable .num {
+    text-align: right;
+  }
+}

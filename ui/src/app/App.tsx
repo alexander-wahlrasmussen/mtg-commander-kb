@@ -55,7 +55,7 @@ const SUBTITLES: Record<string, string> = {
   championship: "the 16-deck bracket",
   tiers: "the v2 power ranking — three outcome oracles, score ⊥ winning",
   autobrew: "the owned-pool commander sweep — SCREEN-grade, machine proposes / human vets",
-  decks: "the active roster — Conversion Check + measured clock",
+  decks: "compare every deck at a glance",
   doctor: "the roster pre-flight — red means fix it before it hits a table",
   collection: "the card browser",
   wishlist: "the build & swap tracker",
