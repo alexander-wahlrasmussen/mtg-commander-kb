@@ -515,8 +515,17 @@ def check_names(label, lib, spec):
         raise SystemExit(f"{label}: spec names not in parsed deck: {missing}")
 
 
-def simulate(label, lib, spec, trials, rng, window):
+def simulate(label, lib, spec, trials, rng, window, fetch=None):
+    """fetch (optional, 2026-12-05 for Magda): {"p": {K: %}, "answers": {name: (classes, cost)}}.
+    On our turn K, with probability p[K] the commander can tutor one answer from the library at
+    instant speed (Magda: sacrifice five Treasures, artifact or Dragon onto the battlefield).
+    Every UNSEEN name in fetch["answers"] then joins the held set at its fetched classes/cost
+    (cost in lands = 0: Treasures pay). Rolled on a SEPARATE rng, so fetch=None reproduces the
+    published numbers exactly and the draw stream is identical across fetch variants."""
     answers, tutors = spec["answers"], spec["tutors"]
+    frng = random.Random(SEED + 7)
+    lib_names = {nm for nm, _ in lib}
+    fetch_ans = {n: v for n, v in (fetch or {}).get("answers", {}).items() if n in lib_names}
     mv = {nm: rec["cmc"] for nm, rec in lib if nm in answers}
     cnt = {k: {"C": 0, "R": 0, "S": 0, "PR": 0, "TC": 0, "TR": 0, "TS": 0} for k in KS}
     comp = {k: {a: [0.0, 0.0] for a in A_SWEEP} for k in KS}   # [drawn, with-tutors]
@@ -540,6 +549,9 @@ def simulate(label, lib, spec, trials, rng, window):
                 continue
             M = min(K, lands)
             held = [(n,) + answers[n] for n in seen if n in answers]
+            if fetch_ans and frng.random() < fetch["p"].get(K, 0.0) / 100.0:
+                # one fetch, but it can be ANY unseen fetchable answer: credit the set
+                held += [(n, c, cost, set()) for n, (c, cost) in fetch_ans.items() if n not in seen]
             C = any("C" in c and cost <= M for _, c, cost, _t in held)
             R = any("R" in c and cost <= M for _, c, cost, _t in held)
             S = any("S" in c and cost <= M for _, c, cost, _t in held)

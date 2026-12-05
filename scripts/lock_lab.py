@@ -123,6 +123,15 @@ CATALOG = {
         "each spell under 3 costs 3: brutal vs cheap dorks/rituals/tutors"),
     "Damping Sphere": (MANATAX, 2, 2.5,
         "escalating per-spell tax + shuts off 2+-mana lands (Coffers etc.)"),
+    # 2026-12-05 (Magda external list; no roster deck runs either, so roster numbers are unchanged).
+    # Card text read 2026-12-05. The measured pod's lines are creature-heavy (Acererak sac-loop,
+    # Ur-Dragon combat, H&K clones, Henzie blitz), which is why Thorn is judged low.
+    "Thorn of Amethyst": (MANATAX, 2, 1.0,
+        "NONCREATURE spells cost {1} more: catches altars/rituals/tutors, not the creature "
+        "bodies; SYMMETRIC — it taxes our own noncreature spells too (not modelled on our clock)"),
+    "God-Pharaoh's Statue": (MANATAX, 6, 4.0,
+        "OPPONENTS' spells cost {2} more: one-sided double Sphere (Sphere = 2.0) + 1 drain/turn; "
+        "6 mana hard-cast (Magda can fetch it, not modelled here)"),
     "Esper Sentinel": (MANATAX, 1, 0.3,
         "first noncreature spell/turn taxed by power(~1) and payable -> negligible; the "
         "roster's only mana-tax, and it's really a draw engine"),

@@ -76,6 +76,10 @@ DECKS = {
     # (MagdaExt / MagdaHybrid inherit from them); their results live in the bake-off write-up.
     "magda_ext": (CONS / "dwarven-hoard-magda-external-20261128.txt", "Magda, Brazen Outlaw"),
     "magda_hybrid": (CONS / "dwarven-hoard-magda-hybrid-free-20261128.txt", "Magda, Brazen Outlaw"),
+    # 2026-12-05: hybrid after the Zhulodok rebuild took Throne / Fair / Blast Zone (free subs),
+    # and that list with Spine of Ish Sah + Disruptor Flute back in (the external list's hate).
+    "magda_hybrid_zhu": (CONS / "dwarven-hoard-magda-hybrid-zhu-20261205.txt", "Magda, Brazen Outlaw"),
+    "magda_hybrid_hate": (CONS / "dwarven-hoard-magda-hybrid-hate-20261205.txt", "Magda, Brazen Outlaw"),
 }
 CMD_LETHAL = 21
 MAX_COMBATS = 30
@@ -909,6 +913,86 @@ class MagdaHybrid(MagdaExt):
         return MagdaExt.payoff(self) or MagdaTurbo.payoff(self)
 
 
+ACD = "Ancient Copper Dragon"
+
+
+class MagdaHybridLever(MagdaHybrid):
+    """Video-lever test (2026-11-30, Nitpicking Nerds "7 Commanders That Win Immediately",
+    YouTube xvpp5r3xe6k): "Ancient Copper Dragon is the first thing people fetch with Magda".
+    Card text read 2026-11-30: ACD {4}{R}{R} 6/5 flying, "whenever this creature deals combat
+    damage to a player, roll a d20; create that many Treasures" (mean 10.5 = two more Magda
+    fetches). Not a Dwarf, so it attacks instead of crewing (excluded from the tap engine even
+    under Maskwood Nexus).
+      POSTCOMBAT — Magda's fetch is instant speed: after combat, run the fetch/assemble pass
+        again (main phase 2). Applied to BOTH rows of a comparison so the base is fair.
+      DRAGON_FETCH — when the loop is two pieces short (no Clock + no enabler) and the
+        Treasures can pay only one fetch (5-9), fetch ACD instead of a loop piece. It is
+        summoning-sick that turn (same as an opponent's-end-step fetch) and swings next turn.
+    Goldfish caveat: ACD's swing is unblocked here; a flier or removal blanks it."""
+    POSTCOMBAT = True
+    DRAGON_FETCH = False
+
+    def dwarf_bodies(self):
+        return [n for n in super().dwarf_bodies() if n != ACD]
+
+    def _missing(self):
+        clock = self.have(("Clock of Omens",))
+        enab = any(e in self.bf or self.g.has(e) for e in self.ENABLERS)
+        return (not clock) + (not enab)
+
+    def tutor_combo(self):
+        if self.DRAGON_FETCH and "Magda, Brazen Outlaw" in self.bf and 5 <= self.tre < 10 \
+                and ACD in self.lib() and ACD not in self.bf and self._missing() >= 2:
+            self.tre -= 5
+            self.put(ACD)
+        super().tutor_combo()
+
+    def turn(self, T):
+        super().turn(T)
+        if self.tbl.done or not self.POSTCOMBAT:
+            return
+        for _ in range(2):
+            self.tutor_combo()
+            self.deploy_priority()
+        if self.golem_ready():
+            self.combo("Magda + Battered Golem + Maskwood Nexus + Vehicle (post-combat)")
+        elif self.clock_ready() and self.payoff():
+            self.combo("Magda + Clock of Omens loop + payoff (post-combat)")
+
+
+def mode_video_levers(index, aliases, trials, deck=None):
+    """Hybrid list vs the Nitpicking Nerds video's Magda suggestions (2026-11-30)."""
+    key = "magda_hybrid"
+    rows = [
+        ("A  hybrid as listed (published model)", MagdaHybrid, {}, [], []),
+        ("B  hybrid + post-combat fetch pass", MagdaHybridLever, {}, [], []),
+        ("C  B + Ancient Copper Dragon (-Wild Magic Surge)", MagdaHybridLever,
+         {"DRAGON_FETCH": False}, ["Wild Magic Surge"], [ACD]),
+        ("D  C + fetch ACD when two pieces short", MagdaHybridLever,
+         {"DRAGON_FETCH": True}, ["Wild Magic Surge"], [ACD]),
+    ]
+    print(f"\n### MAGDA HYBRID — video levers   trials={trials} seed={SEED}")
+    print("  " + "variant".ljust(52) + "decap / table    P(tbl<=T5) P(tbl<=T6) P(tbl<=T7)")
+    lib0, powers, tl, cr = load(key, index, aliases, deck)
+    for label, cls, attrs, rm, add in rows:
+        lib = slc.build_lib(lib0, index, rm, add)
+        tl2 = dict(tl); tl2.update({n: r["type_line"] for n, r in lib})
+        cr2 = cr | {n for n, r in lib if "Creature" in r["type_line"].split("//")[0]}
+        sub = type("V", (cls,), attrs)
+        rng = random.Random(SEED)
+        out = []
+        for _ in range(trials):
+            t = sub(lib, rng, powers); t.typeline, t.creature_names = tl2, cr2
+            for T in range(1, TURNS + 1):
+                t.turn(T)
+                if t.tbl.done:
+                    break
+            out.append((t.tbl.decap, t.tbl.table))
+        c = slc.cum(out, 1, [5, 6, 7])
+        print("  " + label.ljust(52) + f"{slc.median(out, 0)} / {slc.median(out, 1)}".ljust(17)
+              + f"{c[5]:8.0f}%  {c[6]:8.0f}%  {c[7]:8.0f}%")
+
+
 class Dain(Dwarves):
     CMDR = "Dáin of the Ancient Halls"
     CMD_COST = 5
@@ -1248,7 +1332,8 @@ class Thranduil(Base):
 
 
 # =============================================================================
-CLASSES = {"magda_hybrid": MagdaHybrid, "magda_ext": MagdaExt, "magda": Magda, "magda_combo": MagdaCombo, "magda_turbo": MagdaTurbo, "dain": Dain, "smaug": Smaug, "thranduil": Thranduil}
+CLASSES = {"magda_hybrid": MagdaHybrid, "magda_hybrid_zhu": MagdaHybrid,
+           "magda_hybrid_hate": MagdaHybrid, "magda_ext": MagdaExt, "magda": Magda, "magda_combo": MagdaCombo, "magda_turbo": MagdaTurbo, "dain": Dain, "smaug": Smaug, "thranduil": Thranduil}
 
 
 def load(key, index, aliases, deck=None):
@@ -1370,13 +1455,110 @@ HYBRID_GC_VARIANTS = [
 ]
 
 
+def _run_variant(key, cls, index, aliases, trials, rm, add, deck=None):
+    lib0, powers, tl, cr = load(key, index, aliases, deck)
+    lib = slc.build_lib(lib0, index, rm, add)
+    tl2 = dict(tl); tl2.update({n: r["type_line"] for n, r in lib})
+    cr2 = cr | {n for n, r in lib if "Creature" in r["type_line"].split("//")[0]}
+    rng = random.Random(SEED)
+    out = []
+    for _ in range(trials):
+        t = cls(lib, rng, powers); t.typeline, t.creature_names = tl2, cr2
+        for T in range(1, TURNS + 1):
+            t.turn(T)
+            if t.tbl.done:
+                break
+        out.append((t.tbl.decap, t.tbl.table))
+    return out
+
+
+# 2026-12-05: the Zhulodok rebuild (eldrazi-stampede-chaos-20260808) took Blast Zone,
+# Inventors' Fair and Roaming Throne, which the hybrid had counted as free; it also took
+# Spine of Ish Sah from the external list (War Room was already contended there).
+# Substitutes are owned + free (free_pool, 2026-12-05), card text read 2026-12-05:
+#   Storm-Kiln Artist — 4-MV Dwarf body (tap fodder; magecraft Treasures, unmodelled).
+#   Treasure Vault — artifact land, {T}: {C}.
+ZHU_CUT = ["Roaming Throne", "Inventors' Fair", "Blast Zone"]
+ZHU_VARIANTS = [
+    ("A  hybrid as listed (needs all 3 contended)", "magda_hybrid", MagdaHybrid, [], []),
+    ("B  hybrid, free subs: +Storm-Kiln +Vault +Mountain", "magda_hybrid", MagdaHybrid,
+     ZHU_CUT, ["Storm-Kiln Artist", "Treasure Vault", "Mountain"]),
+    ("C  hybrid, buy Throne only: +Vault +Mountain", "magda_hybrid", MagdaHybrid,
+     ["Inventors' Fair", "Blast Zone"], ["Treasure Vault", "Mountain"]),
+    ("D  hybrid, buy Fair only: +Storm-Kiln +Mountain", "magda_hybrid", MagdaHybrid,
+     ["Roaming Throne", "Blast Zone"], ["Storm-Kiln Artist", "Mountain"]),
+    ("E  external as listed", "magda_ext", MagdaExt, [], []),
+]
+
+
+def mode_zhulodok_contention(index, aliases, trials, deck=None):
+    """Magda lists after the Zhulodok rebuild took three hybrid cards (2026-12-05)."""
+    print(f"\n### MAGDA — Zhulodok contention   trials={trials} seed={SEED}")
+    print("  " + "variant".ljust(52) + "decap / table    P(tbl<=T5) P(tbl<=T6) P(tbl<=T7)")
+    for label, key, cls, rm, add in ZHU_VARIANTS:
+        out = _run_variant(key, cls, index, aliases, trials, rm, add)
+        c = slc.cum(out, 1, [5, 6, 7])
+        print("  " + label.ljust(52) + f"{slc.median(out, 0)} / {slc.median(out, 1)}".ljust(17)
+              + f"{c[5]:8.0f}%  {c[6]:8.0f}%  {c[7]:8.0f}%")
+
+
+FETCH_TURNS = (5, 6, 7, 8)
+
+
+def fetch_availability(key, index, aliases, trials, turns=FETCH_TURNS, deck=None, ceiling=False):
+    """P(Magda can make a SPARE fetch at the end of our turn K), % per K — the input that lets
+    delay_lab credit artifact answers Magda tutors at instant speed (Spine, Flute, Needle...).
+    Spare = Magda on the battlefield with >= 5 Treasures left after the goldfish has spent what
+    it wanted on its own assembly that turn, and the game not already won. Conservative: a
+    pilot holding up interaction would also bank Treasures instead of spending them.
+    Returned CONDITIONAL on the game not yet won by K.
+    ceiling=True: Magda on the battlefield — assumes the pilot can
+    always bank 5 Treasures for an answer (an upper bound; it ignores that banking slows the kill)."""
+    lib, powers, tl, cr = load(key, index, aliases, deck)
+    cls = CLASSES[key]
+    rng = random.Random(SEED)
+    hits = {K: 0 for K in turns}
+    alive = {K: 0 for K in turns}
+    for _ in range(trials):
+        t = cls(lib, rng, powers); t.typeline, t.creature_names = tl, cr
+        for T in range(1, max(turns) + 1):
+            t.turn(T)
+            if t.tbl.done:
+                break
+            if T in hits:
+                alive[T] += 1
+                if "Magda, Brazen Outlaw" in t.bf and (ceiling or t.tre >= 5):
+                    hits[T] += 1
+    # CONDITIONAL on the game still going: the pod models only ask for our disruption in games
+    # we have not already won, so P(fetch | not won by K) is the right input.
+    return {K: 100.0 * hits[K] / (alive[K] or 1) for K in turns}
+
+
+def mode_fetch(index, aliases, trials, deck=None):
+    """Spare-fetch availability per Magda list (see fetch_availability)."""
+    print(f"\n### MAGDA — P(spare 5-Treasure fetch at end of our turn K)   trials={trials}")
+    print("  " + "list".ljust(22) + "".join(f"{'T' + str(K):>8}" for K in FETCH_TURNS))
+    print("  floor = Magda out with >=5 Treasures left after the goldfish's own spend;"
+          " ceil = Magda out. Both | game not won by K")
+    for key in ("magda_ext", "magda_hybrid", "magda_hybrid_zhu", "magda_hybrid_hate"):
+        for ceil in (False, True):
+            fa = fetch_availability(key, index, aliases, trials, ceiling=ceil)
+            print("  " + (key + (" ceil" if ceil else " floor")).ljust(22)
+                  + "".join(f"{fa[K]:7.0f}%" for K in FETCH_TURNS))
+
+
 MODES = {
+    "fetch": mode_fetch,
+    "magda_hybrid_zhu": _mode("magda_hybrid_zhu", "MAGDA hybrid after Zhulodok (free subs)"),
+    "magda_hybrid_hate": _mode("magda_hybrid_hate", "MAGDA hybrid after Zhulodok + Spine + Flute"),
+    "zhulodok_contention": mode_zhulodok_contention,
     "magda_ext": _mode("magda_ext", "MAGDA, BRAZEN OUTLAW — external $100 budget-comp list"),
     "magda_hybrid": _mode("magda_hybrid", "MAGDA, BRAZEN OUTLAW — hybrid (contention-free): "
                                           "external shell + turbo speed"),
     "hybrid_gc": lambda i, a, t, deck=None: mode_magda_gc(i, a, t, deck, "magda_hybrid",
                                                          HYBRID_GC_VARIANTS, MagdaHybrid),
     "blocked": mode_blocked,
+    "video_levers": mode_video_levers,
 }
 
 if __name__ == "__main__":

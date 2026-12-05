@@ -197,7 +197,68 @@ CANDS.update({
     "goblin_tuned_p30": dict(name="Great Goblin (tuned, prior 0.30)", answers=GOBLIN_TUNED_ANS,
                              protect=0.30, lab=bps, lab_key="goblin_tuned"),
 })
+# --- 2026-12-05: what the hybrid gives up vs the external list (user question) -------------
+# Until now both Magda lists were scored with the SAME EXT_ANS, so the external list's hate
+# permanents counted for nothing. Card text read 2026-12-05 via card_lookup.
+#   Spine of Ish Sah   7-mana artifact, ETB destroy target permanent: hard-cast = own-turn P.
+#   Disruptor Flute    flash, name a card: its non-mana activated abilities are off, spells
+#                      cost 3 more = a Revoker-class static (delay_lab: Revoker / Totem = S, 2).
+#   Excluded (hand-judged, not combo-turn answers): Dwarven Miner (nonbasic lands only),
+#   Unlicensed Hearse (graveyard hate; none of the measured pod's lines needs the yard to
+#   win the turn), Thorn / Statue (taxes, scored as lock_lab MANATAX in the pod table instead).
+HATE_DRAWN = {
+    "Spine of Ish Sah": ({"P"}, 7, set()),
+    "Disruptor Flute":  ({"S"}, 2, set()),
+}
+# MAGDA FETCH: "Sacrifice five Treasures: search your library for an artifact or Dragon card,
+# put it onto the battlefield" — at instant speed, paid in Treasures (lands cost 0). Fetched,
+# Spine is instant-speed removal (R), and Flute / Needle land as statics. Pyrite Spellbomb
+# ({R}, sac: 2 damage to any target) is in every Magda list and is credited for all of them.
+FETCHABLE = {
+    "Spine of Ish Sah": ({"R", "P"}, 0),
+    "Disruptor Flute":  ({"S"}, 0),
+    "Pithing Needle":   ({"S"}, 0),
+    "Pyrite Spellbomb": ({"R", "P"}, 1),
+}
+CANDS.update({
+    "magda_hybrid_zhu": dict(name="Magda (hybrid, Zhulodok subs)", answers=EXT_ANS,
+                             protect=0.30),
+    "magda_hybrid_hate": dict(name="Magda (hybrid + Spine/Flute)",
+                              answers={**EXT_ANS, **HATE_DRAWN}, protect=0.30),
+    # the external list re-scored with its own hate (it runs Spine + Flute)
+    "magda_ext_hate": dict(name="Magda (ext., hate credited)", answers={**EXT_ANS, **HATE_DRAWN},
+                           protect=0.30, lab_key="magda_ext"),
+})
+FETCH_MODE = "off"          # off | floor | bank   (set by --fetch)
+FETCH_BANK = 60.0           # --fetch bank: flat P(spare fetch) when the pilot banks Treasures
+TAX_SCALE = 0.0             # --tax-scale: 0 = off, 1 = lock_lab's judged tau for Thorn / Statue
 PROTECT_SWEEP = [0.0, 0.15, 0.30, 0.45]
+
+
+def fetch_spec(key, index, aliases, trials):
+    """delay_lab fetch spec for a Magda candidate, or None (FETCH_MODE off / not a Magda list)."""
+    if FETCH_MODE == "off" or lab_for(key) is not hob:
+        return None
+    lk = CANDS[key].get("lab_key", key)
+    if FETCH_MODE == "bank":
+        p = {K: FETCH_BANK for K in hob.FETCH_TURNS}
+    else:
+        p = hob.fetch_availability(lk, index, aliases, trials)
+    return {"p": p, "answers": FETCHABLE}
+
+
+def tax_curve(key, index, aliases, trials):
+    """(grid, tau) mana-tax by turn from lock_lab for this list, scaled by TAX_SCALE; or None."""
+    if TAX_SCALE <= 0:
+        return None
+    ll = _load("lock_lab")
+    path, _c = lab_for(key).DECKS[CANDS[key].get("lab_key", key)]
+    lib, _ = ll.core.load_parsed(path, index, aliases, warn=False)
+    pkg = ll.inventory(lib)
+    if not pkg[ll.MANATAX]:
+        return None
+    _hl, tau, _on = ll.measure(lib, pkg, min(trials, 8000), random.Random(ll.SEED))
+    return (ll.GRID, [TAX_SCALE * tau[t] for t in ll.GRID])
 
 
 def lab_for(key):
@@ -227,7 +288,9 @@ def measure_interact(key, index, aliases, trials):
     import contextlib
     import io
     with contextlib.redirect_stdout(io.StringIO()):
-        comp = dl.simulate(key, lib, spec, trials, random.Random(dl.SEED), 0.5)
+        fspec = fetch_spec(key, index, aliases, trials)
+    with contextlib.redirect_stdout(io.StringIO()):
+        comp = dl.simulate(key, lib, spec, trials, random.Random(dl.SEED), 0.5, fetch=fspec)
     return {k: [round(100.0 * comp[k][a][0] / trials, 1) for a in dl.A_SWEEP] for k in (6, 7)}
 
 
@@ -305,10 +368,10 @@ def pod_measured(keys, index, aliases, lab_trials, trials, seed):
     print("  " + "deck".ljust(28) + "".join(f"{o['name'][:14]:>16}" for o in opps.values())
           + f"{'weighted':>10}")
 
-    def row(slug, name, F):
+    def row(slug, name, F, tax=None):
         per = []
         for o in opps.values():
-            w, _g = pg.simulate_vs(slug, F, o, None, trials, random.Random(seed))
+            w, _g = pg.simulate_vs(slug, F, o, None, trials, random.Random(seed), tax=tax)
             per.append(w)
         tot = sum(w * o["weight"] for w, o in zip(per, opps.values())) / wsum
         print("  " + name[:28].ljust(28) + "".join(f"{100 * w:15.0f}%" for w in per)
@@ -318,7 +381,8 @@ def pod_measured(keys, index, aliases, lab_trials, trials, seed):
         clock = harvest(key, index, aliases, lab_trials)
         pg.MEASURED[key] = measure_interact(key, index, aliases, lab_trials)
         pg.PROTECT[key] = CANDS[key]["protect"]
-        row(key, clock["name"] + "  *", pg.build_cdf(clock["grid"], clock["decap"]))
+        row(key, clock["name"] + "  *", pg.build_cdf(clock["grid"], clock["decap"]),
+            tax=tax_curve(key, index, aliases, lab_trials))
     C = pg.merged_clocks()
     ref = []
     for s in dl.ROSTER:
@@ -338,6 +402,7 @@ def pod_measured(keys, index, aliases, lab_trials, trials, seed):
 
 
 def main():
+    global FETCH_MODE, FETCH_BANK, TAX_SCALE
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pod", action="store_true",
@@ -348,7 +413,14 @@ def main():
     ap.add_argument("--t-grind", type=int, default=sm.T_GRIND)
     ap.add_argument("--seed", type=int, default=SEED)
     ap.add_argument("--cands", default="magda_ext,magda_hybrid")
+    ap.add_argument("--fetch", choices=["off", "floor", "bank"], default="off",
+                    help="credit Magda-fetchable artifact answers (FETCHABLE): floor = measured "
+                         "spare-fetch rate (hob_clock_lab.fetch_availability), bank = --fetch-bank")
+    ap.add_argument("--fetch-bank", type=float, default=FETCH_BANK)
+    ap.add_argument("--tax-scale", type=float, default=0.0,
+                    help="vs-pod table: scale lock_lab's judged mana-tax (Thorn / Statue); 0 = off")
     args = ap.parse_args()
+    FETCH_MODE, FETCH_BANK, TAX_SCALE = args.fetch, args.fetch_bank, args.tax_scale
     index = slc.ds.load_oracle_index()
     aliases = slc.ds.load_reskin_aliases()
     if args.pod:

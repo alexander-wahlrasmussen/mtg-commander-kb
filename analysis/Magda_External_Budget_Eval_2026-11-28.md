@@ -296,3 +296,41 @@ These arms were run before the tap-engine fix, so they compare mulligan policies
 - Hold the assembled loop until an opponent's end step, or until something is pointed at Magda.
 - Keep a second 5-Treasure fetch in reserve so you can re-fetch an answered piece.
 - This is the real skill in the deck, and it makes the deck more engaging to play than the goldfish metrics suggest.
+
+## What the hybrid gives up: the external list's hate, measured (2026-12-05, user request)
+
+**Question:** the external list is a budget-cEDH player's build. Its ten non-hybrid cards are mostly hate (Spine of Ish Sah, Disruptor Flute, Thorn of Amethyst, God-Pharaoh's Statue, Dwarven Miner, Unlicensed Hearse) plus slow value. What does the hybrid lose by cutting them?
+
+**Why earlier numbers could not see it:** both lists were scored with the same answer suite (`magda_meta_lab.EXT_ANS`: instants and Pithing Needle). The hate pieces scored zero, and so did the fact that **Magda can fetch any of them at instant speed** ("search your library for an artifact or Dragon card, put it onto the battlefield"). Card text for every piece was read 2026-12-05.
+
+**What was added (all opt-in, published numbers unchanged when off; pinned by `tests/test_magda_hate_model.py`):**
+- `delay_lab.simulate(fetch=...)`: on our turn K, with probability p(K), every unseen Magda-fetchable answer is live at 0 land mana. Fetched Spine = instant-speed removal; Flute and Needle = Revoker-class statics; Pyrite Spellbomb (in every list) = 2 damage.
+- `hob_clock_lab.py --mode fetch`: p(K) = P(Magda out with 5 spare Treasures after the goldfish's own spend | game not yet won) ≈ **22–38%** by T5–T8 for every list (the *floor*). `--fetch bank` assumes a pilot who banks Treasures: 60%.
+- Drawn Spine (own-turn, 7 mana) and Flute (static, 2) in the answer suites of the lists that run them.
+- `lock_lab.CATALOG`: Thorn (MANATAX τ 1.0, noncreature only) and Statue (τ 4.0, one-sided double Sphere). `pod_gauntlet.simulate_vs(tax=...)` pushes the pod's combo turn out by τ/1.4 turns (unbiased; rounding the mean zeroed it).
+- New lists, both 100 cards: `dwarven-hoard-magda-hybrid-zhu-20261205.txt` (hybrid with the Zhulodok substitutes) and `dwarven-hoard-magda-hybrid-hate-20261205.txt` (that list −Storm-Kiln Artist −Strike It Rich +Spine +Flute).
+
+**Results** (`magda_meta_lab.py [--pod] --cands magda_ext,magda_ext_hate,magda_hybrid_zhu,magda_hybrid_hate --fetch off|floor|bank --tax-scale 0|0.5|1|2`; 40k trials):
+
+| List | Clock ≤T5 / ≤T7 | Interaction P(disrupt T7): none / +drawn hate / +fetch floor / +fetch bank | Roster INTER P(win) | Vs measured pod (weighted; H&K column) |
+|---|---|---|---|---|
+| External, as published | 36 / 83% | 75% / — | 81% #1 | 96% (H&K 88%) |
+| External, hate + fetch + taxes credited | 36 / 83% | 75 / **77 / 84 / 89%** | **81% #1 (unchanged)** | 97% (H&K 91–92%) |
+| Hybrid, Zhulodok subs | 49 / 92% | 74 / — / 82 / 87% | **87% #1** | 98% (H&K 93%) |
+| Hybrid + Spine + Flute | 47 / 89% | 77 / — / 84 / 89% | 86% #1 | 98% (H&K 93%) |
+
+Taxes: at the judged τ the external list gains about +1 point vs H&K and nothing elsewhere; at double τ, +2. Two singletons are rarely live by the pod's T6–8.
+
+**Findings:**
+1. **The hate is real interaction.** Credited properly, the external list's disruption rises from 75% to 84% (floor) or 89% (banking). Most of that comes from Magda fetching it at instant speed, not from drawing it.
+2. **But it doesn't win games here.** The roster win rate doesn't move (81% → 81%), and vs the real pod it moves 96% → 97%. Magda is already the fastest deck at every table you play: T6 table vs your best roster deck's T8 and the pod's medians of T8–T12 (H&K has a T5–6 front edge, which is the one place the hate shows up). In a race you're already winning, stopping the other player rarely matters. It matters only when someone is faster than you, and here no one is.
+3. **That's what the creator knows that our pod doesn't need.** In cEDH the opponents threaten T3–5 wins, so a Spine fetch on the Thassa's Oracle turn decides games and the hate earns its slots. In this pod, the hybrid's speed package is worth more: +6 points of roster win rate vs +0 for the hate.
+4. **Hybrid + Spine + Flute is a wash:** −2 points by T5 for +3 interaction, −1 roster win rate. Not worth it as a default, but a sensible sideboard if the pod gets faster.
+
+**Not modelled (each named so the verdict can be revisited):**
+- Thorn of Amethyst taxes our own noncreature spells too. Not on our clock, so the external list is mildly flattered.
+- Magda fetching Statue or Thorn (lock_lab hard-casts them only), which under-credits the taxes.
+- Hearse, Miner, Gadrak, Chiss-Goria and the value cards. None answers a combo turn; they matter in long games, which Magda rarely plays.
+- Politics. A T5 deck draws focus; the goldfish and the overlay don't model being targeted.
+
+**Verdict unchanged:** build the hybrid with the free Zhulodok substitutes (`dwarven-hoard-magda-hybrid-zhu-20261205.txt`). If the pod speeds up to T5 or adds an Abolisher-style lock, re-run with `--fetch floor` and consider the Spine + Flute swap.

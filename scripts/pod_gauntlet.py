@@ -587,7 +587,7 @@ def simulate(slug, F, a, kdist, trials, rng, swapped=False):
     return win / trials, 1 - (win + grind) / trials, grind / trials
 
 
-def simulate_vs(slug, F, opp, kdist, trials, rng):
+def simulate_vs(slug, F, opp, kdist, trials, rng, tax=None):
     """P(win) vs ONE specific opponent deck (the --vs model). Differences from simulate():
       * disruption uses opp['disruption_a'] — NOT a global Abolisher. Acererak is mono-B
         (no Abolisher, no counters) so our reactive answers almost all live; H&K is UB (a
@@ -596,18 +596,29 @@ def simulate_vs(slug, F, opp, kdist, trials, rng):
         finite, decaying interaction (they don't have infinite counters). An answered kill
         costs us a turn (reload) rather than ending the game — and Abolisher does NOT figure
         here, since it acts only on their turn while our kill is on ours. PROTECT[slug] (our own
-        counter package / uncounterable finisher) reduces that answer: answer * (1 - protect)."""
+        counter package / uncounterable finisher) reduces that answer: answer * (1 - protect).
+      * tax (optional, 2026-12-05): (grid, tau) from lock_lab.measure — our live MANA-TAX by turn.
+        Pushes their combo turn K out by tau(K) / POD_MANA_GROWTH turns (unbiased: floor +
+        Bernoulli of the fraction). tax=None reproduces the published numbers exactly."""
     kdist = opp.get("kdist") or kdist          # measured profile: per-opponent K; else the global
     ks, kp = zip(*kdist.items())
     # PROTECT = our counter-war capability; it eases the SAME counter wall on both fronts —
     # our disruption of their combo (a) and our kill landing (answer). For Acererak (no counters)
     # the taxes are ~0 so this barely moves; vs H&K it's the whole counter-heavy-deck correction.
     a = opp["disruption_a"] * (1 - PROTECT.get(slug, 0.0))
+    trng = random.Random(20261205)
     win = grind = 0
     for _ in range(trials):
         K = rng.choices(ks, weights=kp)[0]
         tkill = sample_kill(F, rng)
         D = disruption(slug, a, K)
+        if tax:
+            # tau is a MEAN live tax (most games have no piece out), so rounding it (lock_race's
+            # rule) zeroes a rare-but-large shift. Unbiased instead: floor + Bernoulli(fraction),
+            # on its own rng so the K / kill draws are identical to the untaxed run.
+            tgrid, tau = tax
+            d = tau[min(range(len(tgrid)), key=lambda i: abs(tgrid[i] - K))] / POD_MANA_GROWTH
+            K += int(d) + (trng.random() < d - int(d))
         answer = opp["answer"] * (1 - PROTECT.get(slug, 0.0))   # our protect-own reduces their answer
         ready = tkill                              # earliest turn our kill is online
         decided = False
