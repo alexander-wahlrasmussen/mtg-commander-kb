@@ -22,8 +22,9 @@ export function Home() {
       <header className={s.chooserIntro}>
         <h2 className={s.chooserTitle}>{decks.length} decks. Pick one.</h2>
         <p className={s.chooserLede}>
-          Each deck page has the full list, how it wins, and the rulings worth knowing
-          before you play it or play against it.
+          Each deck page has the full list, how it wins, how to beat it, and the rulings
+          worth knowing before you play it or play against it. To see kill turns side by
+          side, use <a href={tabHref("decks")}>Compare</a>.
         </p>
       </header>
 

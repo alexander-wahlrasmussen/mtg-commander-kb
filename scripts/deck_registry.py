@@ -819,6 +819,100 @@ KILL_TREE_POD = {
     },
 }
 
+# "How to beat it" for the pod-facing deck page (critique 2026-12-05 F6): playing against a
+# deck is half of what the pod reads a page for. Written from each Summary's Known
+# Weaknesses / Pod Fit / Durability notes, in plain words. Every card named was
+# card_lookup-checked 2026-12-05; deck cards are in the deck's dated .txt, and the only
+# opponent-side cards named (Rest in Peace, Farewell, Grand Abolisher) are allowlisted in
+# kb_content.KILL_TREE_MENTIONS. kb_content.content_problems() refuses a deck without one.
+HOW_TO_BEAT = {
+    "bumbleflower": [
+        "Race it. It wins the long game on cards but closes slowly, so a fast deck can finish first.",
+        "Kill Willbreaker: every creature it stole comes back to its owner the moment Willbreaker leaves.",
+        "It holds several counterspells. Make it spend them before you commit your real threat.",
+    ],
+    "creative_destruction": [
+        "Race it. The drain only starts once Hearthhull is fully stationed, which takes several turns.",
+        "Its instant win is two single copies, Mazirek and Basking Broodscale. Exile either one and that line is gone.",
+        "Board wipes barely hurt it, but graveyard hate slows the land recursion (Splendid Reclamation, Life from the Loam) its fair plan leans on.",
+    ],
+    "croak_and_dagger": [
+        "The combo pieces sit on the battlefield: Sensei's Divining Top, Bolas's Citadel, Aetherflux Reservoir. Artifact removal on them sets it back.",
+        "Graveyard hate like Rest in Peace shuts off Muldrotha, Reanimate and the rest of its recursion at once.",
+        "Bolas's Citadel is paid for with life. Pressure its life total and digging with it gets dangerous.",
+    ],
+    "crystal_sickness": [
+        "Artifact removal is its worst enemy: a sweeper that destroys artifacts takes the deck apart.",
+        "Graveyard hate stops Golbez returning creatures, and with nothing returned there is no drain.",
+        "It holds counterspells, two of them free (Fierce Guardianship, Flare of Denial). Bait them before your own win attempt.",
+    ],
+    "curse_of_the_scarab": [
+        "Graveyard hate like Rest in Peace switches off its reanimation, Gravecrawler and The Scarab God's copy ability at once.",
+        "The drain grows with the number of Zombies. Wipes cost it two or three turns, so keep the Zombie count down rather than waiting for one big answer.",
+        "It holds two free counterspells (Fierce Guardianship, Force of Negation). Make it use them first.",
+    ],
+    "dark_lords_army": [
+        "Board wipes barely slow it: the Orc Army comes back the next time any opponent casts a spell.",
+        "Its damage comes from opponents drawing cards. Kill Sheoldred, the Apocalypse and Underworld Dreams before you draw extra.",
+        "It has no one-turn finish and is the slowest deck here. Race it, or work together on it early.",
+    ],
+    "eldrazi_stampede": [
+        "Race it. It is a big-mana deck and kills its first player around turn 9 (lab 2026-12-05), later than the fast combo decks.",
+        "Exile, don't destroy: a mass-exile wipe like Farewell is its real weakness. Its titans shrug off destroy effects and shuffle back from the graveyard.",
+        "Every threat costs 7 or more at sorcery speed, so you see the big turn coming. Hold your wipe for it.",
+    ],
+    "exiles_return": [
+        "It has no counterspells. A win that only has to resolve goes through.",
+        "The engine needs several pieces together: Fire Lord Zuko plus cards that cast or return things from exile. Remove pieces before they line up.",
+        "Graveyard hate stops Sun Titan and Karmic Guide bringing its creatures back after a wipe.",
+    ],
+    "forced_liquidation": [
+        "It needs damage pieces on the battlefield before it wheels. Remove them, and a wheel just gives everyone fresh cards.",
+        "A board wipe costs it two or three turns, and it has no long game to fall back on.",
+        "It is a race deck: if it hasn't won by the time the fast decks go off, it loses.",
+    ],
+    "genome_project": [
+        "Pressure it early. Until Kuja has made a few Wizards it has little defence.",
+        "It has no counterspells, only redirects (Imp's Mischief, Redirect Lightning). A stack-based win goes through it.",
+        "Kill Kuja or the Wizard tokens before its big turn, and remove damage multipliers like City on Fire on sight.",
+    ],
+    "grand_design": [
+        "Graveyard hate hurts its reanimation half, though Birthing Pod and Atraxa still work without a graveyard.",
+        "Exile Atraxa rather than destroying it: a destroyed Atraxa can be reanimated and enter again.",
+        "Its kill turn is thinly protected. It relies on held counterspells like Force of Will, so bait them first.",
+    ],
+    "lightning_war": [
+        "Graveyard hate like Rest in Peace shuts off its recursion backup, though the main combos don't need the graveyard.",
+        "It runs few creatures and blocks badly: fast attackers pressure it.",
+        "Its combo is found with tutors. Answer the pieces as they land, and keep Fire Lord Azula from attacking.",
+    ],
+    "lorehold_spirits": [
+        "It has no counterspells at all. Get through its removal and it can't stop you on the stack.",
+        "Graveyard hate shuts off the recursion that feeds Quintorius, and it has only a few answers to it.",
+        "Its Reveillark loop runs through Goblin Bombardment. Enchantment removal on it takes that line away.",
+    ],
+    "mass_production": [
+        "It wins almost only by attacking. Blockers, flyers and effects that stop combat damage slow it a lot.",
+        "Each creature wipe costs it two or three turns, but play around Akroma's Will held up to protect the team.",
+        "All its answers are spells: on a turn when it can't cast spells, nothing stops you.",
+    ],
+    "radiation_sickness": [
+        "Its counter engine is enchantments: Hardened Scales, Branching Evolution, Doubling Season. Enchantment removal slows it badly.",
+        "It mostly wins by attacking with a wide board of big creatures, so blockers and wipes buy time.",
+        "Kill The Wise Mothman to stop the rad counters.",
+    ],
+    "replication_crisis": [
+        "Kill Satya. Every line needs her to attack, and without her it is a fair creature deck.",
+        "Effects that stop creatures attacking, or that stop enter-the-battlefield abilities, shut the engine down.",
+        "Its infinite needs Lightning Runner as well as Satya. Exile Lightning Runner and that line is gone.",
+    ],
+    "zero_sum_game": [
+        "The main kill pairs two cards, such as Exquisite Blood with Sanguine Bond. Remove one half and that loop stops.",
+        "It has few ways to stop opponents and bets on racing. Interact early and race it.",
+        "Chain of Smog with Witherbloom Apprentice is a backup that needs neither half, so watch for both.",
+    ],
+}
+
 
 # --------------------------------------------------------------------------- helpers
 def _version_key(path, stem):

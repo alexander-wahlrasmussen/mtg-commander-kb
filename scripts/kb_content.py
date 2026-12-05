@@ -881,6 +881,9 @@ def deck_idea(slug):
 KILL_TREE_MENTIONS = {
     "Grand Abolisher": "the pod combo opponent's lock piece; kills are built to fire through it",
     "Mega Flare": "Summon: Bahamut's chapter IV ability name, not the card",
+    # How to beat it names a few opponent-side answers as examples
+    "Rest in Peace": "graveyard-hate example in How to beat it",
+    "Farewell": "mass-exile example in How to beat it",
 }
 _SENTENCE_END = tuple(".!?)\"'”’…")
 
@@ -922,6 +925,7 @@ def kill_tree_card_gaps(slug):
         parts += [kt["background"]["need"], kt["background"]["kill"]]
     if kt.get("pod"):
         parts += [kt["pod"]["engine"], *kt["pod"]["lines"]]
+    parts += deck_registry.HOW_TO_BEAT.get(slug, [])
     text = _norm(re.sub(r"<br\s*/?>", " ", " ".join(parts)))
     hits = sorted(n for n in pool if n in text)
     hits = [h for h in hits if not any(h != o and h in o for o in hits)]  # longest name wins
@@ -934,8 +938,9 @@ def content_problems(slugs=None):
 
     - the Summary has no Pitch, or it doesn't end as a sentence;
     - a Don't-Miss ruling stops mid-sentence (a wrapped bullet the parser didn't join);
-    - a kill tree (or its plain pod version) names a card that isn't in the deck's dated .txt
-      (needs the Scryfall bulk), or the plain pod version is missing;
+    - a kill tree (or its plain pod version, or How to beat it) names a card that isn't in the
+      deck's dated .txt (needs the Scryfall bulk), or the plain pod version is missing;
+    - there is no How to beat it (deck_registry.HOW_TO_BEAT);
     - more than half the deck lands in the decklist's catch-all "Other" group."""
     out = []
     for slug in slugs or DECKS:
@@ -958,6 +963,12 @@ def content_problems(slugs=None):
         for text in [pod.get("engine", ""), *(pod.get("lines") or [])]:
             if text and not text.endswith(_SENTENCE_END):
                 out.append(f"{slug}: plain How it wins text doesn't end as a sentence: …{text[-40:]!r}")
+        beat = deck_registry.HOW_TO_BEAT.get(slug) or []
+        if len(beat) < 2:
+            out.append(f"{slug}: no How to beat it (deck_registry.HOW_TO_BEAT: two or three sentences)")
+        for text in beat:
+            if not text.endswith(_SENTENCE_END):
+                out.append(f"{slug}: How to beat it text doesn't end as a sentence: …{text[-40:]!r}")
         for name in kill_tree_card_gaps(slug):
             out.append(f"{slug}: kill tree names {name!r}, which isn't in "
                        f"{_newest_txt(d['stem']).name} (stale line, or add it to KILL_TREE_MENTIONS)")
@@ -1008,23 +1019,6 @@ def _plain_page_clocks(payload):
         if v.get("label") == "Clock":
             v["label"] = "Kill turn"
         v["sub"] = plain_clock(v.get("sub", ""))
-
-
-def _openings(axes, keep, clock):
-    """'How it loses' bullets, derived from the same structured fields the FULL page used."""
-    out = []
-    if axes:
-        low = min(axes, key=lambda a: a["score"])
-        out.append(f"Weakest axis — {low['label']} ({low['score']}/5): the judges' soft spot.")
-    mixed = (keep or {}).get("mixed")
-    if mixed:
-        out.append(mixed[0].upper() + mixed[1:].rstrip(".") + ".")
-    never = clock.get("never") or []
-    if never and never[0]:
-        out.append(f"Decap never-closes in {never[0]}% of goldfish games — a grind risk.")
-    if len(never) > 1 and never[1]:
-        out.append(f"Tables (all three) never-close {never[1]}% of the time.")
-    return out[:4]
 
 
 def _clock_extras(clock):
@@ -1131,12 +1125,6 @@ OVERRIDES = {
             {"label": "Plan B", "value": "Burn race", "sub": "copy-X · 45 each"},
         ],
         "briefKillsCaption": "the two that win",
-        "openings": [
-            "Weakest axis — Durability (4/5): graveyard-hate exposure on the recursion / storm backup.",
-            "Tables never-close in 17% of goldfish games — a grindy, disrupted pod stretches the clock.",
-            "Tutor-gated combo: stack interaction at the 8 tutors and the kill slips a turn.",
-            "Creature-light — go-wide aggro can pressure or race you; you answer, you don’t block.",
-        ],
         # mull: sourced from the Summary's Piloting Notes (mulligan audit 2026-07-03)
         "clock": {"sub": "measured kill-clock", "note": "", "noteLabel": "",
                   "caption": "The combo (~T9) is the fastest table kill — infinite mana into Torment "
@@ -1153,12 +1141,6 @@ OVERRIDES = {
             {"label": "Watch", "value": "Ganged up", "sub": "slowest clock · yard hate"},
         ],
         "briefKillsCaption": "two ways life totals hit zero",
-        "openings": [
-            "Weakest axis — Kill Reliability (4/5): no single-turn finish; you win on accumulated advantage over 2–4 turns.",
-            "Fast combo can race the grind — the counter suite is the answer, not the clock.",
-            "Graveyard hate clamps the reset backup; the primary drain survives it.",
-            "Threat perception: the slowest clock in the sweep invites being ganged up before drain matters.",
-        ],
         # mull: sourced from the Summary's Piloting Notes (mulligan audit 2026-07-03)
         "clock": {"sub": "opponent-driven clock", "noteLabel": "opp-driven",
                   "note": "The engine is opponent-driven — it kills FASTER against active pods, because "
@@ -1178,12 +1160,6 @@ OVERRIDES = {
             {"label": "Watch", "value": "Exile wipes & combo", "sub": "sorcery-speed answers only"},
         ],
         "briefKillsCaption": "ramp, then chain bombs",
-        "openings": [
-            "Cannot race combo — T≤7 decap is 23%; disrupt with Thought-Knot / Void Winnower instead.",
-            "Farewell-class mass exile is the one true reset — indestructible and self-shuffle don't help.",
-            "Everything is telegraphed 7+ mana sorcery-speed — a held wipe on the swing turn costs 2+ turns.",
-            "Politically loud — annihilator triggers draw the table's fire; expect to be the early target.",
-        ],
         # mull: sourced from the Summary's Piloting Notes (rebuild 2026-08-08)
         "clock": {"sub": "measured kill-clock", "noteLabel": "big-mana build",
                   "note": "Mana-gated, not payload-gated — 26 interchangeable bombs mean you always "
@@ -1255,7 +1231,7 @@ def deck(slug):
         vitals=_vitals(clock, gc_used),
         briefKillsCaption="the lines that win",
         briefKills=_brief_kills(kill_tree, finishers),
-        openings=_openings(axes, keep, clock),
+        beat=deck_registry.HOW_TO_BEAT.get(slug, []),
         clock=clock,
         gamePlan=game_plan,
         winLine=(d.get("win_line") or {}).get("line", ""),

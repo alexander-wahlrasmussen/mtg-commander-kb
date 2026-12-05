@@ -69,7 +69,7 @@ export function LoadFailed({ what, error }: { what: string; error: string }) {
             Try again
           </button>
         )}
-        <a href={tabHref("decks")}>← All decks</a>
+        <a href={tabHref("home")}>← All decks</a>
       </p>
       {!missing && <p className={s.failedDetail}>{error}</p>}
     </div>

@@ -195,7 +195,7 @@ export interface DeckPage {
   kicker: string; corner: string; tagline: string; colorLine: string; idea: string;
   vitals: Vital[];
   briefKillsCaption: string; briefKills: BriefKill[];
-  openings: string[];
+  beat: string[];
   mull: { strategy: string };
   clock: {
     decap: string | null; table: string | null; grid: number[]; decapCurve: number[]; tableCurve: number[]; never: number[]; src: string;

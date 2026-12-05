@@ -96,3 +96,22 @@ def test_missing_pod_text_is_a_content_problem(monkeypatch):
 def test_plain_clock_wording():
     assert k.plain_clock("table T9") == "Kills the table: T9"
     assert k.plain_clock("decap T7 / table T8") == "Kills one player: T7 / kills the table: T8"
+
+
+# Step 3 (F6): "How to beat it" is on the pod part of every deck page, and card-checked.
+def test_every_deck_has_how_to_beat_it():
+    for slug in k.DECKS:
+        beat = k.deck_registry.HOW_TO_BEAT.get(slug)
+        assert beat and len(beat) >= 2, slug
+
+
+def test_missing_how_to_beat_is_a_content_problem(monkeypatch):
+    monkeypatch.delitem(k.deck_registry.HOW_TO_BEAT, "genome_project")
+    assert any("no How to beat it" in p for p in k.content_problems(["genome_project"]))
+
+
+@pytest.mark.skipif(not HAS_ORACLE, reason="needs the Scryfall bulk (collection/oracle-cards.json)")
+def test_how_to_beat_card_names_are_checked(monkeypatch):
+    monkeypatch.setitem(k.deck_registry.HOW_TO_BEAT, "genome_project",
+                        ["Kill Craterhoof Behemoth first.", "Then race it."])
+    assert "Craterhoof Behemoth" in k.kill_tree_card_gaps("genome_project")

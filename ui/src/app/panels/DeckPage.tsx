@@ -1,19 +1,19 @@
 // Deck scouting report — the Pod Gauntlet "Deck Page" design (DeckPage.dc.html),
 // ported to React and driven by the baked per-deck payload (getDeck). One page,
 // ordered for the pod (people learning to play the deck, or play against it):
-//   hero + The Idea → How It Wins → the full Decklist → Don't Miss rulings →
+//   hero + The Idea → How It Wins → How to Beat It → the full Decklist → Don't Miss rulings →
 //   Mulligan (keep heuristic + trainer) → Lab notes (folded: vital signs, the
-//   Tale-of-the-Tape band clock, the full kill ladder + openings, composition,
+//   Tale-of-the-Tape band clock, the full kill ladder, composition,
 //   Judges' Card, the model's sample keep). Every section has its own address.
 // All deck-specific content comes from the data layer; nothing is hardcoded here.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SegmentedControl } from "../../components";
 import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import s from "../pages.module.css";
 import { LoadFailed } from "../pagekit";
-import { deckHref, tabHref } from "../router";
+import { deckHref } from "../router";
 
 // round newsprint mana pips (the design's hero pips)
 const PIP: Record<string, string> = { W: "#e8e0c8", U: "#0a6c87", B: "#3a3340", R: "#b8331f", G: "#4f6b1e", C: "#8b8273" };
@@ -307,7 +307,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
   return (
     <>
       <SectionBand id="decklist" title="The Decklist" hint={`${dl.total} cards · ${d.images ? "hover a name to preview" : "pick up & play"}`} />
-      <div style={{ padding: "18px 26px 8px" }}>
+      <div className={s.scoutBody}>
         <div className={s.scoutDlControls}>
           {dl.groupsByType && (
             <SegmentedControl
@@ -336,7 +336,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
         <div style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".06em", textTransform: "uppercase", color: "var(--ink)", borderBottom: "1.5px solid var(--ink)", paddingBottom: 7, marginBottom: 12 }}>
           Commander · <span {...cb} style={{ fontWeight: 600, ...cb.style }}>{dl.commander.n}</span>{dl.commander.gc && <span className={s.dlGc}>GC</span>}
         </div>
-        <div style={{ columnCount: 2, columnGap: 26 }}>
+        <div className={s.scoutDlCols}>
           {buckets.map((g, i) => (
             <div key={`${view}-${i}`} style={{ breakInside: "avoid", marginBottom: 15 }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: 8, borderBottom: "1px solid var(--hair)", paddingBottom: 5, marginBottom: 6 }}>
@@ -405,19 +405,6 @@ function HowItKills({ d }: { d: DeckPageData }) {
             <div style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--ink3)", marginTop: 6 }}>{kt.src}</div>
           </>
         )}
-        {/* openings */}
-        <div style={{ display: "flex", alignItems: "baseline", gap: 10, margin: "20px 0 8px" }}>
-          <span style={{ width: 8, height: 8, border: "1.5px solid var(--ink)" }} />
-          <span style={{ fontFamily: "var(--disp)", fontWeight: 600, fontSize: 13, letterSpacing: ".14em", textTransform: "uppercase" }}>Openings</span>
-          <span style={{ fontFamily: "var(--mono)", fontSize: 11, textTransform: "uppercase", color: "var(--ink3)" }}>how it loses</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 7, paddingBottom: 6 }}>
-          {d.openings.map((w, i) => (
-            <div key={i} style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: 10, fontSize: 12.5, lineHeight: 1.42, color: "var(--ink)" }}>
-              <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--ink3)" }}>→</span><span>{w}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </>
   );
@@ -426,7 +413,7 @@ function HowItKills({ d }: { d: DeckPageData }) {
 // section ids (on the page) and their nav labels; each has its own address,
 // #/decks/<slug>/<id>, so a section can be linked directly
 const NAV = [
-  ["kills", "How it wins"], ["decklist", "Decklist"], ["rulings", "Rulings"],
+  ["kills", "How it wins"], ["beat", "How to beat it"], ["decklist", "Decklist"], ["rulings", "Rulings"],
   ["mulligan", "Mulligan"], ["lab", "Lab notes"],
 ];
 // ids that live inside the folded Lab notes: linking to one opens it
@@ -437,7 +424,9 @@ const LAB_IDS = new Set(["lab", "clock", "build"]);
 function scrollToSection(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  // on phones the app header scrolls away on deck pages (CSS), so only a sticky one counts
+  const h = document.querySelector("header");
+  const header = h && getComputedStyle(h).position === "sticky" ? h.getBoundingClientRect().height : 0;
   const nav = document.querySelector(`.${s.scoutNav}`)?.getBoundingClientRect().height ?? 0;
   window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - nav - 8 });
 }
@@ -500,6 +489,21 @@ function HowItWins({ d }: { d: DeckPageData }) {
   );
 }
 
+/** Playing against a deck is half of what the pod reads a page for (critique F6). */
+function HowToBeat({ d }: { d: DeckPageData }) {
+  if (!d.beat?.length) return null;
+  return (
+    <>
+      <SectionBand id="beat" title="How to Beat It" hint="when it's across the table" />
+      <div className={s.scoutBody}>
+        <ul className={s.scoutBeat}>
+          {d.beat.map((b, i) => <li key={i}>{b}</li>)}
+        </ul>
+      </div>
+    </>
+  );
+}
+
 export function DeckPage({ slug, section }: { slug: string; section: string | null }) {
   const { data: d, error } = usePageData<DeckPageData>(() => getDeck(slug), [slug]);
   const { bind, preview } = useCardPreview(d?.images);
@@ -514,6 +518,14 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
   useEffect(() => {
     if (d && section) scrollToSection(section);
   }, [d, section, labOpen]);
+  // on a phone the section nav scrolls sideways: keep the current section's link in view
+  const navRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const nav = navRef.current;
+    const cur = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (!nav || !cur) return;
+    nav.scrollTo({ left: cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2 });
+  }, [d, section]);
 
   if (error) return <LoadFailed what="deck" error={error} />;
   if (!d) return <div className={s.loading}>loading deck…</div>;
@@ -526,14 +538,9 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
   return (
     <article className={s.scout} style={{ ["--spot" as string]: "#0b6478", ["--spot2" as string]: "#08505f" } as React.CSSProperties}>
       <CardPreview p={preview} />
-      {/* top strip */}
-      <div className={s.scoutTop}>
-        <a className={s.scoutBack} href={tabHref("decks")}>← All decks</a>
-        <span>{d.corner}</span>
-      </div>
-
+      {/* the app header's breadcrumb is the way back to the deck list (critique F9) */}
       {/* sticky section nav */}
-      <nav className={s.scoutNav} aria-label="On this page">
+      <nav ref={navRef} className={s.scoutNav} aria-label="On this page">
         {NAV.map(([id, label]) => (
           <a key={id} className={s.nv} href={deckHref(slug, id)}
              aria-current={section === id ? "location" : undefined}
@@ -563,6 +570,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
 
       {/* ===== for the pod: how it plays ===== */}
       <HowItWins d={d} />
+      <HowToBeat d={d} />
       <Decklist d={d} bind={bind} />
 
       {d.rulings.length > 0 && (

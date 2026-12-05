@@ -1465,30 +1465,6 @@
 .nv[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .nv:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
 
-.scoutTop {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 11px 26px;
-  border-bottom: 1.5px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--ink2);
-}
-.scoutBack {
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
-  color: inherit;
-}
-.scoutBack:hover { color: var(--spot); }
-
 .scoutNav {
   position: sticky;
   top: var(--header-h, 74px);   /* sits right under the app's sticky header */
@@ -1886,7 +1862,8 @@
   font-size: 14px;
   color: var(--ink2);
 }
-.chooserFoot a {
+.chooserFoot a,
+.chooserLede a {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -2227,3 +2204,31 @@
   text-wrap: pretty;
 }
 .scoutTerms strong { color: var(--ink); font-weight: 600; }
+
+/* How to Beat It (critique F6): the pod's other half, plain bullets */
+.scoutBeat {
+  margin: 0;
+  padding: 0 0 0 18px;
+  max-width: 70ch;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.scoutBeat li::marker { color: var(--spot); }
+
+/* the decklist: two columns on a desk, one on a phone so names don't wrap (F28) */
+.scoutDlCols { column-count: 2; column-gap: 26px; }
+
+@media (max-width: 640px) {
+  .scoutDlCols { column-count: 1; }
+  /* the sheet's frame and shadow cost ~70px of a phone's width: drop them (F28) */
+  .scout { width: auto; max-width: none; margin: 0 -12px; border-left: 0; border-right: 0; box-shadow: none; }
+  /* the app header scrolls away on deck pages (App.module.css), so the nav sticks to the top (F8) */
+  .scoutNav {
+    top: 0;
+    /* a fade at the right edge says the nav scrolls sideways (F10) */
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  }
+}

@@ -19,10 +19,12 @@ import { Wishlist } from "./panels/Wishlist";
 import { DeckPage } from "./panels/DeckPage";
 import styles from "./App.module.css";
 
-// Main sections. The pod comes for the decks; the lab is the owner's bench.
+// Main sections. The pod comes for the decks; the lab is the owner's bench. "Decks" is the
+// chooser (home); "Compare" is the side-by-side table (route id "decks", kept so links hold).
+// Two tabs both called deck lists were one page too many (critique F7).
 const MAIN_TABS = [
-  { id: "home", label: "Home" },
-  { id: "decks", label: "Decks" },
+  { id: "home", label: "Decks" },
+  { id: "decks", label: "Compare" },
   { id: "lab", label: "Lab" },
 ];
 
@@ -55,7 +57,7 @@ const SUBTITLES: Record<string, string> = {
   championship: "the 16-deck bracket",
   tiers: "the v2 power ranking — three outcome oracles, score ⊥ winning",
   autobrew: "the owned-pool commander sweep — SCREEN-grade, machine proposes / human vets",
-  decks: "compare every deck at a glance",
+  decks: "every deck's kill turns, side by side",
   doctor: "the roster pre-flight — red means fix it before it hits a table",
   collection: "the card browser",
   wishlist: "the build & swap tracker",
@@ -99,7 +101,7 @@ export function App() {
 
   const inLab = !deck && LAB_TABS.has(tab);
   const labPages = mode.static ? LAB_PAGES.filter((t) => !PRIVATE_TABS.has(t.id)) : LAB_PAGES;
-  const mainActive = deck ? "decks" : inLab ? "lab" : tab;
+  const mainActive = deck ? "home" : inLab ? "lab" : tab;
 
   const subtitle = inLab && mode.static
     ? `static build · precomputed ${mode.manifest?.generated ?? ""}`
@@ -108,7 +110,7 @@ export function App() {
   return (
     <>
       <ProgressBar active={busy} />
-      <header ref={headerRef} className={styles.topbar}>
+      <header ref={headerRef} className={deck ? `${styles.topbar} ${styles.topbarDeck}` : styles.topbar}>
         <div className={styles.topRow}>
           <a className={styles.brand} href={tabHref("home")}>
             <span className={styles.logo} aria-hidden="true">🏟️</span>
@@ -126,7 +128,7 @@ export function App() {
         )}
         {deck && (
           <nav className={styles.crumbs} aria-label="Breadcrumb">
-            <a href={tabHref("decks")}>Decks</a>
+            <a href={tabHref("home")}>Decks</a>
             <span aria-hidden="true">›</span>
             <span aria-current="page">{deckNames[deck] ?? deck}</span>
           </nav>

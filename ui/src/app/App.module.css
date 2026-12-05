@@ -191,6 +191,10 @@
   .subtitle {
     display: none;
   }
+  /* on a deck page only the deck's own section nav stays pinned (critique F8) */
+  .topbarDeck {
+    position: static;
+  }
   .main {
     padding: 14px 12px 4px;
   }
