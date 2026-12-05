@@ -3,10 +3,11 @@ import type { RosterData } from "../data";
 import { usePageData } from "../hooks";
 import { Masthead, Pips, tierColor } from "../pagekit";
 import s from "../pages.module.css";
+import { deckHref, go } from "../router";
 
 const TIER_LABELS: Record<string, string> = { elite: "Elite", solid: "Solid", developing: "Developing", unscored: "Unscored" };
 
-export function Decks({ onOpenDeck }: { onOpenDeck: (slug: string) => void }) {
+export function Decks() {
   const { data, error } = usePageData<RosterData>(getRoster);
   if (error) return <div className={s.error}>error: {error}</div>;
   if (!data) return <div className={s.loading}>loading roster…</div>;
@@ -44,7 +45,7 @@ export function Decks({ onOpenDeck }: { onOpenDeck: (slug: string) => void }) {
         </thead>
         <tbody>
           {data.decks.map((d) => (
-            <tr key={d.slug} className={s.deckRow} onClick={() => onOpenDeck(d.slug)}>
+            <tr key={d.slug} className={s.deckRow} onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) go(deckHref(d.slug)); }}>
               <td>
                 <div className={s.scoreWrap}>
                   <span className={s.scoreNum}>{d.score == null ? "—" : `${d.score}/20`}</span>
@@ -54,7 +55,7 @@ export function Decks({ onOpenDeck }: { onOpenDeck: (slug: string) => void }) {
                 </div>
               </td>
               <td>
-                <div className={s.deckName}>{d.name}</div>
+                <a className={s.deckLink} href={deckHref(d.slug)}><span className={s.deckName}>{d.name}</span></a>
                 <div className={s.deckCmdr}>{d.commander}</div>
               </td>
               <td>

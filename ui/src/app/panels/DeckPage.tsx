@@ -7,12 +7,13 @@
 //          vectors / beatdown), openings, composition + Judges' Card, the full
 //          decklist + mana curve, the interactive Mulligan Trainer, all rulings.
 // All deck-specific content comes from the data layer; nothing is hardcoded here.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { SegmentedControl } from "../../components";
 import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import s from "../pages.module.css";
+import { deckHref, go, tabHref } from "../router";
 
 const MODE_KEY = "pg_deckpage_mode";
 
@@ -416,12 +417,23 @@ function HowItKills({ d }: { d: DeckPageData }) {
   );
 }
 
+// section ids (on the page) and their nav labels; each has its own address,
+// #/decks/<slug>/<id>, so a section can be linked directly
 const NAV = [
-  ["#clock", "Clock"], ["#kills", "Kills"], ["#build", "Build"],
-  ["#decklist", "Decklist"], ["#mulligan", "Mulligan"], ["#rulings", "Rulings"],
+  ["clock", "Clock"], ["kills", "Kills"], ["build", "Build"],
+  ["decklist", "Decklist"], ["mulligan", "Mulligan"], ["rulings", "Rulings"],
 ];
 
-export function DeckPage({ slug, onBack }: { slug: string; onBack: () => void }) {
+/** Scroll a section into view below the sticky app header and deck nav. */
+function scrollToSection(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const header = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  const nav = document.querySelector(`.${s.scoutNav}`)?.getBoundingClientRect().height ?? 0;
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - nav - 8 });
+}
+
+export function DeckPage({ slug, section }: { slug: string; section: string | null }) {
   const { data: d, error } = usePageData<DeckPageData>(() => getDeck(slug), [slug]);
   const { bind, preview } = useCardPreview(d?.images);
   const [mode, setModeState] = useState<"brief" | "full">(() => {
@@ -430,12 +442,18 @@ export function DeckPage({ slug, onBack }: { slug: string; onBack: () => void })
   const setMode = (m: "brief" | "full") => {
     setModeState(m);
     try { localStorage.setItem(MODE_KEY, m); } catch { /* storage blocked */ }
+    if (section) go(deckHref(slug)); // section links live in Full; leave the section address
   };
+  // a section address scrolls to that section once the deck has loaded
+  useEffect(() => {
+    if (d && section) scrollToSection(section);
+  }, [d, section]);
 
   if (error) return <div className={s.error}>error: {error}</div>;
   if (!d) return <div className={s.loading}>loading deck…</div>;
 
-  const isFull = mode === "full";
+  // a section address always shows Full, where every section lives
+  const isFull = mode === "full" || !!section;
   const compTotal = d.composition.reduce((sum, b) => sum + b.count, 0) || 1;
   const lowAxis = d.axes.length ? Math.min(...d.axes.map((a) => a.score)) : 0;
   // the brief sample keep: a real baked keep-hand + the model's own reasons (card-accurate)
@@ -450,7 +468,7 @@ export function DeckPage({ slug, onBack }: { slug: string; onBack: () => void })
       <CardPreview p={preview} />
       {/* top strip */}
       <div className={s.scoutTop}>
-        <button className={s.scoutBack} onClick={onBack}>← Roster · Scouting Report</button>
+        <a className={s.scoutBack} href={tabHref("decks")}>← Roster · Scouting Report</a>
         <span>{d.corner}</span>
       </div>
 
@@ -459,8 +477,10 @@ export function DeckPage({ slug, onBack }: { slug: string; onBack: () => void })
         <div style={{ display: "flex" }}>{modeBtn("brief", "Brief", false)}{modeBtn("full", "Full", true)}</div>
         {isFull ? (
           <span style={{ marginLeft: "auto", display: "flex", gap: 2, flexWrap: "wrap" }}>
-            {NAV.map(([href, label]) => (
-              <a key={href} className={s.nv} href={href}>{label}</a>
+            {NAV.map(([id, label]) => (
+              <a key={id} className={s.nv} href={deckHref(slug, id)}
+                 aria-current={section === id ? "location" : undefined}
+                 onClick={() => { if (section === id) scrollToSection(id); }}>{label}</a>
             ))}
           </span>
         ) : (

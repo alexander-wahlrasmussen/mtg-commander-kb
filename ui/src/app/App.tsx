@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { tabHref, useRoute } from "./router";
 import { TabBar, ProgressBar } from "../components";
 import { initMode, mode } from "./data";
 import { useBusy } from "./inflight";
@@ -53,26 +54,21 @@ const SUBTITLES: Record<string, string> = {
 
 export function App() {
   const [ready, setReady] = useState(false);
-  const [tab, setTab] = useState("home");
-  const [deck, setDeck] = useState<string | null>(null);
+  const { tab, deck, section } = useRoute();
   const busy = useBusy();
 
   useEffect(() => {
     initMode().then(() => setReady(true));
   }, []);
 
+  // a new page starts at the top (a deck section link scrolls itself, in DeckPage)
+  useEffect(() => {
+    if (!section) window.scrollTo(0, 0);
+  }, [tab, deck, section]);
+
   if (!ready) return <div className={styles.boot}>loading…</div>;
 
   const tabs = mode.static ? TABS.filter((t) => !PRIVATE_TABS.has(t.id)) : TABS;
-
-  const openDeck = (slug: string) => {
-    setDeck(slug);
-    window.scrollTo(0, 0);
-  };
-  const nav = (id: string) => {
-    setDeck(null);
-    setTab(id);
-  };
 
   const subtitle = deck
     ? "scouting report"
@@ -91,15 +87,15 @@ export function App() {
             <p className={styles.subtitle}>{subtitle}</p>
           </div>
         </div>
-        <TabBar tabs={tabs}active={deck ? "" : tab} onChange={nav} />
+        <TabBar tabs={tabs} active={deck ? "" : tab} hrefFor={tabHref} />
       </header>
 
       <main className={styles.main}>
         {deck ? (
-          <DeckPage slug={deck} onBack={() => setDeck(null)} />
+          <DeckPage slug={deck} section={section} />
         ) : (
           <>
-            {tab === "home" && <Home onOpenDeck={openDeck} onNav={nav} />}
+            {tab === "home" && <Home />}
             {tab === "gauntlet" && <Gauntlet />}
             {tab === "clocks" && <Clocks />}
             {tab === "locks" && <Locks />}
@@ -107,7 +103,7 @@ export function App() {
             {tab === "championship" && <Championship />}
             {tab === "tiers" && <TierList />}
             {tab === "autobrew" && <AutoBrewer />}
-            {tab === "decks" && <Decks onOpenDeck={openDeck} />}
+            {tab === "decks" && <Decks />}
             {tab === "doctor" && <Doctor />}
             {tab === "collection" && !mode.static && <Collection />}
             {tab === "wishlist" && !mode.static && <Wishlist />}

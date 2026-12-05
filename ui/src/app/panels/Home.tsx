@@ -4,8 +4,9 @@ import type { HomeData } from "../data";
 import { usePageData } from "../hooks";
 import { SectionRule, tierColor } from "../pagekit";
 import s from "../pages.module.css";
+import { deckHref, tabHref } from "../router";
 
-export function Home({ onOpenDeck, onNav }: { onOpenDeck: (slug: string) => void; onNav: (tab: string) => void }) {
+export function Home() {
   const { data, error } = usePageData<HomeData>(getHome);
   if (error) return <div className={s.error}>error: {error}</div>;
   if (!data) return <div className={s.loading}>loading dashboard…</div>;
@@ -25,15 +26,15 @@ export function Home({ onOpenDeck, onNav }: { onOpenDeck: (slug: string) => void
       </div>
 
       {data.champion.name && (
-        <div role="button" tabIndex={0} style={{ cursor: "pointer" }} onClick={() => onNav("championship")}>
+        <a className={s.plainLink} href={tabHref("championship")}>
           <ChampionBanner name={data.champion.name} seed={data.champion.seed} note={data.champion.note} />
-        </div>
+        </a>
       )}
 
       <div className={s.homeGrid}>
         <div className={s.col}>
           <div>
-            <SectionRule title="Kill clocks" right={<button className={s.linkBtn} onClick={() => onNav("gauntlet")}>gauntlet →</button>} />
+            <SectionRule title="Kill clocks" right={<a className={s.linkBtn} href={tabHref("gauntlet")}>gauntlet →</a>} />
             <LineChart
               height={248}
               xLabel="turn"
@@ -47,9 +48,9 @@ export function Home({ onOpenDeck, onNav }: { onOpenDeck: (slug: string) => void
             />
           </div>
           <div>
-            <SectionRule title="Top decks" right={<button className={s.linkBtn} onClick={() => onNav("decks")}>roster →</button>} />
+            <SectionRule title="Top decks" right={<a className={s.linkBtn} href={tabHref("decks")}>roster →</a>} />
             {data.roster.map((d) => (
-              <button key={d.slug} className={s.rosterRow} onClick={() => onOpenDeck(d.slug)}>
+              <a key={d.slug} className={s.rosterRow} href={deckHref(d.slug)}>
                 <span className={s.dot} style={{ background: tierColor(d.tier) }} />
                 <span>
                   <span className={s.deckName}>{d.name}</span>
@@ -57,14 +58,14 @@ export function Home({ onOpenDeck, onNav }: { onOpenDeck: (slug: string) => void
                 </span>
                 <span className={s.clockCell}>{d.decap ?? "—"} / {d.table ?? "—"}</span>
                 <span className={s.scoreCell}>{d.score == null ? "—" : `${d.score}/20`}</span>
-              </button>
+              </a>
             ))}
           </div>
         </div>
 
         <div className={s.col}>
           <div>
-            <SectionRule title="Bring vs the pod" right={<button className={s.linkBtn} onClick={() => onNav("gauntlet")}>matrix →</button>} />
+            <SectionRule title="Bring vs the pod" right={<a className={s.linkBtn} href={tabHref("gauntlet")}>matrix →</a>} />
             <div style={{ display: "flex", flexDirection: "column", gap: 11 }}>
               {data.pod.map((p, i) => (
                 <div key={i} className={s.podRow}>

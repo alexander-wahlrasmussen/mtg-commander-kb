@@ -17,6 +17,8 @@
   cursor: pointer;
   transition: all 0.18s var(--ease);
   white-space: nowrap;
+  display: inline-block;
+  text-decoration: none;
 }
 .tab:hover {
   color: var(--ink);

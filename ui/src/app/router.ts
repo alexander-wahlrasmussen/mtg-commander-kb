@@ -1,0 +1,63 @@
+// Hash routing: every page gets its own address, so a deck can be linked, and
+// refresh / back / forward work. Hash (not path) routes because the static build
+// is served from GitHub Pages, which cannot rewrite unknown paths to index.html.
+//
+//   #/                         Home
+//   #/decks                    Decks index
+//   #/decks/<slug>             one deck page
+//   #/decks/<slug>/<section>   one deck page, scrolled to a section (e.g. decklist)
+//   #/lab/<tab>                an owner lab view (gauntlet, matchups, doctor, ...)
+//   #/collection, #/wishlist   owner-only pages (live server only)
+import { useEffect, useState } from "react";
+
+export interface Route {
+  tab: string;            // the tab to highlight / render ("home", "decks", "gauntlet", ...)
+  deck: string | null;    // a deck slug when on a deck page
+  section: string | null; // a deck-page section id to scroll to
+}
+
+/** Tabs that live under the lab prefix. */
+export const LAB_TABS = new Set([
+  "gauntlet", "clocks", "locks", "matchups", "championship", "tiers", "autobrew", "doctor",
+]);
+const TOP_TABS = new Set(["home", "decks", "collection", "wishlist"]);
+
+const HOME: Route = { tab: "home", deck: null, section: null };
+
+export function parseHash(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  const [head, a, b] = parts;
+  if (!head) return HOME;
+  if (head === "decks") {
+    return a ? { tab: "decks", deck: a, section: b ?? null } : { tab: "decks", deck: null, section: null };
+  }
+  if (head === "lab" && a && LAB_TABS.has(a)) return { tab: a, deck: null, section: null };
+  if (TOP_TABS.has(head)) return { tab: head, deck: null, section: null };
+  return HOME; // unknown or legacy (e.g. a bare "#decklist") -> Home
+}
+
+export function tabHref(tab: string): string {
+  if (tab === "home") return "#/";
+  return LAB_TABS.has(tab) ? `#/lab/${tab}` : `#/${tab}`;
+}
+
+export function deckHref(slug: string, section?: string): string {
+  const base = `#/decks/${encodeURIComponent(slug)}`;
+  return section ? `${base}/${encodeURIComponent(section)}` : base;
+}
+
+/** Navigate in code (pushes a history entry, like clicking a link). */
+export function go(href: string): void {
+  if (window.location.hash !== href) window.location.hash = href;
+}
+
+/** The current route, kept in step with the address bar. */
+export function useRoute(): Route {
+  const [route, setRoute] = useState(() => parseHash(window.location.hash));
+  useEffect(() => {
+    const onChange = () => setRoute(parseHash(window.location.hash));
+    window.addEventListener("hashchange", onChange);
+    return () => window.removeEventListener("hashchange", onChange);
+  }, []);
+  return route;
+}
