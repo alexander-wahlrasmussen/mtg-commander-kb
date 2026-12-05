@@ -7,6 +7,7 @@
 | **Commander** | Glarb, Calamity's Augur ({B}{G}{U}, 2/4 Frog Wizard Noble) |
 | **Colors** | Sultai (BUG) |
 | **Archetype** | Topdeck combo-control / inevitability — Sensei's Top loop → counter-immune burst, with a lands/Torment grind backup |
+| **Pitch** | Glarb lets you see your top card and play lands and big spells from the top of your library; the deck loops Sensei's Divining Top off the top with a top-caster such as Bolas's Citadel, and Aetherflux Reservoir turns the loop into a lethal burst. |
 | **Bracket** | 3 by GC count (3/3). B4-in-spirit (a 3-card combo); the pod accepts infinites/combos (Rule-0 since 2026-06-19). No MLD, no extra turns. |
 | **Game Changers** | Bolas's Citadel, Fierce Guardianship, Seedborn Muse (3 of 3) |
 | **Conversion Check** | **18/20 (5/5/4/4)** · audited 2026-07-01 |

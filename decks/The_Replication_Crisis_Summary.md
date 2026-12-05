@@ -7,6 +7,7 @@
 | **Commander** | Satya, Aetherflux Genius ({1}{U}{R}{W}, 3/5 Legendary Creature — Human Artificer) |
 | **Colors** | Jeskai (URW) |
 | **Archetype** | ETB / Token Combo |
+| **Pitch** | Whenever Satya attacks she makes an attacking copy of another of your creatures, so the deck is full of creatures with strong enter-the-battlefield effects; copying Lightning Runner turns that into infinite combats. |
 | **Bracket** | 3 (3 Game Changers) |
 | **Game Changers** | Fierce Guardianship, Cyclonic Rift, The One Ring (Deflecting Swat remains in deck as a free redirect but no longer counts toward the GC cap as of Oct 2025) |
 | **Conversion Check** | **18/20** (5/4/4/5) — Interaction 4→5 on the 2026-06-22 add of a 2nd, one-sided sweeper (Winds of Abandon) + a premium modal counter (Sublime Epiphany), which retire the two reasons the axis was capped. Was 17/20 (5/4/4/4) rescored 2026-05-13. |
@@ -44,7 +45,7 @@ Satya's "whenever attacks" trigger creates a free token copy of any nontoken cre
 
 **Layer 2 — Combat Engine / Infinite (2 pieces):** **Lightning Runner** is the primary kill — with Satya it makes infinite combats off the deck's own energy (commander + 1 card; see Line 1). **Aggravated Assault** gives an extra combat for {3}{R}{R} (sorcery speed); combined with **Sword of Feast and Famine** equipped to Satya, each combat untaps all lands → infinite combats (the backup infinite, Line 2).
 
-**Layer 3 — ETB Doublers / Token Multipliers (4 pieces):** Panharmonicon (doubles ETBs of every Satya copy), Elesh Norn Mother of Machines (doubles your ETBs, shuts off opponents'), Strionic Resonator (copies Satya's attack trigger for a second token — the copied trigger creates a new token without re-using the "declared as attacking" check), **Anointed Procession** (doubles every token Satya creates, every Adeline trigger, every Siege-Gang trigger, every Brudiclad Myr).
+**Layer 3 — ETB Doublers / Token Multipliers (3 pieces):** Panharmonicon (doubles ETBs of every Satya copy), Elesh Norn Mother of Machines (doubles your ETBs, shuts off opponents'), **Anointed Procession** (doubles every token Satya creates, every Adeline trigger, every Siege-Gang trigger, every Brudiclad Myr).
 
 **Layer 3a — Flicker engines (2 pieces):** Restoration Angel (ETB flicker — Satya copies of Resto re-trigger her flicker on entry), Phelia Exuberant Shepherd (attack-trigger flicker — only fires when Phelia herself attacks, NOT when Satya creates a Phelia token; growing +1/+1 counters when flickering your own permanents).
 
@@ -73,7 +74,7 @@ Sequencing: Turn N combat — Brudiclad's beginning-of-combat trigger fires *bef
 With Adeline + Anointed Procession on board: each attack generates ~6 1/1 humans (3 per opponent in pod, doubled). Plus Satya's token (also doubled = 2). Plus Adeline herself (* power = creature count, often 8+ on a flooded board). Brudiclad on top converts the swarm. This is a 3–4 card alpha that doesn't need infinite combats.
 
 **Line 5 — Zealous Conscripts Steal**
-Satya copies Zealous Conscripts → steal an opponent's best permanent. Strionic Resonator copies Satya's attack trigger → second steal. Aggravated Assault → one steal per combat.
+Satya copies Zealous Conscripts → steal an opponent's best permanent. Aggravated Assault → one steal per combat.
 
 **Line 6 — Value Grind**
 Repeated ETB abuse turn after turn. Inferno Titan copies deal 3 damage each combat. Cloudblazer copies draw 2 each combat. Skyclave Apparition copies exile a permanent each combat. Most pods can't survive 3–4 turns of this without running out of resources.
@@ -226,16 +227,16 @@ Both decks use combat as their engine phase, but they share zero engine pieces. 
 
 1 Restoration Angel
 
-### Combat Engine / Infinite Combo Pieces (2)
+### Combat Engine / Infinite Combo Pieces (3)
 
 1 Lightning Runner
 1 Aggravated Assault
+1 Imperial Recruiter
 
-### ETB Doublers / Token Multipliers (5)
+### ETB Doublers / Token Multipliers (4)
 
 1 Panharmonicon
 1 Elesh Norn, Mother of Machines
-1 Strionic Resonator
 1 Phelia, Exuberant Shepherd
 1 Anointed Procession
 
@@ -478,6 +479,13 @@ Recruiter is still in Exile's Return, so a **2nd physical copy is owed** before
 both decks sleeve at once. Full writeup + caveats:
 `The_Replication_Crisis_Swaps_2026-06-30.md`.
 
+### 2026-12-05 — Summary synced with the 2026-06-30 list (no card change)
+
+The 06-30 swap changed the `.txt` but not this Summary: the Decklist section still listed
+Strionic Resonator, and Layer 3 and Line 5 still described it. Removed those references and
+added Imperial Recruiter to the Decklist section (with the combo pieces it tutors for).
+Found by the dashboard's kill-tree card check (critique 2026-12-05).
+
 ## Don't-Miss Rulings
 
 - **Tokens entering "tapped and attacking" do NOT trigger "whenever ~ attacks" abilities** *the combat they're made* — but they **CAN attack normally in a later combat** (once untapped + declared), and *then* they trigger. Satya copies of Adeline, Phelia, Bident-bearers, etc. don't fire attack triggers on entry, but their **ETB triggers DO**. This is the whole engine of the Lightning Runner combo: the token Runner makes no energy the combat Satya creates it, but it untaps with the others and **does** make energy when it attacks in the next combat. (It's also why the old Combat Celebrant "infinite" was fake — exert is a one-time, can't-untap thing.)
@@ -485,7 +493,7 @@ both decks sleeve at once. Full writeup + caveats:
 - **Energy is gained free; tokens are kept by paying their mana value in {E} at end step.** An Inferno Titan token costs 6{E} to keep — three attacks bank enough for one. Unkept tokens are sacrificed.
 - **Brudiclad-converted tokens shed Satya's end-of-turn sacrifice clause** (it's a delayed trigger stuck to the original token) — the cleanest way to keep tokens without paying energy.
 - **The Sword + AA loop relies on Satya herself connecting**, not the tokens. Menace + haste + 5 toughness makes it reliable, but **two blockers stop menace.**
-- **Panharmonicon / Elesh Norn double the *ETBs* of every Satya copy**; Strionic Resonator copies Satya's attack trigger for a second token. Phelia and Restoration Angel are the flicker engines (Phelia only flickers when *she* attacks).
+- **Panharmonicon / Elesh Norn double the *ETBs* of every Satya copy**. Phelia and Restoration Angel are the flicker engines (Phelia only flickers when *she* attacks).
 
 ## Piloting Notes (for borrowers)
 

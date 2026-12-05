@@ -2,6 +2,7 @@
 
 **Commander:** Kefka, Court Mage // Kefka, Ruler of Ruin (Grixis / BRU)
 **Archetype:** Spellslinger — forced-draw wheel-burn / punisher static
+**Pitch:** Kefka's deck turns drawing cards into damage: it wheels everyone's hands while static punishers make each card drawn cost life, and because the kill is a wheel on your own turn feeding static triggers, Grand Abolisher can't stop it.  
 **Bracket:** 3 (3 GC; B4-in-spirit per house rules)
 **Score:** 16/20 (5 / 4 / 3 / 4) · Clock: T8 decap / T9 table (spell, sorcery) (lab `kfk_clock_lab.py` 2026-06-25). Audited 2026-06-27 from the list (pre-pod; re-audit after first games).
 

@@ -7,6 +7,7 @@
 | **Commander** | The Wise Mothman (Sultai, BUG) |
 | **Colors** | Sultai (BUG) |
 | **Archetype** | Proliferate / +1/+1 Counters / Rad Counters |
+| **Pitch** | The Wise Mothman hands every player (you too) rad counters that mill and drain each turn, and every nonland card milled grows your creatures; proliferate pushes both kinds of counter higher until the board or the drain finishes the table. |
 | **Bracket** | 3 — **legal 3/3 GCs** (GC-fix applied 2026-06-15); 1 two-card infinite combo — Mindcrank + Bloodchief Ascension; no MLD; no extra turns |
 | **Game Changers** | **3/3 ✓** — Seedborn Muse, Vampiric Tutor, Cyclonic Rift. (Survival of the Fittest — the uncounted 4th — **cut 2026-06-15** in the 3-for-3 GC-fix: −Survival +Sylvan Library, −Generous Patron +Hedron Crab, −Guardian Project +Sidisi, Brood Tyrant. All adds owned/proxy, $0. List `radiation-sickness-20260622.txt`; per `proposals/Radiation_Sickness_Upgrade_2026-06-13.md`.) |
 | **Conversion Check** | **18/20** (5/5/4/4) — Phase A+B audit upgrade then Phase C consistency/Toxrill add, both 2026-05-13 |

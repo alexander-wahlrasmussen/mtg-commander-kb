@@ -7,6 +7,7 @@
 | **Commander** | Fire Lord Azula ({1}{U}{B}{R}, Legendary Creature — Human Noble, 4/4) |
 | **Colors** | Grixis (UBR) |
 | **Archetype** | Combo-Race spellslinger — Azula infinite combo (primary) + copy-amplified X-spell burn (backup) |
+| **Pitch** | While Fire Lord Azula attacks, every spell you cast is copied — twice with Twinning Staff out; the deck builds to the one swing where that turns an infinite mana loop or a big burn spell lethal for the whole table. |
 | **Bracket** | 3 by GC count (3/3). B4-in-spirit; infinites pod-approved ([[infinites_ok_in_pod]]); no MLD, no repeatable extra turns. |
 | **Game Changers** | Fierce Guardianship, Gifts Ungiven, Mystical Tutor (3 of 3) |
 | **Conversion Check** | **19/20 (A)** · audited 2026-06-28 |

@@ -3,6 +3,7 @@
 **Commander:** Kuja, Genome Sorcerer ({2}{B}{R}, 3/4 Human Mutant Wizard) // Trance Kuja, Fate Defied (4/6 Avatar Wizard)  
 **Colors:** Rakdos (BR)  
 **Archetype:** Wizard-token spellslinger burn  
+**Pitch:** Kuja makes a Wizard token every end step that pings each opponent whenever you cast a noncreature spell; at four Wizards he flips and doubles their damage, and a chain of cheap spells burns the whole table at once.  
 **Bracket:** 3 (3 Game Changers: Necropotence, Jeska's Will, Underworld Breach)  
 **Conversion Check:** 15/20 (4/4/3/4)  
 **Kill Window:** Clock: T7 decap / T8 table **(spell, sorcery)** (lab 2026-06-10, `gp_clock_lab.py`) · Through interaction: T9–12 *(unverified — goldfish lab only; no interaction model)*  

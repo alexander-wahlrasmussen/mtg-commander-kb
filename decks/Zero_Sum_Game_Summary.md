@@ -7,6 +7,7 @@
 | **Commander** | Witherbloom, the Balancer ({6}{B}{G}, 5/5 Legendary Creature — Elder Dragon) |
 | **Colors** | Golgari (BG) |
 | **Archetype** | Spellslinger-drain / lifeloop combo (bracket-4-in-spirit) |
+| **Pitch** | Witherbloom makes your instants and sorceries cost less for each creature you control, so the deck goes wide on cheap tokens, then wins with a lifegain loop such as Exquisite Blood plus Sanguine Bond that drains the whole table. |
 | **Bracket** | 3 by GC count (3/3). Contains a 2-card infinite — **pod-approved** for this build (2026-06-01, extension of the Berta approval). |
 | **Game Changers** | Necropotence, Vampiric Tutor, Demonic Tutor (3 of 3 slots used) |
 | **Conversion Check** | **16/20 (5 / 5 / 4 / 2)** · audited 2026-06-27 from the list (pre-pod; re-audit after first games). Lowest axis = **Interaction** (only 6 dedicated pieces). See the Conversion Check section below. The proposal's 18–19 ceiling was optimistic — the interaction count is the real cap. |

@@ -9,6 +9,7 @@
 | **Commander**        | Quintorius, History Chaser ({2}{R}{W}, Legendary Planeswalker — Quintorius)                                |
 | **Colors**           | Boros (RW)                                                                                                 |
 | **Archetype**        | Spirit tokens powered by graveyard cycling — recursion *is* the token engine                               |
+| **Pitch** | Every time cards leave your graveyard, Quintorius makes a 3/2 Spirit; the deck discards and mills to fill its graveyard, recurs cards out of it for a stream of Spirits, then gives them double strike or pings the table with Purphoros. |
 | **Bracket**          | 3 (3 Game Changers used; 3-card combo line under house-rules exception; no MLD; no extra turns)            |
 | **Game Changers**    | Gamble, Smothering Tithe, Teferi's Protection — verified against `REF_Game_Changers_List.md` on 2026-05-03 |
 | **Conversion Check** | **18/20** (5/5/4/4) — Goblin Bombardment acquired 2026-05-30, combo line live                              |

@@ -30,9 +30,14 @@ def test_roster_idea_matches_deck_page_source():
         assert r["idea"] == kb.deck_idea(r["slug"])
 
 
-def test_override_idea_wins():
-    # lightning_war has an authored Idea in OVERRIDES; the roster must use it verbatim
-    assert kb.deck_idea("lightning_war") == kb.OVERRIDES["lightning_war"]["idea"]
+def test_idea_order_pitch_then_override_then_first_sentence(monkeypatch):
+    # The Summary's hand-written Pitch wins; an OVERRIDES idea is only the fallback for a
+    # deck without one (2026-12-05: the three override ideas moved into Summary Pitch rows).
+    monkeypatch.setitem(kb.OVERRIDES, "lightning_war",
+                        {**kb.OVERRIDES["lightning_war"], "idea": "Override text."})
+    assert kb.deck_idea("lightning_war") == kb.summary_pitch(kb._summary_path("Lightning War"))
+    monkeypatch.setattr(kb, "summary_pitch", lambda _p: "")
+    assert kb.deck_idea("lightning_war") == "Override text."
 
 
 def test_colorless_label_is_not_read_as_red():

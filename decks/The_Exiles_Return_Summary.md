@@ -7,6 +7,7 @@
 | **Commander** | Fire Lord Zuko ({R}{W}{B}, 2/4 Legendary Creature — Human Noble Ally) |
 | **Colors** | Mardu (RWB) |
 | **Archetype** | Exile-matters / blink-and-impulse value engine with firebending finisher |
+| **Pitch** | Fire Lord Zuko puts a +1/+1 counter on each of your creatures whenever you cast a spell from exile or a permanent enters from exile; the deck impulse-draws and flickers to grow its whole board, and Zuko's firebending mana pays for the attack. |
 | **Bracket** | 3 (3 Game Changers used; no early two-card infinites; no MLD; no extra turns) |
 | **Game Changers** | Aang's Shelter (= Teferi's Protection), Enlightened Tutor, Jeska's Will (3 of 3 slots used). *Deflecting Swat is in the deck but no longer a GC after the Oct 2025 delisting.* |
 | **Conversion Check** | **17/20** (5/4/4/4) |

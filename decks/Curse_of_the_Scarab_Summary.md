@@ -7,6 +7,7 @@
 | **Commander** | The Scarab God ({3}{U}{B}, 5/5 Legendary Creature — God) |
 | **Colors** | Dimir (UB) |
 | **Archetype** | Zombie tribal / drain |
+| **Pitch** | The Scarab God drains each opponent at your upkeep for every Zombie you control and turns creatures in any graveyard into 4/4 Zombie copies; the deck floods the board with Zombies and grinds the table out. |
 | **Bracket** | 3 (3 Game Changers: Cyclonic Rift, Demonic Tutor, Fierce Guardianship) |
 | **Game Changers** | Cyclonic Rift, Demonic Tutor, Fierce Guardianship |
 | **Conversion Check** | **17/20** (5/4/4/4) |

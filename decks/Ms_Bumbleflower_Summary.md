@@ -7,6 +7,7 @@
 | **Commander** | Ms. Bumbleflower ({1}{G}{W}{U}, 1/5 Legendary Creature — Rabbit Citizen, Vigilance) |
 | **Colors** | Bant (GWU) |
 | **Archetype** | Spellslinger / tempo-control (draw engine + counter/steal) |
+| **Pitch** | Every spell you cast makes an opponent draw and grows one of your creatures, and your second spell each turn draws you two; the deck casts cheap spells to bury the table in cards, then wins with Approach of the Second Sun, a Jolrael-pumped board, or by making opponents draw out. |
 | **Bracket** | 3 by GC count (0 Game Changers); ~4 in spirit (infinite line, pod-accepted 2026-06-19) |
 | **Game Changers** | None — 0/3 used |
 | **Conversion Check** | **16/20** (4/4/3/5) — Kill Reliability 3→4, 2026-07-03 quiet-exits package |

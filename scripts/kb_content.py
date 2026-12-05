@@ -474,13 +474,18 @@ def _summary_buckets(path):
                 out.append(cur)
             continue
         if cur is not None:
-            # card lines come in two Summary styles — numbered ("1 Card Name") and
-            # bulleted ("- Card Name"); accept either lead-in (Lightning War et al. bullet
-            # their decklist, so a numbered-only match filed every card under "Other").
+            # card lines come in three Summary styles — numbered ("1 Card Name"), bulleted
+            # ("- Card Name"), and a bullet of "·"-separated names that wraps onto indented
+            # lines (Eldrazi; critique 2026-12-05 F3 filed 98 of its cards under "Other").
+            # Accept every lead-in (Lightning War et al. bullet their decklist, so a
+            # numbered-only match filed every card under "Other").
             m = re.match(r"^(?:\d+|[-*])\s+(.+?)\s*$", raw.strip())
-            if m:
-                cur[1].append(_strip_annot(m.group(1)))
-    return out
+            if m and not raw[:1].isspace():
+                cur[1].append(m.group(1))
+            elif cur[1] and raw.strip() and raw[:1].isspace():
+                cur[1][-1] = f"{cur[1][-1]} {raw.strip()}"   # wrapped continuation
+    return [[name, [_strip_annot(c) for item in items for c in re.split(r"\s+·\s+|\s+·$", item) if c.strip()]]
+            for name, items in out]
 
 
 def _decklist(txt_path, summary_path, commander, gc_names, aliases):
@@ -717,12 +722,20 @@ def _rulings(sections):
             body, best = sec, tier
             if tier == 0:
                 break
-    out = []
+    # A bullet wraps onto indented continuation lines in the Summaries; join them so a
+    # ruling never stops mid-sentence (critique 2026-12-05 F2: "A 7-drop cascades into").
+    items, cur = [], None
     for raw in body.splitlines():
         m = re.match(r"^[-*]\s+(.*\S)\s*$", raw.strip())
-        if not m:
-            continue
-        item = m.group(1).strip()
+        if m and not raw[:1].isspace():
+            cur = m.group(1).strip()
+            items.append(cur)
+        elif cur is not None and raw.strip() and raw[:1].isspace():
+            items[-1] = cur = f"{cur} {raw.strip()}"
+        else:
+            cur = None
+    out = []
+    for item in items:
         b = re.match(r"^\*\*(.+?)\*\*\s*[—:.,;\-]*\s*(.*)$", item)
         if b:
             out.append(dict(name=_demph(b.group(1)).rstrip(":"), note=_demph(b.group(2))))
@@ -824,16 +837,125 @@ def _idea(game_plan):
     return _demph(_strip_links(_first_sentence(game_plan) or game_plan or ""))
 
 
+_PITCH_RX = re.compile(r"^\|\s*\*\*Pitch\*\*\s*\|\s*(.+?)\s*\|\s*$|^\*\*Pitch:\*\*\s*(.+?)\s*$")
+
+
+def summary_pitch(path):
+    """The Summary's one-sentence **Pitch** (Quick Reference row, or a '**Pitch:**' line in
+    the older bold-field headers). Written and card-checked by hand per deck (critique
+    2026-12-05 F5: first-sentence extracts read as broken). '' when absent."""
+    if not path or not path.exists():
+        return ""
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        m = _PITCH_RX.match(raw.strip())
+        if m:
+            return _demph(m.group(1) or m.group(2))
+    return ""
+
+
 def deck_idea(slug):
-    """The deck's one-line Idea, exactly as its deck page shows it (OVERRIDES first,
-    else the Summary game plan's first sentence). Shared by roster() so the Home deck
-    chooser and the deck page can never disagree."""
+    """The deck's one-line Idea, exactly as its deck page shows it: the Summary's Pitch,
+    else an OVERRIDES idea, else the Summary game plan's first sentence. Shared by roster()
+    so the Home deck chooser and the deck page can never disagree."""
+    d = DECKS[slug]
+    pitch = summary_pitch(_summary_path(d["name"]))
+    if pitch:
+        return pitch
     ov = OVERRIDES.get(slug) or {}
     if ov.get("idea"):
         return ov["idea"]
-    d = DECKS[slug]
     secs = _summary_sections(_summary_path(d["name"]))
     return _idea(_game_plan(secs, (d.get("win_line") or {}).get("line", "")))
+
+
+# ---------------------------------------------------------- bake-time content checks
+# The deck pages are the pod's view of each deck, so the bake refuses to publish content
+# that has drifted from the ground truth (critique 2026-12-05: Eldrazi's kill lines still
+# described the retired Maelstrom Wanderer build; rulings stopped mid-sentence; 98 cards
+# grouped as "Other"; blurbs were broken first-sentence extracts).
+
+# Card names a kill tree may mention WITHOUT the card being in the deck: an opponent's card
+# the line is built to beat, or an ability name that is also a card name.
+KILL_TREE_MENTIONS = {
+    "Grand Abolisher": "the pod combo opponent's lock piece; kills are built to fire through it",
+    "Mega Flare": "Summon: Bahamut's chapter IV ability name, not the card",
+}
+_SENTENCE_END = tuple(".!?)\"'”’…")
+
+
+@lru_cache(maxsize=1)
+def _kill_tree_name_pool():
+    """Multi-word Scryfall card names (case kept) to spot in kill-tree prose. Single words
+    are skipped: too many ordinary words are also card names."""
+    pool = set()
+    for rec in _cards_index().values():
+        for n in [rec.get("name", "")] + [f.get("name", "") for f in rec.get("card_faces", [])]:
+            if n and (" " in n or "," in n) and len(n) >= 8:
+                pool.add(_norm(n))
+    return frozenset(pool)
+
+
+def _deck_names(txt):
+    """Every name a deck's .txt answers to: as listed, reskin aliases both ways, and faces."""
+    names = {n.lower() for _, n in _parse_decklist(txt)}
+    alias = _aliases()
+    names |= {alias.get(n, n).lower() for n in list(names)}
+    names |= {a for a, canon in alias.items() if canon.lower() in names}
+    for n in list(names):
+        rec = _resolve(n)
+        if rec:
+            names.add(rec["name"].lower())
+            names |= {f["name"].lower() for f in rec.get("card_faces", []) if f.get("name")}
+    return names
+
+
+def kill_tree_card_gaps(slug):
+    """Card names in a deck's kill tree that are not in its newest .txt (minus
+    KILL_TREE_MENTIONS). [] when the Scryfall bulk is absent (the check can't run)."""
+    kt, pool = _kill_tree(slug), _kill_tree_name_pool()
+    if not kt or not pool:
+        return []
+    parts = [kt["root"], kt["stall"]] + [x for l in kt["lines"] for x in (l["need"], l["kill"])]
+    if kt["background"]:
+        parts += [kt["background"]["need"], kt["background"]["kill"]]
+    text = _norm(re.sub(r"<br\s*/?>", " ", " ".join(parts)))
+    hits = sorted(n for n in pool if n in text)
+    hits = [h for h in hits if not any(h != o and h in o for o in hits)]  # longest name wins
+    have = _deck_names(_newest_txt(DECKS[slug]["stem"]))
+    return [h for h in hits if h.lower() not in have and h not in KILL_TREE_MENTIONS]
+
+
+def content_problems(slugs=None):
+    """Every reason a deck page would mislead the pod, as readable strings; [] = publishable.
+
+    - the Summary has no Pitch, or it doesn't end as a sentence;
+    - a Don't-Miss ruling stops mid-sentence (a wrapped bullet the parser didn't join);
+    - a kill tree names a card that isn't in the deck's dated .txt (needs the Scryfall bulk);
+    - more than half the deck lands in the decklist's catch-all "Other" group."""
+    out = []
+    for slug in slugs or DECKS:
+        d = DECKS[slug]
+        path = _summary_path(d["name"])
+        pitch = summary_pitch(path)
+        if not pitch:
+            out.append(f"{slug}: Summary has no **Pitch** (one card-checked sentence in Quick Reference)")
+        elif not pitch.endswith(_SENTENCE_END):
+            out.append(f"{slug}: Pitch doesn't end as a sentence: …{pitch[-40:]!r}")
+        for r in _rulings(_summary_sections(path)):
+            text = (r["note"] or r["name"]).strip()
+            if text and not text.endswith(_SENTENCE_END):
+                out.append(f"{slug}: ruling stops mid-sentence: …{text[-50:]!r}")
+        for name in kill_tree_card_gaps(slug):
+            out.append(f"{slug}: kill tree names {name!r}, which isn't in "
+                       f"{_newest_txt(d['stem']).name} (stale line, or add it to KILL_TREE_MENTIONS)")
+        txt = _newest_txt(d["stem"])
+        listed = {_norm(c).lower() for _b, cards in _summary_buckets(path) for c in cards}
+        deck = [n for _, n in _parse_decklist(txt)]
+        other = [n for n in deck if n.lower() not in listed]
+        if deck and len(other) > len(deck) / 2:
+            out.append(f"{slug}: {len(other)} of {len(deck)} cards fall in the decklist's 'Other' "
+                       f"group (the Summary's Decklist buckets didn't parse)")
+    return out
 
 
 # Kill-turn wording for the page. The labs say "decap" (first opponent dead) and
@@ -988,9 +1110,6 @@ OVERRIDES = {
         "kicker": "In the Grixis corner", "corner": "Bracket 3 · Grixis",
         "tagline": "You set the clock — close on your turn, where Abolisher can’t act",
         "colorLine": "Grixis · UBR",
-        "idea": "When Fire Lord Azula attacks, every spell you cast that combat happens three "
-                "times. The whole deck bends toward the one swing where that multiplier turns "
-                "lethal — and races to get there first.",
         "vitals": [
             {"label": "Clock", "value": "~T9", "accent": True, "sub": "combo is the clock · decap T8"},
             {"label": "Win on", "value": "Your turn", "sub": "Abolisher can’t act"},
@@ -1013,9 +1132,6 @@ OVERRIDES = {
         "kicker": "In the Grixis corner", "corner": "Bracket 3 · Grixis",
         "tagline": "Durability is the point — recover from wipes trivially and let the drain do the work",
         "colorLine": "Grixis · UBR",
-        "idea": "Sauron punishes opponents for playing the game: every spell they cast amasses your "
-                "Army, every card they draw bleeds them. There is no explosive turn — you assemble a "
-                "tax-and-drain web and grind the table out over several cycles.",
         "vitals": [
             {"label": "Clock", "value": "T9–12", "accent": True, "sub": "opponent-driven · faster vs active pods"},
             {"label": "Win by", "value": "Attrition", "sub": "drain on their draws"},
@@ -1041,10 +1157,6 @@ OVERRIDES = {
         "kicker": "In the colorless corner", "corner": "Bracket 3 · Colorless",
         "tagline": "Every titan is three spells — Zhulodok double-cascades the whole top end",
         "colorLine": "Colorless · Wastes",
-        "idea": "Ramp on rocks and Eldrazi lands to Zhulodok, then every 7+ mana colorless spell "
-                "cast from hand cascades twice — a titan plus two free spells, every turn. "
-                "Annihilator titans focus-fire the decap; Bahamut's Mega Flare and Fleshraker "
-                "chip close the table.",
         "vitals": [
             {"label": "Clock", "value": "T9–11", "accent": True, "sub": "decap T9 · table T11"},
             {"label": "Win by", "value": "Titan swings", "sub": "double-cascade · Mega Flare"},

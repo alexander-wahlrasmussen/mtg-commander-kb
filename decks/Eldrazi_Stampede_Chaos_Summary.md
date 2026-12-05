@@ -7,6 +7,7 @@
 | **Commander** | Zhulodok, Void Gorger ({5}{C}, 7/4 Legendary Creature — Eldrazi) |
 | **Colors** | Colorless (C) — 100% colorless, Wastes-based |
 | **Archetype** | Big-mana Eldrazi ramp / double-cascade Timmy — every 7+ MV spell from hand is three spells |
+| **Pitch** | Ramp on rocks and Eldrazi lands to Zhulodok, then every 7+ mana colorless spell cast from hand cascades twice — a titan plus two free spells, every turn; annihilator titans focus-fire one player, and Summon: Bahamut's Mega Flare and Glaring Fleshraker chip close the table. |
 | **Bracket** | 3 by GC count (3/3); Bracket-4-in-spirit per house rules. One incidental 2-card infinite (documented below) — infinites accepted in pod 2026-06-19 |
 | **Game Changers** | Ancient Tomb, Mana Vault, The One Ring (3 of 3) |
 | **Conversion Check** | **15/20 (4/4/4/3)** · audited 2026-08-08 |

@@ -17,7 +17,7 @@ One-page view of the active roster. Scores reflect the most recent audit. Ground
 | Curse of the Scarab    | The Scarab God              | Dimir  |     17/20 | Zombie tribal               | Elite (Clock T8 decap / T11 table, lab 2026-06-13)              |
 | Crystal Sickness       | Golbez, Crystal Collector   | Dimir  |     17/20 | Reanimator                  | Elite (Clock T11 decap / T13 table, lab 2026-06-13)              |
 | Lorehold Spirits       | Quintorius, History Chaser  | Boros  |     18/20 | Spirits / graveyard cycling | Elite (Clock T8 decap / T10 table, lab 2026-06-13)              |
-| The Genome Project     | Kuja, Genome Sorcerer       | Rakdos |     15/20 | Reanimator / combo          | Solid                                                             |
+| The Genome Project     | Kuja, Genome Sorcerer       | Rakdos |     15/20 | Wizard-token burn           | Solid                                                             |
 | Ms. Bumbleflower       | Ms. Bumbleflower            | Bant   |     16/20 | Spellslinger / tempo-control | Solid (Clock T8 decap ceiling / T11 table, front edge doubled — lab 2026-07-03; **"quiet exits" package applied 2026-07-03**: +Approach +Intruder Alarm +Wizard Class, close-mixture 60/32/8, 0 GCs, KR 3→4; buy 2 cards ≈ €6) |
 | Eldrazi Stampede Chaos | Zhulodok, Void Gorger       | Colorless |     15/20 | Colorless Eldrazi / double-cascade | Solid (**REBUILT 2026-08-08**: Wanderer/Temur → 100% colorless Zhulodok, all-free build; Clock T9 decap / T11 table, lab `zhu_clock_lab.py` 2026-08-08; 3/3 GC +The One Ring) |
 | Radiation Sickness     | Wise Mothman                | Sultai |     18/20 | Rad / toxic                 | Elite (audited 2026-05-13; Clock T10 table-win / T7 decap, lab 2026-06-13) |

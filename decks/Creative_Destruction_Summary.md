@@ -7,6 +7,7 @@
 | **Commander** | Hearthhull, the Worldseed ({1}{B}{R}{G}, Legendary Artifact — Spacecraft, 6/7) |
 | **Colors** | Jund (BRG) |
 | **Archetype** | Land-sacrifice ramp / value + combo (Schumpeter: tear your own lands down, rebuild them bigger) |
+| **Pitch** | Once fully stationed, Hearthhull drains each opponent for 2 whenever you sacrifice a land, so the deck sacrifices its lands for cards, mana and damage and brings them back with Splendid Reclamation and Life from the Loam; Mazirek plus Basking Broodscale is a two-card infinite behind it. |
 | **Bracket** | 3 by GC count (3/3). Pod-legal 2-card infinite (blessed under the 2026-06-19 pod combo OK). |
 | **Game Changers** | Crop Rotation, Gamble, Natural Order (3 of 3) |
 | **Conversion Check** | **15/20 (4/3/4/4)** · judged 2026-07-04 (list-built + promoted 2026-07-11) |

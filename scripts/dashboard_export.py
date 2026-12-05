@@ -166,6 +166,14 @@ def main():
             print(" done")
 
     if do_content:
+        # Refuse to publish deck pages that have drifted from the ground truth: stale kill
+        # lines, cut-off rulings, missing pitches, an unparsed decklist (critique 2026-12-05).
+        problems = _load("kb_content").content_problems()
+        if problems:
+            print("content check FAILED — fix these before baking the deck pages:")
+            for p in problems:
+                print(f"  - {p}")
+            sys.exit(1)
         # content pages (KB markdown / CSV / Scryfall — single payloads, no scenario grid)
         print("content ...", end="", flush=True)
         roster = ds.compute_roster()

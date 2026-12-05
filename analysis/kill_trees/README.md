@@ -329,9 +329,9 @@ flowchart TD
     A6 -- not yet --> STALL["out-value the table — chain cantrips for the 2nd-cast draw-two, deploy draw payoffs,<br/>hold up the deep counter/removal suite; close from dominance via whichever quiet exit assembles<br/>(mixture 60% combat / 32% Approach / 8% Alarm — lab 2026-07-03)"]:::stall
 ```
 
-## Eldrazi Stampede Chaos — Maelstrom Wanderer
+## Eldrazi Stampede Chaos — Zhulodok, Void Gorger
 
-Ramp into Wanderer / Ghalta decap beats, with the Craterhoof trample-distribute table alpha as the real table kill (T12).
+Rebuilt 2026-08-08 as colorless Zhulodok: every titan cast from hand cascades twice. Titan focus-fire is the decap (T9); Summon: Bahamut's Mega Flare and Glaring Fleshraker chip close the table (T11, `zhu_clock_lab.py`).
 
 ```mermaid
 flowchart TD
@@ -344,18 +344,16 @@ flowchart TD
     classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
     classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
 
-    S(["Maelstrom Wanderer cast (5GUR)<br/>two cascades into nonland MV<8 + creatures you control have haste"]):::root
-    S --> A1{"Ghalta, Primal Hunger<br/>(a wide Eldrazi/power board drops its cost toward GG)"}:::ask
-    A1 -- assembled --> K1["<b>12/12 trample lands cheap → annihilator + trample close</b><br/>⏱ decap T5–7"]:::combat
-    A1 --> A2{"Wanderer's two hasty cascades<br/>+ its own 7 power + beater pile"}:::ask
-    A2 -- assembled --> K2["<b>15–25 turn-of-cast → focus one opponent</b><br/>⏱ decap T8"]:::combat
-    A2 --> A3{"Craterhoof Behemoth (8 mana, haste)<br/>+ 8 creatures on board"}:::ask
-    A3 -- assembled --> K3["<b>+X/+X & TRAMPLE → swing distributes across the table</b><br/>⏱ table T12"]:::table
-    A3 --> A4{"Sunbird's Invocation resolved<br/>then hardcast a big Eldrazi from hand"}:::ask
-    A4 -- assembled --> K4["<b>free chained spells off each cast → snowball to lethal</b><br/>⏱ table T6+"]:::enabler
-    A4 --> A5{"Ulamog, the Ceaseless Hunger hardcast (10 mana)<br/>(fallback)"}:::ask
-    A5 -- assembled --> K5["<b>attacks exile 20 cards → mill out (uncounterable back-up)</b><br/>⏱ table T8+ (slow)"]:::table
-    A5 -- not yet --> STALL["re-ramp toward the 8-mana Wanderer cast and a wide board —<br/>no passive drain; the Craterhoof table-alpha is what closes (~T12)"]:::stall
+    S(["Zhulodok resolved — every colorless spell with MV 7+ cast from HAND cascades twice<br/>(each titan is three spells: the titan plus two free hits that cost less)"]):::root
+    S --> A1{"Zhulodok + any MV 7+ titan from hand<br/>(26 payload spells fill the slot; no single must-have card)"}:::ask
+    A1 -- assembled --> K1["<b>cast trigger (Ulamog exiles two permanents) + two free cascade hits → 7–13 power focuses one opponent; annihilator strips their board</b><br/>⏱ decap T9"]:::combat
+    A1 --> A2{"Summon: Bahamut cast from hand (MV 9 → double cascade)<br/>and kept until chapter IV, three turns later"}:::ask
+    A2 -- assembled --> K2["<b>Mega Flare: damage equal to the total MV of your other permanents to EACH opponent → a board of titans deals 30–60 to the table</b><br/>⏱ table T11"]:::table
+    A2 --> A3{"Glaring Fleshraker on board"}:::ask
+    A3 -- assembled --> K3["<b>every colorless creature that enters (cascade hits included) deals 1 to each opponent → chip that softens the whole table</b><br/>⏱ chip (table)"]:::enabler
+    A3 --> A4{"Ulamog, the Ceaseless Hunger attacking<br/>(fallback)"}:::ask
+    A4 -- assembled --> K4["<b>each attack exiles the defender's top 20 cards → mills through boards that blank combat</b><br/>⏱ slow backup"]:::combat
+    A4 -- not yet --> STALL["ramp on rocks and Eldrazi lands toward the next 7+ cast — It That Heralds the End takes {1} off each titan,<br/>Darksteel Monolith casts one colorless spell from hand for {0} each turn (it still double-cascades)"]:::stall
 ```
 
 ## The Dark Lord's Army — Sauron, the Dark Lord

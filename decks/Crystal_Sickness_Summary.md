@@ -9,6 +9,7 @@
 | **Commander** | Golbez, Crystal Collector ({U}{B}, 1/4 Legendary Creature — Human Wizard) |
 | **Colors** | Dimir (UB) |
 | **Archetype** | Artifact value / drain |
+| **Pitch** | Golbez surveils whenever an artifact enters and, with four artifacts, returns a creature from your graveyard each end step; at eight artifacts each opponent also loses life equal to its power, so the deck floods cheap artifacts and recurs a huge creature like Phyrexian Dreadnought. |
 | **Bracket** | 3 (3 Game Changers: Chrome Mox, Fierce Guardianship, The One Ring) |
 | **Game Changers** | Chrome Mox, Fierce Guardianship, The One Ring |
 | **Conversion Check** | **17/20** (5/4/4/4) |

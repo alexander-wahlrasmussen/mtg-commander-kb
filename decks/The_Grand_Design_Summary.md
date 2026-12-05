@@ -6,6 +6,7 @@
 |--------------------|-------------------------------------------------|
 |**Commander**       |Atraxa, Grand Unifier (WUBG)                     |
 |**Archetype**       |Reanimator / Flicker / Creature Toolbox          |
+| **Pitch** | Atraxa reveals the top ten cards and takes one of each card type when she enters; the deck reanimates and flickers her to refill again and again, then wins with Craterhoof Behemoth's overrun. |
 |**Bracket**         |3 (strict — exactly 3 Game Changers)             |
 |**Game Changers**   |Force of Will, Rhystic Study, Cyclonic Rift      |
 |**Conversion Check**|**18/20** (5/5/5/3) — was 19/20; Interaction 4→3 after the 2026-06-23 ramp swap cut 5 interaction/protection pieces (see breakdown)|
