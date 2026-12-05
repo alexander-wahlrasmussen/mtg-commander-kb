@@ -323,6 +323,9 @@ EXTRA_COMMANDERS = {
     # 2026-07-12 mono-B K'rrik life-as-mana aristocrats candidate (decks/considering/) —
     # Sephiroth/Yawgmoth/Soultrader engine core; PROP_Krrik_Deficit_Spending.md; name provisional
     "deficit-spending": "K'rrik, Son of Yawgmoth",
+    # K'rrik STORM sibling (Vilis + life-as-mana storm; Citadel/Top/Aetherflux, Bond/Blood
+    # drains); PROP_Krrik_Margin_Call.md; 2026-11-30; name provisional
+    "margin-call": "K'rrik, Son of Yawgmoth",
     # 2026-07-04 World Shapers precon (EOC, Hearthhull) evaluation (decks/considering/) —
     # stock box vs the owned-only 19-swap upgrade vs the external $1400 primer build
     "world-shapers-precon": "Hearthhull, the Worldseed",

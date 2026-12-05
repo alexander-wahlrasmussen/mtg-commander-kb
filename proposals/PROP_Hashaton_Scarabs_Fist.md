@@ -5,6 +5,20 @@ Drafted: 2026-05-02. Revised 2026-05-03 — v1 was authored without local Scryfa
 
 ---
 
+## 2026-11-30: video check, a Thoracle-free closer (status unchanged: DROPPED 2026-06-27)
+
+Nitpicking Nerds' "7 Commanders That Win Immediately" (YouTube `xvpp5r3xe6k`) suggests running Leveler + Lab Maniac rather than Thoracle/Consult. Thoracle is why this deck was dropped, so I labbed it with `hsh_clock_lab.py --mode video_closer`. Card text read for every piece. Full table in `../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`.
+
+| Closer | ≤T6 | ≤T7 | median |
+|---|---|---|---|
+| Published: Thoracle + Consult/Pact | 62% | 71% | T6 |
+| −Thoracle, +Leveler (Consult/Pact + Lab Maniac/Jace kept) | 51% | 63% | **T6**, and it frees a Game Changer slot |
+| The video's build: Leveler + Lab Maniac/Jace only | 15% | 28% | **T9**. Its "well before T7" claim is falsified. |
+
+Without Thoracle, a draw is needed after the exile, and the model scores it as a cantrip or the next draw step. **If the 2026-06-27 objection was the card Thassa's Oracle,** the middle row reopens Hashaton at T6. **If it was empty-library combo kills in general,** Hashaton has no fast non-Thoracle closer and stays dropped.
+
+---
+
 ## 2026-06-14 — cEDH reframe + clock benchmark (the real engine)
 
 User asked whether Hashaton's structure/engine is sound and to benchmark it vs the bake-off finalists. Scouted its actual cEDH presence (Moxfield/EDHREC/playingmtg) and **card_lookup-verified every piece** (Hashaton = the canonical hallucination card — text held this time). Finding: the competitive deck is **not the "fair value grind" framed below** — it's a **Thassa's Oracle + Demonic Consultation / Tainted Pact combo deck**, with Hashaton as a tutor/dig/resilience engine. Verified Hashaton-native lines:

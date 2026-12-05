@@ -1,0 +1,79 @@
+1 Vilis, Broker of Blood
+1 Aetherflux Reservoir
+1 Bolas's Citadel
+1 Sensei's Divining Top
+1 Sanguine Bond
+1 Exquisite Blood
+1 Vito, Thorn of the Dusk Rose
+1 Marauding Blight-Priest
+1 Bloodthirsty Conqueror
+1 Tendrils of Agony
+1 Gray Merchant of Asphodel
+1 Yawgmoth's Will
+1 Professor Onyx
+1 Ad Nauseam
+1 Peer into the Abyss
+1 Sign in Blood
+1 Night's Whisper
+1 Dark Confidant
+1 Phyrexian Arena
+1 Damnable Pact
+1 Village Rites
+1 Deadly Dispute
+1 Read the Bones
+1 Necrologia
+1 Skullclamp
+1 Black Market Connections
+1 Eviscerator's Insight
+1 Plunge into Darkness
+1 Vampiric Tutor
+1 Diabolic Intent
+1 Grim Tutor
+1 Beseech the Mirror
+1 Wishclaw Talisman
+1 Emeritus of Woe // Demonic Tutor
+1 Scheming Symmetry
+1 Cruel Tutor
+1 Dark Ritual
+1 Cabal Ritual
+1 Culling the Weak
+1 Bubbling Muck
+1 Rain of Filth
+1 Jet Medallion
+1 Lotus Petal
+1 Mox Amber
+1 Sol Ring
+1 Arcane Signet
+1 Charcoal Diamond
+1 Mind Stone
+1 Coldsteel Heart
+1 Crypt Ghast
+1 Blood Celebrant
+1 Imp's Mischief
+1 Snuff Out
+1 Deadly Rollick
+1 Dismember
+1 Bloodchief's Thirst
+1 Feed the Swarm
+1 Toxic Deluge
+1 Defense Grid
+1 Tragic Slip
+1 Fatal Push
+1 Thoughtseize
+1 Duress
+1 Bitter Triumph
+1 Withering Boon
+1 Sheoldred's Edict
+1 Reanimate
+1 Unearth
+1 Vault Skirge
+1 Cabal Coffers
+1 Urborg, Tomb of Yawgmoth
+1 Crypt of Agadeem
+1 Agadeem's Awakening // Agadeem, the Undercrypt
+1 Malakir Rebirth // Malakir Mire
+1 Bojuka Bog
+1 Takenuma, Abandoned Mire
+23 Swamp
+
+1 K'rrik, Son of Yawgmoth

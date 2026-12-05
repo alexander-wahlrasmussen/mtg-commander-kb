@@ -239,5 +239,102 @@ def mode_variants(index, aliases, trials):
           " present; the closer (Thoracle) is what matters. cf. cEDH baseline T6.")
 
 
+OUTLET_COST["Psychic Frog"] = 2      # not in the published list -> baseline unchanged
+LEVELER = "Leveler"
+
+
+class LevelerTrial(Trial):
+    """Thoracle-free closer (2026-11-30, Nitpicking Nerds "7 Commanders That Win Immediately",
+    YouTube xvpp5r3xe6k: "you don't want Thoracle/Consult ... do the Leveler + Lab Man thing").
+    Card text read 2026-11-30:
+      Leveler {5} artifact creature — "When this creature enters, exile all cards from your
+        library." Hashaton deploy: discard it + {2}{U} -> a 4/4 token copy whose ETB still
+        exiles the library (cost 3 with Hashaton + an outlet, else hard-cast 5).
+      Laboratory Maniac / Jace, Wielder of Mysteries — win on a draw from an empty library.
+    Unlike Thoracle, Lab Man needs a DRAW after the exile: a cantrip in hand (+its cost) wins
+    on the spot; otherwise the kill lands on the next turn's draw step (a full turn cycle with
+    an empty library and the oracle exposed: goldfish-optimistic). Jace's +1 draws itself."""
+
+    def exilers(self):
+        g = self.g
+        out = {e: c for e, c in EXILERS.items() if g.has(e)}
+        if g.has(LEVELER):
+            out[LEVELER] = 3 if (self.hashaton and self.outlet) else 5
+        return out
+
+    def combo_check(self, T):
+        g = self.g
+        if getattr(self, "pending", None) is not None:
+            self.tbl.kill_all(T); return True
+        have_o = [o for o in ORACLES if g.has(o)]
+        exl = self.exilers()
+        cantrip = min((c for nm, c in CANTRIPS.items() if g.has(nm)), default=None)
+        for o in have_o:
+            for e, ce in exl.items():
+                base = ORACLES[o] + ce
+                if o == "Thassa's Oracle" or o == "Jace, Wielder of Mysteries":
+                    if self.mana() >= base:
+                        self.spend(base); self.tbl.kill_all(T); return True
+                elif cantrip is not None and self.mana() >= base + cantrip:
+                    self.spend(base + cantrip); self.tbl.kill_all(T); return True
+                elif self.mana() >= base:
+                    self.spend(base); self.pending = T; return False
+        return False
+
+    def combo_tutor(self):
+        g = self.g
+        have_o = any(g.has(o) for o in ORACLES)
+        have_e = bool(self.exilers())
+        if have_o and have_e:
+            return False
+        need_creature = not have_o
+        order = (("Thassa's Oracle", "Laboratory Maniac", "Jace, Wielder of Mysteries")
+                 if need_creature else ("Demonic Consultation", "Tainted Pact", LEVELER))
+        target = next((t for t in order if self.lib_has(t)), None)
+        if target is None:
+            return False
+        creature = need_creature or target == LEVELER
+        if "Razaketh, the Foulblooded" in self.bf and g.fetch(target):
+            return True
+        for tut, (c, getcre) in TUTORS.items():
+            if creature and not getcre:
+                continue
+            if g.has(tut) and g.avail >= c and g.fetch(target):
+                self.spend(c); return True
+        if self.hashaton or self.bf & set(OUTLET_COST) or g.rock_out:
+            for tut, c in SAC_TUTORS.items():
+                if tut == "Beseech the Mirror" and target == LEVELER:
+                    continue                       # free-cast only MV<=4; Leveler is MV 5
+                if g.has(tut) and g.avail >= c and g.fetch(target):
+                    self.spend(c); return True
+        return False
+
+
+def mode_video_closer(index, aliases, trials):
+    """Published Thoracle closer vs the video's Leveler + Lab Man (no Thoracle)."""
+    print("=" * 72)
+    print(f"VIDEO CLOSER — Hashaton without Thassa's Oracle ({trials} trials, seed {SEED})")
+    print("=" * 72)
+    base, _ = slc.load_parsed(DECK, index, aliases)
+    rows = [
+        ("A published (Thoracle + Consult/Pact)", Trial, [], []),
+        ("B -Thoracle +Leveler (Consult/Pact kept)", LevelerTrial,
+         ["Thassa's Oracle"], [LEVELER]),
+        ("C video: Leveler+LabMan/Jace only, +Frog +Living Death", LevelerTrial,
+         ["Thassa's Oracle", "Demonic Consultation", "Tainted Pact"],
+         [LEVELER, "Psychic Frog", "Living Death"]),
+    ]
+    print("  turns:".ljust(44) + "".join(f"{t:6d}" for t in SHOW))
+    for name, cls, rm, ad in rows:
+        rng = random.Random(SEED)
+        lib = slc.build_lib(base, index, rm, ad)
+        res = slc.run_goldfish(lambda: cls(lib, rng), trials, TURNS)
+        nv = 100.0 * sum(1 for _, t in res if t is None) / trials
+        print(slc.row(name[:42], slc.cum(res, 1, SHOW), SHOW)
+              + f"  med {slc.median(res, 1)} nv{nv:.0f}%")
+    print("\n  B/C need a draw after the exile (cantrip now, else next draw step).")
+
+
 if __name__ == "__main__":
-    slc.run_cli(__doc__, {"clock": mode_clock, "variants": mode_variants})
+    slc.run_cli(__doc__, {"clock": mode_clock, "variants": mode_variants,
+                          "video_closer": mode_video_closer})

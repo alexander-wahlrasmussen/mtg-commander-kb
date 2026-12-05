@@ -117,6 +117,15 @@ fresh 2026-07-08 build; recommend buying the cheap seconds instead of raiding it
 Everything else in the 100 — 33 FREE + 37 nominal "donor pulls" that are surplus copies
 (Sol Ring ×26, Arcane Signet ×25, swamps, etc.) — costs nothing.
 
+## Video check (2026-11-30): Nitpicking Nerds, "7 Commanders That Win Immediately"
+
+The video's K'rrik take is a life-as-mana storm engine: Dark Ritual, Blood Celebrant, Peer into the Abyss, Aetherflux, Citadel and Asmodeus. Rituals, Aetherflux, Citadel and Ad Nauseam are already in this list. The rest was card-read and labbed with `krk_clock_lab.py --mode video_levers`; full table in `../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`.
+
+- **Peer into the Abyss is a real lever, but a buy.** With the kill threshold at 3 life it moves the deck from 9/21/39% to **14/29/48% by T7/T9/T12**, and the median to **T13**. The loops are life-neutral with a drain, so that threshold is realistic. Under the published 12-life threshold Peer reads flat, but that's a model artifact: Peer leaves about 13 life with a complete combo that the model won't fire. Both owned copies are deployed (Forced Liquidation, Genome), so it's a third copy *(price unverified)*. The cut is hand-judged; the lab blank was Fight On!.
+- **Blood Celebrant is flat.** It's real text: under K'rrik, 3 life becomes one mana of any colour, which pays generic costs. But the deck is limited by finding pieces, not by mana.
+- **Asmodeus the Archfiend is rejected; the video misread it.** The drawn cards are exiled face down and come back for {B} plus 1 life each. Under K'rrik that's about 15 life for 7 cards, and it would exile Peer's draws.
+- **Net:** Peer is the one add worth making. Even with it the floor clock is T13, so this list stays a grind and aristocrats deck. The video's "wins first" K'rrik is a storm build we haven't modelled. That would be a separate brew, not this list.
+
 ## Next steps
 
 1. User: keep/rename "Deficit Spending"; approve a buy tier (Tier 0 alone is playable with
