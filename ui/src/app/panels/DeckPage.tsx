@@ -453,7 +453,7 @@ function HowItWins({ d }: { d: DeckPageData }) {
                 <div className={s.scoutKillLine}>{l.line}</div>
                 <div className={s.scoutKillMeta}>
                   <Chip text={l.tag} primary={l.primary} />
-                  {l.clock && <span className={s.scoutKillClock}>⏱ {l.clock}</span>}
+                  {l.clock && <span className={s.scoutKillClock}>{l.clock}</span>}
                 </div>
               </div>
             </li>

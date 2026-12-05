@@ -836,15 +836,43 @@ def deck_idea(slug):
     return _idea(_game_plan(secs, (d.get("win_line") or {}).get("line", "")))
 
 
+# Kill-turn wording for the page. The labs say "decap" (first opponent dead) and
+# "table" (every opponent dead); the pod reads "kills one player" / "kills the table".
+_CLOCK_WORD = re.compile(r"\b(decap|table)\b( (?=~?T\d))?", re.I)
+_CLOCK_PHRASE = {"decap": "kills one player", "table": "kills the table"}
+
+
+def plain_clock(text):
+    """Lab clock shorthand -> plain words, e.g. 'table T9' -> 'Kills the table: T9',
+    'table T11 / decap T10' -> 'Kills the table: T11 / kills one player: T10',
+    'table (burst)' -> 'Kills the table (burst)'. Other text passes through."""
+    if not text:
+        return text
+    out = _CLOCK_WORD.sub(
+        lambda m: _CLOCK_PHRASE[m.group(1).lower()] + (": " if m.group(2) else ""), text)
+    return out[:1].upper() + out[1:] if out != text else text
+
+
 def _vitals(clock, gc):
-    """Three derived vital signs (measured, not editorial): clock, decap, GC count."""
+    """Three derived vital signs (measured, not editorial): both kill turns, GC count."""
     decap, table = clock.get("decap"), clock.get("table")
     return [
-        dict(label="Clock", value=(table or decap or "—"), accent=True,
-             sub=(f"decap {decap}" if decap else "measured table kill")),
-        dict(label="Decap", value=(decap or "—"), sub="one opponent"),
-        dict(label="Game Changers", value=f"{len(gc)}/3", sub="bracket-3 cap"),
+        dict(label="Kills the table", value=(table or "—"), accent=True,
+             sub="median turn, simulated"),
+        dict(label="Kills one player", value=(decap or "—"), sub="median turn, simulated"),
+        dict(label="Game Changers", value=f"{len(gc)}/3", sub="bracket 3 allows up to 3"),
     ]
+
+
+def _plain_page_clocks(payload):
+    """One kill-turn wording on the page, applied after OVERRIDES (whose authored
+    copy still uses the lab shorthand): kill-line clocks and the vital signs."""
+    for line in payload.get("briefKills", []):
+        line["clock"] = plain_clock(line.get("clock", ""))
+    for v in payload.get("vitals", []):
+        if v.get("label") == "Clock":
+            v["label"] = "Kill turn"
+        v["sub"] = plain_clock(v.get("sub", ""))
 
 
 def _openings(axes, keep, clock):
@@ -877,11 +905,11 @@ def _clock_extras(clock):
     ticks = [t for t in grid if (t - af) % 2 == 0] or list(range(af, at + 1, 2))
     return dict(
         sub="measured kill-clock",
-        headline=[dict(label="Decap · one opp", value=(decap or "—"), sub="median kill", kind="decap"),
-                  dict(label="Table · all three", value=(table or "—"), sub="median kill", kind="table")],
+        headline=[dict(label="Kills one player", value=(decap or "—"), sub="median turn", kind="decap"),
+                  dict(label="Kills the table", value=(table or "—"), sub="median turn", kind="table")],
         bands=bands, ticks=ticks, axisFrom=af, axisTo=at,
         note="", noteLabel="",
-        caption=(f"Decap (one opponent) lands around {decap}; the full table around {table}."
+        caption=(f"Kills one player around {decap}; the whole table around {table}."
                  if decap and table else "Measured kill-clock from the deck's clock lab."),
     )
 
@@ -1116,6 +1144,7 @@ def deck(slug):
     ov = OVERRIDES.get(slug)
     if ov:
         _apply_override(payload, ov)
+    _plain_page_clocks(payload)
     return payload
 
 
