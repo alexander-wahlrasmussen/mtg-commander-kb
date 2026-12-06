@@ -232,8 +232,9 @@ export interface KillTree {
   lines: KillLine[];
   // beatdown board-power → alpha curve (Eldrazi only); absent on combo/grind decks
   curve?: { t: number; p: number }[]; lethalAt?: number; lethalLabel?: string;
-  // plain-language engine + top two lines for the pod (deck_registry.KILL_TREE_POD)
-  pod?: { engine: string; lines: string[] } | null;
+  // plain-language top two lines for the pod, plus an optional note the idea doesn't
+  // already say (deck_registry.KILL_TREE_POD)
+  pod?: { note?: string; lines: string[]; clocks?: (string | null)[] } | null;
 }
 
 export interface MullCard { n: string; cmc: number | null; land: boolean; tags: string[]; }

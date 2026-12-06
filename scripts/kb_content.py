@@ -828,7 +828,7 @@ def _kill_tree(slug):
         title=sp["title"], root=sp["root"], stall=sp["stall"], src=sp["src"],
         mode=mode, caption=_KILL_MODE_CAPTION.get(mode, _KILL_MODE_CAPTION["ladder"]),
         stallLabel="When nothing’s up",
-        # the pod-facing plain-language engine + top two lines (deck_registry.KILL_TREE_POD)
+        # the pod-facing plain-language note + top two lines (deck_registry.KILL_TREE_POD)
         pod=deck_registry.KILL_TREE_POD.get(slug),
         background=(dict(need=bg[0], kill=bg[1], clock=bg[2], kind=bg[3],
                          tag=_KILL_TAG.get(bg[3], bg[3])) if bg else None),
@@ -958,7 +958,7 @@ def kill_tree_card_gaps(slug):
     if kt["background"]:
         parts += [kt["background"]["need"], kt["background"]["kill"]]
     if kt.get("pod"):
-        parts += [kt["pod"]["engine"], *kt["pod"]["lines"]]
+        parts += [kt["pod"].get("note", ""), *kt["pod"]["lines"]]
     parts += deck_registry.HOW_TO_BEAT.get(slug, [])
     text = _norm(re.sub(r"<br\s*/?>", " ", " ".join(parts)))
     hits = sorted(n for n in pool if n in text)
@@ -1005,10 +1005,12 @@ def content_problems(slugs=None):
             out.append(f"{slug}: mulligan note uses shorthand {hit.group(0)!r}")
         kt = _kill_tree(slug)
         pod = (kt or {}).get("pod") or {}
-        if kt and (not pod.get("engine") or len(pod.get("lines") or []) < min(2, len(kt["lines"]))):
+        if kt and len(pod.get("lines") or []) < min(2, len(kt["lines"])):
             out.append(f"{slug}: no plain-language How it wins (deck_registry.KILL_TREE_POD: "
-                       f"an engine sentence + one per top kill line)")
-        for text in [pod.get("engine", ""), *(pod.get("lines") or [])]:
+                       f"one sentence per top kill line)")
+        if kt and pod.get("clocks") is not None and len(pod["clocks"]) != len(pod.get("lines") or []):
+            out.append(f"{slug}: KILL_TREE_POD clocks must have one entry (or None) per line")
+        for text in [pod.get("note", ""), *(pod.get("lines") or [])]:
             if text and not text.endswith(_SENTENCE_END):
                 out.append(f"{slug}: plain How it wins text doesn't end as a sentence: …{text[-40:]!r}")
         beat = deck_registry.HOW_TO_BEAT.get(slug) or []
@@ -1032,7 +1034,7 @@ def content_problems(slugs=None):
 
 # Kill-turn wording for the page. The labs say "decap" (first opponent dead) and
 # "table" (every opponent dead); the pod reads "kills one player" / "kills the table".
-_CLOCK_WORD = re.compile(r"\b(decap|table)\b( (?=~?T\d))?", re.I)
+_CLOCK_WORD = re.compile(r"(?<!the )\b(decap|table)\b( (?=~?T\d))?", re.I)  # idempotent: skips "the table"
 _CLOCK_PHRASE = {"decap": "kills one player", "table": "kills the table"}
 
 
@@ -1097,11 +1099,14 @@ def _brief_kills(kill_tree, finishers):
     """The two kill lines that win, for BRIEF mode — the top kill-tree lines (or finishers)."""
     out = []
     if kill_tree and kill_tree.get("lines"):
-        plain = (kill_tree.get("pod") or {}).get("lines") or []
+        pod = kill_tree.get("pod") or {}
+        plain = pod.get("lines") or []
+        clocks = pod.get("clocks") or []  # pod wording where the lab clock is shorthand
         for i, l in enumerate(kill_tree["lines"][:2]):
             line = plain[i] if i < len(plain) else f"{_flatbr(l['need'])} → {_flatbr(l['kill'])}"
+            clock = (clocks[i] if i < len(clocks) else None) or l.get("clock", "")
             out.append(dict(idx=f"{i + 1:02d}", tag=l.get("tag", ""),
-                            primary=l.get("primary", i == 0), clock=l.get("clock", ""),
+                            primary=l.get("primary", i == 0), clock=clock,
                             line=line))
     else:
         for i, f in enumerate(finishers[:2]):

@@ -135,22 +135,13 @@ function Head({ d }: { d: DeckPageData }) {
   );
 }
 
-/** Share of the engine's words already in the idea: above ~half, it restates it. */
-function overlap(engine: string, idea: string): number {
-  const words = (t: string) => t.toLowerCase().match(/[a-z']{4,}/g) ?? [];
-  const seen = new Set(words(idea));
-  const w = words(engine);
-  return w.length ? w.filter((x) => seen.has(x)).length / w.length : 0;
-}
-
 function HowItWins({ d }: { d: DeckPageData }) {
-  const raw = d.killTree?.pod?.engine ?? d.killTree?.root ?? "";
-  // the first thing read mid-game must not be read twice
-  const engine = raw && !(d.idea && overlap(raw, d.idea) > 0.5) ? brk(raw) : null;
+  // only what the idea doesn't already say: the first thing read mid-game must not be read twice
+  const note = d.killTree?.pod?.note;
   return (
     <Section id="kills" title="How it wins" tone="day">
       {d.idea && <p className={a.lead}>{d.idea}</p>}
-      {engine && <p className={a.engine}><b>Engine.</b> {engine}</p>}
+      {note && <p className={a.engine}><b>Worth knowing.</b> {brk(note)}</p>}
       <ol className={a.lines}>
         {d.briefKills.map((l, i) => (
           <li key={i}>

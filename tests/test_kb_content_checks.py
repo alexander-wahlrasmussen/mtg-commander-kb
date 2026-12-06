@@ -84,7 +84,8 @@ def test_kill_tree_mentions_allow_deliberate_names():
 def test_every_kill_tree_has_a_plain_pod_version():
     for reg in k._KILL_TREES_BY_REG:
         pod = k.deck_registry.KILL_TREE_POD.get(reg)
-        assert pod and pod["engine"] and len(pod["lines"]) >= 2, reg
+        assert pod and len(pod["lines"]) >= 2, reg
+        assert len(pod.get("clocks", pod["lines"])) == len(pod["lines"]), reg
 
 
 def test_missing_pod_text_is_a_content_problem(monkeypatch):
@@ -96,6 +97,8 @@ def test_missing_pod_text_is_a_content_problem(monkeypatch):
 def test_plain_clock_wording():
     assert k.plain_clock("table T9") == "Kills the table: T9"
     assert k.plain_clock("decap T7 / table T8") == "Kills one player: T7 / kills the table: T8"
+    # already-plain pod wording (KILL_TREE_POD clocks) passes through unchanged
+    assert k.plain_clock("Kills the table: T8 or later") == "Kills the table: T8 or later"
 
 
 # Step 3 (F6): "How to beat it" is on the pod part of every deck page, and card-checked.
