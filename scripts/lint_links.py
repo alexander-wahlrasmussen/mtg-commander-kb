@@ -41,7 +41,8 @@ EXT = (".md", ".txt", ".py", ".json", ".xlsx", ".csv", ".jsonl")
 # are gitignored build/vendor/tooling trees. Crawling them buries real findings
 # under node_modules READMEs and pollutes the basename index with vendor files.
 SKIP_DIRS = {"_sync_drop", "node_modules", ".git", "dist",
-             "__pycache__", ".obsidian"}
+             "__pycache__", ".obsidian",
+             ".claude", ".impeccable"}   # agent tooling + its worktrees, not the KB corpus
 
 
 def _skip(p):

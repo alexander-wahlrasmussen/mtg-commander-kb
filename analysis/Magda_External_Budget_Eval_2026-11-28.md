@@ -10,7 +10,7 @@ The pitch: "one of the most powerful decks at $100", "virtually always ready to 
 
 ## How it relates to what we already built
 
-This is the same deck family as our 2026-11-23 turbo build (`dwarven-hoard-magda-turbo-20261123.txt`). That build was itself distilled from six cEDH Magda lists.
+This is the same deck family as our 2026-11-23 turbo build (dwarven-hoard-magda-turbo-20261123, not kept). That build was itself distilled from six cEDH Magda lists.
 
 They share **41 nonbasic card names**, including the whole engine:
 - Magda + Clock of Omens + an artifact Dwarf (Universal Automaton, Three Tree Mascot, Barkform Harvester, Bloodline Pretender, Torque, Coating, Mimic, Adaptive Automaton, Mirror of the Forebears)
@@ -89,7 +89,7 @@ It is **not faster than our turbo build.** Our turbo is still a turn ahead (50% 
 ## Hybrid: external shell + turbo speed (labbed 2026-11-28, user request)
 
 **Lists:**
-- `decks/considering/dwarven-hoard-magda-hybrid-20261128.txt` (0 GC)
+- dwarven-hoard-magda-hybrid-20261128 (0 GC; not kept)
 - `decks/considering/dwarven-hoard-magda-hybrid-free-20261128.txt` (0 GC, **zero contended cards**: the recommended build)
 
 **Lab:** `hob_clock_lab --mode magda_hybrid`, plus `--mode hybrid_gc` for the Game Changer variants. Class `MagdaHybrid` accepts either finish: the external list's Hellkite line through the loop, or turbo's Grinding Station and in-play pingers.

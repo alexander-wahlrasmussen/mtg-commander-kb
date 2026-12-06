@@ -38,7 +38,7 @@ Prompted by Felix Rieseberg's *How to be more ambitious* (2026-10-13), three of 
 - **A self-contained finisher Magda can fetch: Grinding Station.** It untaps whenever an artifact enters and mills 3 per sacrificed artifact, so it mills the table out. Weftstalker Ardent joins the payoffs.
 - **44 of our nonbasic cards appeared in none of the six lists.** That includes the whole combat package: Aggravated Assault, Hellkite, Helm, Thorin CL.
 
-**The turbo list:** `decks/considering/dwarven-hoard-magda-turbo-20261123.txt` (100 cards, 3/3 GC, 11 complete combos, 6 Hobbit cards).
+**The turbo list:** dwarven-hoard-magda-turbo-20261123 (not kept; 100 cards, 3/3 GC, 11 complete combos, 6 Hobbit cards).
 - Symmetric stax and land destruction from the source lists were left out (Blood Moon, Magus, Torpor Orb, Damping Sphere, Strip Mine, Volatile Fault). That's a house-rule judgement call.
 
 **Lab** (`--mode magda_turbo`): **Clock: T5 decap / T6 table (lab 2026-11-23).**
@@ -86,7 +86,7 @@ Par for a random 4-seat pod is 25%. Without Magda in the field, the best roster 
 
 ## Decision (2026-11-23): Magda, combo build
 
-The user picked Magda and was happy to trade Hobbit cards for speed under the 3-Game-Changer cap. The list is `decks/considering/dwarven-hoard-magda-combo-20261123.txt`.
+The user picked Magda and was happy to trade Hobbit cards for speed under the 3-Game-Changer cap. The list was dwarven-hoard-magda-combo-20261123 (not kept; superseded by the hybrid-free list, `decks/considering/dwarven-hoard-magda-hybrid-free-20261128.txt`).
 
 - **Primary combo (traced, CSB 930-1486-1651).** Magda + Clock of Omens + an artifact Dwarf: Universal Automaton or Firdoch Core (both changeling), Liquimetal Torque or Coating on Magda, or Adaptive Automaton / Metallic Mimic naming Dwarf.
   - Clock taps the Dwarf plus one untapped artifact to untap the Dwarf. The Dwarf "became tapped", so Magda makes an untapped Treasure.
