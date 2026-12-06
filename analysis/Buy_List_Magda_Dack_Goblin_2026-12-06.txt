@@ -1,0 +1,184 @@
+Combined buy list for 3 deck(s)   ownership: moxfield_haves_2026-07-11-0716Z.csv
+
+== unowned: 140 card(s)
+  1x EUR  13.90  Xorn
+  1x EUR  12.25  Gimli of the Glittering Caves
+  1x EUR   9.63  Radiant Solar
+  1x EUR   7.53  Clown Car
+  1x EUR   7.07  Kiki-Jiki, Mirror Breaker
+  1x EUR   6.64  Moggcatcher
+  1x EUR   6.45  Magda, Brazen Outlaw
+  1x EUR   5.31  Dwarven Armorer
+  1x EUR   5.22  Grinding Station
+  1x EUR   4.78  Heat Shimmer
+  1x EUR   4.53  Bronzebeak Foragers
+  1x EUR   4.02  Conspicuous Snoop
+  1x EUR   3.96  Goblin Recruiter
+  1x EUR   3.93  Component Pouch
+  1x EUR   3.83  Get Lost
+  1x EUR   3.80  Bucknard's Everfull Purse
+  1x EUR   3.38  Clock of Omens
+  1x EUR   3.36  Karn, the Great Creator
+  1x EUR   3.18  Rite of Flame
+  1x EUR   3.12  Bottle-Cap Blast
+  1x EUR   3.10  Great Train Heist
+  1x EUR   2.83  Galvanic Blast
+  1x EUR   2.83  Glóin, Dwarf Emissary
+  1x EUR   2.40  Lotus Bloom
+  1x EUR   2.39  Spark Mage
+  1x EUR   2.23  Battle Hymn
+  1x EUR   2.18  Mandate of Peace
+  1x EUR   2.17  Goblin Chirurgeon
+  1x EUR   2.11  Disruptor Flute
+  1x EUR   2.07  Heliod's Intervention
+  1x EUR   2.00  Wishclaw Talisman
+  1x EUR   1.93  Gogo, Mysterious Mime
+  1x EUR   1.93  Untaidake, the Cloud Keeper
+  1x EUR   1.86  Blackcleave Cliffs
+  1x EUR   1.67  Mirror of the Forebears
+  1x EUR   1.47  Split Up
+  1x EUR   1.45  Twinflame
+  1x EUR   1.43  Bloodline Pretender
+  1x EUR   1.39  Doomsday
+  1x EUR   1.39  Songs of the Damned
+  1x EUR   1.29  Simian Spirit Guide
+  1x EUR   1.27  Mutavault
+  1x EUR   1.18  March of Otherworldly Light
+  1x EUR   1.17  Peat Bog
+  1x EUR   1.16  Sculpting Steel
+  1x EUR   1.16  Tooth of Ramos
+  1x EUR   1.14  Undying Evil
+  1x EUR   1.12  Strike It Rich
+  1x EUR   1.10  Bilbo's Gambit
+  1x EUR   1.09  Remote Farm
+  1x EUR   1.07  Lightning Bolt
+  1x EUR   1.03  Brightstone Ritual
+  2x EUR   1.02  Metallic Mimic  [shared: dwarven-hoard-magda-hybrid-zhu-20261205, great-goblin-owned-gc-20261206]
+  1x EUR   0.98  Wild Magic Surge
+  1x EUR   0.97  Tainted Peak
+  1x EUR   0.95  Magda, the Hoardmaster
+  1x EUR   0.93  Adaptive Automaton
+  1x EUR   0.78  Apple of Eden, Isu Relic
+  1x EUR   0.76  Infernal Plunge
+  1x EUR   0.70  Day of Judgment
+  1x EUR   0.69  Murderous Redcap
+  1x EUR   0.68  Goblin Warchief
+  1x EUR   0.65  Damping Sphere
+  1x EUR   0.65  Smuggler's Copter
+  1x EUR   0.64  Touch the Spirit Realm
+  1x EUR   0.64  _____ Goblin
+  1x EUR   0.63  Fatal Push
+  1x EUR   0.62  Mausoleum Secrets
+  1x EUR   0.62  Serum Powder
+  2x EUR   0.61  Ricochet Trap  [shared: dwarven-hoard-magda-hybrid-zhu-20261205, great-goblin-owned-gc-20261206]
+  1x EUR   0.59  Boggart Harbinger
+  1x EUR   0.59  The Great Goblin
+  1x EUR   0.58  Apostle's Blessing
+  1x EUR   0.56  Thorn of Amethyst
+  1x EUR   0.55  Electroduplicate
+  1x EUR   0.55  Werefox Bodyguard
+  1x EUR   0.53  Shred Memory
+  1x EUR   0.51  Soul Partition
+  1x EUR   0.50  Bloodfire Dwarf
+  1x EUR   0.49  Paladin Class
+  1x EUR   0.47  Putrid Goblin
+  1x EUR   0.45  Dimir Machinations
+  1x EUR   0.44  Unexplained Absence
+  2x EUR   0.42  Pithing Needle  [shared: dwarven-hoard-magda-hybrid-zhu-20261205, dack-fayden-ext-20261206]
+  1x EUR   0.40  Mana Tithe
+  1x EUR   0.40  Survivors' Encampment
+  1x EUR   0.37  Dack Fayden, Helping Hand
+  1x EUR   0.37  Dwarven Grunt
+  1x EUR   0.35  Universal Automaton
+  1x EUR   0.33  Battered Golem
+  1x EUR   0.33  Skarrgan Hellkite
+  1x EUR   0.32  Holdout Settlement
+  1x EUR   0.30  Dwarven Trader
+  1x EUR   0.30  Goblin Instigator
+  1x EUR   0.29  Dwarven Scorcher
+  1x EUR   0.28  Enslaved Dwarf
+  1x EUR   0.28  Surge of Salvation
+  1x EUR   0.27  Ruins of Trokair
+  1x EUR   0.25  Rule of Law
+  1x EUR   0.23  Grasp of Fate
+  1x EUR   0.23  Thunderclap
+  1x EUR   0.22  Liberated Dwarf
+  1x EUR   0.22  Shadowblood Ridge
+  1x EUR   0.22  Sling-Gang Lieutenant
+  1x EUR   0.21  Goblin Matron
+  1x EUR   0.21  Long Goodbye
+  1x EUR   0.21  Reckless Handling
+  1x EUR   0.21  Unexpectedly Absent
+  1x EUR   0.20  Mogg Fanatic
+  1x EUR   0.19  Abdel Adrian, Gorion's Ward
+  1x EUR   0.19  Abolish
+  1x EUR   0.19  Out of Time
+  1x EUR   0.16  Foreboding Ruins
+  1x EUR   0.16  High-Speed Hoverbike
+  1x EUR   0.16  Mogg War Marshal
+  1x EUR   0.16  Reckless Impulse
+  1x EUR   0.16  Skirk Prospector
+  1x EUR   0.15  Firdoch Core
+  1x EUR   0.15  Gorbag of Minas Morgul
+  1x EUR   0.14  Lifecraft Engine
+  1x EUR   0.14  Thran Vigil
+  1x EUR   0.13  Axgard Cavalry
+  1x EUR   0.13  Fiend Hunter
+  1x EUR   0.13  Stoke the Flames
+  1x EUR   0.12  All-Fates Stalker
+  1x EUR   0.12  Dermotaxi
+  1x EUR   0.12  Flywheel Racer
+  1x EUR   0.12  Proteus Machine
+  1x EUR   0.11  Calamity's Wake
+  1x EUR   0.11  Torch Courier
+  1x EUR   0.10  Pyrokinesis
+  1x EUR   0.09  Goblin Cratermaker
+  1x EUR   0.09  Pyrite Spellbomb
+  1x EUR   0.09  Seal of Cleansing
+  1x EUR   0.08  Zoyowa's Justice
+  1x EUR   0.07  Plundering Barbarian
+  1x EUR   0.05  Disenchant
+  subtotal EUR 203.91
+
+== second copy: 33 card(s)
+  1x EUR  16.88  Grim Tutor  (own 1, 1 in active decks)
+  1x EUR  12.22  Diabolic Intent  (own 3, 3 in active decks)
+  1x EUR   9.87  Imperial Recruiter  (own 1, 2 in active decks)
+  1x EUR   6.03  Untimely Malfunction  (own 2, 2 in active decks)
+  1x EUR   5.29  Imp's Mischief  (own 2, 2 in active decks)
+  1x EUR   5.28  Crystal Vein  (own 1, 1 in active decks)
+  1x EUR   4.46  Lively Dirge  (own 1, 1 in active decks)
+  1x EUR   3.99  Skullclamp  (own 4, 4 in active decks)
+  1x EUR   2.97  Graven Cairns  (own 1, 1 in active decks)
+  1x EUR   2.28  Goblin Bombardment  (own 2, 2 in active decks)
+  1x EUR   1.83  Felidar Guardian  (own 1, 1 in active decks)
+  1x EUR   1.22  Dark Ritual  (own 5, 5 in active decks)
+  1x EUR   1.10  Cursed Totem  (own 1, 1 in active decks)
+  1x EUR   0.87  Fire Covenant  (own 1, 1 in active decks)
+  1x EUR   0.74  Reprieve  (own 2, 2 in active decks)
+  1x EUR   0.66  Fellwar Stone  (own 10, 9 in active decks)  [shared: dack-fayden-ext-20261206, great-goblin-owned-gc-20261206]
+  1x EUR   0.66  Sulfurous Springs  (own 2, 2 in active decks)
+  1x EUR   0.64  Rakdos Signet  (own 3, 3 in active decks)
+  1x EUR   0.63  Dragonskull Summit  (own 3, 3 in active decks)
+  1x EUR   0.59  Viscera Seer  (own 1, 1 in active decks)
+  1x EUR   0.52  Talisman of Indulgence  (own 3, 3 in active decks)
+  1x EUR   0.46  Deadly Dispute  (own 2, 2 in active decks)
+  1x EUR   0.38  Springleaf Drum  (own 2, 1 in active decks)  [shared: dwarven-hoard-magda-hybrid-zhu-20261205, great-goblin-owned-gc-20261206]
+  1x EUR   0.36  Warping Wail  (own 1, 1 in active decks)
+  1x EUR   0.32  Buried Ruin  (own 2, 1 in active decks)  [shared: dwarven-hoard-magda-hybrid-zhu-20261205, dack-fayden-ext-20261206]
+  1x EUR   0.28  Restoration Angel  (own 3, 3 in active decks)
+  1x EUR   0.24  Zealous Conscripts  (own 1, 1 in active decks)
+  1x EUR   0.22  Scavenger Grounds  (own 1, 1 in active decks)
+  1x EUR   0.19  Blast Zone  (own 1, 1 in active decks)
+  1x EUR   0.19  Everflowing Chalice  (own 1, 1 in active decks)
+  1x EUR   0.18  Soul-Guide Lantern  (own 1, 1 in active decks)
+  1x EUR   0.13  Flickerwisp  (own 1, 1 in active decks)
+  1x EUR   0.09  Coalition Relic  (own 2, 2 in active decks)
+  subtotal EUR 81.77
+
+TOTAL EUR 285.68   (cheapest English printing each; unpriced count as 0)
+
+Pre-existing shortfalls (more copies in active decks than owned; NOT in the buy):
+  Imperial Recruiter: own 1, 2 listed in active decks
+
+wrote analysis/Buy_List_Magda_Dack_Goblin_2026-12-06_paste.txt

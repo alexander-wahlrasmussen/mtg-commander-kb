@@ -33,6 +33,9 @@ Reskin cards are mechanically identical to an existing MTG card but printed unde
 |---|---|
 | Paradise Chocobo | Birds of Paradise |
 | Newfound Adventure | Farseek |
+| Shadowbringers | Dovin's Veto |
+
+> Shadowbringers confirmed via Scryfall API fuzzy lookup (`flavor_name`) 2026-12-06 (Brago external list evaluation).
 
 ### Lord of the Rings
 
@@ -58,11 +61,12 @@ Reskin cards are mechanically identical to an existing MTG card but printed unde
 | S.H.I.E.L.D. Spy Satellite | Fellwar Stone |
 | Thrum of the Vestige | Lightning Bolt |
 | Widow-Making Infiltrator | Dauthi Voidwalker |
+| Vibranium Dynamo | Thran Dynamo |
 
 > Marvel Super Heroes Commander / Marvel Universe flavor-name printings. Scryfall's bulk
 > oracle file indexes them only under the original name. Each was confirmed by a Scryfall
 > API fuzzy lookup (`flavor_name` field) on 2026-11-28, during the Great Goblin external
-> list evaluation.
+> list evaluation. Vibranium Dynamo confirmed the same way 2026-12-06 (Dack Fayden external list).
 
 ### Secret Lair alternate-name printings
 

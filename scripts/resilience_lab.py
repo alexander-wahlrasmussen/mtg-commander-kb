@@ -81,6 +81,23 @@ PROTECT = {
     # combo answer (our turn) unless it is an ability; never their-turn removal or a wipe.
     # Not spent when used. In BOTH Goblin lists (model gap in the first resilience run).
     "Conqueror's Flail": (2, 0.8, "ownturn"),
+    # 2026-12-06 Dack / Brago / Tom-Bert-William (text read via the oracle dump that day).
+    # Dack: Mana Tithe is a {1} tax (0.5); Reprieve / Bilbo's Gambit bounce the answer to hand
+    # (Gambit's gift also stops further spells); Calamity's Wake cast first stops every
+    # noncreature answer that turn (Dack itself is a creature spell) -> counted as "counter"
+    # (it only ever meets the on-stack answer: Dack never sits on the battlefield);
+    # Apostle's Blessing / Restoration Magic / Surge of Salvation = protection / hexproof.
+    "Mana Tithe": (1, 0.5, "counter"), "Reprieve": (2, 0.8, "counter"),
+    "Bilbo's Gambit": (2, 0.9, "counter"), "Calamity's Wake": (2, 0.8, "counter"),
+    "Apostle's Blessing": (2, 0.6, "target"), "Restoration Magic": (1, 0.6, "target"),
+    "Surge of Salvation": (1, 0.6, "target"),
+    # Brago: Ephemerate blinks the targeted creature; Greaves (battlefield) = shroud;
+    # Wild Rose Rebellion = Counterspell, Shadowbringers = Dovin's Veto (noncreature only).
+    "Ephemerate": (1, 0.8, "target"), "Lightning Greaves": (0, 0.9, "target"),
+    "Wild Rose Rebellion": (2, 1.0, "counter"), "Shadowbringers": (2, 0.9, "counter"),
+    "Dovin's Veto": (2, 0.9, "counter"),
+    # TBW: the Veils stop blue/black answers only (hexproof from U/B, uncounterable)
+    "Veil of Summer": (1, 0.5, "target"), "Autumn's Veil": (1, 0.5, "target"),
 }
 
 
@@ -89,7 +106,7 @@ def protect(trial, mana, wipe, rng, ownturn=False):
     ownturn: the answer is cast during OUR turn (the on-stack combo answer)."""
     hand = [n for n, _ in trial.g.hand]
     bf = set(trial.bf)
-    static = {"Siren Stormtamer"} | ({"Conqueror's Flail"} if ownturn else set())
+    static = {"Siren Stormtamer", "Lightning Greaves"} | ({"Conqueror's Flail"} if ownturn else set())
     opts = sorted(((PROTECT[n][0], n) for n in set(hand) | (static & bf)
                    if n in PROTECT and (n in bf or PROTECT[n][2] != "ownturn")
                    and (not wipe or PROTECT[n][2] == "counter")))
@@ -295,7 +312,9 @@ def run_hob(key, cfg, index, aliases, trials):
 NOPROT = [False]
 DECKS = [("magda_hybrid", "Magda (hybrid)", run_hob), ("magda_ext", "Magda (ext $100)", run_hob),
          ("gray", "Gray & Adira", run_bps), ("sanar", "Sanar", run_bps),
-         ("goblin", "Great Goblin", run_bps), ("goblin_tuned", "Great Goblin (tuned)", run_bps)]
+         ("goblin", "Great Goblin", run_bps), ("goblin_tuned", "Great Goblin (tuned)", run_bps),
+         ("dack", "Dack Fayden", run_bps), ("brago", "Brago", run_bps),
+         ("tbw", "Tom, Bert & William", run_bps)]
 
 
 def main():

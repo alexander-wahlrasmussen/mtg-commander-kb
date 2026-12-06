@@ -229,6 +229,89 @@ CANDS.update({
     "magda_ext_hate": dict(name="Magda (ext., hate credited)", answers={**EXT_ANS, **HATE_DRAWN},
                            protect=0.30, lab_key="magda_ext"),
 })
+# --- 2026-12-06: three more Budget Pub Stomper lists as the SECOND buy beside Magda --------
+# Clocks from bps_clock_lab (dack / brago / tbw). Card text read 2026-12-06 via the oracle dump
+# / card_lookup. Reskins go under the name the list prints (delay_lab checks names against the
+# parsed deck): Wild Rose Rebellion = Counterspell, Shadowbringers = Dovin's Veto. Hand-judged exclusions: Rule of Law / Deafening Silence /
+# Damping Sphere / Thorn / Charitable Levy / Paladin Class (spell-count and tax statics, not
+# Revoker-class stoppers; same footing as Magda's Thorn), Calamity's Wake / Mandate of Peace /
+# Apostle's Blessing / Restoration Magic / Surge / Veils / Ephemerate / Greaves (protect-own),
+# Bronzebeak Foragers / Fiend Hunter (never hard-cast in Dack: they arrive off its ETB),
+# Narset (draw lock, not a combo answer).
+DACK_ANS = {
+    "Swords to Plowshares": ({"R", "P"}, 1, {"ios"}), "Path to Exile": ({"R", "P"}, 1, {"ios"}),
+    "Get Lost": ({"R", "P"}, 2, {"ios"}),
+    "March of Otherworldly Light": ({"R", "P"}, 2, {"ios"}),   # X+W; pitch white cards
+    "Unexpectedly Absent": ({"R", "P"}, 2, {"ios"}),            # X=0 tuck to the top
+    "Unexplained Absence": ({"R", "P"}, 4, {"ios"}),
+    "Soul Partition": ({"R", "P"}, 2, {"ios"}),
+    "Disenchant": ({"R", "P"}, 2, {"ios"}), "Abolish": ({"R", "P"}, 0, {"ios"}),  # pitch Plains
+    "Heliod's Intervention": ({"R", "P"}, 3, {"ios"}),
+    "Seal of Cleansing": ({"R", "P"}, 2, set()),
+    "Touch the Spirit Realm": ({"R", "P"}, 2, {"ios"}),        # channel: exile to end step
+    "Mana Tithe": ({"C"}, 1, {"ios"}), "Reprieve": ({"C"}, 2, {"ios"}),
+    "Bilbo's Gambit": ({"C"}, 2, {"ios"}),                     # bounce the spell + gift lock
+    "Warping Wail": ({"C"}, 2, {"ios"}),                       # sorcery counter / x-1 exile
+    "Split Up": ({"P"}, 3, set()), "Day of Judgment": ({"P"}, 4, set()),
+    "Vanquish the Horde": ({"P"}, 5, set()), "Grasp of Fate": ({"P"}, 3, set()),
+    "Out of Time": ({"P"}, 3, set()),
+    "Cursed Totem": ({"S"}, 2, set()), "Pithing Needle": ({"S"}, 1, set()),
+    "Disruptor Flute": ({"S"}, 2, set()),
+}
+BRAGO_ANS = dict(UR_COUNTERS, **{
+    "Wild Rose Rebellion": ({"C"}, 2, {"ios", "ublue"}),       # = Counterspell
+    "Shadowbringers": ({"C"}, 2, {"ios", "ublue"}),            # = Dovin's Veto
+    "Delay": ({"C"}, 2, {"ios", "ublue"}), "Negate": ({"C"}, 2, {"ios", "ublue"}),
+    "Strix Serenade": ({"C"}, 1, {"ios", "ublue"}),
+    "Swords to Plowshares": ({"R", "P"}, 1, {"ios"}), "Path to Exile": ({"R", "P"}, 1, {"ios"}),
+    "Touch the Spirit Realm": ({"R", "P"}, 2, {"ios"}),
+    "Supreme Verdict": ({"P"}, 4, set()), "Grasp of Fate": ({"P"}, 3, set()),
+    "Skyclave Apparition": ({"P"}, 3, set()), "Reality Acid": ({"P"}, 3, set()),
+    "Out of Time": ({"P"}, 3, set()), "Volatile Stormdrake": ({"P"}, 2, set()),
+    "Aether Channeler": ({"P"}, 3, set()),                     # bounce mode
+    "Cursed Totem": ({"S"}, 2, set()),
+})
+for _k in ("Lightning Bolt", "Abrade", "Snapback", "Run Away Together", "Mogg Salvage",
+           "Counterspell"):                                     # red / listed as its reskin
+    BRAGO_ANS.pop(_k, None)
+TBW_ANS = {
+    "Abrupt Decay": ({"R", "P"}, 2, {"ios"}), "Assassin's Trophy": ({"R", "P"}, 2, {"ios"}),
+    "Fatal Push": ({"R", "P"}, 1, {"ios"}), "Vendetta": ({"R", "P"}, 1, {"ios"}),
+    "Duress": ({"P"}, 1, set()), "Immoral Bargain": ({"P"}, 3, set()),
+    "Culling Ritual": ({"P"}, 4, set()), "Manglehorn": ({"P"}, 3, set()),
+}
+CANDS.update({
+    # one-card kill: a 6-MV creature spell (counterable), then a trigger chain. Shields:
+    # Mana Tithe, Reprieve, Bilbo's Gambit (gift: no more spells), Calamity's Wake cast first
+    # (no noncreature spells), Rule of Law / Deafening Silence; recast at 8. ~ tuned Goblin.
+    "dack": dict(name="Dack Fayden (BPS mono-W)", answers=DACK_ANS, protect=0.45, lab=bps),
+    # 13 counters + Ephemerate + Greaves; the kill is a combat-damage trigger loop
+    "brago": dict(name="Brago (BPS UW)", answers=BRAGO_ANS, protect=0.65, lab=bps),
+    # Veil of Summer + Autumn's Veil + Duress; reanimation spells are counterable, the Hulk
+    # pile is triggers/abilities, TBW recurs as an artifact
+    "tbw": dict(name="Tom, Bert & William (BPS BG)", answers=TBW_ANS, protect=0.30, lab=bps),
+})
+# 2026-12-06 follow-up: owned upgrades on the full TBW / Goblin lists. Answers drop the cut
+# cards; protect priors drop with the cut shields (hand-judged): TBW-max loses Autumn's Veil,
+# Goblin-gc loses Conqueror's Flail, Goblin-max also Undying Evil + Long Goodbye.
+_drop = lambda d, *ks: {k: v for k, v in d.items() if k not in ks}
+CANDS.update({
+    "tbw_owned_gc": dict(name="TBW + owned GCs", answers=_drop(TBW_ANS, "Duress"),
+                         protect=0.30, lab=bps),
+    "tbw_owned_max": dict(name="TBW + owned max",
+                          answers=_drop(TBW_ANS, "Duress", "Immoral Bargain", "Culling Ritual"),
+                          protect=0.25, lab=bps),
+    # REB -> Pyroblast (owned spare; same blue-only counter), so Magda keeps the one REB
+    "goblin_owned_gc": dict(name="Goblin + owned GCs",
+                            answers=dict(_drop(GOBLIN_TUNED_ANS, "Thrum of the Vestige",
+                                               "Red Elemental Blast"),
+                                         Pyroblast=({"C"}, 1, {"ios"})),
+                            protect=0.40, lab=bps),
+    "goblin_owned_max": dict(name="Goblin + owned max",
+                             answers=_drop(GOBLIN_TUNED_ANS, "Thrum of the Vestige",
+                                           "Ricochet Trap", "Long Goodbye"),
+                             protect=0.35, lab=bps),
+})
 FETCH_MODE = "off"          # off | floor | bank   (set by --fetch)
 FETCH_BANK = 60.0           # --fetch bank: flat P(spare fetch) when the pilot banks Treasures
 TAX_SCALE = 0.0             # --tax-scale: 0 = off, 1 = lock_lab's judged tau for Thorn / Statue

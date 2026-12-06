@@ -82,12 +82,16 @@ ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Izzet Signet": (2, 1),
          "Rakdos Signet": (2, 1), "Mind Stone": (2, 1), "Talisman of Creativity": (2, 1),
          "Talisman of Indulgence": (2, 1), "Fellwar Stone": (2, 1),
          "S.H.I.E.L.D. Spy Satellite": (2, 1), "Everflowing Chalice": (2, 1),
-         "Springleaf Drum": (1, 1)}
+         "Springleaf Drum": (1, 1), "Thought Vessel": (2, 1),
+         # Chrome Mox: free rock; the imprinted card it exiles is NOT charged (optimistic)
+         "Chrome Mox": (0, 1)}
 # one-shot rituals: name -> net mana THIS turn (card is spent). Cast rituals count as
 # instant/sorcery (Sanar) and noncreature (G&A) spells. Simian Spirit Guide is exiled, not cast.
 RITUALS = {"Rite of Flame": 1, "Desperate Ritual": 1, "Pyretic Ritual": 1, "Dark Ritual": 2,
            "Simian Spirit Guide": 1, "Infernal Plunge": 2, "Jeweled Amulet": 1,
-           "Brightstone Ritual": 0, "Battle Hymn": 0, "Songs of the Damned": 0}   # dynamic
+           "Brightstone Ritual": 0, "Battle Hymn": 0, "Songs of the Damned": 0,   # dynamic
+           # GC fast mana as one-shots (their {4} untaps are never worth it in a goldfish)
+           "Mana Vault": 2, "Grim Monolith": 1}
 NOT_CAST = {"Simian Spirit Guide"}
 # cantrips: name -> (cost, seen, taken). Taken includes replacing itself.
 CANTRIPS = {"Brainstorm": (1, 3, 1), "Ponder": (1, 3, 1), "Preordain": (1, 3, 1),
@@ -95,7 +99,9 @@ CANTRIPS = {"Brainstorm": (1, 3, 1), "Ponder": (1, 3, 1), "Preordain": (1, 3, 1)
             "Expressive Iteration": (2, 3, 2), "Frantic Search": (0, 3, 1),
             "Cerulean Wisps": (1, 1, 1), "Chart a Course": (2, 2, 1),
             "Faithless Looting": (1, 2, 1), "Deadly Dispute": (2, 2, 2),
-            "Strike It Rich": (1, 0, 0)}
+            "Strike It Rich": (1, 0, 0),
+            # 2026-12-06 Goblin surplus: {1}{B} instant, sac an artifact/creature: draw two
+            "Eviscerator's Insight": (2, 2, 2)}
 
 # tutors: name -> (cost, filter(name, rec) -> bool)
 def _ios(n, r):
@@ -129,7 +135,10 @@ GOB_TUT = {"Goblin Matron": (3, _goblin), "Wishclaw Talisman": (3, lambda n, r: 
            # needs a creature to sacrifice (filter built live)
            "Imperial Recruiter": (3, lambda n, r: "Creature" in r["type_line"] and _pow(r) <= 2),
            "Grim Tutor": (3, lambda n, r: True), "Diabolic Tutor": (4, lambda n, r: True),
-           "Diabolic Intent": (2, None)}
+           "Diabolic Intent": (2, None),
+           # 2026-12-06 surplus subs (text read): Increasing Ambition {4}{B} any card;
+           # Grim Servant {3}{B} ETB card with MV <= devotion to black (filter built live)
+           "Increasing Ambition": (5, lambda n, r: True), "Grim Servant": (4, None)}
 # Boggart Harbinger (ETB: a Goblin card to the TOP) is modelled as a top-stack on ETB, and
 # Moggcatcher ({3},{T}: a Goblin PERMANENT card onto the battlefield) as a board tutor "MOGG".
 GRAY_TUT = {"Imperial Recruiter": (3, None),       # power <= 2 creature (filter built live)
@@ -385,8 +394,8 @@ class Base:
             self.cast_nc = True
             if n == "Strike It Rich":
                 self.tre += 1
-            elif n == "Deadly Dispute" and not any("Creature" in self.tl(b) or b in ROCKS
-                                                   for b in self.bf):
+            elif n in ("Deadly Dispute", "Eviscerator's Insight") and not any(
+                    "Creature" in self.tl(b) or b in ROCKS for b in self.bf):
                 self.g.hand.append((n, self.rec[n])); self.g.yard.pop(); self.tre += 0
                 continue
             else:
@@ -599,7 +608,8 @@ class Sanar(Base):
 COUNTER_SRC = ("Metallic Mimic", "Thran Vigil", "Gev, Scaled Scorch")
 # free sac outlets (Bombardment / Viscera Seer / Ashnod's Altar: any creature; tuned build)
 OUTLETS = ("Skirk Prospector", "Sling-Gang Lieutenant", "Goblin Chirurgeon",
-           "Goblin Bombardment", "Viscera Seer", "Ashnod's Altar")
+           "Goblin Bombardment", "Viscera Seer", "Ashnod's Altar",
+           "Altar of Dementia", "Carrion Feeder")          # surplus subs, any creature, free
 SELF_SAC = ("Skirk Prospector", "Mogg Fanatic", "Goblin Cratermaker", "Sling-Gang Lieutenant",
             "Goblin Chirurgeon", "Torch Courier", "Reckless Barbarian")
 
@@ -624,6 +634,12 @@ class Goblin(Base):
         # tuned: Kiki (haste, taps itself) + Zealous Conscripts (ETB untaps target permanent)
         ("Kiki-Jiki + Zealous Conscripts",
          [("Kiki-Jiki, Mirror Breaker",), ("Zealous Conscripts",)], frozenset(), "inf"),
+        # surplus sub (2026-12-06, text read): a Kiki copy of Infernal Captor exploits ITSELF
+        # (a creature with exploit may sacrifice itself; its "when exploits" still triggers),
+        # takes Kiki, untaps it -> loop. Each loop is a sacrifice -> Mayhem Devil pings 1.
+        ("Kiki-Jiki + Infernal Captor + Mayhem Devil",
+         [("Kiki-Jiki, Mirror Breaker",), ("Infernal Captor",), ("Mayhem Devil",)],
+         frozenset(), "inf"),
     ]
     TOKENS = ("Mogg War Marshal", "Bothersome Noisemaker", "Sling-Gang Lieutenant",
               "Goblin Instigator", "Boggart Mischief")
@@ -643,6 +659,10 @@ class Goblin(Base):
             return (lambda n, r: True) if fodder else None
         if t == "MOGG":
             return lambda n, r: "Goblin" in r["type_line"] and not _ios(n, r)
+        if t == "Grim Servant":          # devotion counts the Servant's own {B} (+ hybrids)
+            dev = 1 + sum(self.rec[b].get("mana_cost", "").count("B")
+                          for b in self.bf if b in self.rec)
+            return lambda n, r: r["cmc"] <= dev and not ds.is_land(r)
         return super().tutor_filter(t)
 
     # Moggcatcher on the battlefield, unsick: {3},{T} -> Goblin permanent onto the battlefield
@@ -898,6 +918,765 @@ MODES = {"sanar": _mode("sanar", "SANAR (UR control-storm)"),
          "goblin": _mode("goblin", "THE GREAT GOBLIN (BR)"),
          "goblin_tuned": _mode("goblin_tuned", "THE GREAT GOBLIN — TUNED (BR)"),
          "gray": _mode("gray", "GRAY AND ADIRA (UR)")}
+
+# =============================================================================
+# 2026-12-06 — three more Budget Pub Stomper $100 lists, weighed as the SECOND buy beside
+# Magda (alternatives to the tuned Great Goblin). Transcripts read in full 2026-12-06
+# (8Dt0vm1hSkA Dack, ILg79DR_q20 Brago, xeTaX_8F_f8 Tom/Bert/William + Moxfield
+# NDyw3DTC_kSfRz_UXRim0Q). Every card below read 2026-12-06 via the oracle dump /
+# card_lookup.py; Vibranium Dynamo = Thran Dynamo and Shadowbringers = Dovin's Veto
+# (Scryfall flavor_name, added to REF_Reskin_Aliases the same day).
+#
+#   dack   Dack Fayden, Helping Hand (mono-W stax). ETB: reveal until X creatures (X = #opps),
+#          put them onto the battlefield, they go to opponents goaded. The ETB TRIGGERS of
+#          those creatures are OURS (we controlled them as they entered) and every
+#          exile-and-return effect returns cards under their OWNER's control (us). The deck's
+#          9 creatures are only blinkers / exile-until-leaves creatures + Radiant Solar
+#          ("this or another nontoken creature you control enters: venture"), so each reveal
+#          either re-blinks Dack (Felidar / Resto / Flickerwisp) or routes pieces back to us;
+#          Resto+Felidar (or Fiend Hunter+Werefox+All-Fates) loops + Solar = infinite venture.
+#          Abdel + a blinker = infinite tokens AND infinite mana (blinked rocks return
+#          untapped) — the backup when Solar is in hand (hard-cast it off the infinite mana).
+#          MODEL: the kill is "Dack resolves" (6 mana, 5 with Pearl Medallion). The trace is
+#          plausible but NOT verified card-by-card for every reveal order; creator reports
+#          cEDH event wins (unverified). Solar in hand with Abdel gone -> cast Solar first.
+#   brago  Brago, King Eternal (UW blink-control). Brago connects -> blink any of our nonland
+#          permanents; Strionic Resonator / Peter Parker's Camera ({2},{T}: copy a trigger)
+#          copies the trigger, the blink untaps the copier and the rocks, so >=2 mana from
+#          NONLAND permanents (Sol Ring; two 1-rocks; Basalt Monolith; Gold Pan's Treasure;
+#          Cloud of Faeries / Peregrine Drake untapping lands) loops forever. Codex Shredder in
+#          the loop = infinite mill (decap = table at their draw; counted on our turn).
+#          Without Shredder: >=3 loop mana + an ETB-draw permanent draws the deck -> Borne
+#          Upon a Wind -> flash Shredder (modelled as a kill).
+#          HOUSE RULE: the creator's extra-turn loop (Invasion of Arcavios / Archaeomancer +
+#          Temporal Manipulation / Walk the Aeons) is a repeatable extra-turn chain — OUT in
+#          this pod (REF_Bracket_3_House_Rules). Not modelled; Walk the Aeons + Temporal
+#          Manipulation should be cut if built.
+#          OPTIMISTIC: Brago always connects (2/4 flyer, no blockers, no removal).
+#   tbw    Tom, Bert, and William (BG Hulk). {1}, sac another creature: draw its power,
+#          discard one; on death it returns as an artifact (keeps the ability). Kill lines:
+#          * Protean Hulk dies (TBW {1} / Viscera Seer) -> Melira + Viscera Seer + Lesser
+#            Masticore + Disciple of the Vault (MV 2+1+2+1 = 6): Masticore persists forever
+#            under Melira, Disciple drains per artifact death. Hulk reaches the battlefield via
+#            entomb + reanimate, Final Parting, Pattern of Rebirth, Eldritch Evolution off a
+#            5-drop (TBW itself — it comes back as the artifact outlet), or hard-cast.
+#          * Witherbloom Apprentice + Chain of Smog (target self, copy forever: magecraft).
+#          TBW engine: sac fatties (Slumbering Trudge X=0, Lupine, Relic Golem, Hunted Horror,
+#          Hammerskull, Shakedown, Bygone Colossus warp, Wall of Blood paying life) to draw;
+#          the discard bins Hulk.
+#          OMITTED: Devoted Druid + Hazel's Brewmaster infinite G (no outlet in the list),
+#          Culling Ritual, Selvala's draw, Peat Bog / Twilight Mire extras.
+# =============================================================================
+DECKS.update({
+    "dack": (CONS / "dack-fayden-ext-20261206.txt", "Dack Fayden, Helping Hand"),
+    "brago": (CONS / "brago-ext-20261206.txt", "Brago, King Eternal"),
+    "tbw": (CONS / "tom-bert-william-ext-20261206.txt", "Tom, Bert, and William"),
+})
+
+
+def _art(n, r):
+    return "Artifact" in r["type_line"]
+
+
+def _crt(n, r):
+    return "Creature" in r["type_line"]
+
+
+class _NamedRocks(Base):
+    """Base + per-deck rock table, rock NAMES tracked on the battlefield."""
+    ROCKS = ROCKS
+
+    def __init__(self, lib, rng, rec):
+        super().__init__(lib, rng, rec)
+        self.g.rocks = self.ROCKS
+        self.rng = rng
+
+    def deploy(self):
+        before = [n for n, _ in self.g.hand if n in self.ROCKS]
+        self.g.deploy_rocks()
+        after = [n for n, _ in self.g.hand if n in self.ROCKS]
+        for n in before:
+            if n in after:
+                after.remove(n)
+            else:
+                self.bf.add(n)
+                self.cast_nc = True
+
+    def burst(self):            # these lists run no RITUALS-table cards (Amulet handled below)
+        return 0
+
+
+# ----------------------------------------------------------------------------- Dack
+DACK_TAPPED = {"Remote Farm", "Ruins of Trokair", "Untaidake, the Cloud Keeper"}
+DACK_CRITTERS = ("Abdel Adrian, Gorion's Ward", "All-Fates Stalker", "Bronzebeak Foragers",
+                 "Felidar Guardian", "Fiend Hunter", "Flickerwisp", "Radiant Solar",
+                 "Restoration Angel", "Werefox Bodyguard")
+
+
+class Dack(_NamedRocks):
+    CMDR = "Dack Fayden, Helping Hand"
+    ROCKS = dict(ROCKS, **{"Coalition Relic": (3, 1), "Thran Dynamo": (4, 3),
+                           "Vibranium Dynamo": (4, 3), "Serum Powder": (3, 1),
+                           "Tooth of Ramos": (3, 1), "Component Pouch": (3, 1),
+                           "Liquimetal Torque": (2, 1)})
+
+    def __init__(self, lib, rng, rec):
+        super().__init__(lib, rng, rec)
+        self.lands_bf = []
+        self.oneshot = []        # [amount, first usable turn, tag] — consumed by the kill
+        self.powerstones = []    # turns Worn Powerstone was cast (online the turn after)
+        self.farm = 0            # Remote Farm WW taps left (+1 each over a basic)
+        self.untai = 0           # turn Untaidake was played (enters tapped)
+        self.T = 0
+
+    def turn(self, T):
+        g = self.g
+        self.T = T
+        if self.pending_kill:
+            self.tbl.kill_all(T); self.why = self.pending_kill
+            return
+        self.sick.clear()
+        played = g.begin_turn(T)
+        if played:
+            self.lands_bf.append(played)
+            if played in DACK_TAPPED:
+                g.avail -= 1
+            if played == "Remote Farm":
+                self.farm = 2
+            if played == "Untaidake, the Cloud Keeper":
+                self.untai = T
+            if played == "Crystal Vein":
+                self.oneshot.append([1, T, played])
+            if played == "Ruins of Trokair":
+                self.oneshot.append([1, T + 1, played])
+        if self.farm and played != "Remote Farm" and "Remote Farm" in self.lands_bf:
+            g.avail += 1; self.farm -= 1
+        g.avail += 2 * sum(1 for t in self.powerstones if t < T)
+        self.deploy()
+        if self.try_kill(T):
+            return
+        self.develop(T)
+
+    def dack_mana(self):
+        T = self.T
+        m = self.total() + sum(a for a, t, _ in self.oneshot if t <= T)
+        # Untaidake ({T}, 2 life: CC for legendary spells) = +1 over a basic once untapped.
+        # Great Hall ({1},{T}: two) nets the same as tapping it for {C}: a fixer, no bonus.
+        # Tooth of Ramos can also be sacrificed for one more {W}.
+        m += 1 if "Tooth of Ramos" in self.bf else 0
+        if self.untai and self.untai < T:
+            m += 1
+        return m
+
+    def dack_cost(self):
+        return self.cmc(self.CMDR) - (1 if "Pearl Medallion" in self.bf else 0)
+
+    def chain_ok(self):
+        lib = self.lib()
+        if "Radiant Solar" in lib or "Radiant Solar" in self.bf:
+            return True
+        # Solar in hand: Abdel + a blinker = infinite mana -> hard-cast Solar mid-chain
+        return "Abdel Adrian, Gorion's Ward" in lib and \
+            sum(1 for c in ("Felidar Guardian", "Restoration Angel", "Fiend Hunter",
+                            "Werefox Bodyguard", "All-Fates Stalker") if c in lib) >= 1
+
+    def try_kill(self, T):
+        if self.CMDR in self.bf:
+            return False
+        if self.dack_mana() >= self.dack_cost() and self.chain_ok():
+            label = "Dack resolves -> blink chain + Radiant Solar" if \
+                "Radiant Solar" in self.lib() or "Radiant Solar" in self.bf else \
+                "Dack resolves -> Abdel infinite mana -> hard-cast Solar"
+            # cast: the turn's mana and ready one-shots are spent (matters only if answered)
+            self.oneshot = [o for o in self.oneshot if o[1] > T]
+            self.g.avail = 0; self.tre = 0
+            self.bf.add(self.CMDR); self.sick.add(self.CMDR)
+            self.last_plan = [(self.CMDR, None)]
+            self.finish("dack", label, T)
+            return True
+        return False
+
+    def develop(self, T):
+        g = self.g
+        T1 = T + 1
+
+        def pay(c):
+            if g.avail + self.tre >= c:
+                a = min(c, g.avail); g.avail -= a; self.tre -= c - a
+                return True
+            return False
+        # Solar stuck in hand with no Abdel route: cast Solar so Dack's reveals see it
+        if g.has("Radiant Solar") and not self.chain_ok() and pay(6):
+            self.put("Radiant Solar")
+        for n, c in (("Pearl Medallion", 2), ("Worn Powerstone", 3), ("Basalt Monolith", 3),
+                     ("Bucknard's Everfull Purse", 2)):
+            if g.has(n) and pay(c):
+                self.put(n)
+                if n == "Worn Powerstone":
+                    self.powerstones.append(T)
+                elif n == "Basalt Monolith":         # cast, leave untapped: +3 on a later turn
+                    self.oneshot.append([3, T1, n])
+                elif n == "Bucknard's Everfull Purse":  # later: {1},{T} -> d4 Treasures
+                    self.oneshot.append([self.rng.randint(1, 4) - 1, T1, n])
+        if g.has("Lotus Bloom"):                     # suspend 3 for {0}
+            g.discard("Lotus Bloom"); g.yard.pop()
+            self.oneshot.append([3, T + 3, "Lotus Bloom"])
+        if g.has("Jeweled Amulet"):
+            g.discard("Jeweled Amulet"); g.yard.pop(); self.bf.add("Jeweled Amulet")
+        if "Jeweled Amulet" in self.bf and not any(t == "Jeweled Amulet" for *_x, t in
+                                                   self.oneshot) and pay(1):
+            self.oneshot.append([1, T1, "Jeweled Amulet"])
+
+
+# ----------------------------------------------------------------------------- Brago
+BRAGO_ENGINE = ("Strionic Resonator", "Peter Parker's Camera")
+BRAGO_DRAW = {"Prophetic Prism": 1, "Ichor Wellspring": 1, "Wall of Omens": 1,
+              "Aether Channeler": 1}
+BRAGO_DRAWERS = ("Prophetic Prism", "Ichor Wellspring", "Wall of Omens", "Aether Channeler",
+                 "Candlekeep Sage", "Plagon, Lord of the Beach")
+BRAGO_TUT = {"Whir of Invention": (3, _art), "Scour for Scrap": (4, _art),
+             "Muddle the Mixture": (3, _mv(2)),          # transmute {1}{U}{U}
+             "Trinket Mage": (3, lambda n, r: _art(n, r) and r["cmc"] <= 1),
+             "Tribute Mage": (3, lambda n, r: _art(n, r) and r["cmc"] == 2),
+             "Reshape": (2, None)}                       # sac an artifact (filter built live)
+
+
+class Brago(_NamedRocks):
+    CMDR = "Brago, King Eternal"
+    TUT = BRAGO_TUT
+    ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Azorius Signet": (2, 1),
+             "Fellwar Stone": (2, 1), "Mind Stone": (2, 1), "Talisman of Progress": (2, 1),
+             "Thought Vessel": (2, 1), "Liquimetal Torque": (2, 1)}
+    LINES = [
+        ("Brago + Resonator/Camera + Codex Shredder (infinite mill)",
+         [("Brago, King Eternal",), BRAGO_ENGINE, ("Codex Shredder",)],
+         frozenset({"Brago, King Eternal"}), "mill"),
+        ("Brago + Resonator/Camera draw-out -> Borne -> Shredder",
+         [("Brago, King Eternal",), BRAGO_ENGINE, BRAGO_DRAWERS],
+         frozenset({"Brago, King Eternal"}), "draw"),
+    ]
+    ENGINES = ("Lightning Greaves", "Trinket Mage", "Tribute Mage", "Plagon, Lord of the Beach",
+               "Candlekeep Sage", "Prophetic Prism", "Ichor Wellspring")
+    HOLD = ("Phyrexian Metamorph", "Invasion of Arcavios")
+
+    def turn(self, T):
+        g = self.g
+        if T > 1:
+            self.sick.clear()
+        self.cast_ios = self.cast_nc = False
+        g.begin_turn(T)
+        self.deploy()
+        if self.try_kill(T):
+            return
+        self.develop(T)
+
+    def tutor_filter(self, t):
+        if t == "Reshape":
+            return _art if any(_art(b, self.rec[b]) for b in self.bf if b in self.rec) else None
+        return super().tutor_filter(t)
+
+    def run_tutor(self, t, piece):
+        super().run_tutor(t, piece)
+        for m in ("Trinket Mage", "Tribute Mage"):       # the tutor is a creature: it stays
+            if (t == m or (isinstance(t, tuple) and m in t)) and self.g.take_yard(m):
+                self.bf.add(m); self.sick.add(m)
+
+    def brago_ready(self):
+        return self.CMDR in self.bf and (self.CMDR not in self.sick or
+                                         "Lightning Greaves" in self.bf)
+
+    def develop(self, T):
+        # plan the line as if Brago were online, so pieces are deployed / tutored on the
+        # turns before Brago can attack (the kill check itself still requires it ready)
+        self.planning = True
+        try:
+            super().develop(T)
+        finally:
+            self.planning = False
+
+    def acquire(self, piece, used, ready, this_turn=True):
+        if piece == self.CMDR:
+            if self.brago_ready() or getattr(self, "planning", False):
+                return 0, None
+            if self.CMDR not in self.bf and "Lightning Greaves" in self.bf:
+                return self.cmc(piece), None              # cast, equip {0}: haste
+            if self.CMDR not in self.bf and self.g.has("Lightning Greaves"):
+                return self.cmc(piece) + 2, None
+            return INF, None
+        return super().acquire(piece, used, ready, this_turn)
+
+    def loop_mana(self, extra=()):
+        bf = self.bf | set(extra)
+        m = sum(self.ROCKS[n][1] for n in bf if n in self.ROCKS)
+        m += 3 * ("Basalt Monolith" in bf) + ("Gold Pan" in bf)
+        m += min(2, self.g.lands) * ("Cloud of Faeries" in bf)
+        m += min(5, self.g.lands) * ("Peregrine Drake" in bf)
+        if "Phyrexian Metamorph" in bf:
+            m += max([3 * ("Basalt Monolith" in bf)] +
+                     [self.ROCKS[n][1] for n in bf if n in self.ROCKS])
+        return m
+
+    def try_kill(self, T):
+        for label, alts, ready, kind in self.LINES:
+            cost, plan = self.line_cost(alts, ready)
+            if cost >= INF:
+                continue
+            pieces = {p for p, _ in plan}
+            lm = self.loop_mana(pieces)
+            if lm < 2:
+                continue
+            if kind == "draw" and lm < 3:
+                continue
+            if cost + 2 > self.total():                  # first copy's {2}
+                continue
+            self.last_plan = list(plan)
+            for p, _t in plan:                            # pieces land (for a scripted answer)
+                if p != self.CMDR and self.g.has(p):
+                    self.g.discard(p); self.g.yard.pop()
+                self.bf.add(p)
+            self.finish(kind, label, T)
+            return True
+        return False
+
+    def wanted_artifact(self, f):
+        lib = self.lib()
+        for want in ("Peter Parker's Camera", "Strionic Resonator", "Codex Shredder",
+                     "Sol Ring", "Gold Pan", "Lightning Greaves", "Talisman of Progress",
+                     "Azorius Signet", "Arcane Signet"):
+            if want in lib and f(want, self.rec[want]) and not self.g.has(want) and \
+                    want not in self.bf:
+                if want in BRAGO_ENGINE and any(e in self.bf or self.g.has(e)
+                                                for e in BRAGO_ENGINE):
+                    continue
+                return want
+        return None
+
+    def cast_perm(self, n):
+        ok = super().cast_perm(n)
+        if ok and n in ("Trinket Mage", "Tribute Mage"):
+            w = self.wanted_artifact(self.TUT[n][1])
+            if w:
+                self.g.fetch(w)
+        if ok and n in BRAGO_DRAW:
+            self.g.draw(BRAGO_DRAW[n])
+        if ok and n == "Plagon, Lord of the Beach":
+            self.g.draw(self.plagon())
+        return ok
+
+    def plagon(self):
+        k = 0
+        for b in self.bf:
+            r = self.rec.get(b)
+            if r and "Creature" in r["type_line"]:
+                try:
+                    if int(r.get("toughness") or 0) > int(r.get("power") or 0):
+                        k += 1
+                except ValueError:
+                    pass
+        return k
+
+    def engine_tick(self, T):
+        # Brago connects (goldfish): blink every ETB-value permanent once
+        if not self.brago_ready():
+            return
+        g = self.g
+        for n in list(self.bf):
+            if n in ("Trinket Mage", "Tribute Mage"):
+                w = self.wanted_artifact(self.TUT[n][1])
+                if w:
+                    g.fetch(w)
+            elif n in BRAGO_DRAW:
+                g.draw(BRAGO_DRAW[n])
+            elif n == "Plagon, Lord of the Beach":
+                g.draw(self.plagon())
+            elif n == "Gold Pan":
+                self.tre += 1
+        if "Candlekeep Sage" in self.bf:                 # blink Brago too: LTB + ETB draws
+            g.draw(2)
+        if "Welcoming Vampire" in self.bf:
+            g.draw(1)
+
+
+# ----------------------------------------------------------------------------- TBW
+TBW_DORKS = {"Llanowar Elves": 1, "Elvish Mystic": 1, "Fyndhorn Elves": 1, "Arbor Elf": 1,
+             "Elves of Deep Shadow": 1, "Joraga Treespeaker": 1, "Devoted Druid": 1,
+             # 2026-12-06 surplus variants (owned, undeployed)
+             "Birds of Paradise": 1, "Delighted Halfling": 1, "Llanowar Loamspeaker": 1,
+             "Skull Prophet": 1, "Nightshade Dryad": 1}
+TBW_PKG = ("Melira, Sylvok Outcast", "Viscera Seer", "Lesser Masticore",
+           "Disciple of the Vault")
+# free sac-outlet creatures the Hulk can fetch in the Seer's slot (both MV 1, so the pile
+# still totals 6): Carrion Feeder "Sacrifice a creature: put a +1/+1 counter on this".
+TBW_OUTLETS = ("Viscera Seer", "Carrion Feeder")
+TBW_REAN = {"Animate Dead": 2, "Persist": 2, "Life // Death": 2, "Footsteps of the Goryo": 3,
+            "Phyrexian Delver": 5,
+            # surplus variants: Necromancy {2}{B}, Zombify {3}{B}, Dread Return {2}{B}{B},
+            # Cauldron of Essence {1}{B}{G} + {1}{B}{G},{T},sac a creature (3 once it is down)
+            "Necromancy": 3, "Zombify": 4, "Dread Return": 4, "Cauldron of Essence": 6}
+TBW_ENTOMB = {"Unmarked Grave": 2, "Buried Alive": 3, "Lively Dirge": 3, "Dina's Guidance": 3}
+TBW_PUMP = {"Invigorate": (0, 4), "Might of Old Krosa": (1, 4), "Phytoburst": (2, 5)}
+TBW_TUT = {"Wishclaw Talisman": (3, lambda n, r: True), "Splinter's Technique": (4, lambda n, r: True),
+           "Increasing Ambition": (5, lambda n, r: True),
+           "Final Parting": (5, lambda n, r: True), "Shred Memory": (3, _mv(2)),
+           "Dina's Guidance": (3, _crt), "Jarad's Orders": (4, _crt)}
+HULK = "Protean Hulk"
+TBW_COST = {"Bygone Colossus": 3, "Slumbering Trudge": 1}     # warp / X=0
+
+
+class TBW(_NamedRocks):
+    CMDR = "Tom, Bert, and William"
+    TUT = TBW_TUT
+    ROCKS = dict(ROCKS, **{"Utopia Sprawl": (1, 1), "Wild Growth": (1, 1),
+                           "Talisman of Resilience": (2, 1)})
+    LINES = [("Witherbloom Apprentice + Chain of Smog",
+              [("Witherbloom Apprentice",), ("Chain of Smog",)], frozenset(), "inf")]
+    ENGINES = ("Viscera Seer", "Fauna Shaman", "Selvala, Heart of the Wilds",
+               "Priest of Titania")
+    HOLD = ("Animate Dead", "Lesser Masticore", "Bygone Colossus", "Hazel's Brewmaster",
+            "Chrome Mox", "Mana Vault", "Grim Monolith")   # surplus_ramp / ONESHOT handle these
+
+    def __init__(self, lib, rng, rec):
+        super().__init__(lib, rng, rec)
+        self.life = 40
+        names = {n for n, _ in lib}
+        seer = next((o for o in TBW_OUTLETS if o in names), "Viscera Seer")
+        self.pkg = tuple(seer if p == "Viscera Seer" else p for p in TBW_PKG)
+        self.seer = seer
+
+    def cmc(self, n):
+        return TBW_COST.get(n, super().cmc(n))
+
+    # one-shot fast mana: net mana THIS turn, card spent. Mana Vault {1} -> {C}{C}{C} once
+    # (its {4} untap is never worth it in a goldfish), so it is a +2 ritual.
+    ONESHOT = (("Dark Ritual", 2), ("Mana Vault", 2), ("Grim Monolith", 1),
+               ("Elvish Spirit Guide", 1))
+
+    def burst(self):
+        return sum(net for n, net in self.ONESHOT if self.g.has(n))
+
+    def spend(self, c):
+        if c <= 0:
+            return True
+        if c > self.total():
+            return False
+        base = self.g.avail + self.tre
+        if c > base:                          # fire rituals only when short
+            for n, net in self.ONESHOT:
+                if c > self.g.avail + self.tre and self.g.has(n):
+                    self.g.discard(n); self.g.avail += net
+        a = min(c, self.g.avail); self.g.avail -= a; c -= a
+        self.tre -= c
+        return True
+
+    def power(self, n):
+        try:
+            return int(self.rec[n].get("power") or 0)
+        except (ValueError, KeyError):
+            return 0
+
+    def dork_mana(self):
+        m = 0
+        for b in self.bf:
+            if b in self.sick:
+                continue
+            if b in TBW_DORKS:
+                m += TBW_DORKS[b]
+            elif b == "Priest of Titania":
+                m += sum(1 for e in self.bf if "Elf" in self.tl(e))
+            elif b == "Selvala, Heart of the Wilds":
+                m += max([self.power(c) for c in self.bf if _crt(c, self.rec[c])] + [0]) - 1
+        return max(m, 0)
+
+    def turn(self, T):
+        g = self.g
+        if T > 1:
+            self.sick.clear()
+        self.cast_ios = self.cast_nc = False
+        g.begin_turn(T)
+        g.avail += self.dork_mana()
+        self.deploy()
+        self.surplus_ramp()
+        if self.try_kill(T):
+            return
+        self.develop(T)
+        self.try_kill(T)                       # second main: after the TBW draws
+
+    def surplus_ramp(self):
+        """Surplus-variant ramp the rock table can't express."""
+        g = self.g
+        # Chrome Mox: free rock, but imprinting exiles a nonartifact nonland card
+        if g.has("Chrome Mox"):
+            keep = (set(TBW_REAN) | set(self.pkg) | set(TBW_ENTOMB) | set(self.TUT) |
+                    {HULK, "Worldly Tutor", "Greater Good", "Fierce Empath", "Pattern of Rebirth",
+                     "Chain of Smog", "Witherbloom Apprentice", "Eldritch Evolution"})
+            fod = [n for n in self.hand() if n != "Chrome Mox" and n in self.rec and
+                   not ds.is_land(self.rec[n]) and not _art(n, self.rec[n]) and n not in keep]
+            if fod:
+                g.discard("Chrome Mox"); g.yard.pop(); self.bf.add("Chrome Mox")
+                x = max(fod, key=self.cmc)
+                g.discard(x); g.yard.pop()                      # exiled, not binned
+                g.rock_out += 1; g.avail += 1
+        # Sakura-Tribe Elder: {1}{G}, sac -> basic onto the battlefield TAPPED (mana next turn)
+        if g.has("Sakura-Tribe Elder") and g.avail + self.tre >= 2:
+            self.spend(2); g.discard("Sakura-Tribe Elder")
+            g.lands += 1                                       # counted from next begin_turn
+
+    # -- Hulk line ------------------------------------------------------------
+    def outlet(self):
+        if self.seer in self.bf or self.g.has(self.seer) or "Greater Good" in self.bf:
+            return 0                            # (a Seer in hand is paid inside pkg_cost)
+        return 1 if self.CMDR in self.bf else INF
+
+    def pkg_cost(self):
+        lib, c = self.lib(), 0
+        for p in self.pkg:
+            if p in self.bf or p in lib:
+                continue
+            if self.g.has(p):
+                c += self.cmc(p)
+            else:
+                return INF
+        return c
+
+    def rean(self):
+        best = min([v for k, v in TBW_REAN.items() if self.g.has(k)] + [INF])
+        if "Apprentice Necromancer" in self.bf and "Apprentice Necromancer" not in self.sick:
+            best = min(best, 1)
+        if "Cauldron of Essence" in self.bf and any(_crt(b, self.rec[b]) for b in self.bf
+                                                   if b in self.rec):
+            best = min(best, 3)                  # {1}{B}{G},{T}, sac a creature (sorcery)
+        return best
+
+    def hand_hulk(self):
+        """Cost to put a Hulk IN HAND onto the battlefield."""
+        r = self.rean()
+        opts = [7]
+        if self.g.has("Chain of Smog"):
+            opts.append(2 + r)
+        if self.CMDR in self.bf and any(_crt(b, self.rec[b]) for b in self.bf
+                                        if b != self.CMDR and b in self.rec):
+            opts.append(1 + r)                   # sac-draw, discard the Hulk
+        if "Fauna Shaman" in self.bf and "Fauna Shaman" not in self.sick:
+            opts.append(1 + r)
+            if "Phyrexian Delver" in self.lib():
+                opts.append(1 + 5)               # discard Hulk, fetch + cast Delver
+        if "Greater Good" in self.bf and any(_crt(b, self.rec[b]) for b in self.bf
+                                            if b in self.rec):
+            opts.append(0 + r)                   # sac anything, discard 3 incl. the Hulk
+        return min(opts)
+
+    def lib_hulk(self):
+        """Cost to put a Hulk still in the LIBRARY onto the battlefield."""
+        r, lib, opts = self.rean(), self.lib(), []
+        for k, v in TBW_ENTOMB.items():
+            if self.g.has(k):
+                opts.append(v + r)
+        if self.g.has("Final Parting"):
+            opts.append(5 + min(r, 2 if {"Persist", "Animate Dead"} & lib else INF))
+        if self.g.has("Jarad's Orders"):
+            opts.append(4 + min(r, 5 if "Phyrexian Delver" in lib else INF))
+        big = any(b in self.bf and _crt(b, self.rec[b]) and self.rec[b]["cmc"] >= 5
+                  for b in self.bf if b in self.rec)
+        if self.g.has("Eldritch Evolution") and big:
+            opts.append(3)
+        if "Pattern of Rebirth" in self.bf:
+            opts.append(0)                       # sac the enchanted creature (outlet below)
+        elif self.g.has("Pattern of Rebirth") and any(_crt(b, self.rec[b]) for b in self.bf
+                                                     if b in self.rec):
+            opts.append(4)
+        for t in ("Wishclaw Talisman", "Splinter's Technique", "Increasing Ambition"):
+            if self.g.has(t):
+                opts.append(self.TUT[t][0] + self.hand_hulk())
+        if self.g.has("Fierce Empath"):
+            # ETB: creature card MV>=6 to hand; the Empath itself is then sac fodder for the
+            # TBW / Greater Good discard routes
+            disc = [self.hand_hulk() - r] if r < INF else []
+            if self.CMDR in self.bf:
+                disc.append(1)
+            if "Greater Good" in self.bf:
+                disc.append(0)
+            if r < INF and disc:
+                opts.append(3 + min(disc) + r)
+            opts.append(3 + 7)                   # or hard-cast the Hulk
+        return min(opts + [INF])
+
+    def hulk_cost(self):
+        if HULK in self.bf:
+            hb = 0
+        elif self.g.in_yard(HULK):
+            hb = self.rean()
+        elif self.g.has(HULK):
+            hb = self.hand_hulk()
+        elif HULK in self.lib():
+            hb = self.lib_hulk()
+        else:
+            return INF
+        o = self.outlet()
+        if "Pattern of Rebirth" in self.bf and HULK in self.lib() and hb == 0:
+            o = o + o                            # sac the enchanted creature, then the Hulk
+        return hb + o + self.pkg_cost()
+
+    def try_kill(self, T):
+        if self.tbl.done:
+            return True
+        c = self.hulk_cost()
+        if c < INF and c <= self.total():
+            # an answer (counter the reanimation / exile the yard) costs the enabler card
+            en = [k for k in list(TBW_REAN) + list(TBW_ENTOMB) +
+                  ["Final Parting", "Jarad's Orders", "Eldritch Evolution"] if self.g.has(k)]
+            if en:
+                self.g.discard(min(en, key=self.cmc))
+            elif "Pattern of Rebirth" in self.bf:
+                self.bf.discard("Pattern of Rebirth")
+            self.last_plan = []
+            self.finish("hulk", "Protean Hulk -> Melira/Seer/Masticore/Disciple", T)
+            return True
+        return super().try_kill(T)
+
+    def execute(self, plan):
+        pass                                     # every line ends the game
+
+    # -- development ------------------------------------------------------------
+    def discard_one(self):
+        h = self.hand()
+        keep = set(TBW_REAN) | set(self.pkg) | {"Chain of Smog", "Witherbloom Apprentice"}
+        if HULK in h:
+            pick = HULK
+        else:
+            lands = [n for n in h if ds.is_land(self.rec[n])]
+            if lands and (len(lands) >= 2 or self.g.lands >= 5):
+                pick = lands[0]
+            else:
+                rest = [n for n in h if n not in keep] or h
+                pick = max(rest, key=lambda n: self.cmc(n)) if rest else None
+        if pick:
+            self.g.discard(pick); self._yard(pick)
+
+    def sac_draw(self, n, power):
+        self.bf.discard(n); self.sick.discard(n)
+        self.g.yard.append((n, self.rec[n]))
+        self.g.draw(max(power, 0))
+        self.discard_one()
+
+    def cast_perm(self, n):
+        ok = super().cast_perm(n)
+        if ok and n == "Ruthless Technomancer":
+            fod = [b for b in self.bf if b not in (n, self.CMDR) and b in self.rec and
+                   _crt(b, self.rec[b]) and b not in self.pkg and b not in TBW_DORKS]
+            if fod:
+                b = max(fod, key=self.power)
+                self.tre += self.power(b)
+                self.bf.discard(b); self.g.yard.append((b, self.rec[b]))
+        if ok and n == "Hunted Horror":
+            pass                                 # opponent's 3/3s: goldfish ignores
+        return ok
+
+    def engine_tick(self, T):
+        g = self.g
+        self.surplus_tick(T)
+        if self.CMDR not in self.bf:
+            return
+        # warp Bygone Colossus straight into the outlet
+        if g.has("Bygone Colossus") and self.total() >= 4:
+            self.spend(3); g.discard("Bygone Colossus"); g.yard.pop()
+            self.bf.add("Bygone Colossus")
+        for _ in range(4):
+            if self.total() < 1:
+                break
+            fod = [b for b in self.bf if b != self.CMDR and b in self.rec and
+                   _crt(b, self.rec[b]) and b not in self.pkg and
+                   b not in ("Witherbloom Apprentice", "Apprentice Necromancer")]
+            if not fod:
+                break
+            if "Wall of Blood" in fod and self.life > 15:
+                pay = self.life - 15
+                self.life -= pay; self.spend(1); self.sac_draw("Wall of Blood", pay)
+                continue
+            b = max(fod, key=self.power)
+            p = self.power(b)
+            if p < 3:
+                pump = [k for k in TBW_PUMP if g.has(k) and self.total() >= 1 + TBW_PUMP[k][0]]
+                if not pump:
+                    # spare mana late: loot with a spent dork / x-1 rather than idle
+                    if p >= 1 and self.total() >= 4 and b not in self.sick:
+                        self.spend(1); self.sac_draw(b, p)
+                        continue
+                    break
+                k = pump[0]
+                self.spend(TBW_PUMP[k][0]); g.discard(k); self._yard(k)
+                p += TBW_PUMP[k][1]
+            self.spend(1); self.sac_draw(b, p)
+        # Fauna Shaman: discard a creature -> search a creature
+        if "Fauna Shaman" in self.bf and "Fauna Shaman" not in self.sick and self.total() >= 1:
+            fodder = HULK if g.has(HULK) else next((n for n in self.hand() if n in self.rec and
+                     _crt(n, self.rec[n]) and n not in self.pkg and n != "Witherbloom Apprentice"),
+                     None)
+            lib = self.lib()
+            want = None
+            if fodder == HULK:
+                want = next((w for w in ("Phyrexian Delver", "Witherbloom Apprentice")
+                             if w in lib), None)
+            elif HULK in lib:
+                want = HULK
+            if fodder and want:
+                self.spend(1); g.discard(fodder); self._yard(fodder); g.fetch(want)
+        # entomb the Hulk early when a reanimator is already in hand
+        if HULK in self.lib() and self.rean() < INF:
+            for k, v in sorted(TBW_ENTOMB.items(), key=lambda x: x[1]):
+                if g.has(k) and self.total() >= v:
+                    self.spend(v); g.discard(k); self._yard(k)
+                    for i in range(g.ptr, len(g.deck)):
+                        if g.deck[i][0] == HULK:
+                            g.yard.append(g.deck.pop(i))
+                            break
+                    break
+
+
+    def surplus_tick(self, T):
+        g = self.g
+        # Greater Good: free sac -> draw power, discard 3. Only for a big body (power >= 4)
+        # or to bin a Hulk stuck in hand when a reanimator is ready.
+        if "Greater Good" in self.bf:
+            fod = [b for b in self.bf if b != self.CMDR and b in self.rec and
+                   _crt(b, self.rec[b]) and b not in self.pkg and b not in TBW_DORKS]
+            if fod:
+                b = max(fod, key=self.power)
+                p = self.power(b)
+                if p >= 4 or (g.has(HULK) and self.rean() < INF):
+                    self.bf.discard(b); self.sick.discard(b)
+                    g.yard.append((b, self.rec[b])); g.draw(max(p, 0))
+                    for _ in range(3):
+                        self.discard_one()
+        # Worldly Tutor (instant): at the opponent's end step put the Hulk on top -> drawn next turn
+        if g.has("Worldly Tutor") and HULK in self.lib() and not g.has(HULK) \
+                and not g.in_yard(HULK) and self.total() >= 1:
+            self.spend(1); g.discard("Worldly Tutor")
+            d = g.deck
+            i = next(i for i in range(g.ptr, len(d)) if d[i][0] == HULK)
+            d.insert(g.ptr, d.pop(i))
+
+
+CLASSES.update({"dack": Dack, "brago": Brago, "tbw": TBW})
+
+# 2026-12-06 follow-up: "can cards I already own make TBW / the Goblin stronger?" Owned,
+# undeployed upgrades on top of the full lists. -gc = the 3 free Game Changers (fast mana /
+# Worldly); -max = + the other owned adds, at the cost of some interaction (see the write-up).
+DECKS.update({
+    "tbw_owned_gc": (CONS / "tom-bert-william-owned-gc-20261206.txt", "Tom, Bert, and William"),
+    "tbw_owned_max": (CONS / "tom-bert-william-owned-max-20261206.txt", "Tom, Bert, and William"),
+    "goblin_owned_gc": (CONS / "great-goblin-owned-gc-20261206.txt", "The Great Goblin"),
+    "goblin_owned_max": (CONS / "great-goblin-owned-max-20261206.txt", "The Great Goblin"),
+})
+CLASSES.update({"tbw_owned_gc": TBW, "tbw_owned_max": TBW,
+                "goblin_owned_gc": Goblin, "goblin_owned_max": Goblin})
+MODES.update({"dack": _mode("dack", "DACK FAYDEN, HELPING HAND (mono-W)"),
+              "brago": _mode("brago", "BRAGO, KING ETERNAL (UW)"),
+              "tbw": _mode("tbw", "TOM, BERT, AND WILLIAM (BG Hulk)"),
+              "tbw_owned_gc": _mode("tbw_owned_gc", "TBW + OWNED GCs"),
+              "tbw_owned_max": _mode("tbw_owned_max", "TBW + OWNED MAX"),
+              "goblin_owned_gc": _mode("goblin_owned_gc", "GREAT GOBLIN + OWNED GCs"),
+              "goblin_owned_max": _mode("goblin_owned_max", "GREAT GOBLIN + OWNED MAX")})
+
 
 if __name__ == "__main__":
     slc.run_cli(__doc__, MODES, default_trials=20000)
