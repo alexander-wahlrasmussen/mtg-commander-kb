@@ -4,9 +4,10 @@
 import { getRoster } from "../data";
 import type { RosterData } from "../data";
 import { usePageData } from "../hooks";
-import { LoadFailed, Pips } from "../pagekit";
-import { deckHref, go, hashParam, setHashParam, tabHref, useRoute } from "../router";
-import s from "../pages.module.css";
+import { LoadFailed } from "../pagekit";
+import { ManaPips } from "../archiveKit";
+import { deckHref, go, hashParam, setHashParam, useRoute } from "../router";
+import s from "../archive.module.css";
 
 type Deck = RosterData["decks"][number];
 
@@ -32,7 +33,7 @@ export function Decks() {
   useRoute(); // re-render when the sort in the address changes
   const { data, error } = usePageData<RosterData>(getRoster);
   if (error) return <LoadFailed what="deck list" error={error} />;
-  if (!data) return <div className={s.loading}>loading decks…</div>;
+  if (!data) return <div className={s.loading}>Opening the archive…</div>;
 
   // The sort lives in the address (#/decks?sort=table, "-table" reverses it),
   // so a sorted view can be shared and survives a refresh.
@@ -48,16 +49,16 @@ export function Decks() {
   };
 
   return (
-    <div className={s.chooserPage}>
-      <header className={s.chooserIntro}>
-        <h1 className={s.chooserTitle}>All decks, side by side</h1>
-        <p className={s.chooserLede}>
+    <div>
+      <header className={s.intro}>
+        <h1 className={s.pageTitle}>All decks, side by side</h1>
+        <p className={s.lede}>
           Kill turns are the median turn each deck wins in its simulations, with no one
           interfering: real games run slower.
         </p>
       </header>
 
-      <label className={s.indexSortPhone}>
+      <label className={s.sortPhone}>
         Sort by
         <select
           value={sort.key + (desc ? "-desc" : "")}
@@ -73,7 +74,7 @@ export function Decks() {
         </select>
       </label>
 
-      <table className={s.indexTable}>
+      <table className={s.table}>
         <thead>
           <tr>
             {SORTS.map((c) => {
@@ -98,30 +99,27 @@ export function Decks() {
         </thead>
         <tbody>
           {decks.map((d) => (
-            <tr key={d.slug} className={s.indexRow}
+            <tr key={d.slug} className={s.row}
                 onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) go(deckHref(d.slug)); }}>
               <td data-label="Deck">
-                <a className={s.indexName} href={deckHref(d.slug)}>{d.name}</a>
-                <span className={s.indexCmdr}>{d.commander}</span>
+                <a className={s.rowName} href={deckHref(d.slug)}>{d.name}</a>
+                <span className={s.rowCmdr}>{d.commander}</span>
               </td>
               <td data-label="Colours">
-                <span className={s.indexColours}>
-                  <Pips letters={d.pips} size={12} />
+                <span className={s.colours}>
+                  <ManaPips letters={d.pips} />
                   {d.colors}
                 </span>
               </td>
               <td data-label="Plays as">{d.archetype || "—"}</td>
-              <td data-label="Kills one player" className={s.num}>{d.decap ?? "—"}</td>
-              <td data-label="Kills the table" className={s.num}>{d.table ?? "—"}</td>
+              <td data-label="Kills one player" className={`${s.num} ${s.turn}`}>{d.decap ?? "—"}</td>
+              <td data-label="Kills the table" className={`${s.num} ${s.turn}`}>{d.table ?? "—"}</td>
               <td data-label="Game Changers" className={s.num}>{d.gc == null ? "—" : `${d.gc} of 3`}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
-      <p className={s.chooserFoot}>
-        Power scores and tiers are in the Lab's <a href={tabHref("tiers")}>Tier List</a>.
-      </p>
     </div>
   );
 }

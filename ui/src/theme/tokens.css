@@ -1,32 +1,28 @@
-@import "./fonts.css"; /* self-hosted Oswald + IBM Plex Mono (base64 @font-face) — no remote dependency */
+@import "./fonts.css";   /* self-hosted IBM Plex Mono (base64 @font-face) */
+@import "./archive.css"; /* the pod pages' world */
 /* ============================================================================
-   Pod Gauntlet — design tokens (the theme): "Tale of the Tape" newsprint LIGHT.
-   The whole look hangs off these custom properties; every component reads them.
-   Re-skin the system by editing :root.
-
-   Two layers (the newspaper-kit technique):
-     1. PRIMITIVES — the newsprint vocabulary (paper / ink / accent + 3 fonts).
-     2. REMAP      — the tokens the shipped components actually consume, pointed
-                     at the primitives. Flipping these does ~80% of the restyle;
-                     the per-component *.module.css carry the rest.
+   Pod Gauntlet: base tokens. These are the LAB's plain owner-tool theme (system
+   sans, neutral paper, one teal accent, mono figures). The pod pages switch to
+   the Archive world in archive.css via <html data-world="archive">, which
+   remaps the same names.
    ========================================================================== */
 :root {
-  /* ---- primitives: newsprint light ---- */
-  --disp:  "Oswald", ui-sans-serif, system-ui, sans-serif;   /* @kind font — condensed display */
-  --serif: Georgia, "Times New Roman", serif;                /* @kind font — running body */
-  --mono:  "IBM Plex Mono", ui-monospace, "Consolas", monospace; /* @kind font — every figure */
-  --paper:  #e9e3d4;
-  --paper2: #f1ecdf;
-  --ink:    #16130f;
-  --ink2:   #5b544a;
-  --ink3:   #6a6358;   /* 4.6:1 on --paper (was #8b8273, 3.0:1) */
-  --hair:   rgba(22, 19, 15, 0.20);
-  --hair2:  rgba(22, 19, 15, 0.07);
-  --acc:    #b73619;   /* the one vermillion accent; 4.6:1 on --paper (was #c63a1b, 4.1:1) */
-  --spot:   #0b6478;   /* teal spot colour — section ticks, kill-line chips, rulings */
-  --spot2:  #08505f;   /* darker teal — band-chart decap row / curve stroke */
-  --gold:   #8a5a11;   /* 4.6:1 on --paper (was #946112, 4.1:1) */
-  --good:   #4f6b1e;
+  /* ---- primitives: plain light ---- */
+  --disp:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* @kind font */
+  --serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* @kind font: body */
+  --mono:  "IBM Plex Mono", ui-monospace, "Consolas", monospace;     /* @kind font: figures */
+  --paper:  #f6f6f4;
+  --paper2: #ffffff;
+  --ink:    #18181b;
+  --ink2:   #4b4b52;
+  --ink3:   #63636b;
+  --hair:   rgba(24, 24, 27, 0.16);
+  --hair2:  rgba(24, 24, 27, 0.06);
+  --acc:    #0b6478;
+  --spot:   #0b6478;
+  --spot2:  #08505f;
+  --gold:   #8a5a11;
+  --good:   #3f6b1e;
   --warn:   #a3331a;
 
   /* ---- remap: the tokens the components consume ---- */
@@ -44,11 +40,11 @@
   --accent:     var(--acc);
   --accent-2:   var(--gold);
   --accent-ink: var(--paper2);
-  --accent-soft:#b7361922;
+  --accent-soft:#0b647822;
   --silver:     #cdd6e2;
   --bronze:     #db9a5c;
 
-  /* type scale (1.22) — sizes unchanged; faces flipped to the newsprint set */
+  /* type scale (1.22) */
   --fs-xs:  11.5px;
   --fs-sm:  13px;
   --fs-base:14.5px;
@@ -61,7 +57,7 @@
   /* spacing rhythm */
   --s1: 4px;  --s2: 8px;  --s3: 12px;  --s4: 16px;  --s5: 24px;  --s6: 32px;
 
-  /* shape / depth / motion — square corners, flat fills */
+  /* shape / depth / motion */
   --radius:    0px;
   --radius-sm: 0px;
   --shadow:    none;
@@ -72,11 +68,7 @@
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; }
 body {
-  /* paper + faint 4px horizontal newsprint hatch */
-  background:
-    repeating-linear-gradient(0deg, var(--hair2) 0, var(--hair2) 1px, transparent 1px, transparent 4px),
-    var(--paper);
-  background-attachment: fixed;
+  background: var(--paper);
   color: var(--text);
   font-family: var(--font);
   font-size: var(--fs-base);

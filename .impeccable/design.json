@@ -1,0 +1,732 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T12:04:19+00:00",
+  "title": "Design System: The Pod Gauntlet",
+  "extensions": {
+    "colorMeta": {
+      "ink-ground": {
+        "role": "neutral",
+        "displayName": "Ink Ground",
+        "canonical": "oklch(18.6% 0.019 300)",
+        "tonalRamp": [
+          "oklch(15% 0.009 300)",
+          "oklch(26% 0.012 300)",
+          "oklch(38% 0.015 300)",
+          "oklch(49% 0.017 300)",
+          "oklch(61% 0.017 300)",
+          "oklch(72% 0.015 300)",
+          "oklch(84% 0.012 300)",
+          "oklch(95% 0.009 300)"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Ink Raised",
+        "canonical": "oklch(21.8% 0.020 303)",
+        "tonalRamp": [
+          "oklch(15% 0.010 303)",
+          "oklch(26% 0.013 303)",
+          "oklch(38% 0.016 303)",
+          "oklch(49% 0.019 303)",
+          "oklch(61% 0.019 303)",
+          "oklch(72% 0.016 303)",
+          "oklch(84% 0.013 303)",
+          "oklch(95% 0.010 303)"
+        ]
+      },
+      "day-vellum-panel": {
+        "role": "neutral",
+        "displayName": "Day Vellum Panel",
+        "canonical": "oklch(24.5% 0.011 48)",
+        "tonalRamp": [
+          "oklch(15% 0.005 48)",
+          "oklch(26% 0.007 48)",
+          "oklch(38% 0.008 48)",
+          "oklch(49% 0.010 48)",
+          "oklch(61% 0.010 48)",
+          "oklch(72% 0.008 48)",
+          "oklch(84% 0.007 48)",
+          "oklch(95% 0.005 48)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(16.2% 0.019 294)",
+        "tonalRamp": [
+          "oklch(15% 0.009 294)",
+          "oklch(26% 0.012 294)",
+          "oklch(38% 0.015 294)",
+          "oklch(49% 0.018 294)",
+          "oklch(61% 0.018 294)",
+          "oklch(72% 0.015 294)",
+          "oklch(84% 0.012 294)",
+          "oklch(95% 0.009 294)"
+        ]
+      },
+      "night-panel-top": {
+        "role": "neutral",
+        "displayName": "Night Panel (top)",
+        "canonical": "oklch(21.4% 0.052 284)",
+        "tonalRamp": [
+          "oklch(15% 0.025 284)",
+          "oklch(26% 0.033 284)",
+          "oklch(38% 0.041 284)",
+          "oklch(49% 0.048 284)",
+          "oklch(61% 0.048 284)",
+          "oklch(72% 0.041 284)",
+          "oklch(84% 0.033 284)",
+          "oklch(95% 0.025 284)"
+        ]
+      },
+      "night-panel-bottom": {
+        "role": "neutral",
+        "displayName": "Night Panel (bottom)",
+        "canonical": "oklch(18.2% 0.038 287)",
+        "tonalRamp": [
+          "oklch(15% 0.019 287)",
+          "oklch(26% 0.024 287)",
+          "oklch(38% 0.030 287)",
+          "oklch(49% 0.035 287)",
+          "oklch(61% 0.035 287)",
+          "oklch(72% 0.030 287)",
+          "oklch(84% 0.024 287)",
+          "oklch(95% 0.019 287)"
+        ]
+      },
+      "night-line": {
+        "role": "secondary",
+        "displayName": "Night Lavender",
+        "canonical": "oklch(75.0% 0.069 294)",
+        "tonalRamp": [
+          "oklch(15% 0.034 294)",
+          "oklch(26% 0.044 294)",
+          "oklch(38% 0.054 294)",
+          "oklch(49% 0.064 294)",
+          "oklch(61% 0.064 294)",
+          "oklch(72% 0.054 294)",
+          "oklch(84% 0.044 294)",
+          "oklch(95% 0.034 294)"
+        ]
+      },
+      "night-mark": {
+        "role": "secondary",
+        "displayName": "Night Diamond",
+        "canonical": "oklch(75.9% 0.075 294)",
+        "tonalRamp": [
+          "oklch(15% 0.037 294)",
+          "oklch(26% 0.047 294)",
+          "oklch(38% 0.058 294)",
+          "oklch(49% 0.069 294)",
+          "oklch(61% 0.069 294)",
+          "oklch(72% 0.058 294)",
+          "oklch(84% 0.047 294)",
+          "oklch(95% 0.037 294)"
+        ]
+      },
+      "vellum": {
+        "role": "neutral",
+        "displayName": "Vellum",
+        "canonical": "oklch(92.3% 0.029 90)",
+        "tonalRamp": [
+          "oklch(15% 0.014 90)",
+          "oklch(26% 0.019 90)",
+          "oklch(38% 0.023 90)",
+          "oklch(49% 0.027 90)",
+          "oklch(61% 0.027 90)",
+          "oklch(72% 0.023 90)",
+          "oklch(84% 0.019 90)",
+          "oklch(95% 0.014 90)"
+        ]
+      },
+      "vellum-2": {
+        "role": "neutral",
+        "displayName": "Vellum, Secondary",
+        "canonical": "oklch(81.9% 0.033 87)",
+        "tonalRamp": [
+          "oklch(15% 0.016 87)",
+          "oklch(26% 0.021 87)",
+          "oklch(38% 0.026 87)",
+          "oklch(49% 0.031 87)",
+          "oklch(61% 0.031 87)",
+          "oklch(72% 0.026 87)",
+          "oklch(84% 0.021 87)",
+          "oklch(95% 0.016 87)"
+        ]
+      },
+      "vellum-3": {
+        "role": "neutral",
+        "displayName": "Vellum, Least",
+        "canonical": "oklch(70.6% 0.029 84)",
+        "tonalRamp": [
+          "oklch(15% 0.014 84)",
+          "oklch(26% 0.019 84)",
+          "oklch(38% 0.023 84)",
+          "oklch(49% 0.027 84)",
+          "oklch(61% 0.027 84)",
+          "oklch(72% 0.023 84)",
+          "oklch(84% 0.019 84)",
+          "oklch(95% 0.014 84)"
+        ]
+      },
+      "antique-gold": {
+        "role": "primary",
+        "displayName": "Antique Gold",
+        "canonical": "oklch(76.8% 0.100 84)",
+        "tonalRamp": [
+          "oklch(15% 0.049 84)",
+          "oklch(26% 0.064 84)",
+          "oklch(38% 0.078 84)",
+          "oklch(49% 0.093 84)",
+          "oklch(61% 0.093 84)",
+          "oklch(72% 0.078 84)",
+          "oklch(84% 0.064 84)",
+          "oklch(95% 0.049 84)"
+        ]
+      },
+      "verdict-green": {
+        "role": "tertiary",
+        "displayName": "Verdict Green",
+        "canonical": "oklch(79.6% 0.088 133)",
+        "tonalRamp": [
+          "oklch(15% 0.043 133)",
+          "oklch(26% 0.056 133)",
+          "oklch(38% 0.068 133)",
+          "oklch(49% 0.081 133)",
+          "oklch(61% 0.081 133)",
+          "oklch(72% 0.068 133)",
+          "oklch(84% 0.056 133)",
+          "oklch(95% 0.043 133)"
+        ]
+      },
+      "verdict-ember": {
+        "role": "tertiary",
+        "displayName": "Verdict Ember",
+        "canonical": "oklch(75.5% 0.109 39)",
+        "tonalRamp": [
+          "oklch(15% 0.054 39)",
+          "oklch(26% 0.069 39)",
+          "oklch(38% 0.085 39)",
+          "oklch(49% 0.101 39)",
+          "oklch(61% 0.101 39)",
+          "oklch(72% 0.085 39)",
+          "oklch(84% 0.069 39)",
+          "oklch(95% 0.054 39)"
+        ]
+      },
+      "decap-blue": {
+        "role": "tertiary",
+        "displayName": "Decap Blue",
+        "canonical": "oklch(74.7% 0.068 254)",
+        "tonalRamp": [
+          "oklch(15% 0.034 254)",
+          "oklch(26% 0.044 254)",
+          "oklch(38% 0.054 254)",
+          "oklch(49% 0.063 254)",
+          "oklch(61% 0.063 254)",
+          "oklch(72% 0.054 254)",
+          "oklch(84% 0.044 254)",
+          "oklch(95% 0.034 254)"
+        ]
+      },
+      "mana-w": {
+        "role": "secondary",
+        "displayName": "White Mana Tint",
+        "canonical": "oklch(88.5% 0.068 94)",
+        "tonalRamp": [
+          "oklch(15% 0.034 94)",
+          "oklch(26% 0.044 94)",
+          "oklch(38% 0.053 94)",
+          "oklch(49% 0.063 94)",
+          "oklch(61% 0.063 94)",
+          "oklch(72% 0.053 94)",
+          "oklch(84% 0.044 94)",
+          "oklch(95% 0.034 94)"
+        ]
+      },
+      "mana-u": {
+        "role": "secondary",
+        "displayName": "Blue Mana Tint",
+        "canonical": "oklch(57.1% 0.120 255)",
+        "tonalRamp": [
+          "oklch(15% 0.059 255)",
+          "oklch(26% 0.076 255)",
+          "oklch(38% 0.094 255)",
+          "oklch(49% 0.111 255)",
+          "oklch(61% 0.111 255)",
+          "oklch(72% 0.094 255)",
+          "oklch(84% 0.076 255)",
+          "oklch(95% 0.059 255)"
+        ]
+      },
+      "mana-b": {
+        "role": "secondary",
+        "displayName": "Black Mana Tint",
+        "canonical": "oklch(48.2% 0.085 306)",
+        "tonalRamp": [
+          "oklch(15% 0.042 306)",
+          "oklch(26% 0.054 306)",
+          "oklch(38% 0.066 306)",
+          "oklch(49% 0.078 306)",
+          "oklch(61% 0.078 306)",
+          "oklch(72% 0.066 306)",
+          "oklch(84% 0.054 306)",
+          "oklch(95% 0.042 306)"
+        ]
+      },
+      "mana-r": {
+        "role": "secondary",
+        "displayName": "Red Mana Tint",
+        "canonical": "oklch(59.6% 0.153 35)",
+        "tonalRamp": [
+          "oklch(15% 0.075 35)",
+          "oklch(26% 0.097 35)",
+          "oklch(38% 0.119 35)",
+          "oklch(49% 0.142 35)",
+          "oklch(61% 0.142 35)",
+          "oklch(72% 0.119 35)",
+          "oklch(84% 0.097 35)",
+          "oklch(95% 0.075 35)"
+        ]
+      },
+      "mana-g": {
+        "role": "secondary",
+        "displayName": "Green Mana Tint",
+        "canonical": "oklch(60.5% 0.117 141)",
+        "tonalRamp": [
+          "oklch(15% 0.058 141)",
+          "oklch(26% 0.075 141)",
+          "oklch(38% 0.092 141)",
+          "oklch(49% 0.109 141)",
+          "oklch(61% 0.109 141)",
+          "oklch(72% 0.092 141)",
+          "oklch(84% 0.075 141)",
+          "oklch(95% 0.058 141)"
+        ]
+      },
+      "mana-c": {
+        "role": "secondary",
+        "displayName": "Colorless Tint",
+        "canonical": "oklch(62.0% 0.027 83)",
+        "tonalRamp": [
+          "oklch(15% 0.013 83)",
+          "oklch(26% 0.017 83)",
+          "oklch(38% 0.021 83)",
+          "oklch(49% 0.025 83)",
+          "oklch(61% 0.025 83)",
+          "oklch(72% 0.021 83)",
+          "oklch(84% 0.017 83)",
+          "oklch(95% 0.013 83)"
+        ]
+      },
+      "pip-w": {
+        "role": "secondary",
+        "displayName": "White Pip",
+        "canonical": "oklch(90.7% 0.048 91)",
+        "tonalRamp": [
+          "oklch(15% 0.024 91)",
+          "oklch(26% 0.030 91)",
+          "oklch(38% 0.037 91)",
+          "oklch(49% 0.044 91)",
+          "oklch(61% 0.044 91)",
+          "oklch(72% 0.037 91)",
+          "oklch(84% 0.030 91)",
+          "oklch(95% 0.024 91)"
+        ]
+      },
+      "pip-u": {
+        "role": "secondary",
+        "displayName": "Blue Pip",
+        "canonical": "oklch(55.3% 0.117 255)",
+        "tonalRamp": [
+          "oklch(15% 0.057 255)",
+          "oklch(26% 0.074 255)",
+          "oklch(38% 0.091 255)",
+          "oklch(49% 0.108 255)",
+          "oklch(61% 0.108 255)",
+          "oklch(72% 0.091 255)",
+          "oklch(84% 0.074 255)",
+          "oklch(95% 0.057 255)"
+        ]
+      },
+      "pip-b": {
+        "role": "secondary",
+        "displayName": "Black Pip",
+        "canonical": "oklch(33.4% 0.046 308)",
+        "tonalRamp": [
+          "oklch(15% 0.023 308)",
+          "oklch(26% 0.029 308)",
+          "oklch(38% 0.036 308)",
+          "oklch(49% 0.043 308)",
+          "oklch(61% 0.043 308)",
+          "oklch(72% 0.036 308)",
+          "oklch(84% 0.029 308)",
+          "oklch(95% 0.023 308)"
+        ]
+      },
+      "pip-r": {
+        "role": "secondary",
+        "displayName": "Red Pip",
+        "canonical": "oklch(57.5% 0.148 33)",
+        "tonalRamp": [
+          "oklch(15% 0.073 33)",
+          "oklch(26% 0.094 33)",
+          "oklch(38% 0.116 33)",
+          "oklch(49% 0.137 33)",
+          "oklch(61% 0.137 33)",
+          "oklch(72% 0.116 33)",
+          "oklch(84% 0.094 33)",
+          "oklch(95% 0.073 33)"
+        ]
+      },
+      "pip-g": {
+        "role": "secondary",
+        "displayName": "Green Pip",
+        "canonical": "oklch(57.6% 0.114 143)",
+        "tonalRamp": [
+          "oklch(15% 0.056 143)",
+          "oklch(26% 0.072 143)",
+          "oklch(38% 0.089 143)",
+          "oklch(49% 0.105 143)",
+          "oklch(61% 0.105 143)",
+          "oklch(72% 0.089 143)",
+          "oklch(84% 0.072 143)",
+          "oklch(95% 0.056 143)"
+        ]
+      },
+      "pip-c": {
+        "role": "secondary",
+        "displayName": "Colorless Pip",
+        "canonical": "oklch(65.9% 0.028 85)",
+        "tonalRamp": [
+          "oklch(15% 0.014 85)",
+          "oklch(26% 0.018 85)",
+          "oklch(38% 0.022 85)",
+          "oklch(49% 0.026 85)",
+          "oklch(61% 0.026 85)",
+          "oklch(72% 0.022 85)",
+          "oklch(84% 0.018 85)",
+          "oklch(95% 0.014 85)"
+        ]
+      },
+      "lab-paper": {
+        "role": "neutral",
+        "displayName": "Lab Paper",
+        "canonical": "oklch(97.3% 0.003 106)",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(26% 0.002 106)",
+          "oklch(38% 0.002 106)",
+          "oklch(49% 0.002 106)",
+          "oklch(61% 0.002 106)",
+          "oklch(72% 0.002 106)",
+          "oklch(84% 0.002 106)",
+          "oklch(95% 0.001 106)"
+        ]
+      },
+      "lab-surface": {
+        "role": "neutral",
+        "displayName": "Lab Surface",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "lab-ink": {
+        "role": "neutral",
+        "displayName": "Lab Ink",
+        "canonical": "oklch(21.0% 0.006 286)",
+        "tonalRamp": [
+          "oklch(15% 0.003 286)",
+          "oklch(26% 0.004 286)",
+          "oklch(38% 0.005 286)",
+          "oklch(49% 0.005 286)",
+          "oklch(61% 0.005 286)",
+          "oklch(72% 0.005 286)",
+          "oklch(84% 0.004 286)",
+          "oklch(95% 0.003 286)"
+        ]
+      },
+      "lab-ink-2": {
+        "role": "neutral",
+        "displayName": "Lab Ink, Secondary",
+        "canonical": "oklch(41.5% 0.012 286)",
+        "tonalRamp": [
+          "oklch(15% 0.006 286)",
+          "oklch(26% 0.007 286)",
+          "oklch(38% 0.009 286)",
+          "oklch(49% 0.011 286)",
+          "oklch(61% 0.011 286)",
+          "oklch(72% 0.009 286)",
+          "oklch(84% 0.007 286)",
+          "oklch(95% 0.006 286)"
+        ]
+      },
+      "lab-ink-3": {
+        "role": "neutral",
+        "displayName": "Lab Ink, Least",
+        "canonical": "oklch(50.2% 0.013 286)",
+        "tonalRamp": [
+          "oklch(15% 0.006 286)",
+          "oklch(26% 0.008 286)",
+          "oklch(38% 0.010 286)",
+          "oklch(49% 0.012 286)",
+          "oklch(61% 0.012 286)",
+          "oklch(72% 0.010 286)",
+          "oklch(84% 0.008 286)",
+          "oklch(95% 0.006 286)"
+        ]
+      },
+      "lab-teal": {
+        "role": "primary",
+        "displayName": "Lab Teal (Lab only)",
+        "canonical": "oklch(46.6% 0.081 219)",
+        "tonalRamp": [
+          "oklch(15% 0.040 219)",
+          "oklch(26% 0.052 219)",
+          "oklch(38% 0.063 219)",
+          "oklch(49% 0.075 219)",
+          "oklch(61% 0.075 219)",
+          "oklch(72% 0.063 219)",
+          "oklch(84% 0.052 219)",
+          "oklch(95% 0.040 219)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Deck names in the deck head; 48px from 760px."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "Home and Compare headings; 40px from 760px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads, followed by a gold rule that fades right."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Kill-line names, decklist groups, trainer and lab-notes heads. The Marcellus floor (20px)."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "The two kill turns, with a 24px gold T; 54px from 760px."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Opening paragraph of a section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text, max 68ch."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Nav, tabs, buttons, select, table cells; decklist rows at 17.5px."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary facts and captions."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Notes and asides. The reading floor: nothing a player reads is smaller."
+      },
+      "lab-body": {
+        "displayName": "Lab Body",
+        "purpose": "The Lab only (out of world). Archive floors do not apply."
+      },
+      "lab-figure": {
+        "displayName": "Lab Figure",
+        "purpose": "The Lab's mono figures; IBM Plex Mono base64 in fonts.css."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-preview-lift",
+        "value": "0 14px 36px rgba(0, 0, 0, 0.6)",
+        "purpose": "The floating card-image preview only; the one thing that floats."
+      },
+      {
+        "name": "pip-ring",
+        "value": "0 0 0 1.5px rgba(210, 174, 102, 0.55)",
+        "purpose": "Gold ring around each mana pip; a drawn ring, not elevation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-archive",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the settle and all state transitions."
+      },
+      {
+        "name": "corner-settle",
+        "value": "600ms; from translate(5px inward) opacity 0.2",
+        "purpose": "The one authored motion: the deck head's four corner marks settle on arrival. Removed under prefers-reduced-motion."
+      },
+      {
+        "name": "state-transition",
+        "value": "200ms background-color / text-decoration-color",
+        "purpose": "Hover washes on rows and buttons, roster-name underline reveal, lab-notes chevron."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hand-4",
+        "value": "560px"
+      },
+      {
+        "name": "desktop",
+        "value": "760px"
+      },
+      {
+        "name": "hand-7",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Tinted Frame (deck head)",
+      "kind": "card",
+      "refersTo": "deck-head",
+      "description": "The signature: gold double rule, corner marks, field tinted by the deck's colour identity.",
+      "html": "<header class=\"ds-frame ds-tinted\" style=\"--t1:#4479bd;--t2:#4479bd;--t3:#6a5184;--t4:#c9563b;--t5:#c9563b\"><span class=\"ds-corner ds-tl\"></span><span class=\"ds-corner ds-tr\"></span><span class=\"ds-corner ds-bl\"></span><span class=\"ds-corner ds-br\"></span><h1 class=\"ds-title\">Lightning War</h1><p class=\"ds-cmdr\">Commander <b>Fire Lord Azula</b></p></header>",
+      "css": ".ds-frame{position:relative;border:1px solid rgba(210,174,102,.55);background:#1c1822;padding:26px 22px 22px;text-align:center;color:#ede5d0;font-family:'Source Serif 4',Georgia,serif}.ds-frame::before{content:'';position:absolute;inset:5px;border:1px solid rgba(210,174,102,.26);pointer-events:none}.ds-tinted{background:linear-gradient(105deg,color-mix(in srgb,var(--t1) 32%,transparent) 0%,color-mix(in srgb,var(--t2) 28%,transparent) 25%,color-mix(in srgb,var(--t3) 28%,transparent) 50%,color-mix(in srgb,var(--t4) 28%,transparent) 75%,color-mix(in srgb,var(--t5) 32%,transparent) 100%),#1c1822}.ds-corner{position:absolute;width:16px;height:16px;border-top:1.1px solid #d2ae66;border-left:1.1px solid #d2ae66;animation:ds-settle .6s cubic-bezier(.16,1,.3,1)}.ds-tl{top:-3px;left:-3px}.ds-tr{top:-3px;right:-3px;transform:scaleX(-1)}.ds-bl{bottom:-3px;left:-3px;transform:scaleY(-1)}.ds-br{bottom:-3px;right:-3px;transform:scale(-1,-1)}@keyframes ds-settle{from{opacity:.2}}@media (prefers-reduced-motion:reduce){.ds-corner{animation:none}}.ds-title{position:relative;margin:0;font-family:'Marcellus SC',Georgia,serif;font-weight:400;font-size:36px;line-height:1.08;letter-spacing:.04em}.ds-cmdr{position:relative;margin:12px 0 0;font-size:18px;color:#cdc3ac}.ds-cmdr b{color:#ede5d0;font-weight:600}"
+    },
+    {
+      "name": "Kill-turn Figure",
+      "kind": "custom",
+      "refersTo": "kill-figure",
+      "description": "Untinted frame holding one kill turn; two sit side by side.",
+      "html": "<div class=\"ds-fig\"><span class=\"ds-num\"><small>T</small>8</span><span class=\"ds-cap\">kills one player</span></div>",
+      "css": ".ds-fig{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid rgba(210,174,102,.55);background:#1c1822;color:#ede5d0;font-family:'Source Serif 4',Georgia,serif}.ds-fig::before{content:'';position:absolute;inset:5px;border:1px solid rgba(210,174,102,.26)}.ds-num{font-size:46px;line-height:1;font-weight:500;font-variant-numeric:lining-nums tabular-nums}.ds-num small{font-size:24px;font-weight:400;color:#d2ae66;margin-right:2px}.ds-cap{font-size:17px;line-height:1.25}"
+    },
+    {
+      "name": "Day Panel",
+      "kind": "card",
+      "refersTo": "panel-day",
+      "description": "Warm vellum panel for 'How it wins'.",
+      "html": "<section class=\"ds-day\"><h2 class=\"ds-h2\">How it wins</h2><p>While the commander attacks, every spell you cast is copied.</p></section>",
+      "css": ".ds-day{padding:20px 16px 18px;background:#251f1c;border:1px solid rgba(210,174,102,.26);color:#ede5d0;font:18px/1.6 'Source Serif 4',Georgia,serif}.ds-day p{margin:0;max-width:68ch}.ds-h2{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-family:'Marcellus SC',Georgia,serif;font-weight:400;font-size:24px;line-height:1.2;letter-spacing:.05em}.ds-h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(210,174,102,.55),transparent)}"
+    },
+    {
+      "name": "Night Panel",
+      "kind": "card",
+      "refersTo": "panel-night",
+      "description": "Indigo panel with a lavender double rule for 'How to beat it'.",
+      "html": "<section class=\"ds-night\"><h2 class=\"ds-h2n\">How to beat it</h2><ul class=\"ds-beat\"><li>Remove the commander before the big turn.</li></ul></section>",
+      "css": ".ds-night{position:relative;padding:20px 16px 18px;background:linear-gradient(180deg,#171530,#110f22);border:1px solid rgba(176,166,214,.42);color:#ede5d0;font:18px/1.6 'Source Serif 4',Georgia,serif}.ds-night::before{content:'';position:absolute;inset:5px;border:1px solid rgba(176,166,214,.2);pointer-events:none}.ds-h2n{position:relative;display:flex;align-items:center;gap:14px;margin:0 0 14px;font-family:'Marcellus SC',Georgia,serif;font-weight:400;font-size:24px;letter-spacing:.05em}.ds-h2n::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(176,166,214,.42),transparent)}.ds-beat{position:relative;list-style:none;margin:0;padding:0}.ds-beat li{display:grid;grid-template-columns:18px 1fr;gap:8px}.ds-beat li::before{content:'';width:7px;height:7px;margin:10px 0 0 3px;transform:rotate(45deg);border:1px solid #b3a8dc}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Square, gold-ruled, 48px; primary variant takes a gold-20% fill.",
+      "html": "<button class=\"ds-btn\">Copy list</button> <button class=\"ds-btn ds-btn-primary\">Keep</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 18px;border:1px solid rgba(210,174,102,.55);border-radius:0;background:transparent;color:#ede5d0;font:17px 'Source Serif 4',Georgia,serif;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1)}.ds-btn-primary{background:rgba(210,174,102,.2);font-weight:600}.ds-btn:hover{background:rgba(210,174,102,.1)}.ds-btn:focus-visible{outline:2px solid #d2ae66;outline-offset:3px}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "chip",
+      "refersTo": "segment",
+      "description": "Decklist grouping toggle; pressed segment fills gold-16%.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">By role</button><button aria-pressed=\"false\">By type</button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid rgba(210,174,102,.55)}.ds-seg button{min-height:48px;padding:0 16px;border:0;background:transparent;color:#cdc3ac;font:17px 'Source Serif 4',Georgia,serif;cursor:pointer}.ds-seg button+button{border-left:1px solid rgba(210,174,102,.26)}.ds-seg button[aria-pressed=true]{background:rgba(210,174,102,.16);color:#ede5d0;font-weight:600}.ds-seg button:hover{background:rgba(210,174,102,.1);color:#ede5d0}.ds-seg button:focus-visible{outline:2px solid #d2ae66;outline-offset:3px}"
+    },
+    {
+      "name": "Section Tabs",
+      "kind": "nav",
+      "refersTo": "section-tab",
+      "description": "Sticky deck-page section nav; current tab vellum/600 over a 2px gold underline.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"true\">Wins</a><a href=\"#\">Beat it</a><a href=\"#\">List</a><a href=\"#\">Rulings</a></nav>",
+      "css": ".ds-nav{display:flex;overflow-x:auto;background:#14111a;border-bottom:1px solid rgba(210,174,102,.26)}.ds-nav a{display:inline-flex;align-items:center;min-height:52px;padding:0 11px;color:#cdc3ac;font:17px 'Source Serif 4',Georgia,serif;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}.ds-nav a[aria-current]{color:#ede5d0;font-weight:600;border-bottom-color:#d2ae66}.ds-nav a:hover{color:#ede5d0}.ds-nav a:focus-visible{outline:2px solid #d2ae66;outline-offset:-3px}"
+    },
+    {
+      "name": "Mana Pips",
+      "kind": "custom",
+      "refersTo": "pip",
+      "description": "Colour-identity dots, each ringed in gold; labelled for screen readers.",
+      "html": "<span class=\"ds-pips\" role=\"img\" aria-label=\"blue, black, red\"><i class=\"u\"></i><i class=\"b\"></i><i class=\"r\"></i></span>",
+      "css": ".ds-pips{display:inline-flex;gap:5px;vertical-align:middle}.ds-pips i{display:block;width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(210,174,102,.55)}.ds-pips .w{background:#ece0bd}.ds-pips .u{background:#3f74b5}.ds-pips .b{background:#3d3049;box-shadow:0 0 0 1.5px rgba(210,174,102,.55),inset 0 0 0 2.5px #1d1724}.ds-pips .r{background:#c0513a}.ds-pips .g{background:#4e8a4a}.ds-pips .c{background:#9a917f}"
+    },
+    {
+      "name": "Decklist Row",
+      "kind": "custom",
+      "refersTo": "decklist-row",
+      "description": "38px card row: gold quantity, previewable name with dotted gold underline, optional GC badge.",
+      "html": "<ul class=\"ds-cards\"><li><span class=\"ds-qty\">1</span><span class=\"ds-card\">Underworld Breach</span><span class=\"ds-gc\">GC</span></li><li><span class=\"ds-qty\">1</span><span class=\"ds-card\">Twinning Staff</span></li></ul>",
+      "css": ".ds-cards{list-style:none;margin:0;padding:0;background:#14111a;color:#ede5d0;font-family:'Source Serif 4',Georgia,serif}.ds-cards li{display:flex;align-items:center;gap:8px;min-height:38px;font-size:17.5px;line-height:1.3;border-bottom:1px solid rgba(237,229,208,.05)}.ds-qty{font-size:16px;color:#d2ae66;font-variant-numeric:tabular-nums}.ds-card{cursor:zoom-in;text-decoration:underline dotted rgba(210,174,102,.55);text-underline-offset:5px;text-decoration-thickness:1px}.ds-gc{flex:none;padding:0 6px;border:1px solid rgba(210,174,102,.55);color:#d2ae66;font-size:15px;font-weight:600;letter-spacing:.06em;line-height:1.5}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Archive",
+    "overview": "Every deck is a volume in the pod's archive. Each one gets a single framed page that says how it wins and how to beat it, read at arm's length, on a phone, in a dim room, in the middle of a game. The world is ink-dark ground, vellum text and antique gold linework. Gold draws the structure (frames, rules, corner marks, figures) and never sets the reading. The only colour that varies by deck is its colour identity, which glows inside its frame as a tint.\n\nLegibility is the main constraint and the world gives way to it. Body text is 18px at 1.6 line height, nothing a player reads is under 15px, the display face appears only at 20px and up, and content is never italic. Every control is a 48px target. Density comes from structure (sections, rules, sticky tabs), never from smaller type.\n\nThe system has two surfaces. The Archive covers the pod pages: Home (the roster), Compare (a sortable table) and every deck page, under html[data-world=\"archive\"]. The Lab is the owner's bench under html[data-world=\"lab\"]. It is deliberately plain, with system sans, neutral paper, one teal accent and IBM Plex Mono figures. It sits outside the world and none of the Archive's rules apply to it. The shell switches the attribute by route. Archive tokens remap the Lab's legacy variable names (--paper, --ink, --acc, ...), so shared pieces such as load errors and the progress bar pick up whichever world is active.",
+    "keyCharacteristics": [
+      "Ink-dark ground, vellum text, antique gold only as linework and figures.",
+      "One signature form: the tinted gold double-rule frame, used at three scales.",
+      "The deck's colour identity tints the field inside its frame.",
+      "\"How it wins\" sits on a warm day panel; \"How to beat it\" sits on an indigo night panel.",
+      "Square corners everywhere; depth comes from rules and tone, not shadows.",
+      "One authored motion: the deck head's corner marks settle into place."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is Linework Rule",
+        "body": "Gold draws frames, rules, marks and figures, and marks links and short tags. It never sets running text. If a sentence is gold, it is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Identity Tint Rule",
+        "body": "The only colour that varies between decks is the deck's own colour identity, inside its frame. No deck gets an invented brand colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fifteen Floor Rule",
+        "body": "Nothing a player reads on a pod page is smaller than 15px. Body is 18px at 1.6.",
+        "section": "typography"
+      },
+      {
+        "name": "The Twenty-Up Rule",
+        "body": "Marcellus SC appears only at 20px and above. Anything smaller is set in Source Serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Upright Rule",
+        "body": "No italics for anything a player must read. Emphasis is weight 600 in a brighter vellum, or gold for figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule-Not-Shadow Rule",
+        "body": "Surfaces separate by rules and tone. A shadow means something is floating above the page, and only the card preview floats.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set every pod-page paragraph in Source Serif 4 at 18px/1.6 in vellum, capped at 68ch.",
+      "Do frame a deck's identity with the tinted double-rule frame, built from `Frame` with the deck's pips, and keep it at one of its three scales.",
+      "Do make every control at least 48px tall, and keep decklist rows at 38px.",
+      "Do put \"how it wins\" content on the day panel and \"how to beat it\" content on the night panel.",
+      "Do use gold for rules, marks, figures, links and short tags, and vellum for everything read.",
+      "Do honour `prefers-reduced-motion` for any new motion. The corner-mark settle should stay the only authored motion."
+    ],
+    "donts": [
+      "Don't set anything a player reads below 15px, or Marcellus SC below 20px.",
+      "Don't italicise content.",
+      "Don't set paragraphs or sentences in gold.",
+      "Don't put a kicker or eyebrow label (a small tag line) above a heading. Headings stand alone, followed only by their gold rule.",
+      "Don't round frames, panels or controls, and don't add shadows to surfaces.",
+      "Don't bring Archive styling into the Lab, or Lab styling (system sans, teal, mono) into pod pages.",
+      "Don't give a deck any colour except its own colour identity."
+    ]
+  }
+}

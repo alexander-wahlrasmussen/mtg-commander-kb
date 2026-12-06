@@ -9,10 +9,10 @@ export interface EmptyStateProps {
 }
 
 /** A centred placeholder shown before a heavy view has been run. */
-export function EmptyState({ glyph = "✨", title, children }: EmptyStateProps) {
+export function EmptyState({ glyph, title, children }: EmptyStateProps) {
   return (
     <div className={styles.empty}>
-      <div className={styles.glyph}>{glyph}</div>
+      {glyph && <div className={styles.glyph}>{glyph}</div>}
       <h3 className={styles.title}>{title}</h3>
       {children && <p className={styles.text}>{children}</p>}
     </div>

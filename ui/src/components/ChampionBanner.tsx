@@ -11,7 +11,6 @@ export interface ChampionBannerProps {
 export function ChampionBanner({ name, seed, note }: ChampionBannerProps) {
   return (
     <div className={styles.banner}>
-      <div className={styles.trophy}>🏆</div>
       <div>
         <h2 className={styles.name}>{name}</h2>
         <p className={styles.sub}>Champion{seed != null ? ` · seed #${seed}` : ""}</p>

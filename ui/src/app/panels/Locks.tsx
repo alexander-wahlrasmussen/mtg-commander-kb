@@ -64,7 +64,7 @@ export function Locks() {
       </div>
 
       {!data ? (
-        <EmptyState glyph="🔒" title="No lock sweep run yet">
+        <EmptyState title="No lock sweep run yet">
           Press <strong>Run lock sweep</strong> to measure what each persistent lock buys each deck vs
           the pod (tutored-availability ceiling). Heavy compute in live mode — give it a few seconds.
         </EmptyState>

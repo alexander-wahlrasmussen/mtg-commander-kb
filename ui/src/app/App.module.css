@@ -39,32 +39,6 @@
   padding-top: var(--s1);
   margin-bottom: calc(-1 * var(--s1));
 }
-/* deck pages: where you are, and the way back */
-.crumbs {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  border-top: 1px solid var(--hair);
-  padding-top: var(--s2);
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink2);
-  min-width: 0;
-}
-.crumbs a {
-  color: var(--ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.crumbs [aria-current] {
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .logo {
   display: block;
   flex: none;
@@ -194,17 +168,8 @@
   .subtitle {
     display: none;
   }
-  /* on a deck page only the deck's own section nav stays pinned (critique F8) */
-  .topbarDeck {
-    position: static;
-  }
   .main {
     padding: 14px 12px 4px;
   }
 }
 
-/* touch: the breadcrumb's link is a 44px target (critique F18) */
-@media (pointer: coarse) {
-  .crumbs { align-items: center; }
-  .crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
-}

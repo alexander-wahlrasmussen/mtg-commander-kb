@@ -1,0 +1,116 @@
+/* ============================================================================
+   The Archive: the pod pages' world (Home, Compare, every deck page).
+   Each deck is a volume in the pod's archive: ink-dark ground, vellum text,
+   antique gold for frames, rules and figures only. Built to be read at arm's
+   length, on a phone, in a dim room, mid-game.
+
+   Active when <html data-world="archive">. The Lab sets data-world="lab" and
+   keeps the plain tokens in tokens.css.
+   ========================================================================== */
+
+/* Source Serif 4 (variable, 200–900) and Marcellus SC, self-hosted from Google Fonts (OFL). */
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("./fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("./fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url("./fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url("./fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Marcellus SC"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("./fonts/marcellus-sc-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Marcellus SC"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("./fonts/marcellus-sc-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root[data-world="archive"] {
+  color-scheme: dark;
+
+  /* ---- primitives ---- */
+  --a-ground:   #14111a;   /* ink-dark page */
+  --a-raised:   #1c1822;   /* framed surfaces sitting on the page */
+  --a-day:      #251f1c;   /* "how it wins": warm vellum-lit panel */
+  --a-night:    #0e0c15;   /* "how to beat it": deeper ink panel */
+  --a-text:     #ede5d0;   /* vellum: 14.6:1 on ground */
+  --a-text-2:   #cdc3ac;   /* secondary: 10.6:1 on ground */
+  --a-text-3:   #a99f8c;   /* least: 6.9:1 on ground, still body-legible */
+  --a-gold:     #d2ae66;   /* frames, rules, figures: 8.9:1 on ground */
+  --a-gold-2:   rgba(210, 174, 102, 0.55);
+  --a-gold-3:   rgba(210, 174, 102, 0.26);
+  --a-rule:     rgba(237, 229, 208, 0.12);
+  --a-night-line: rgba(176, 166, 214, 0.42);
+  --a-good:     #a6c98f;
+  --a-bad:      #eb977b;
+
+  /* mana tints: the deck's colours, as they glow inside its frame */
+  --mana-W: #e8d9a6;
+  --mana-U: #4479bd;
+  --mana-B: #6a5184;
+  --mana-R: #c9563b;
+  --mana-G: #57934f;
+  --mana-C: #8e8574;
+
+  /* type: Marcellus for headings 20px and up; Source Serif 4 for everything read */
+  --a-display: "Marcellus SC", "Source Serif 4", Georgia, serif;
+  --a-body:    "Source Serif 4", Georgia, "Times New Roman", serif;
+  --a-fs-meta:  15px;   /* the floor: nothing a player reads is smaller */
+  --a-fs-small: 16px;
+  --a-fs-body:  18px;
+  --a-fs-lead:  20px;
+  --a-fs-h3:    20px;
+  --a-fs-h2:    24px;
+  --a-fs-h1:    36px;
+  --a-fs-fig:   46px;
+  --a-lh:       1.6;
+
+  --a-tap: 48px;        /* every control */
+  --a-gutter: 20px;     /* page edge on phones */
+  --a-measure: 68ch;
+  --a-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- legacy remap: shared pieces (load errors, progress bar) read these ---- */
+  --paper: var(--a-ground);
+  --paper2: var(--a-raised);
+  --ink: var(--a-text);
+  --ink2: var(--a-text-2);
+  --ink3: var(--a-text-3);
+  --hair: var(--a-gold-3);
+  --hair2: var(--a-rule);
+  --acc: var(--a-gold);
+  --accent: var(--a-gold);
+  --spot: var(--a-gold);
+  --spot2: var(--a-gold);
+  --gold: var(--a-gold);
+  --good: var(--a-good);
+  --warn: var(--a-bad);
+  --bg: var(--a-ground);
+  --text: var(--a-text);
+  --muted: var(--a-text-2);
+  --faint: var(--a-text-3);
+  --line: var(--a-gold-3);
+  --disp: var(--a-display);
+  --serif: var(--a-body);
+  --font: var(--a-body);
+  --accent-soft: rgba(210, 174, 102, 0.3);
+}
+
+:root[data-world="archive"] body {
+  background:
+    radial-gradient(120% 420px at 50% -120px, rgba(98, 58, 52, 0.42), transparent 75%),
+    var(--a-ground);
+  background-attachment: scroll;
+  color: var(--a-text);
+  font-family: var(--a-body);
+  font-size: var(--a-fs-body);
+  line-height: var(--a-lh);
+  font-optical-sizing: auto;
+}
+:root[data-world="archive"] ::selection { background: rgba(210, 174, 102, 0.38); color: var(--a-text); }
+:root[data-world="archive"] :focus-visible { outline: 2px solid var(--a-gold); outline-offset: 3px; }
+:root[data-world="archive"] { caret-color: var(--a-gold); scrollbar-color: rgba(210, 174, 102, 0.4) var(--a-ground); accent-color: var(--a-gold); }
+:root[data-world="archive"] a { text-underline-offset: 4px; text-decoration-thickness: 1px; }
