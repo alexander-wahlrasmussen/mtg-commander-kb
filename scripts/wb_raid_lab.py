@@ -28,6 +28,16 @@ already runs (Onyx joined in rev 20260619). `--mode legacy` re-runs levers +
 disrupt with flags=() for before/after attribution. Writeup addendum:
 analysis/Zero_Sum_Raid_Lever_Test_2026-06-16.md.
 
+A fifth fix, dign (body-death ignition), came out of this re-check: a death
+payoff + sac outlet ignites off ANY spare body (not only a token), and the
+model now casts an outlet (Seer / Altars / Soultrader were never deployed).
+Open board unchanged; no-combat never-kill 33% -> 28%. It is in FIXES here
+and handed to wb_clock_lab as a patch (that file was uncommitted at the time);
+parity holds once wb_clock_lab carries dign too.
+
+KNOWN STALENESS: DECK pins zero-sum-game-20260707.txt. If the list moves
+(20261206 adds Tooth and Nail), repoint DECK and re-run --mode parity.
+
 THREE KILL AXES the raid can add (all oracle-verified 2026-06-16):
   1. SPEED — K'rrik, Son of Yawgmoth ({B} payable as 2 life; the loop repays
      it). Modelled as +2 mana/turn while K'rrik is out (life is goldfish-free
@@ -105,6 +115,12 @@ DEATH_IGNITERS = {"Blood Artist": 2, "Zulaport Cutthroat": 2,
                   "Marionette Apprentice": 2}
 OUTLETS = {"Viscera Seer": 1, "Witch's Oven": 1, "Warren Soultrader": 3,
            "Ashnod's Altar": 3, "Phyrexian Altar": 3}
+OUTLET_BODIES = {"Viscera Seer", "Warren Soultrader"}        # creatures
+# dign fix: payoffs whose OWN death triggers them (oracle 2026-12-06)
+SELF_DEATH_PAYOFFS = {"Zulaport Cutthroat", "Blood Artist"}
+# loop halves that are creatures — never the body you sacrifice
+LOOP_CREATURES = {"Bloodthirsty Conqueror", "Vito, Thorn of the Dusk Rose",
+                  "Enduring Tenacity", "Defiant Bloodlord"}
 TOKEN_MAKERS = {"Bitterblossom": (2, 1, 0),
                 "Tendershoot Dryad": (5, 1, 0),
                 "Saproling Migration": (2, 0, 2),
@@ -122,8 +138,9 @@ CHEAP_IS = {"Lab Rats": 1, "Sprout Swarm": 2, "Dark Ritual": 1,
             "Night's Whisper": 2, "Corpse Dance": 3}
 # canonical 2026-12-06 refit (ported from wb_clock_lab.py FIXES): tfix
 # creature-tutor fix, smog Chain of Smog line, aff Line-B affinity, cmdr
-# commander cast from the command zone. flags=() is the 06-16 (buggy) model.
-FIXES = ("tfix", "smog", "aff", "cmdr")
+# commander cast from the command zone, dign body-death ignition. flags=() is
+# the 06-16 (buggy) model.
+FIXES = ("tfix", "smog", "aff", "cmdr", "dign")
 CLOCK_SEED = 20260611     # wb_clock_lab's seed — `parity` mode uses it
 MAGECRAFT = {"Witherbloom Apprentice", "Professor Onyx"}   # "cast or copy"
 CREATURE_TUTORS = {"Chord of Calling", "Finale of Devastation",
@@ -215,6 +232,8 @@ class Trial:
         if (self.bf & set(DEATH_IGNITERS)) and (self.bf & set(OUTLETS)) \
                 and self.tokens >= 1:
             return True
+        if "dign" in self.flags and self.body_death_ignites():
+            return True
         # raid payoffs that produce a life event with a free outlet are igniters
         if self.raid and (self.bf & FREE_OUTLETS) and (
                 self.bf & (PER_EACH | SINGLE)) and self.creatures >= 1:
@@ -224,7 +243,9 @@ class Trial:
             return True
         if "Gilded Goose" in self.bf and (future or g.avail >= 2):
             return True
-        if "Witch's Oven" in self.bf and self.tokens >= 1 \
+        if "Witch's Oven" in self.bf and (
+                self.tokens >= 1
+                or ("dign" in self.flags and self.spare_bodies() >= 1)) \
                 and (future or g.avail >= 2):
             return True
         payoffs = MAGECRAFT if "smog" in self.flags else {"Witherbloom Apprentice"}
@@ -238,6 +259,26 @@ class Trial:
         if not future and self.entered.get("Cauldron Familiar") == self._T:
             return True
         return False
+
+    def spare_bodies(self):
+        """Nontoken creatures that are NOT a loop half (safe to sacrifice)."""
+        return self.bodies - len(self.bf & LOOP_CREATURES)
+
+    def body_death_ignites(self):
+        """dign fix (verbatim from wb_clock_lab): a death payoff + sac outlet
+        ignites off ANY spare body, not only a token. Seer / Altars / Oven
+        sacrifice any creature (the payoff itself too); Soultrader needs
+        ANOTHER creature; Zulaport and Blood Artist trigger on their own
+        death, Marionette Apprentice only on ANOTHER creature's."""
+        payoffs = self.bf & set(DEATH_IGNITERS)
+        outlets = self.bf & set(OUTLETS)
+        if not payoffs or not outlets:
+            return False
+        spare = self.spare_bodies()
+        any_outlet = outlets - {"Warren Soultrader"}
+        if payoffs & SELF_DEATH_PAYOFFS:
+            return spare >= (1 if any_outlet else 2)
+        return spare >= (2 if any_outlet else 3)
 
     def ritual_boost(self, needed):
         while self.g.avail < needed and self.rituals_held:
@@ -343,6 +384,14 @@ class Trial:
                         self.deploy(nm, c, body=nm in ("Witherbloom Apprentice",
                                                        "Cauldron Familiar",
                                                        *DEATH_IGNITERS))
+                        progress = True
+                        break
+            # (dign) a death payoff with no outlet: cheapest sac outlet down
+            if "dign" in self.flags and (self.bf & set(DEATH_IGNITERS)) \
+                    and not (self.bf & set(OUTLETS)):
+                for nm, c in sorted(OUTLETS.items(), key=lambda kv: kv[1]):
+                    if g.has(nm) and g.avail >= c:
+                        self.deploy(nm, c, body=nm in OUTLET_BODIES)
                         progress = True
                         break
             # (smog) magecraft payoffs are ordinary deploys, not igniters —
@@ -735,6 +784,9 @@ def mode_parity(index, aliases, trials):
     print(f"PARITY — raid-lab base at clock-lab seed {CLOCK_SEED} ({trials} trials)")
     print("  turns:".ljust(46) + "".join(f"{t:6d}" for t in SHOW))
     report("base", run_variant(base, trials, raid=False, seed=CLOCK_SEED), trials)
+    print("  -- no combat ignition (the clock lab uses seed+1) --")
+    report("base", run_variant(base, trials, raid=False, combat_ign=False,
+                               seed=CLOCK_SEED + 1), trials)
 
 
 def mode_disrupt(index, aliases, trials, flags=FIXES, tag="FIXED model"):

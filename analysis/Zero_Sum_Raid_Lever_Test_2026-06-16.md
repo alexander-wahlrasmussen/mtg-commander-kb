@@ -256,8 +256,12 @@ the commander-dependent storm and token packages.
   fetch Bloodthirsty Conqueror, `smog` adds the commander-free Chain of Smog + Witherbloom
   Apprentice / Professor Onyx infinite, `aff` adds the Line-B Sprout Swarm / Lab Rats +
   Phyrexian Altar affinity infinite, and `cmdr` pays for her from the command zone).
+- A fifth fix, `dign`, came out of this re-check (see the
+  [side finding](#side-finding-the-canonical-clock-undercounted-blocked-board-kills-fixed-dign))
+  and is in both labs.
 - **Parity check:** `--mode parity` runs `base` at the clock lab's seed. It reproduces
-  `wb_clock_lab --mode clock` exactly: 7/19/33/46/56/65/72/81 at T4–T12, median T8.
+  `wb_clock_lab --mode clock` (with `dign`) exactly: open board 7/19/33/46/56/65/72/81 at
+  T4–T12, median T8; no combat 4/10/20/32/42/52/60/72, median T9.
 - Professor Onyx was deployed for 5 mana. Her cost is {4}{B}{B}, so it is now 6.
 - The list changed after this test (rev 20260619 swapped in Chain of Smog and
   Professor Onyx). The `storm` and `tokens+` packages used to *add* Onyx, which would
@@ -293,24 +297,23 @@ Cells are median table kill / never-kill % within 12 turns. Decap equals table t
 
 ### Disruption / fair wall (blocked board, no combat ignition, 40k)
 
-| Variant | 06-16 (doc) | old model, current list | **fixed model** (median) |
-|---|---|---|---|
-| base | 42% | 43% | **33%** (T10) |
-| **base+** (same list, raid model ON) | — | — | **28%** (T9) |
-| speed | 41% | 41% | 30% (T9) |
-| burn | 43% | 43% | 31% (T10) |
-| burst | 41% | 41% | 30% (T10) |
-| storm | 41% | 41% | 29% (T9) |
-| tokens | 40% | 41% | 29% (T9) |
-| tokens+ | 41% | 41% | 29% (T9) |
-| combined | 47% | 48% | **36%** (T10) |
+| Variant | 06-16 (doc) | old model, current list | 4 fixes, no `dign` | **all fixes incl. `dign`** (median) |
+|---|---|---|---|---|
+| base | 42% | 43% | 33% (T10) | **28%** (T9) |
+| base+ (same list, raid model ON) | — | — | 28% (T9) | 27% (T9) |
+| speed | 41% | 41% | 30% (T9) | 28% (T9) |
+| burn | 43% | 43% | 31% (T10) | 30% (T10) |
+| burst | 41% | 41% | 30% (T10) | 28% (T9) |
+| storm | 41% | 41% | 29% (T9) | 28% (T9) |
+| tokens | 40% | 41% | 29% (T9) | 28% (T9) |
+| tokens+ | 41% | 41% | 29% (T9) | 28% (T9) |
+| combined | 47% | 48% | 36% (T10) | **34%** (T10) |
 
-Read against `base`, every package except combined *looks* 2–4pp better. It isn't. **`base+`
-(no new cards) gets 28%, and no package beats it.** The gain comes from crediting cards the
-list *already runs*. Sacrificing any creature to Viscera Seer or an Altar with Zulaport
-Cutthroat, Marionette Apprentice or Blood Artist out makes an opponent lose life, and that
-ignites Exquisite Blood. Against the right baseline the raid is still flat, and the full
-combined raid is still clearly worse.
+Before `dign`, every package except combined *looked* 2–4pp better than `base`. That
+gain was the raid model crediting sacrifice payoffs the list *already runs*: `base+`, with no
+new cards, got 28%. With `dign` the base model credits them too, and the result is clean.
+**The small packages all land on base's 28% (exactly flat). Burn is worse (30%), and
+combined is clearly worst (34%).**
 
 ### Which kill line fires (`--mode lines`, 10k trials; % of games)
 
@@ -354,22 +357,41 @@ comes mostly from the **commander-free** Chain of Smog line and the tutor fix, n
    raises how often she lands (53 → 59% by T8) and her line's share (3.1 → 4.6%). That gives
    +2pp at T6, but never-kill goes up 1pp and the median doesn't move. The bottleneck is
    still assembling *any* combo, not bodies.
-8. **Disruption proxy: still flat against the right baseline.** The apparent 2–4pp gain is
-   the `base+` credit for aristocrats the list already runs (see above). Combined stays worst.
+8. **Disruption proxy: HOLDS (flat).** The small packages sit at exactly base's 28%,
+   burn is worse and combined is worst. The apparent 2–4pp gain in the first pass was the
+   base model undercounting aristocrats the list already runs, now fixed (`dign`).
 
 **Recommendation: unchanged.** Buy nothing for speed. Do not run the combined raid.
 The small burst add (Gray Merchant + Kokusho) still has only its *unmeasured* insurance and
 Ur-Dragon case, and on the race clock it is now marginally behind the other small packages.
 
-### Side finding: the canonical clock's no-combat row looks pessimistic
+### Side finding: the canonical clock undercounted blocked-board kills (fixed: `dign`)
 
-`base+` vs `base` exposes a fidelity gap in `wb_clock_lab.py` itself. Its death-igniter rule
-needs a free outlet and a death payoff **and `tokens >= 1`**. But the card text
-(Viscera Seer: "Sacrifice a creature", Zulaport: "this creature or another creature you
-control dies") ignites the loop off **any** body: a dork, the Apprentice, the payoff itself.
-Crediting that moves the **no-combat** row from 33% to 28% never-kill (median T10 → T9).
-The **open-board headline is unaffected**: `base+` = `base` = T8 / 18%, because combat
-ignition already covers those games. This should be fixed in the canonical lab (its
-`igniter_live`), not here. It is listed as a follow-up and has not been applied.
+`base+` vs `base` exposed two gaps in `wb_clock_lab.py` itself:
+
+- Its death-igniter rule needed a sacrifice outlet, a death payoff **and a token**. The
+  card text ignites the loop off **any** spare body: a dork, the Apprentice, the commander,
+  or the payoff itself. Viscera Seer and both Altars read "Sacrifice a creature", Zulaport
+  triggers on "this creature or another creature you control", and Blood Artist on "this
+  creature or another creature". The same applies to Witch's Oven Food (gaining life ignites
+  through the Vito half).
+- The model **never cast a sacrifice outlet** at all. Viscera Seer, Ashnod's Altar and
+  Warren Soultrader were never put on the battlefield, so the aristocrat igniter was almost
+  never live.
+
+`dign` fixes both (checked against oracle text 2026-12-06). It respects that Warren Soultrader
+and Marionette Apprentice need *another* creature, and it never sacrifices a loop half.
+
+| List | open board | no combat, before → after `dign` |
+|---|---|---|
+| 20260707 (this test) | T8 / 7–81%, **unchanged** | never 33% → 28%, median T10 → T9 |
+| 20261206 (+Tooth and Nail) | T7, **unchanged** | never 30% → 25% (T12: 70 → 75%), median T9 held |
+
+The open-board headline does not move to the decimal, because combat ignition already
+covers those games. The pod_gauntlet clock, deck_registry and the golden snapshot read only
+the open-board rows, so nothing downstream changes. Only the Summary's blocked-board line
+moves. The fix lives in `wb_raid_lab.py` on this branch. The canonical `wb_clock_lab.py`
+patch was handed to the session that is editing that file, because it was uncommitted and
+being changed at the time.
 
 Lab: `python scripts/wb_raid_lab.py --mode {levers,disrupt,legacy,parity,lines}` (40k default).
