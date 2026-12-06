@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { getCollection } from "../data";
 import type { CollectionCard, CollectionData } from "../data";
 import { usePageData } from "../hooks";
-import { Masthead, WUBRG } from "../pagekit";
+import { LoadFailed, Masthead, WUBRG } from "../pagekit";
 import s from "../pages.module.css";
 
 const COLOR_LABELS: Record<string, string> = { W: "White", U: "Blue", B: "Black", R: "Red", G: "Green", C: "Colorless", M: "Multicolor" };
@@ -31,7 +31,7 @@ export function Collection() {
     );
   }, [data, color, role, rarity]);
 
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="collection" error={error} />;
   if (!data) return <div className={s.loading}>loading collection…</div>;
 
   const toggle = <T,>(cur: T | null, v: T, set: (x: T | null) => void) => {

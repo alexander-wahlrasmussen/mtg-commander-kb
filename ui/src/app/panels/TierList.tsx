@@ -1,7 +1,7 @@
 import { getTierList } from "../data";
 import type { TierListData, TierRow } from "../data";
 import { usePageData } from "../hooks";
-import { Masthead } from "../pagekit";
+import { LoadFailed, Masthead } from "../pagekit";
 import s from "../pages.module.css";
 
 // Letter-tier accents (distinct from the Decks page's CC tiers): S good → D faint.
@@ -25,7 +25,7 @@ function Axis({ value, color }: { value: number | null; color: string }) {
 
 export function TierList() {
   const { data, error } = usePageData<TierListData>(getTierList);
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="tier list" error={error} />;
   if (!data) return <div className={s.loading}>loading tier list…</div>;
 
   const counts: Record<string, number> = {};

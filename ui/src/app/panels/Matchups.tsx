@@ -9,6 +9,8 @@ import { getMatchup } from "../data";
 import type { MatchupData } from "../data";
 import { useDebouncedData, kfmt } from "../hooks";
 import L from "../App.module.css";
+import { LoadFailed } from "../pagekit";
+import s from "../pages.module.css";
 
 const strictOpts = [
   { value: "decap", label: "decap" },
@@ -19,7 +21,7 @@ export function Matchups() {
   const [strict, setStrict] = useState("decap");
   const [trials, setTrials] = useState(12000);
 
-  const { data, status } = useDebouncedData<MatchupData>(
+  const { data, status, error } = useDebouncedData<MatchupData>(
     () => getMatchup({ strict: strict === "table", trials }),
     [strict, trials],
     (d) => `${d.rows.length} decks × ${d.opponents.length} opponents · ${kfmt(d.params.trials)} trials`,
@@ -46,6 +48,8 @@ export function Matchups() {
         </div>
       </div>
 
+      {!data &&
+        (error ? <LoadFailed what="matchup table" error={error} /> : <div className={s.loading}>Running the matchups…</div>)}
       {data && (
         <>
           <Card
@@ -68,7 +72,7 @@ export function Matchups() {
             </div>
           </Card>
 
-          <p style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--muted, #666)", maxWidth: 760, margin: "14px 2px 4px" }}>
+          <p style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--muted, #666)", maxWidth: "58ch", margin: "14px 2px 4px" }}>
             <strong>Read the spread, not the blend</strong> — the rotation-weighted BLEND hides the
             stomp deck: pick your deck for the opponent he actually brings, and mind the H&K column.
             Opponent clocks are PROXY reconstructions (never citation-grade); the Ur-Dragon column is

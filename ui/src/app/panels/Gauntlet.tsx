@@ -5,6 +5,8 @@ import { getGauntlet, PALETTE } from "../data";
 import type { GauntletData, GauntletRow } from "../data";
 import { useDebouncedData, kfmt } from "../hooks";
 import L from "../App.module.css";
+import { LoadFailed } from "../pagekit";
+import s from "../pages.module.css";
 
 const podOpts = [
   { value: "fast", label: "fast" },
@@ -32,7 +34,7 @@ export function Gauntlet() {
   const [strict, setStrict] = useState("decap");
   const [trials, setTrials] = useState(12000);
 
-  const { data, status } = useDebouncedData<GauntletData>(
+  const { data, status, error } = useDebouncedData<GauntletData>(
     () => getGauntlet({ a, pod, strict: strict === "table", trials }),
     [a, pod, strict, trials],
     (d) => `${d.rows.length} decks · ${kfmt(d.params.trials)} trials`,
@@ -50,6 +52,8 @@ export function Gauntlet() {
         </div>
       </div>
 
+      {!data &&
+        (error ? <LoadFailed what="gauntlet" error={error} /> : <div className={s.loading}>Running the gauntlet…</div>)}
       {data && (
         <>
           <div className={L.grid2}>

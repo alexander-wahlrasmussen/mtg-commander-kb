@@ -7,7 +7,7 @@ import { Fragment, useState } from "react";
 import { getDoctor } from "../data";
 import type { DoctorData, DoctorRow } from "../data";
 import { usePageData } from "../hooks";
-import { Masthead } from "../pagekit";
+import { LoadFailed, Masthead } from "../pagekit";
 import s from "../pages.module.css";
 
 const TAG_COLOR: Record<string, string> = {
@@ -74,7 +74,7 @@ function NotesRow({ row, cols }: { row: DoctorRow; cols: number }) {
 export function Doctor() {
   const { data, error } = usePageData<DoctorData>(getDoctor);
   const [open, setOpen] = useState<string | null>(null);
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="triage board" error={error} />;
   if (!data) return <div className={s.loading}>examining the roster…</div>;
 
   const vitals = data.vitals;

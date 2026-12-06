@@ -14,7 +14,9 @@ export function useDebouncedData<T>(
   ms = 220,
 ) {
   const [data, setData] = useState<T | null>(null);
-  const [status, setStatus] = useState<Status>({ text: "ready", variant: "default" });
+  // Starts busy: the first run is already queued, so "ready" over an empty page would lie (F22).
+  const [status, setStatus] = useState<Status>({ text: "running…", variant: "busy" });
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
     let alive = true;
     const t = setTimeout(async () => {
@@ -23,9 +25,12 @@ export function useDebouncedData<T>(
         const d = await track(fetcher());
         if (!alive) return;
         setData(d);
+        setError(null);
         setStatus({ text: okText(d), variant: "ok" });
       } catch (e) {
-        if (alive) setStatus({ text: "error: " + (e as Error).message, variant: "err" });
+        if (!alive) return;
+        setError((e as Error).message);
+        setStatus({ text: "didn't run", variant: "err" });
       }
     }, ms);
     return () => {
@@ -34,7 +39,7 @@ export function useDebouncedData<T>(
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
-  return { data, status };
+  return { data, status, error };
 }
 
 /** One-shot page load: run `fetcher` on mount (and when `deps` change). */

@@ -66,8 +66,10 @@
   white-space: nowrap;
 }
 .logo {
-  font-size: 34px;
-  filter: none;
+  display: block;
+  flex: none;
+  width: 34px;
+  height: 34px;
 }
 .h1 {
   display: block;
@@ -183,7 +185,8 @@
     gap: 6px;
   }
   .logo {
-    font-size: 20px;
+    width: 22px;
+    height: 22px;
   }
   .h1 {
     font-size: 17px;

@@ -27,7 +27,7 @@ const TOP_TABS = new Set(["home", "decks"]);
 const HOME: Route = { tab: "home", deck: null, section: null };
 
 export function parseHash(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  const parts = hash.replace(/^#\/?/, "").replace(/\?.*$/, "").split("/").filter(Boolean).map(decodeURIComponent);
   const [head, a, b] = parts;
   if (!head) return HOME;
   if (head === "decks") {
@@ -60,6 +60,22 @@ export function replaceHash(href: string): void {
   if (window.location.hash === href) return;
   history.replaceState(history.state, "", href);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
+}
+
+/** A query parameter carried after "?" in the hash (e.g. #/decks?sort=table). */
+export function hashParam(name: string): string | null {
+  const q = window.location.hash.split("?")[1];
+  return q ? new URLSearchParams(q).get(name) : null;
+}
+
+/** Set (or clear, with null) one hash query parameter without adding history. */
+export function setHashParam(name: string, value: string | null): void {
+  const [path, q] = window.location.hash.split("?");
+  const params = new URLSearchParams(q ?? "");
+  if (value == null) params.delete(name);
+  else params.set(name, value);
+  const qs = params.toString();
+  replaceHash(qs ? `${path}?${qs}` : path || "#/");
 }
 
 /** The current route, kept in step with the address bar. */

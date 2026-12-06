@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { getAutobrew } from "../data";
 import type { AutobrewData, AutobrewRow } from "../data";
 import { usePageData } from "../hooks";
-import { Masthead, Pips } from "../pagekit";
+import { LoadFailed, Masthead, Pips } from "../pagekit";
 import s from "../pages.module.css";
 
 // Combo-type accent inks (newsprint earth tones). Keyed by auto_brewer's
@@ -63,7 +63,7 @@ export function AutoBrewer() {
     );
   }, [data, query, color, type, combosOnly]);
 
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="leaderboard" error={error} />;
   if (!data) return <div className={s.loading}>loading leaderboard…</div>;
 
   const reset = () => {

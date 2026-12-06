@@ -1,5 +1,8 @@
 import { useElementWidth } from "./useElementWidth";
 import styles from "./Chart.module.css";
+import { fitLabel, labelGutter } from "./chartText";
+
+const LABEL_PX = 12;
 
 export interface BarSeries {
   key: string;
@@ -31,7 +34,7 @@ export function BarChart({
   showValues = true,
 }: BarChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const m = { left: 150, right: 22, top: 6, bottom: 26 };
+  const m = { left: labelGutter(rows.map((r) => r.label), width, LABEL_PX), right: 22, top: 6, bottom: 26 };
   const h = height ?? Math.max(220, rows.length * (series.length * 13 + 12) + m.top + m.bottom);
   const pw = Math.max(10, width - m.left - m.right);
   const ph = h - m.top - m.bottom;
@@ -63,7 +66,8 @@ export function BarChart({
           return (
             <g key={r.label}>
               <text x={m.left - 10} y={y0 + (barH * series.length) / 2} className={styles.rowLabel} textAnchor="end" dominantBaseline="middle">
-                {r.label}
+                <title>{r.label}</title>
+                {fitLabel(r.label, m.left - 14, LABEL_PX)}
               </text>
               {series.map((s, si) => {
                 const v = r.values[s.key] ?? 0;

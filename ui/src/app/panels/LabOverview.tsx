@@ -2,14 +2,14 @@ import { ChampionBanner, LineChart } from "../../components";
 import { getHome, PALETTE } from "../data";
 import type { HomeData } from "../data";
 import { usePageData } from "../hooks";
-import { SectionRule, tierColor } from "../pagekit";
+import { LoadFailed, SectionRule, tierColor } from "../pagekit";
 import s from "../pages.module.css";
 import { deckHref, tabHref } from "../router";
 
 /** The owner's results summary: KPIs, champion, kill clocks, top decks, awards. */
 export function LabOverview() {
   const { data, error } = usePageData<HomeData>(getHome);
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="lab summary" error={error} />;
   if (!data) return <div className={s.loading}>loading dashboard…</div>;
 
   const maxPct = Math.max(75, ...data.pod.map((p) => p.pct));

@@ -1,5 +1,10 @@
 import { useElementWidth } from "./useElementWidth";
 import styles from "./Chart.module.css";
+import { fitLabel, labelGutter, textPx } from "./chartText";
+
+const ROW_PX = 12;
+const COL_PX = 11;
+const COL_MAX = 120;
 
 export interface HeatCell {
   value: number;
@@ -33,26 +38,46 @@ function diverging(v: number, maxabs: number) {
 /** Diverging vermillion→paper→olive matrix — e.g. deck × lock win-probability lift. */
 export function Heatmap({ rows, cols, rowHeight = 30 }: HeatmapProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const m = { left: 200, right: 14, top: 26, bottom: 6 };
-  const pw = Math.max(10, width - m.left - m.right);
-  const cw = pw / Math.max(1, cols.length);
+  const left = labelGutter(rows.map((r) => r.label), width, ROW_PX, 96, 200, 0.4);
+  const cw = Math.max(10, width - left - 14) / Math.max(1, cols.length);
+  // Column headers that don't fit their column stand on end instead of overlapping.
+  const upright = cols.some((c) => textPx(c, COL_PX) > cw - 6);
+  const colH = Math.min(COL_MAX, Math.max(...cols.map((c) => textPx(c, COL_PX)), 0));
+  const m = { left, right: 14, top: upright ? colH + 12 : 26, bottom: 6 };
   const height = m.top + m.bottom + rows.length * rowHeight;
   const maxabs = Math.max(3, ...rows.flatMap((r) => r.cells.map((c) => Math.abs(c.value))));
 
   return (
     <div className={styles.chart} ref={ref}>
       <svg width={width} height={height} role="img">
-        {cols.map((c, ci) => (
-          <text key={c} x={m.left + ci * cw + cw / 2} y={16} className={styles.colLabel} textAnchor="middle">
-            {c}
-          </text>
-        ))}
+        {cols.map((c, ci) => {
+          const cx = m.left + ci * cw + cw / 2;
+          return upright ? (
+            <text
+              key={c}
+              x={cx}
+              y={m.top - 6}
+              transform={`rotate(-90 ${cx} ${m.top - 6})`}
+              className={styles.colLabel}
+              textAnchor="start"
+              dominantBaseline="middle"
+            >
+              <title>{c}</title>
+              {fitLabel(c, COL_MAX, COL_PX)}
+            </text>
+          ) : (
+            <text key={c} x={cx} y={16} className={styles.colLabel} textAnchor="middle">
+              {c}
+            </text>
+          );
+        })}
         {rows.map((r, ri) => {
           const y = m.top + ri * rowHeight;
           return (
             <g key={r.label}>
               <text x={m.left - 10} y={y + rowHeight / 2} className={styles.rowLabel} textAnchor="end" dominantBaseline="middle">
-                {r.label}
+                <title>{r.label}</title>
+                {fitLabel(r.label, m.left - 14, ROW_PX)}
               </text>
               {r.cells.map((cell, ci) => (
                 <g key={ci}>

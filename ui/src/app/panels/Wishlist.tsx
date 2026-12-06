@@ -1,7 +1,7 @@
 import { getWishlist } from "../data";
 import type { WishlistData } from "../data";
 import { usePageData } from "../hooks";
-import { Masthead, SectionRule } from "../pagekit";
+import { LoadFailed, Masthead, SectionRule } from "../pagekit";
 import s from "../pages.module.css";
 
 const COST_TAG: Record<string, { cls: string; label: string }> = {
@@ -27,7 +27,7 @@ function rowTags(row: { cost: string; gate: boolean; applied?: boolean }) {
 
 export function Wishlist() {
   const { data, error } = usePageData<WishlistData>(getWishlist);
-  if (error) return <div className={s.error}>error: {error}</div>;
+  if (error) return <LoadFailed what="tracker" error={error} />;
   if (!data) return <div className={s.loading}>loading tracker…</div>;
   const c = data.counts;
 

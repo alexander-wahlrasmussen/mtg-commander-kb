@@ -18,6 +18,7 @@ import { Collection } from "./panels/Collection";
 import { Wishlist } from "./panels/Wishlist";
 import { DeckPage } from "./panels/DeckPage";
 import styles from "./App.module.css";
+import { GauntletMark } from "../components/GauntletMark";
 
 // Main sections. The pod comes for the decks; the lab is the owner's bench. "Decks" is the
 // chooser (home); "Compare" is the side-by-side table (route id "decks", kept so links hold).
@@ -123,7 +124,7 @@ export function App() {
       <header ref={headerRef} className={deck ? `${styles.topbar} ${styles.topbarDeck}` : styles.topbar}>
         <div className={styles.topRow}>
           <a className={styles.brand} href={tabHref("home")}>
-            <span className={styles.logo} aria-hidden="true">🏟️</span>
+            <GauntletMark className={styles.logo} />
             <span>
               <span className={styles.h1}>The Pod Gauntlet</span>
               {subtitle && !deck && <span className={styles.subtitle}>{subtitle}</span>}
