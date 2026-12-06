@@ -118,3 +118,12 @@ def test_how_to_beat_card_names_are_checked(monkeypatch):
     monkeypatch.setitem(k.deck_registry.HOW_TO_BEAT, "genome_project",
                         ["Kill Craterhoof Behemoth first.", "Then race it."])
     assert "Craterhoof Behemoth" in k.kill_tree_card_gaps("genome_project")
+
+
+@pytest.mark.skipif(not HAS_ORACLE, reason="needs the Scryfall bulk (collection/oracle-cards.json)")
+def test_spell_names_resolve_to_the_spell_not_a_prepare_card():
+    # REGRESSION (2026-12-06 critique F1): see tests/test_card_lookup.py
+    idx = k._cards_index()
+    for name in ("reanimate", "exsanguinate", "sign in blood", "seething song",
+                 "rampant growth", "lightning bolt", "demonic tutor"):
+        assert idx[name]["name"].lower() == name, (name, idx[name]["name"])

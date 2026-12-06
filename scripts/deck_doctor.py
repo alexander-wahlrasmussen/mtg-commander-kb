@@ -214,19 +214,25 @@ def _commander_legal(rec):
 def load_full_index():
     # Cached: it parses the 176 MB Scryfall bulk and is hit once per deck — without
     # the cache, --all (16 decks) re-read it 16×. Read-only consumers, safe to share.
-    full = {}
+    full, by_full = {}, set()
     for c in card_lookup.load_cards():
         if c.get("layout") in SKIP_LAYOUTS:
             continue
-        names = [c.get("name", "")]
+        names = [(c.get("name", ""), True)]
         for f in c.get("card_faces", []) or []:
-            names.append(f.get("name", ""))
-        for nm in names:
+            names.append((f.get("name", ""), False))
+        for nm, is_full in names:
             k = nm.lower()
             if not k:
                 continue
-            if k not in full or (_commander_legal(c) and not _commander_legal(full[k])):
+            # a card's full name outranks a face name ("Reanimate" is the sorcery, not
+            # Grave Researcher // Reanimate's spell half); then commander-legal wins
+            if (k not in full or (is_full and k not in by_full)
+                    or (is_full == (k in by_full) and _commander_legal(c)
+                        and not _commander_legal(full[k]))):
                 full[k] = c           # legality + colour identity are card-level
+                if is_full:
+                    by_full.add(k)
     return full
 
 

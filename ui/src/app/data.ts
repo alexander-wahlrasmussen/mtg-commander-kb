@@ -185,7 +185,7 @@ export interface CollectionData {
 export interface ClockBand { label: string; from: number; to: number; kind: "decap" | "table"; typical?: number; }
 export interface ClockHeadline { label: string; value: string; sub: string; kind: "decap" | "table"; }
 export interface Vital { label: string; value: string; sub: string; accent?: boolean; }
-export interface BriefKill { idx: string; tag: string; primary: boolean; clock: string; line: string; }
+export interface BriefKill { idx: string; tag: string; title: string; primary: boolean; clock: string; line: string; }
 
 export interface DeckPage {
   slug: string; name: string; commander: string; colors: string; pips: string[];

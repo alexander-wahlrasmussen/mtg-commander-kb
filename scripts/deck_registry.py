@@ -703,13 +703,15 @@ KILL_TREE_POD = {
             "Intruder Alarm untaps your creatures whenever one enters, so a mana creature can pay to recast Shrieking Drake (or Whitemane Lion) as it bounces itself, over and over. Each recast triggers Bumbleflower, and the opponents draw until their libraries run out.",
             "Approach of the Second Sun wins if you cast it from your hand a second time. The deck draws back into it fast, or Reprieve returns your own first copy to your hand, and counterspells protect it.",
         ],
-        "clocks": ["Kills the table as soon as it's assembled (about 1 win in 12)", "Kills the table: T9–10 (about 1 win in 3)"],
+        "titles": ["Intruder Alarm + Shrieking Drake", "Approach of the Second Sun"],
+        "clocks": ["kills the table as soon as it's assembled", None],
     },
     "creative_destruction": {
         "lines": [
             "Mazirek and Basking Broodscale together make endless mana, sacrifices and +1/+1 counters; a payoff such as Exsanguinate or Syr Konrad then drains the whole table.",
             "With Hearthhull stationed, repeated land sacrifices and landfall creatures like Tannuk and Ob Nixilis drain every opponent a little at a time until they're out.",
         ],
+        "titles": ["Mazirek + Basking Broodscale", "Hearthhull's land drain"],
     },
     "croak_and_dagger": {
         "note": "Sensei's Divining Top draws a card and puts itself back on top of your library; a card that lets you cast from the top of your library lets you recast it again and again, cycling through the whole deck.",
@@ -717,50 +719,58 @@ KILL_TREE_POD = {
             "Loop Top with Bolas's Citadel, One with the Multiverse, Fortune Teller's Talent or The Reality Chip while Aetherflux Reservoir gains you life for every spell. With life to spare, pay 50 at a time to deal 50 damage to each opponent in turn.",
             "The same loop with Ancient Cellarspawn instead: every Top cast for less than its cost makes an opponent lose life, until the table is gone.",
         ],
+        "titles": ["Top + Aetherflux Reservoir", "Top + Ancient Cellarspawn"],
     },
     "crystal_sickness": {
         "lines": [
             "Phyrexian Dreadnought has 12 power and costs one mana: cast it, let it die to its own drawback, and Golbez makes each opponent lose 12 every turn. About four turns finish the table.",
             "Master of Etherium's power equals your artifact count even in the graveyard, so with eight or more artifacts it drains each opponent for 10 or more every turn.",
         ],
+        "titles": ["Phyrexian Dreadnought", "Master of Etherium"],
     },
     "curse_of_the_scarab": {
         "lines": [
             "Gray Merchant of Asphodel makes each opponent lose life equal to your devotion to black when it enters, and the deck keeps bringing it back with Reanimate, Necromancy and The Scarab God.",
             "Warren Soultrader, Gravecrawler and Plague Belcher make a loop (agreed with the pod): each cycle costs you 1 life and makes each opponent lose 1, as many times as your life allows.",
         ],
-        "clocks": ["Kills the table; the fastest way without the combo", "Kills the table: T8 or later"],
+        "titles": ["Gray Merchant of Asphodel", "Warren Soultrader + Gravecrawler"],
+        "clocks": ["kills the table; its fastest way without the combo", None],
     },
     "dark_lords_army": {
         "lines": [
             "Make the Orc Army unblockable with Cover of Darkness or Rogue's Passage; at 10 or more power it kills one opponent in two or three attacks.",
             "Gray Merchant of Asphodel makes each opponent lose life equal to your devotion to black when it enters: a burst that finishes the table.",
         ],
-        "clocks": [None, "Finishes the table in one big drain"],
+        "titles": ["An unblockable Orc Army", "Gray Merchant of Asphodel"],
+        "clocks": [None, "kills the table in one big drain"],
     },
     "eldrazi_stampede": {
         "lines": [
             "Cast a titan from your hand: its own cast trigger (Ulamog exiles two permanents) plus two free spells, then 7 to 13 power attacks one opponent while annihilator strips their board.",
             "Cast Summon: Bahamut and keep it for three turns: its last chapter deals damage equal to the total mana value of your other permanents to each opponent, 30 to 60 with titans out.",
         ],
+        "titles": ["Zhulodok + a seven-drop", "Summon: Bahamut"],
     },
     "exiles_return": {
         "lines": [
             "Flicker creatures and play cards from exile to keep the counters coming (Panharmonicon doubles the enter triggers). Zuko passes 7 power, and the pumped board plus 21 commander damage kills one player in about three attacks.",
             "Hellkite Charger with Sozin's Comet: the firebending mana from each attack pays for Hellkite's extra combat, every time, for endless combats.",
         ],
+        "titles": ["Flicker and exile engine", "Hellkite Charger + Sozin's Comet"],
     },
     "forced_liquidation": {
         "lines": [
             "Notion Thief plus Psychosis Crawler plus any wheel: you draw the opponents' cards as well as your own, about 28, and each opponent loses about 28 life while drawing nothing.",
             "Two or more cards that hurt opponents when they draw (Underworld Dreams, Sheoldred and others) plus a wheel: each opponent draws seven and loses 14 to 28 life. Don't wheel with only one out.",
         ],
+        "titles": ["Notion Thief + Psychosis Crawler", "Draw punishers + a wheel"],
     },
     "genome_project": {
         "lines": [
             "Add City on Fire (tripling damage), Harmonic Prodigy or Roaming Throne (Wizard triggers happen twice): each spell then deals 12 to 16 or more to each opponent, so one or two spells kill the table.",
             "Trance Kuja with four Wizard tokens deals 8 to each opponent per noncreature spell; Birgi or Storm-Kiln Artist pays the mana back, so about five cheap spells finish it.",
         ],
+        "titles": ["Trance Kuja + City on Fire", "Trance Kuja + Wizard tokens"],
     },
     "grand_design": {
         "note": "Atraxa usually takes five to seven cards each time she enters.",
@@ -768,6 +778,7 @@ KILL_TREE_POD = {
             "Craterhoof Behemoth arrives with haste and gives your creatures trample and a big pump: one attack kills a player. Cast it, or put it in play with Birthing Pod, Defense of the Heart, reanimation or Finale of Devastation.",
             "Defense of the Heart: if an opponent has three or more creatures at your upkeep, put two creatures from your library onto the battlefield, Craterhoof among them for an immediate kill.",
         ],
+        "titles": ["Craterhoof Behemoth", "Defense of the Heart"],
     },
     "lightning_war": {
         "note": "Azula only has to attack for spells to be copied; she doesn't have to deal damage.",
@@ -775,20 +786,22 @@ KILL_TREE_POD = {
             "An endless mana loop (Reiterate with Seething Song, or Narset's Reversal with Frantic Search, Turnabout or Storm-Kiln Artist) pays for Torment of Hailfire or a huge Comet Storm that kills the table.",
             "Without the loop, a copied X spell does it: Crackle with Power for 3, copied by Azula and Twinning Staff, deals 45 to each opponent, with pingers like Guttersnipe chipping in.",
         ],
-        "clocks": [None, "Kills one player: T10 / kills the table: T11"],
+        "titles": ["Reiterate + Seething Song", "Azula + a copied X spell"],
     },
     "lorehold_spirits": {
         "lines": [
             "Use Quintorius's −4 with four or more Spirits out: they gain double strike and vigilance for a lethal attack across the table, with Akroma's Will and anthems adding more.",
             "Purphoros deals 2 to each opponent whenever a creature enters under your control. With Anointed Procession doubling the Spirits, one recursion turn deals about 12 to each opponent.",
         ],
+        "titles": ["Quintorius + a Spirit army", "Purphoros + Anointed Procession"],
     },
     "mass_production": {
-        "note": "A Naya tokens deck: 22 token makers, three token doublers and Ojer Taq's tripler. Baylen taps two tokens for mana or three for a card.",
+        "note": "Baylen can tap tokens the turn they enter, even creature tokens without haste, so a fresh batch is mana or cards right away.",
         "lines": [
             "Any of four pump cards (Jazal Goldmane, Blossoming Bogbeast, Salvation Colossus or Elesh Norn, Grand Cenobite) turns the swarm into a one-turn lethal attack on a player.",
             "Legion Loyalty gives every creature myriad, so each attacker is copied at every other opponent and one attack hits the whole table.",
         ],
+        "titles": ["A pump on the swarm", "Legion Loyalty"],
     },
     "radiation_sickness": {
         "note": "Rad counters work at the start of each player's first main phase: that player mills one card per counter, then loses 1 life and removes a counter for each nonland card milled.",
@@ -796,6 +809,7 @@ KILL_TREE_POD = {
             "Mindcrank plus Bloodchief Ascension (with three quest counters) is an endless loop: every life loss mills cards, and every milled card costs another 2 life. It kills the table.",
             "Simic Ascendancy wins the game at your upkeep once it has 20 growth counters, and the deck's +1/+1 counters fill it fast.",
         ],
+        "titles": ["Mindcrank + Bloodchief Ascension", "Simic Ascendancy"],
     },
     "replication_crisis": {
         "note": "Every line needs Satya to attack, and each attack also gives you two energy.",
@@ -803,7 +817,8 @@ KILL_TREE_POD = {
             "Satya plus Lightning Runner (Imperial Recruiter can fetch it): Satya copies Runner each attack, the Runners make energy, and once three are attacking the energy pays for another combat every time: endless combats.",
             "Sword of Feast and Famine on Satya plus Aggravated Assault: each hit untaps your lands to pay for another combat, again and again.",
         ],
-        "clocks": ["Comes together by T12 in about a third of games", None],
+        "titles": ["Satya + Lightning Runner", "Sword of Feast and Famine + Aggravated Assault"],
+        "clocks": ["kills the table; comes together by T12 in about a third of games", None],
     },
     "zero_sum_game": {
         "note": "The main combo doesn't need Witherbloom at all.",
@@ -811,6 +826,7 @@ KILL_TREE_POD = {
             "Pair a card that turns opponents' life loss into your life gain (Exquisite Blood, Bloodthirsty Conqueror) with one that turns your life gain into their life loss (Sanguine Bond, Vito and others): any life change then drains the whole table.",
             "Chain of Smog plus Witherbloom Apprentice: target yourself and copy Chain of Smog endlessly; each copy makes each opponent lose 1.",
         ],
+        "titles": ["A life-drain pair", "Chain of Smog + Witherbloom Apprentice"],
     },
 }
 

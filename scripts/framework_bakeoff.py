@@ -149,11 +149,11 @@ def load_oracle():
     if not ORACLE_CARDS.exists():
         sys.exit(f"ERROR: {ORACLE_CARDS} not found — run scripts/update_scryfall_data.py")
     cards = json.load(ORACLE_CARDS.open(encoding="utf-8"))
+    real = [c for c in cards if c.get("layout") not in ("art_series", "token", "double_faced_token")]
     idx = {}
-    for c in cards:
-        if c.get("layout") in ("art_series", "token", "double_faced_token"):
-            continue
+    for c in real:  # full names first: "Reanimate" is the sorcery, not a prepare card's half
         idx.setdefault(c["name"].lower(), c)
+    for c in real:
         for face in c.get("card_faces", []):
             if face.get("name"):
                 idx.setdefault(face["name"].lower(), c)

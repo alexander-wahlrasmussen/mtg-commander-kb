@@ -8,7 +8,7 @@ import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import { LoadFailed } from "../pagekit";
-import { deckHref, replaceHash, tabHref } from "../router";
+import { deckHref, replaceHash } from "../router";
 import a from "../archive.module.css";
 import { Frame, ManaPips, splitTurn } from "../archiveKit";
 
@@ -128,11 +128,29 @@ function Head({ d }: { d: DeckPageData }) {
               );
             })}
           </div>
-          <p className={a.clockNote}>Median turn in simulated games, with no one interfering.</p>
+          <p className={a.clockNote}>Median turn in simulated games, with no one interfering. Each way to win below has its own turn, counted only in the games it wins, so it can be faster or slower than these.</p>
         </>
       )}
     </>
   );
+}
+
+/** Summary notes shout with capitals ("resolves BEFORE", "is NOT"); the page uses weight
+ *  instead, so a capitalised word is set lower-case in bold. Card-rules abbreviations stay. */
+const KEEP_CAPS = new Set(["ETB", "LTB", "MV", "CMC", "P/T", "GC", "AA", "X", "EOT"]);
+function emph(text: string) {
+  return text.split(/\b([A-Z]{2,}(?:\/[A-Z]+)?)\b/).map((p, i) =>
+    i % 2 && !KEEP_CAPS.has(p) && !/\d/.test(p) ? <strong key={i}>{p.toLowerCase()}</strong> : p);
+}
+
+/** How a ruling's bold lead runs into its note: a full stop or bracket needs only a space. */
+function runIn(name: string, note: string) {
+  return /[.!?)]$/.test(name) || /^[(—]/.test(note) ? " " : ": ";
+}
+
+/** A clock phrase that wraps freely, except that a turn ("T9–10") never breaks. */
+function Turns({ text }: { text: string }) {
+  return <>{text.split(/(T\d+(?:–\d+)?)/).map((p, i) => (i % 2 ? <span key={i} className={a.lineTurn}>{p}</span> : p))}</>;
 }
 
 function HowItWins({ d }: { d: DeckPageData }) {
@@ -146,24 +164,18 @@ function HowItWins({ d }: { d: DeckPageData }) {
         {d.briefKills.map((l, i) => (
           <li key={i}>
             <div className={a.lineHead}>
-              <span className={a.lineTag}>{tagLabel(l.tag)}</span>
+              <h3 className={a.lineTag}>{l.title || tagLabel(l.tag)}</h3>
               {l.primary && <span className={a.lineMain}>main line</span>}
             </div>
             {l.clock && (
               <p className={a.lineClock}>
-                {l.clock.split(" / ").map((part, j, arr) => (
-                  <span key={j}>{part}{j < arr.length - 1 ? " ·" : ""}</span>
-                ))}
+                <span className={a.lineWhen}>When it wins this way:</span> <Turns text={l.clock} />
               </p>
             )}
             <p className={a.lineText}>{l.line}</p>
           </li>
         ))}
       </ol>
-      <p className={a.note}>
-        Each line's turn is the simulated median when that line is the one that comes together,
-        so it can differ from the deck's kill turns above and on <a href={tabHref("decks")}>Compare</a>.
-      </p>
     </Section>
   );
 }
@@ -615,8 +627,11 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
           <ul className={a.rulings}>
             {d.rulings.map((r, i) => (
               <li key={i}>
-                {r.name && <p className={a.rulingName}>{r.name}</p>}
-                <p className={a.rulingNote}>{r.note}</p>
+                <p className={a.ruling}>
+                  {r.name && <b>{emph(r.name)}</b>}
+                  {r.name && r.note && runIn(r.name, r.note)}
+                  {emph(r.note)}
+                </p>
               </li>
             ))}
           </ul>

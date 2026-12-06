@@ -84,16 +84,16 @@ def _cards_index():
     if not cl.DATA_FILE.exists():
         return {}
     cards = cl.load_cards()
+    real = [c for c in cards if c.get("layout") not in {"art_series", "double_faced_token", "token"}]
+    # full names first, then face names only where no card has that full name: "Reanimate"
+    # must be the sorcery, not the spell half of Grave Researcher // Reanimate (prepare card)
     idx = {}
-    for c in cards:
-        if c.get("layout") in {"art_series", "double_faced_token", "token"}:
-            continue
-        names = {c.get("name", "").lower()}
+    for c in real:
+        idx.setdefault(c.get("name", "").lower(), c)
+    for c in real:
         for f in c.get("card_faces", []):
             if f.get("name"):
-                names.add(f["name"].lower())
-        for n in names:
-            idx.setdefault(n, c)
+                idx.setdefault(f["name"].lower(), c)
     return idx
 
 
@@ -772,7 +772,10 @@ def _rulings(sections):
     for item in items:
         b = re.match(r"^\*\*(.+?)\*\*\s*[—:.,;\-]*\s*(.*)$", item)
         if b:
-            out.append(dict(name=_demph(b.group(1)).rstrip(":"), note=_demph(b.group(2))))
+            # the page runs name and note together as one sentence (critique 2026-12-06 F7):
+            # drop separator debris the Summaries leave on either side ("…;" / "= a 3/2…")
+            out.append(dict(name=_demph(b.group(1)).rstrip(":;, "),
+                            note=_demph(b.group(2)).lstrip("=—–-:;, ")))
         else:
             out.append(dict(name="", note=_demph(item)))
     return out[:12]
@@ -1010,6 +1013,13 @@ def content_problems(slugs=None):
                        f"one sentence per top kill line)")
         if kt and pod.get("clocks") is not None and len(pod["clocks"]) != len(pod.get("lines") or []):
             out.append(f"{slug}: KILL_TREE_POD clocks must have one entry (or None) per line")
+        for bk in (_brief_kills(kt, []) if kt else []):
+            # one pod format, read after "When it wins this way:" (critique 2026-12-06 F3)
+            if not bk["title"]:
+                out.append(f"{slug}: kill line {bk['idx']} has no title (KILL_TREE_POD titles)")
+            if not _POD_CLOCK.match(bk["clock"]) or _POD_CLOCK_SHORTHAND.search(bk["clock"]):
+                out.append(f"{slug}: kill line {bk['idx']} clock isn't in the pod format: {bk['clock']!r} "
+                           f"(author a KILL_TREE_POD clock starting 'kills one player' / 'kills the table')")
         for text in [pod.get("note", ""), *(pod.get("lines") or [])]:
             if text and not text.endswith(_SENTENCE_END):
                 out.append(f"{slug}: plain How it wins text doesn't end as a sentence: …{text[-40:]!r}")
@@ -1095,23 +1105,64 @@ def _clock_extras(clock):
     )
 
 
+_LAB_KILL = re.compile(r"\b(decap|table)\b(?:\s+(T\d+(?:[–-]\d+)?\+?))?")
+_LAB_SHARE = re.compile(r"(\d+)% of closes")
+_POD_CLOCK = re.compile(r"^kills (one player|the table)\b")
+_POD_CLOCK_SHORTHAND = re.compile(r"\b(decap|closes|lab)\b|%|~")
+_SCOPE = {"decap": "one player", "table": "the table"}
+
+
+def line_clock(lab_clock):
+    """A kill-tree line's lab clock in the one pod format, read as conditional on the
+    page ("When it wins this way: …"): 'table T7' -> 'kills the table around T7';
+    'table T11 / decap T10' -> 'kills one player around T10, the table around T11';
+    'table T8+' -> 'kills the table on T8 or later'; '… (32% of closes)' adds
+    ' · about 1 win in 3'; no turn -> 'kills the table (turn not simulated)'.
+    '' when the clock names no kill (author a KILL_TREE_POD clock instead)."""
+    kills = sorted(_LAB_KILL.findall(lab_clock or ""), key=lambda k: k[0] != "decap")
+    if not kills:
+        return ""
+    parts = []
+    for j, (scope, turn) in enumerate(kills):
+        who = _SCOPE[scope]
+        if not turn:
+            when = " (turn not simulated)"
+        elif turn.endswith("+"):
+            when = f" on {turn[:-1]} or later"
+        else:
+            when = f" around {turn.replace('-', '–')}"
+        parts.append(("kills " if j == 0 else "") + who + when)
+    out = ", ".join(parts)
+    share = _LAB_SHARE.search(lab_clock)
+    if share and int(share.group(1)):
+        out += f" · about 1 win in {round(100 / int(share.group(1)))}"
+    return out
+
+
 def _brief_kills(kill_tree, finishers):
-    """The two kill lines that win, for BRIEF mode — the top kill-tree lines (or finishers)."""
+    """The two kill lines that win, for BRIEF mode — the top kill-tree lines (or finishers).
+    Each carries a pod title (its key cards) and a clock in the one pod format."""
     out = []
     if kill_tree and kill_tree.get("lines"):
         pod = kill_tree.get("pod") or {}
         plain = pod.get("lines") or []
-        clocks = pod.get("clocks") or []  # pod wording where the lab clock is shorthand
+        titles = pod.get("titles") or []
+        clocks = pod.get("clocks") or []  # authored where the lab clock has no turn
         for i, l in enumerate(kill_tree["lines"][:2]):
             line = plain[i] if i < len(plain) else f"{_flatbr(l['need'])} → {_flatbr(l['kill'])}"
-            clock = (clocks[i] if i < len(clocks) else None) or l.get("clock", "")
+            authored = clocks[i] if i < len(clocks) else None
+            clock = authored or line_clock(l.get("clock", ""))
+            share = _LAB_SHARE.search(l.get("clock", ""))
+            if authored and share and int(share.group(1)) and "1 win in" not in authored:
+                clock += f" · about 1 win in {round(100 / int(share.group(1)))}"
             out.append(dict(idx=f"{i + 1:02d}", tag=l.get("tag", ""),
+                            title=titles[i] if i < len(titles) else "",
                             primary=l.get("primary", i == 0), clock=clock,
                             line=line))
     else:
         for i, f in enumerate(finishers[:2]):
             line = f"{f['name']} — {f['note']}" if f.get("note") else f["name"]
-            out.append(dict(idx=f"{i + 1:02d}", tag=f.get("tag", ""),
+            out.append(dict(idx=f"{i + 1:02d}", tag=f.get("tag", ""), title=f.get("name", ""),
                             primary=(i == 0), clock="", line=line))
     return out
 

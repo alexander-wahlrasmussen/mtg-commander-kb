@@ -154,8 +154,12 @@ def format_card(card, rulings_index, tags_index=None):
 
 
 def exact_match(cards, name):
+    """Cards named `name`. A card's full name outranks a face name: "Reanimate" is
+    the sorcery, not the spell half of Grave Researcher // Reanimate (a Strixhaven
+    prepare card). Face names only answer when no card has that full name."""
     name_norm = normalize_name(name).lower()
-    return [c for c in cards if name_norm in face_names(c)]
+    full = [c for c in cards if c.get("name", "").lower() == name_norm]
+    return full or [c for c in cards if name_norm in face_names(c)]
 
 
 def fuzzy_match(cards, query):

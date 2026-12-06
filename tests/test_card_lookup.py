@@ -36,3 +36,21 @@ def test_dfc_with_card_faces_still_renders_both_faces():
     }
     out = cl.format_card(card, rulings_index={})
     assert "Front rules." in out and "Back rules." in out
+
+
+# REGRESSION (2026-12-06 critique F1): Secrets of Strixhaven "prepare" cards are named
+# "Creature // Spell" (Grave Researcher // Reanimate), so a face-name index that took the
+# first match resolved "Reanimate" to a 3-mana creature. The deck pages showed its image
+# and filed Reanimate, Exsanguinate and Sign in Blood under Creatures in 10 decks; this
+# tool printed Grave Researcher for `card_lookup.py "Reanimate"`. A full name must win.
+_PREPARE = {"name": "Grave Researcher // Reanimate", "layout": "prepare",
+            "type_line": "Creature — Troll Warlock // Sorcery",
+            "card_faces": [{"name": "Grave Researcher"}, {"name": "Reanimate"}]}
+_SORCERY = {"name": "Reanimate", "layout": "normal", "type_line": "Sorcery"}
+
+
+def test_full_name_outranks_a_prepare_cards_face_name():
+    for order in ([_PREPARE, _SORCERY], [_SORCERY, _PREPARE]):
+        assert cl.exact_match(order, "Reanimate") == [_SORCERY]
+    # a face name still answers when no card has that full name
+    assert cl.exact_match([_PREPARE, _SORCERY], "Grave Researcher") == [_PREPARE]
