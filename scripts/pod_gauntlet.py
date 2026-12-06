@@ -297,14 +297,14 @@ CLOCKS = {
         decap=[4, 18, 47, 69, 82, 89, 96, 99], table=[0, 0, 4, 16, 40, 61, 85, 95],
         med=("T8", "T10"), never=(1, 5), src="lab lor_clock_lab @8k"),
     "exiles_return": dict(
-        name="The Exile's Return", score="18", disrupt_class="warn",
+        name="The Exile's Return", score="17", disrupt_class="warn",
         lab=("er_speed_lab", "clock"),
         sel=("combo player dead (decap)", "table dead"),
         grid=[4, 5, 6, 7, 8, 10, 12],
         decap=[0, 1, 11, 48, 76, 96, 99], table=[0, 0, 2, 6, 16, 58, 85],
         med=("T8", "T10"), never=(1, 12), src="lab er_speed_lab @8k (Zuko MV3 fix 2026-06-29)"),
     "zero_sum_game": dict(
-        name="Zero-Sum Game", score="—", disrupt_class="none",
+        name="Zero-Sum Game", score="16", disrupt_class="none",
         lab=("wb_clock_lab", "clock"), sel=("combo kill decap", "combo kill table"),
         grid=[4, 5, 6, 7, 8, 9, 10, 12],
         decap=[3, 13, 25, 38, 48, 57, 64, 75], table=[3, 13, 25, 38, 48, 57, 64, 75],

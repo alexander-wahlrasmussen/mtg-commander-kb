@@ -213,12 +213,14 @@ no-touch without explicit ask; row needs updating.)*
 All verified via `card_lookup.py` + official rulings 2026-08-08.
 
 - **Cascade needs MV *strictly less* + from-hand + colorless.** A 7-drop cascades into
-  MV≤6 only. Cascade hits (cast from exile) do **not** re-cascade. Emrakul WA cast via
-  madness is from exile → no cascade.
+  mana value 6 or less only. Cascade hits are cast from exile, so they do **not**
+  cascade again. Emrakul, the World Anew cast for its madness cost is cast from exile,
+  so it doesn't cascade either.
 - **Roaming Throne (naming Eldrazi) does NOT double cast triggers or Zhulodok's cascades**
-  — those abilities belong to the *spell on the stack*, not a creature permanent
-  (CR 109.2; MTG Salvation rulings thread 2026 check). It DOES double battlefield
-  triggers: annihilator, Ulamog CH's attack-mill, Fleshraker's spawn+ping, ETB/LTB.
+  — those abilities belong to the *spell on the stack*, not a creature on the
+  battlefield. It DOES double triggers from creatures on the battlefield: annihilator,
+  Ulamog, the Ceaseless Hunger's attack trigger, Fleshraker's Spawn-and-damage trigger,
+  and enters- and leaves-the-battlefield triggers.
 - **Lithoform Engine DOES copy cascade triggers** (any triggered ability on the
   stack) — {2}{T} for a third free spell off a titan.
 - **Vanquisher's Banner (name Eldrazi) draws on cascade hits too** — cascade *casts*
@@ -231,8 +233,8 @@ All verified via `card_lookup.py` + official rulings 2026-08-08.
 - **Conduit of Ruin's tutor-to-top vs cascade:** a topped 10-drop is *skipped and bottomed*
   by a smaller spell's cascade (10 ≥ 7). Draw the topped card first, or cascade before
   tutoring.
-- **All Is Dust sacrifices colored permanents only** — our entire board survives; so do
-  all lands (colorless) and opposing artifacts/Eldrazi.
+- **All Is Dust sacrifices colored permanents only** — this deck's whole board survives,
+  and so do all lands (they're colorless) and opponents' colorless artifacts and Eldrazi.
 - **Ulamog, the Ceaseless Hunger does NOT self-shuffle** (Gyre and Butcher do). Once
   exiled/milled it's gone — hardcast it, don't loot it.
 - **Eldrazi Temple's {C}{C} is Eldrazi-spells/abilities only** — it won't pay for Ugin,
@@ -312,10 +314,10 @@ Ground truth: `decks/eldrazi-stampede-chaos-20261205.txt`.
 
 ## Piloting Notes (for borrowers)
 
-**Mulligan.** Keep: 2+ mana rocks (or Ancient Tomb/Eldrazi Temple class lands) + any
-payload. The deck is MANA-gated, not payload-gated — with 26 bombs you will draw threats;
-you mull hands that can't reach 6-7 mana by T4-5. The trap keep is 4 lands + 3 titans and
-no rocks.
+**Mulligan.** Keep a hand with two or more mana rocks (or lands that make two mana, like
+Ancient Tomb and Eldrazi Temple) plus any big Eldrazi. What this deck runs short of is mana,
+not threats — with 26 big spells you will draw them — so mulligan hands that can't reach
+6–7 mana by turn 4 or 5. The trap keep is 4 lands and 3 titans with no rocks.
 
 **Sequencing.** Zhulodok first at 6 — never lead a titan into an empty board when one more
 turn makes it three spells. Cast the BIGGEST affordable payload first (bigger MV = better

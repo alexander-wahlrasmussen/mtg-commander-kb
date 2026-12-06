@@ -13,7 +13,7 @@ import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import s from "../pages.module.css";
 import { LoadFailed, Pips } from "../pagekit";
-import { deckHref, replaceHash } from "../router";
+import { deckHref, replaceHash, tabHref } from "../router";
 
 // round newsprint mana pips (the design's hero pips)
 // composition legend — red marks the wincon bucket, everything else a muted ramp
@@ -360,6 +360,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
               </div>
               {g.cards.map((c, j) => (
                 <div key={j} style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12.5, lineHeight: 1.5, color: "var(--ink)" }}>
+                  {c.q && <span className={s.dlQty}>{c.q}×</span>}
                   <span {...bind(c.n)}>{c.n}</span>{(c.gc || gcSet.has(c.n)) && <span className={s.dlGc}>GC</span>}
                 </div>
               ))}
@@ -497,7 +498,7 @@ function HowItWins({ d }: { d: DeckPageData }) {
         </ol>
         <p className={s.scoutKillsNote}>
           Each line's turn is the simulated median when that line is the one that comes together,
-          with no one interfering, so it can differ from the deck's overall kill turn on the Decks page.
+          with no one interfering, so it can differ from the deck's overall kill turn on <a href={tabHref("decks")}>Compare</a>.
         </p>
       </div>
     </>

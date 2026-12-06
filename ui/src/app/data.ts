@@ -209,8 +209,8 @@ export interface DeckPage {
   decklist: {
     total: number; grouped: boolean;
     commander: { n: string; gc: boolean };
-    groups: { name: string; count: number; cards: { n: string; gc: boolean }[] }[];
-    groupsByType: { name: string; count: number; cards: { n: string; gc: boolean }[] }[] | null;
+    groups: { name: string; count: number; cards: { n: string; gc: boolean; q?: number }[] }[];
+    groupsByType: { name: string; count: number; cards: { n: string; gc: boolean; q?: number }[] }[] | null;
     curve: { cmc: string; n: number }[] | null;
     text: string;
   } | null;

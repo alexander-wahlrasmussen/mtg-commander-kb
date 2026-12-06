@@ -503,8 +503,22 @@ def _summary_buckets(path):
                 cur[1].append(m.group(1))
             elif cur[1] and raw.strip() and raw[:1].isspace():
                 cur[1][-1] = f"{cur[1][-1]} {raw.strip()}"   # wrapped continuation
-    return [[name, [_strip_annot(c) for item in items for c in re.split(r"\s+·\s+|\s+·$", item) if c.strip()]]
+    # A bullet may carry a quantity ("- 10 Wastes", "- 3x Island"): the .txt owns the
+    # count, the bucket only needs the name (critique 2026-12-06 F3 filed Eldrazi's
+    # Wastes under "Other" because the name read "10 Wastes").
+    # It may also lead with a bold label ("- **Duals/fetches:** Badlands · …") or trail
+    # a count ("- Forest x6"); neither is part of a card name.
+    return [[name, [_bare_name(_strip_annot(c))
+                    for item in items for c in re.split(r"\s+·\s+|\s+·$", item) if c.strip()]]
             for name, items in out]
+
+
+def _bare_name(text):
+    """A Summary decklist entry reduced to the card name: no "10 " / "3x " lead count,
+    no " x6" trailing count, no "**Label:**" lead-in."""
+    text = re.sub(r"^\*\*[^*]+\*\*\s*", "", text.strip())
+    text = re.sub(r"^\d+x?\s+", "", text)
+    return re.sub(r"\s+x\d+$", "", text)
 
 
 def _decklist(txt_path, summary_path, commander, gc_names, aliases):
@@ -522,7 +536,8 @@ def _decklist(txt_path, summary_path, commander, gc_names, aliases):
         return aliases.get(name.lower(), name).lower() in gc_names
 
     def _card(name):
-        return dict(n=name, gc=_is_gc(name))
+        q = counts.get(name, 1)
+        return dict(n=name, gc=_is_gc(name), **({"q": q} if q > 1 else {}))
 
     def _key(name):  # alias-resolved, 'The'-insensitive identity for commander match
         a = aliases.get(name.lower(), name).lower()
@@ -952,6 +967,13 @@ def kill_tree_card_gaps(slug):
     return [h for h in hits if h.lower() not in have and h not in KILL_TREE_MENTIONS]
 
 
+# Lab and note-taking shorthand that reads as noise to the pod (critique 2026-12-06 F8):
+# rules-source citations, "Emrakul WA"-style card initials, "I/S", "MANA-gated", "our board", lab script names, "pp" deltas, "A/B".
+_SHORTHAND = re.compile(
+    r"\bCR \d|Salvation|rulings thread|\b[A-Z][a-z]+ [A-Z]{2}(?:'s)?\b|\bI/S\b|-gated\b|\bour\b"
+    r"|_lab\b|\d+pp\b|\bA/B\b|\bdecap\b")
+
+
 def content_problems(slugs=None):
     """Every reason a deck page would mislead the pod, as readable strings; [] = publishable.
 
@@ -974,6 +996,13 @@ def content_problems(slugs=None):
             text = (r["note"] or r["name"]).strip()
             if text and not text.endswith(_SENTENCE_END):
                 out.append(f"{slug}: ruling stops mid-sentence: …{text[-50:]!r}")
+            hit = _SHORTHAND.search(f"{r['name']} {r['note']}")
+            if hit:
+                out.append(f"{slug}: ruling uses shorthand {hit.group(0)!r}: …{text[:50]!r}")
+        mull = _mull_from_summary(_summary_sections(path)) or ""
+        hit = _SHORTHAND.search(mull)
+        if hit:
+            out.append(f"{slug}: mulligan note uses shorthand {hit.group(0)!r}")
         kt = _kill_tree(slug)
         pod = (kt or {}).get("pod") or {}
         if kt and (not pod.get("engine") or len(pod.get("lines") or []) < min(2, len(kt["lines"]))):

@@ -443,17 +443,17 @@ These cards are allocated to other active decks. Options: buy duplicates or swap
 - **Rad counters decay ONLY when *nonland* cards are milled** — milling a land removes no rad counter, so it persists into the next turn. Fighting that decay with proliferate is the whole engine.
 - **Rad counters hit EVERYONE, including you** — you self-mill and lose life. Morgul-Knife (Shadowspear) lifelink is the built-in offset.
 - **Proliferate adds rad counters to opponents AND +1/+1 counters to your creatures simultaneously** — the central interaction.
-- **The multipliers stack multiplicatively:** Tekuthal doubles all proliferate; **Vorinclex MR** doubles every counter you place on opponents (Mothman ETB → 2 rad each) *and* your own placements; Doubling Season doubles counters on your permanents — including Bloodchief's quest counters, so the combo arms in 2 life-loss triggers, not 3.
+- **The doublers stack:** Tekuthal, Inquiry Dominus makes every proliferate happen twice, and Doubling Season doubles counters put on your own permanents — including Bloodchief Ascension's quest counters, so it switches on after 2 end-step triggers, not 3. (Doubling Season does not double rad counters on opponents; they aren't your permanents.)
 - **Mothman's +1/+1 distribution triggers once per mill *event***, regardless of how many players milled at once.
 - **Mindcrank + Bloodchief is not online the turn Bloodchief lands** — it needs 3 quest counters first (proliferate accelerates this).
 
 ## Piloting Notes (for borrowers)
 
 **Mulligan.** Looking for: **lands + ramp + Mothman or a proliferate engine.**
-A Mindcrank/Bloodchief piece in the opener is upside, not a requirement — the fast clock is the
-counter-grown board (~76% of table closes are combat), and mulliganing toward the combo measured
-−9pp on the front edge when the sim's keep model tried it (plan-aware mulligan A/B, 2026-06-16).
-Keep the board/proliferate shape; treat combo pieces as gravy.
+A Mindcrank or Bloodchief Ascension in the opener is a bonus, not a requirement — the deck
+usually wins by attacking with a board grown by counters (about three wins in four), and
+mulliganing toward the combo made the deck slower when it was tested. Keep the
+board-and-proliferate shape; treat combo pieces as gravy.
 
 - **Keep:** ramp + Mothman + a proliferate source or a counter doubler.
 - **Toss:** no-land hands; all-payoff with no engine to grow counters.

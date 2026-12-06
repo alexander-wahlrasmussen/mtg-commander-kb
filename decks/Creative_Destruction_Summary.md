@@ -128,8 +128,8 @@ Card text verified via `card_lookup.py` 2026-07-11 (read the card + rulings; no 
 ### Card advantage (2)
 - Night's Whisper · Pest Infestation
 
-### Interaction (12)
-- Abrade · Infernal Grasp · Bitter Triumph · Putrefy · Beast Within · Tear Asunder · Murderous Rider · Windgrace's Judgment · Blasphemous Act · The Meathook Massacre · Deflecting Swat · Veil of Summer
+### Interaction (13)
+- Abrade · Rakdos Charm · Infernal Grasp · Bitter Triumph · Putrefy · Beast Within · Tear Asunder · Murderous Rider · Windgrace's Judgment · Blasphemous Act · The Meathook Massacre · Deflecting Swat · Veil of Summer
 
 ### Lands (38)
 - 2 Forest · 2 Swamp · Mountain · Command Tower · Command Beacon · Yavimaya, Cradle of Growth · Boseiju, Who Endures · Urza's Saga · Lotus Field · Ba Sing Se · Eumidian Hatchery · Takenuma, Abandoned Mire · Dakmor Salvage · Bojuka Bog · Myriad Landscape · Maestros Theater · Riveteers Overlook · Cabaretti Courtyard

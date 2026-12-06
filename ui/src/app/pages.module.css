@@ -1168,6 +1168,13 @@
 .dlCardName {
   min-width: 0;
 }
+/* quantity before a card that appears more than once (basics: "10× Wastes") */
+.dlQty {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink2);
+  min-width: 2.4ch;
+}
 .dlGc {
   font-family: var(--mono);
   font-weight: 600;

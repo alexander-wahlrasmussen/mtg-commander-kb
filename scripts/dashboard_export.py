@@ -85,6 +85,32 @@ def k_strict(b):
     return 1 if b else 0
 
 
+def grid_drift(roster, gauntlet_path):
+    """Decks whose kill clocks or score in the baked gauntlet grid differ from the roster
+    the deck pages use, as readable strings; [] = in step. The grids are baked far less
+    often than the content, so a deck rebuilt since the last --grids run shows the pod one
+    clock on its page and another on the Gauntlet (critique 2026-12-06 F1, F2)."""
+    if not gauntlet_path.exists():
+        return []
+    grid = json.loads(gauntlet_path.read_text(encoding="utf-8"))
+    if not grid:
+        return []
+    rows = {r["slug"]: r for r in next(iter(grid.values()))["rows"]}
+    decks = roster["decks"] if isinstance(roster, dict) else roster
+    out = []
+    for d in decks:
+        g = rows.get(d["slug"])
+        if g is None:
+            out.append(f"{d['slug']}: not in the baked gauntlet")
+            continue
+        if (g.get("decap_med"), g.get("table_med")) != (d["decap"], d["table"]):
+            out.append(f"{d['slug']}: gauntlet {g.get('decap_med')}/{g.get('table_med')} "
+                       f"vs deck page {d['decap']}/{d['table']}")
+        if d.get("score") is not None and str(g.get("score")) != str(d["score"]):
+            out.append(f"{d['slug']}: gauntlet score {g.get('score')} vs deck page {d['score']}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -177,6 +203,13 @@ def main():
         # content pages (KB markdown / CSV / Scryfall — single payloads, no scenario grid)
         print("content ...", end="", flush=True)
         roster = ds.compute_roster()
+        drift = grid_drift(roster, OUT / "gauntlet.json")
+        if drift:
+            print("grid check FAILED — the baked gauntlet disagrees with the deck pages; "
+                  "re-run with --grids (or no flag) first:")
+            for p in drift:
+                print(f"  - {p}")
+            sys.exit(1)
         (OUT / "roster.json").write_text(json.dumps(roster), encoding="utf-8")
         # Collection + wishlist are ownership data: NEVER baked. The baked bundle is
         # published by the public Pages build, so these two pages are live-server only
