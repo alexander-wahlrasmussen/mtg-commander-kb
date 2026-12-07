@@ -2,8 +2,21 @@
 
 Cross-deck collection rollup — what's owned, deployed, and shared across decks (DeckSafe snapshot). Deck *contents* are ground-truthed by each `.txt`; this is the collection-wide view.
 
-Last updated: **2026-07-11 (real DeckSafe run, 17 decks).**
-Source: `collection/moxfield_haves_2026-07-11-0716Z.csv` — DeckSafe run against the 17 active digitized decks.
+Last updated: **2026-12-07 (real DeckSafe run, 17 decks).**
+Source: `collection/moxfield_haves_2026-12-07-1928Z.csv` — DeckSafe run against the 17 active digitized decks.
+
+> **2026-12-07 — fresh Moxfield export.** +439 copies / +240 unique names (6,851 → 7,286 copies;
+> 3,128 → 3,368 unique), mostly **The Hobbit (hob, 115 names)** and **Reality Fracture (fra, 49 names)**, plus
+> Aetherdrift/Duskmourn/OTJ/Bloomburrow singles. The CSV now records the buys already sleeved in active decks:
+> **Croak and Dagger's 8 Glarb-Inevitable combo cards** + the **2nd Aetherflux Reservoir** (Croak → **100%**),
+> **Ashnod's Altar** (Zero-Sum Game), **Requiem Monolith** + **Stridehangar Automaton** (Crystal Sickness).
+> **Zero-Sum Game** and **Forced Liquidation** both verify **100%** against the CSV. Four names dropped by one
+> copy (Moxfield corrections): Avenger of Zendikar (one of the 07-17 phantoms), Laboratory Maniac, Rugged Prairie,
+> The Crystal's Chosen — all still cover their demand. Purphoros and Willowrush Verge left the shopping list via
+> decklist changes (Creative Destruction 07-20, Eldrazi rebuild), not buys. Rebuilt
+> `collection/deck_safe_collection.xlsx`: **17 decks, 16 at 100%** — only **This Bunny (98%)** and one shared
+> **Imperial Recruiter** copy remain short. Old CSV archived to `archive/`.
+>
 
 > **2026-07-17 — Mass Production physical assembly caught 4 PHANTOM CSV copies.** Angel of Invention,
 > Avenger of Zendikar, Birds of Paradise, Skyclave Apparition: the CSV claims a free spare, the physical pull
@@ -54,37 +67,38 @@ Source: `collection/moxfield_haves_2026-07-11-0716Z.csv` — DeckSafe run agains
 
 | Stat | Value |
 |---|---|
-| Unique cards owned | 3,128 |
-| Total copies owned | 6,851 |
-| Digitized decks tracked | 16 |
-| Decks at 100% owned | 14 of 16 (Croak and Dagger 92%, This Bunny Goes to Market 98%) |
-| Cards with insufficient copies | 14 unique / 14 copies |
-| Shared cards (2+ decks) | 237 |
+| Unique cards owned | 3,368 |
+| Total copies owned | 7,286 |
+| Digitized decks tracked | 17 |
+| Decks at 100% owned | 16 of 17 (This Bunny Goes to Market 98%) |
+| Cards with insufficient copies | 3 unique / 3 copies |
+| Shared cards (2+ decks) | 240 |
 
 ---
 
 ## Per-deck completion
 
-Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-07-11 DeckSafe run.
+Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-07 DeckSafe run.
 
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
 | Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
-| Croak and Dagger          | Glarb, Calamity's Augur     | 92%        | 8 short — the Glarb Inevitable topdeck-combo buys (Ancient Cellarspawn, Emergent Ultimatum, Fortune Teller's Talent, Insidious Dreams, One with the Multiverse, Scheming Symmetry, The Reality Chip, Tidal Barracuda) predate this CSV |
+| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | The 8 Glarb Inevitable combo buys + 2nd Aetherflux Reservoir recorded in the 2026-12-07 CSV |
 | Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
 | Curse of the Scarab       | The Scarab God              | 100%       | —                                  |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |
 | Forced Liquidation        | Kefka, Court Mage           | 100%       | **Physically assembled 2026-07-08** (final card — Lightning Greaves — from the DR teardown); DeckSafe-verified |
 | Lightning War             | Fire Lord Azula             | 100%       | —                                  |
 | Lorehold Spirits          | Quintorius, History Chaser  | 100%       | —                                  |
+| Mass Production           | Baylen, the Haymaker        | 100%       | Built from free copies 2026-07-11; Akroma swap 07-17 |
 | Radiation Sickness        | The Wise Mothman            | 100%       | —                                  |
 | The Dark Lord's Army      | Sauron, the Dark Lord       | 100%       | —                                  |
 | The Exile's Return        | Fire Lord Zuko              | 100%       | Imperial Recruiter is a zero-surplus share with Replication Crisis (own 1, both want it) |
-| The Genome Project        | Kuja, Genome Sorcerer       | 100%       | Aetherflux Reservoir is a zero-surplus share with Croak and Dagger |
+| The Genome Project        | Kuja, Genome Sorcerer       | 100%       | Aetherflux Reservoir: 2nd copy now owned (shared with Croak and Dagger) |
 | The Grand Design          | Atraxa, Grand Unifier       | 100%       | —                                  |
 | The Replication Crisis    | Satya, Aetherflux Genius    | 100%       | −Strionic +Imperial Recruiter (`-20260630.txt`); 2nd Recruiter copy owed (shared with Exile's Return) |
-| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) still predate this CSV |
-| Zero-Sum Game             | Witherbloom, the Balancer   | 100%       | **Physically assembled 2026-07-08** (10 cards from the DR teardown); DeckSafe-verified |
+| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) are still not in the 2026-12-07 CSV |
+| Zero-Sum Game             | Witherbloom, the Balancer   | 100%       | **Physically assembled 2026-07-08** (10 cards from the DR teardown); `-20261206.txt` (+Tooth and Nail, Ashnod's Altar) DeckSafe-verified on the 2026-12-07 CSV |
 
 ### Retired / dismantled (not tracked by DeckSafe)
 
@@ -109,23 +123,12 @@ These appear in `Deck_Index.md` but have no `.txt` in `decks/`. Not tracked by D
 
 ## Shopping list
 
-The 14 cards short across the full demand pool (2026-07-11 run, 16 decks). The bulk is Croak and Dagger's combo package; the rest are the two This Bunny quiet-exits cards plus zero-surplus 2nd/3rd copies of cards shared across decks (you own one/two, more decks want it). *(Triumph of the Hordes stays off the list — with Earthbend retired only Radiation demands it, covered by the owned copy.)*
+The 3 cards short across the full demand pool (2026-12-07 run, 17 decks). Croak and Dagger's combo package, Aetherflux Reservoir, Purphoros and Willowrush Verge are off the list (bought or freed by decklist changes).
 
 | Card                    | Need | Have | Decks                                          |
 | ----------------------- | ---- | ---- | ---------------------------------------------- |
-| Purphoros, God of the Forge | 1 | 2   | Creative Destruction, Lorehold Spirits, The Exile's Return (own 2, 3 want it) |
-| Ancient Cellarspawn     | 1    | 0    | Croak and Dagger                               |
-| Emergent Ultimatum      | 1    | 0    | Croak and Dagger                               |
-| Fortune Teller's Talent | 1    | 0    | Croak and Dagger                               |
-| Insidious Dreams        | 1    | 0    | Croak and Dagger                               |
-| One with the Multiverse | 1    | 0    | Croak and Dagger                               |
-| Scheming Symmetry       | 1    | 0    | Croak and Dagger                               |
-| The Reality Chip        | 1    | 0    | Croak and Dagger                               |
-| Tidal Barracuda         | 1    | 0    | Croak and Dagger                               |
 | Intruder Alarm          | 1    | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
 | Approach of the Second Sun | 1 | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
-| Aetherflux Reservoir    | 2    | 1    | Croak and Dagger, The Genome Project           |
-| Willowrush Verge        | 2    | 1    | Eldrazi Stampede Chaos, Radiation Sickness     |
 | Imperial Recruiter      | 2    | 1    | The Exile's Return, The Replication Crisis     |
 
 See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Google Sheet](https://docs.google.com/spreadsheets/d/1UjtdLELu2PzlvE99_r1vbvzPb22Vmi0qVBpo6nnt6UY).
@@ -134,23 +137,24 @@ See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Goo
 
 ## Zero-surplus shared cards (physical swap required to play both decks)
 
-Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **119** cards sit at zero surplus (2026-07-11 run, 16 decks — up from 95: Creative Destruction shares many lands/ramp staples with the roster, re-tightening copies Earthbend's retirement had freed); top instances by deck count:
+Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **122** cards sit at zero surplus (2026-12-07 run, 17 decks); top instances by deck count:
 
 | Card                       | Copies | # Decks |
 | -------------------------- | ------ | ------- |
 | Counterspell               | 7      | 7       |
 | Deadly Rollick             | 7      | 7       |
 | Swan Song                  | 7      | 7       |
-| Chaos Warp                 | 6      | 6       |
+| Blood Crypt                | 6      | 6       |
 | Force of Negation          | 6      | 6       |
 | Otawara, Soaring City      | 6      | 6       |
+| Windswept Heath            | 6      | 6       |
+| Yavimaya, Cradle of Growth | 6      | 6       |
 | Black Market Connections   | 5      | 5       |
 | Cyclonic Rift              | 5      | 5       |
-| Dark Ritual                | 5      | 5       |
-| Agadeem's Awakening        | 4      | 4       |
-| Demonic Tutor              | 4      | 4       |
-| Haunted Ridge              | 4      | 4       |
-| Luxury Suite               | 4      | 4       |
+| Deflecting Swat            | 5      | 5       |
+| Night's Whisper            | 5      | 5       |
+| Three Visits               | 5      | 5       |
+| Wooded Foothills           | 5      | 5       |
 
 Full zero-surplus list is in the Shared Cards tab of the spreadsheet.
 
