@@ -476,7 +476,7 @@ ROSTER = {
     "replication_crisis": ("the-replication-crisis-20260630.txt", REPLICATION),
     "lorehold_spirits": ("lorehold-spirit-20260710.txt", LOREHOLD),
     "exiles_return": ("the-exiles-return-20260710.txt", EXILES),
-    "zero_sum_game": ("zero-sum-game-20260707.txt", ZEROSUM),
+    "zero_sum_game": ("zero-sum-game-20261206.txt", ZEROSUM),
     "curse_of_the_scarab": ("curse-of-the-scarab-20260510-215526.txt", CURSE),
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
     "eldrazi_stampede": ("eldrazi-stampede-chaos-20261205.txt", ELDRAZI),

@@ -1,0 +1,79 @@
+1 Abrupt Decay
+1 Accursed Marauder
+1 Arbor Elf
+1 Assassin's Trophy
+1 Autumn's Veil
+1 Bane of Progress
+1 Behold the Beyond
+1 Beledros Witherbloom
+1 Blood Artist
+1 Blood Pet
+1 Blooming Marsh
+1 Buried Alive
+1 Chain of Smog
+1 Chatterstorm
+1 Collector Ouphe
+1 Command Tower
+1 Conqueror's Flail
+1 Dark Petition
+1 Dark Ritual
+1 Darkstar Augur
+1 Diabolic Revelation
+1 Diabolic Tutor
+1 Dread Return
+1 Duress
+1 Eldritch Evolution
+1 Elves of Deep Shadow
+1 Elvish Mystic
+1 Eternal Witness
+1 Exotic Orchard
+1 Fatal Push
+1 Final Parting
+12 Forest
+1 Forsaken Miner
+1 Fyndhorn Elves
+1 Gravecrawler
+1 Grim Servant
+1 Harrow
+1 Hoarding Broodlord
+1 Increasing Ambition
+1 Inquisition of Kozilek
+1 K'rrik, Son of Yawgmoth
+1 Life // Death
+1 Lively Dirge
+1 Llanowar Elves
+1 Llanowar Wastes
+1 Long Goodbye
+1 Manglehorn
+1 Mausoleum Secrets
+1 Necroblossom Snarl
+1 Oakhame Adversary
+1 Peat Bog
+1 Peer into the Abyss
+1 Persist
+1 Phyrexian Revoker
+1 Priest of Titania
+1 Razaketh's Rite
+1 Sacrifice
+1 Saw in Half
+1 Shred Memory
+1 Sol Ring
+1 Somberwald Sage
+1 Sprout Swarm
+1 Stargaze
+12 Swamp
+1 Syphon Mind
+1 Tainted Wood
+1 Timeless Witness
+1 Tooth and Nail
+1 Twilight Mire
+1 Unmarked Grave
+1 Vengeful Bloodwitch
+1 Victimize
+1 Warren Soultrader
+1 Windgrace's Judgment
+1 Wishclaw Talisman
+1 Witherbloom Apprentice
+1 Woodland Cemetery
+
+1 Witherbloom, the Balancer

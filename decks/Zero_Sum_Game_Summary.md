@@ -11,15 +11,15 @@
 | **Bracket** | 3 by GC count (3/3). Contains a 2-card infinite — **pod-approved** for this build (2026-06-01, extension of the Berta approval). |
 | **Game Changers** | Necropotence, Vampiric Tutor, Demonic Tutor (3 of 3 slots used) |
 | **Conversion Check** | **16/20 (5 / 5 / 4 / 2)** · audited 2026-06-27 from the list (pre-pod; re-audit after first games). Lowest axis = **Interaction** (only 6 dedicated pieces). See the Conversion Check section below. The proposal's 18–19 ceiling was optimistic — the interaction count is the real cap. |
-| **Kill Window** | Clock: **T9 decap = T9 table** **(spell, instant)** (median; 12% T5 / 25% T6 / 37% T7 / 48% T8; lab 2026-06-11, `wb_clock_lab.py`). Decap and table converge by construction — the loop kills the whole table the turn it closes. Blocked-out boards (no combat ignition): median T11. Through interaction: unmodeled *(unverified)*. |
+| **Kill Window** | Clock: **T7 decap = T7 table** **(spell, instant)** (median; 20% T5 / 36% T6 / 50% T7 / 61% T8; lab 2026-12-06, `wb_clock_lab.py`). Decap and table converge by construction — the loop kills the whole table the turn it closes. Every lab kill is the infinite loop; combat only matters as one way to *start* it (one creature connecting is the first life loss). If no attacker can connect, the loop has to start some other way: median T9. Through interaction: unmodeled *(unverified)*. |
 | **Ramp** | 19 sources (4 burst / 14 repeatable) · 54 mana sources, 36 land · over band, 5 payoffs cmc>=6 (`ramp_audit.py` 2026-06-21) |
-| **Status** | **BUILT & PHYSICALLY ASSEMBLED 2026-07-08** — final cards sourced by dismantling **Diminishing Returns** (10 cards pulled: Ashnod's Altar, Bojuka Bog, Dark Ritual, Gemstone Caverns, Phyrexian Altar, Phyrexian Tower, Razaketh, Skullclamp, Viscera Seer, Zulaport Cutthroat); current list `zero-sum-game-20260707.txt`. Built 2026-06-11 from the v2b proposal list. **Rev 2026-06-19:** −Beast Within −Heroic Intervention → +Chain of Smog +Professor Onyx (new 2-card infinite, pod-accepted under the 2026-06-19 house-rule revision). **Rev 2026-07-07:** −Nurturing Peatland → +Swamp (missing 2nd physical copy; mana base unaffected, still 36 lands). Audit pending first pod games. |
+| **Status** | **BUILT & PHYSICALLY ASSEMBLED 2026-07-08** — final cards sourced by dismantling **Diminishing Returns** (10 cards pulled: Ashnod's Altar, Bojuka Bog, Dark Ritual, Gemstone Caverns, Phyrexian Altar, Phyrexian Tower, Razaketh, Skullclamp, Viscera Seer, Zulaport Cutthroat); current list `zero-sum-game-20261206.txt`. Built 2026-06-11 from the v2b proposal list. **Rev 2026-06-19:** −Beast Within −Heroic Intervention → +Chain of Smog +Professor Onyx (new 2-card infinite, pod-accepted under the 2026-06-19 house-rule revision). **Rev 2026-07-07:** −Nurturing Peatland → +Swamp (missing 2nd physical copy; mana base unaffected, still 36 lands). **Rev 2026-12-06:** −Springheart Nantuko → +Tooth and Nail (owned spare, free; entwined it puts Bloodthirsty Conqueror + a creature vito-half onto the battlefield, so one card is the whole loop; T8 → T7). Three further tutor buys are proposed in `proposals/Zero_Sum_Game_Tutor_Package_2026-12-06.md`. Audit pending first pod games. |
 
 -----
 
 ## Conversion Check — 16/20 (audited 2026-06-27)
 
-Scored from the list per `reference/REF_The_Conversion_Check.md`. The four axes are judged; the clock is measured (`wb_clock_lab.py`, 2026-06-11). Pre-pod — re-audit after first games.
+Scored from the list per `reference/REF_The_Conversion_Check.md`. The four axes are judged; the clock is measured (`wb_clock_lab.py`, refit 2026-12-06). Pre-pod — re-audit after first games.
 
 | Axis | Score | Rationale |
 |---|---|---|
@@ -53,7 +53,7 @@ Go wide cheaply (dorks, Bitterblossom, Saprolings, Hornet Queen), then convert b
 1. **The lifeloop (primary):** one *blood-half* + one *vito-half* + any life event = the table dies.
    - Blood-halves ("opponent loses → you gain"): **Exquisite Blood**, **Bloodthirsty Conqueror**
    - Vito-halves ("you gain → opponent loses"): **Vito, Thorn of the Dusk Rose**, **Sanguine Bond**, **Enduring Tenacity**, **Defiant Bloodlord** (+ Professor Dellian Fel's −6 emblem as a 7th copy)
-   - 2 × 4 redundancy is why this finds itself: 6 of the 8 pieces are creatures or enchantment creatures, so Chord of Calling / Finale of Devastation / Nature's Rhythm fetch them straight onto the battlefield.
+   - 2 × 4 redundancy is why this finds itself: 6 of the 8 pieces are creatures or enchantment creatures, so Chord of Calling / Finale of Devastation / Nature's Rhythm fetch them straight onto the battlefield, and an entwined **Tooth and Nail** puts Bloodthirsty Conqueror + Vito down together.
 2. **Affinity infinite (secondary kill, NOT a "slow clock"):** with Witherbloom out and 4+ creatures, her spell-affinity zeroes the buyback on **Sprout Swarm** (convoke pays the {G}; the green Saproling it makes feeds the next cast) and on **Lab Rats** (paired with **Phyrexian Altar**: sac a Rat for {B}, recast for {B}, repeat). Both are *bona fide infinite* magecraft loops (Commander Spellbook-confirmed, 2026-06-19) — each cast drains the table through **Witherbloom Apprentice**. Earlier drafts called this "a slow drain clock"; that was wrong. It is commander-DEPENDENT (so it comes online later than the loop), which is why it's the secondary axis, not the primary.
 3. **Razaketh chain:** tokens become tutors at 2 life each; finds whatever the loop is missing at instant speed.
 
@@ -89,11 +89,11 @@ Go wide cheaply (dorks, Bitterblossom, Saprolings, Hornet Queen), then convert b
 
 A systematic scan (variants API over the deck's combo-dense cards) confirms Zero-Sum carries **three independent infinite axes**, not one:
 
-1. **Lifeloop** (commander-INDEPENDENT) — Exquisite Blood / Bloodthirsty Conqueror + any of {Sanguine Bond, Vito, Enduring Tenacity, Defiant Bloodlord} (+ Professor Dellian Fel). Up to 8 two-card configs → highest redundancy; the T9 primary.
+1. **Lifeloop** (commander-INDEPENDENT) — Exquisite Blood / Bloodthirsty Conqueror + any of {Sanguine Bond, Vito, Enduring Tenacity, Defiant Bloodlord} (+ Professor Dellian Fel). Up to 8 two-card configs → highest redundancy; the primary (T7 clock, shared with Chain of Smog).
 2. **Sprout Swarm** affinity infinite (commander-dependent) → drains via Witherbloom Apprentice.
 3. **Lab Rats + Phyrexian Altar** affinity infinite (commander-dependent) → drains via Witherbloom Apprentice.
 
-~10 infinite kill configurations across two payoff types. Hating out one axis does **not** disarm the deck — its real strength is redundancy/resilience, which the lone T9 clock number understates. (Corrected lab: `wb_storm_lab.py`. An earlier finite-drip model wrongly called the affinity lines "slow"; they are infinites.)
+~10 infinite kill configurations across two payoff types. Hating out one axis does **not** disarm the deck — its real strength is redundancy/resilience, which the lone T7 clock number understates. (Corrected lab: `wb_storm_lab.py`. An earlier finite-drip model wrongly called the affinity lines "slow"; they are infinites.)
 
 ### Added 2026-06-19 (in the `.txt`)
 
@@ -143,12 +143,11 @@ Marginal near-misses (NOT recommended — redundant with existing axes): Academy
 1 Witch's Oven
 1 Corpse Dance
 
-### Token Generators / Go-Wide (5)
+### Token Generators / Go-Wide (4)
 1 Bitterblossom
 1 Saproling Migration
 1 Tendershoot Dryad
 1 Hornet Queen
-1 Springheart Nantuko
 
 ### Mana Dorks (10)
 1 Birds of Paradise
@@ -169,7 +168,7 @@ Marginal near-misses (NOT recommended — redundant with existing axes): Academy
 1 Dark Ritual
 1 Cabal Ritual
 
-### Tutors (10)
+### Tutors (11)
 1 Vampiric Tutor
 1 Demonic Tutor
 1 Beseech the Queen
@@ -179,6 +178,7 @@ Marginal near-misses (NOT recommended — redundant with existing axes): Academy
 1 Finale of Devastation
 1 Nature's Rhythm
 1 Diabolic Intent
+1 Tooth and Nail
 1 Razaketh, the Foulblooded
 
 ### Card Advantage / Draw (4)
@@ -225,33 +225,40 @@ Marginal near-misses (NOT recommended — redundant with existing axes): Academy
 6 Swamp
 4 Forest
 
-## Kill Window (wb_clock_lab.py, 40k trials, seed 20260611, 2026-06-11)
+## Kill Window (wb_clock_lab.py, 40k trials, seed 20260611, refit + Tooth and Nail 2026-12-06)
 
 | cumulative % killed by | T5 | T6 | T7 | T8 | T9 | T10 | T12 | median |
 |---|---|---|---|---|---|---|---|---|
-| Standard goldfish (attack ignition) | 12 | 25 | 37 | 48 | 56 | 64 | 75 | **T9** |
-| No-combat ignition (blocked out) | 2 | 8 | 18 | 27 | 36 | 43 | 57 | T11 |
-| GC A/B: −Demonic +Mana Vault | 12 | 24 | 35 | 45 | 53 | 59 | 70 | T9 |
+| **Standard goldfish (an attack may start the loop)** | 20 | 36 | 50 | 61 | 70 | 76 | 85 | **T7** |
+| Loop started without attacking (blocked-out board) | 10 | 21 | 34 | 46 | 55 | 63 | 75 | T9 |
+| *Before Tooth and Nail (2026-07-07 list)* | 19 | 33 | 46 | 56 | 65 | 72 | 81 | *T8* |
+| GC A/B: −Demonic +Mana Vault | 20 | 35 | 48 | 59 | 67 | 73 | 82 | T8 |
+| *Pre-refit model (old citation)* | 12 | 25 | 38 | 48 | 57 | 64 | 75 | *T9* |
 
+- **Refit 2026-12-06** (the deck played faster than T9). Three fidelity bugs, all pessimistic: (1) **Witherbloom was never cast.** The lab tried to cast her from hand, but she lives in the command zone, so she resolved in 0 of 3000 probe games and all affinity was dead. (2) **Creature tutors were dead when the blood half was missing**: the policy only ever asked for Exquisite Blood (an enchantment), never Bloodthirsty Conqueror. (3) **Chain of Smog + Witherbloom Apprentice / Professor Onyx** (added Rev 2026-06-19) was never in the clock. Contribution, cumulative at T6: tutor fix +6pp, Chain of Smog +1pp (+7pp in the blocked-out row, where it's the commander-free, board-free out), commander +2pp. `--mode refit` reproduces each step.
+- **Sacrifice ignition fix (`dign`, 2026-12-06)**, found while re-checking the raid lab. The lab only started the loop from a sacrifice when you had a token, and it never cast a sacrifice outlet at all. But Viscera Seer and the Altars sacrifice any creature, and Zulaport Cutthroat and Blood Artist trigger on their own death, so any spare body starts the loop. The standard clock is unchanged to the decimal, because in those games an attack had already started the loop. The blocked-out row improves: never-kill by T12 falls from 30% to 25% (median T9 held).
+- **Why fixing the commander barely moves the clock.** She now lands T3–5 in ~30% of games (modal T5), but affinity discounts instants, sorceries and herself, not the loop halves (permanents at 3–5 MV). The tutors already cost 1–2. Casting her before tutors, and tutoring Sprout Swarm once she's down, were both flat within 1pp. The deck is gated on *finding* the pieces, not on mana — same as the gcswap and K'rrik results.
+- **Tooth and Nail (Rev 2026-12-06)** came from the creator's cEDH/budget Witherbloom lists (`decks/considering/witherbloom-*-ext-20261206.txt`): the best single swap of nine tested (`--mode ext`), owned and free. Ramp from those lists (Enduring Vitality, Badgermole Cub, Priest of Titania) was flat; more finders are what move this deck — see the tutor-package proposal.
 - **GC verdict: keep the tutor suite.** Mana Vault is flat-to-worse at every turn — same conclusion as the DR lab (combos want tutors, not fast mana).
-- The proposal's "T6–7, majority by T8" (2026-06-07 deployment model) was again slightly optimistic: the harness says 48% by T8, median T9. Sixth-of-seven optimism for hand/semi-modeled claims; the lab number is the citable one.
-- Model is conservative where it matters: Skullclamp / Black Market Connections / Night's Whisper draw, Dellian's 0, Corpse Dance recursion, and the entire Line B storm are all omitted. Optimistic: unblocked combat ignition, colour-blind mana, rocks tap same turn, no opposing interaction.
+- Model is still conservative where it matters: Skullclamp / Black Market Connections / Night's Whisper draw, Necropotence capped at 3 cards a turn, Dellian's 0, Corpse Dance recursion. Optimistic: unblocked combat ignition, colour-blind mana, rocks tap same turn, no opposing interaction.
+- Real games: one logged (2026-08-08), lethal on board T5 and declined. That's the front edge of this curve (20% by T5), one data point.
 
-**Versus the pod combo opponent (T6–7 behind Grand Abolisher):** the raw race is level-or-ahead in ~25–37% of games. The rest is the interaction plan — and the kill itself is Abolisher-proof (triggered loop on our turn, no cast or activation an Abolisher can gate). Veil of Summer ×1 (owned ×3), Heroic Intervention, Deadly Rollick, and instant-speed creature removal (Abrupt Decay / Assassin's Trophy / Beast Within) for their Abolisher on *our* turn cover the combo window. This is the best racing profile in the roster, not a guaranteed out-race — honest framing per the framework clock rule.
+**Versus the pod combo opponent (T6–7 behind Grand Abolisher):** the raw race is level-or-ahead in ~36–50% of games. The rest is the interaction plan — and the kill itself is Abolisher-proof (triggered loop on our turn, no cast or activation an Abolisher can gate). Veil of Summer ×1 (owned ×3), Deadly Rollick, and instant-speed creature removal (Abrupt Decay / Assassin's Trophy) for their Abolisher on *our* turn cover the combo window. This is the best racing profile in the roster, not a guaranteed out-race — honest framing per the framework clock rule.
 
 -----
 
 ## The Grand Abolisher Plan
 
 1. **The kill doesn't care.** Abolisher stops spells and activations *on its controller's turn*; our loop closes on our turn off triggered abilities.
-2. **Kill it on sight, on our turn:** Abrupt Decay (uncounterable), Assassin's Trophy, Beast Within, Toxic Deluge, Pernicious Deed.
+2. **Kill it on sight, on our turn:** Abrupt Decay (uncounterable), Assassin's Trophy, Toxic Deluge, Pernicious Deed.
 3. **Race insurance:** Veil of Summer for the combo turn vs UB interaction; Deadly Rollick free at their combo attempt.
 
 -----
 
 ## Provenance & Files
 
-- Decklist: `decks/zero-sum-game-20260707.txt` (100 cards: 99 + commander; rev 2026-07-07 −Nurturing Peatland +Swamp; priors `zero-sum-game-20260619.txt` and `zero-sum-game-20260611.txt` archived to `archive/old_decklists/`)
+- Decklist: `decks/zero-sum-game-20261206.txt` (100 cards: 99 + commander; rev 2026-12-06 −Springheart Nantuko +Tooth and Nail; priors `zero-sum-game-20260707.txt`, `zero-sum-game-20260619.txt` and `zero-sum-game-20260611.txt` archived to `archive/old_decklists/`)
+- Pending proposal: `proposals/Zero_Sum_Game_Tutor_Package_2026-12-06.md` (three cheap tutor buys, not bought yet)
 - Proposal: `archive/proposals/PROP_Witherbloom_the_Balancer.md` (2026-06-01, consistency scale-up 2026-06-07; archived 2026-07-10 — deck built & assembled)
 - Build readiness / donor analysis: `archive/proposals/Witherbloom_Build_Readiness_2026-06-11.md` (archived 2026-06-13 — deck is built)
 - Source list: `archive/old_decklists/witherbloom-balancer-v2b-20260607.txt` minus Bayou / Cabal Coffers / Urborg (locked in protected decks, not strategy-critical) plus 2 Swamp 1 Forest
@@ -267,4 +274,4 @@ Marginal near-misses (NOT recommended — redundant with existing axes): Academy
 
 ## Piloting Notes (for borrowers)
 
-**Mulligan.** What matters is finding the combo: keep 2–4 lands plus at least one of, in descending strength — **any tutor** (Demonic/Vampiric/Diabolic Intent/Dark Petition/Increasing Ambition find either combo half; Chord/Nature's Rhythm find the creature halves), **any loop half** (not just Exquisite Blood / Sanguine Bond — Bloodthirsty Conqueror, Vito, Enduring Tenacity and Defiant Bloodlord all count; a Conqueror + Bloodlord hand is a complete combo), or **two or more draw/dig cards** (Night's Whisper, Skullclamp, Black Market Connections). Never mulligan for an igniter, ramp, or Witherbloom — the deck is saturated with life events and the combo is commander-independent. Ship removal-plus-value piles with no finder. A tutor in the opening hand is worth about a turn, but don't mulligan below six looking for one: in testing, digging that hard lost more than it gained.
+**Mulligan.** What matters is finding the combo: keep 2–4 lands plus at least one of, in descending strength — **any tutor** (Demonic/Vampiric/Diabolic Intent/Dark Petition/Increasing Ambition find either combo half; Chord/Nature's Rhythm find the creature halves; Tooth and Nail with entwine IS the combo), **any loop half** (not just Exquisite Blood / Sanguine Bond — Bloodthirsty Conqueror, Vito, Enduring Tenacity and Defiant Bloodlord all count; a Conqueror + Bloodlord hand is a complete combo), or **two or more draw/dig cards** (Night's Whisper, Skullclamp, Black Market Connections). Never mulligan for an igniter, ramp, or Witherbloom — the deck is saturated with life events and the combo is commander-independent. Ship removal-plus-value piles with no finder. A tutor in the opening hand is worth about a turn, but don't mulligan below six looking for one: in testing, digging that hard lost more than it gained.

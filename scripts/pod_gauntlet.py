@@ -307,9 +307,9 @@ CLOCKS = {
         name="Zero-Sum Game", score="16", disrupt_class="none",
         lab=("wb_clock_lab", "clock"), sel=("combo kill decap", "combo kill table"),
         grid=[4, 5, 6, 7, 8, 9, 10, 12],
-        decap=[3, 13, 25, 38, 48, 57, 64, 75], table=[3, 13, 25, 38, 48, 57, 64, 75],
-        med=("T9", "T9"), never=(25, 25),
-        src="lab wb_clock_lab @8k (combo lifeloop, board-independent -> converge)"),
+        decap=[7, 20, 36, 50, 61, 70, 76, 85], table=[7, 20, 36, 50, 61, 70, 76, 85],
+        med=("T7", "T7"), never=(15, 15),
+        src="lab wb_clock_lab @40k (2026-12-06: refit + Tooth and Nail rev; combo lifeloop, board-independent -> converge)"),
     "curse_of_the_scarab": dict(
         name="Curse of the Scarab", score="17", disrupt_class="warn",
         lab=("cos_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),

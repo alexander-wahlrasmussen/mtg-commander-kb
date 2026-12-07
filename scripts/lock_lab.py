@@ -154,7 +154,7 @@ DECKS = {
     "replication_crisis": "decks/the-replication-crisis-20260630.txt",
     "lorehold_spirits":   "decks/lorehold-spirit-20260710.txt",
     "exiles_return":      "decks/the-exiles-return-20260710.txt",
-    "zero_sum_game":      "decks/zero-sum-game-20260707.txt",
+    "zero_sum_game":      "decks/zero-sum-game-20261206.txt",
     "curse_of_the_scarab": "decks/curse-of-the-scarab-20260510-215526.txt",
     "bumbleflower":       "decks/this-bunny-goes-to-market-20260703.txt",
     "eldrazi_stampede":   "decks/eldrazi-stampede-chaos-20261205.txt",

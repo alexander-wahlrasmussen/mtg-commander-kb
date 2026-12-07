@@ -461,7 +461,7 @@ KILL_TREES = {
         "background": None,
         "lines": [
             ("loop", "a blood-half (Exquisite Blood / Bloodthirsty Conqueror)<br/>+ a vito-half (Vito / Sanguine Bond / Enduring Tenacity / Defiant Bloodlord)<br/>+ any life event (combat, Cauldron Familiar, a sac)",
-             "the loop drains the whole table one player at a time, at instant speed", "table T9", "combo"),
+             "the loop drains the whole table one player at a time, at instant speed", "table T7", "combo"),
             ("chain", "Chain of Smog + Witherbloom Apprentice<br/>(no board, no commander needed)",
              "target yourself → infinite magecraft copies → 1–2 to each opp per copy", "table", "combo"),
             ("affinity", "Witherbloom + 4+ creatures + Sprout Swarm<br/>(or Lab Rats + Phyrexian Altar) + Witherbloom Apprentice",

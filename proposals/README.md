@@ -60,6 +60,7 @@ delay lab). Methodology: `../workflows/WF_Candidate_Bakeoff.md`.
 
 | File | Cited by |
 |---|---|
+| `Zero_Sum_Game_Tutor_Package_2026-12-06.md` | `decks/Zero_Sum_Game_Summary.md` — **LIVE, not bought (user 2026-12-06).** Three cheap tutor buys from the creator's cEDH/budget Witherbloom lists (+Diabolic Tutor +Final Parting +Behold the Beyond); the free fourth card, Tooth and Nail, was already applied (T8→T7). Candidate list `decks/considering/zero-sum-game-tutor-pkg-20261206.txt`; lab `wb_clock_lab.py --mode ext`. |
 | `Radiation_Sickness_Upgrade_2026-06-13.md` | `decks/Radiation_Sickness_Summary.md` — GC-fix (resolves the 4-GC violation) + Loam synergy adds (Sylvan/Hedron Crab/Sidisi); lab: reliability not speed (decap T7 / table T9; front edge +5pp). |
 | `Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md` | `decks/Croak_And_Dagger_Summary.md` — Calamity Tax was rebuilt into Croak and Dagger as a grind/lands deck. The Thoracle-hybrid direction this doc evaluated was **abandoned** (Thoracle dropped from the roster 2026-06-27); kept for record only. |
 

@@ -219,34 +219,34 @@
       12
     ],
     "decap": [
-      3,
-      12,
-      25,
-      37,
-      48,
-      56,
-      64,
-      75
+      7,
+      20,
+      36,
+      50,
+      61,
+      70,
+      76,
+      85
     ],
     "table": [
-      3,
-      12,
-      25,
-      37,
-      48,
-      56,
-      64,
-      75
+      7,
+      20,
+      36,
+      50,
+      61,
+      70,
+      76,
+      85
     ],
     "med": [
-      "T9",
-      "T9"
+      "T7",
+      "T7"
     ],
     "never": [
-      25,
-      25
+      15,
+      15
     ],
-    "src": "lab wb_clock_lab @8k (combo lifeloop, board-independent -> converge)"
+    "src": "lab wb_clock_lab @40k (2026-12-06: refit + Tooth and Nail rev; combo lifeloop, board-independent -> converge)"
   },
   "curse_of_the_scarab": {
     "name": "Curse of the Scarab",
