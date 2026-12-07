@@ -22,7 +22,7 @@ import csv, json, sys, urllib.request, urllib.parse, importlib.util as il
 from pathlib import Path
 
 ROOT = Path(__file__).parent.parent
-CSV = ROOT / "collection" / "moxfield_haves_2026-07-11-0716Z.csv"
+CSV = sorted((ROOT / "collection").glob("moxfield_haves_*.csv"))[-1]  # latest export
 BASE = "https://backend.commanderspellbook.com/variants/"
 
 def load_owned():
