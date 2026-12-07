@@ -61,11 +61,12 @@ complete a cast that turn. Necropotence = +3 draws at the start of each
 following turn (life is goldfish-free).
 
 OMITTED (conservative): Skullclamp / Black Market Connections / Night's
-Whisper draw, Sprout Swarm + Lab Rats buyback token engines (counted only as
-cheap I/S for the magecraft igniter), Corpse Dance recursion, Deathrite
-drain mode, the affinity-storm and combat backup lines entirely (tokens stay
-home as fodder; a token-beats decap would be T12+, irrelevant next to the
-combo clock). OPTIMISTIC (noted): rocks tap the turn they land, Jet Medallion
+Whisper draw, Corpse Dance recursion, Deathrite drain mode, and the combat
+backup line entirely (tokens stay home as fodder; a token-beats decap would
+be T12+, irrelevant next to the combo clock). Combat only ever STARTS the
+loop. The Chain of Smog and affinity infinites (Sprout Swarm, Lab Rats +
+Phyrexian Altar) are modelled since the 2026-12-06 refit (smog / aff
+below); before it they were omitted. OPTIMISTIC (noted): rocks tap the turn they land, Jet Medallion
 approximated as a rock, mana is colour-blind (lands+rocks+dorks floor), no
 opposing interaction. Trust shapes and deltas, not second decimals.
 
@@ -76,6 +77,8 @@ Modes:
             mana than as a tutor?" — kill is mana-gated per the 06-07 model.
   avail   — simulate_groups cross-check of the two combo halves vs the
             2026-06-07 deployment-model availability numbers.
+  lines   — which infinite closes each game (lifeloop / Chain of Smog /
+            Sprout Swarm / Lab Rats), open and blocked-out board.
   refit   — 2026-12-06 fidelity refit, paired seeds, one fix added per row
             (asked after the first real games felt faster than T9):
               tfix  creature tutors (Chord/Finale/Rhythm) can fetch the
@@ -225,6 +228,8 @@ class Trial:
         self.combat_ign = True
         self.flags = set()         # refit fixes: tfix / smog / aff / cmdr
         self.elves = 0             # elves on bf (Priest of Titania)
+        self.kill_line = None      # which infinite closed it (mode lines)
+        self.loop_also = False     # was the lifeloop live too at that point
 
     # ---- derived ----
     @property
@@ -512,10 +517,21 @@ class Trial:
         if self.try_smog() or self.try_affinity():
             return
         # win check
-        if (self.bf & set(BLOOD_HALF)) and (self.bf & set(VITO_HALF)) \
-                and self.igniter_live():
+        if self._loop_live():
+            self._mark("loop")
             self.tbl.kill_all(T)
         self.prev_creatures = self.creatures
+
+    def _loop_live(self):
+        return bool((self.bf & set(BLOOD_HALF)) and (self.bf & set(VITO_HALF))
+                    and self.igniter_live())
+
+    def _mark(self, line):
+        """Record which infinite closed the game. Chain of Smog and the
+        affinity loops are checked before the lifeloop, so loop_also says
+        whether the loop would have killed that turn anyway."""
+        self.kill_line = line
+        self.loop_also = line == "loop" or self._loop_live()
 
     # ---- external-list candidates (mode ext) ----
     def _active(self, nm, T):
@@ -614,6 +630,7 @@ class Trial:
         cost = max(1, 2 - self.aff(1))
         self.ritual_boost(cost)
         if self.g.cast("Chain of Smog", cost):
+            self._mark("smog")
             self.tbl.kill_all(self._T)
             return True
         return False
@@ -624,10 +641,12 @@ class Trial:
                 or not (self.bf & MAGECRAFT) or self.creatures < 4:
             return False
         if self.g.has("Sprout Swarm"):        # convoke a green body for {G}
+            self._mark("sprout")
             self.tbl.kill_all(self._T)
             return True
         if self.g.has("Lab Rats") and "Phyrexian Altar" in self.bf \
                 and self.g.avail >= 1:
+            self._mark("labrats")
             self.tbl.kill_all(self._T)
             return True
         return False
@@ -726,7 +745,7 @@ class Trial:
 FIXES = ("tfix", "smog", "aff", "cmdr", "dign")
 
 
-def goldfish(library, trials, rng, combat_ign=True, flags=FIXES):
+def goldfish(library, trials, rng, combat_ign=True, flags=FIXES, lines=None):
     out = []
     for _ in range(trials):
         tr = Trial(library, rng)
@@ -737,6 +756,8 @@ def goldfish(library, trials, rng, combat_ign=True, flags=FIXES):
             if tr.tbl.done:
                 break
         out.append((tr.tbl.decap, tr.tbl.table))
+        if lines is not None:
+            lines.append((tr.kill_line, tr.loop_also, tr.tbl.table))
     return out
 
 
@@ -859,7 +880,45 @@ EXT_PACKAGES = [["Diabolic Tutor", "Final Parting"],
                 ["Diabolic Tutor", "Final Parting", "Stinging Study"]]
 
 
+LINE_NAMES = {"loop": "Exquisite Blood lifeloop",
+              "smog": "Chain of Smog + magecraft payoff",
+              "sprout": "Sprout Swarm affinity loop",
+              "labrats": "Lab Rats + Phyrexian Altar"}
+
+
+def mode_lines(index, aliases, trials):
+    """Which infinite closes each game, open board and blocked-out board."""
+    print("=" * 72)
+    print(f"LINES - which infinite kills ({trials} trials, seed {SEED})")
+    print("=" * 72)
+    library, _ = slc.load_parsed(DECK, index, aliases)
+    for label, seed, comb in (("open board (an attack may start the loop)",
+                               SEED, True),
+                              ("blocked-out board (no attack connects)",
+                               SEED + 1, False)):
+        lines = []
+        goldfish(library, trials, random.Random(seed), combat_ign=comb,
+                 lines=lines)
+        kills = [ln for ln in lines if ln[0]]
+        n = len(kills)
+        print(f"  {label}: {n / trials:.0%} of games killed by T{TURNS}")
+        for key, name in LINE_NAMES.items():
+            k = [ln for ln in kills if ln[0] == key]
+            if not k:
+                continue
+            note = ""
+            if key != "loop":
+                solo = sum(1 for ln in k if not ln[1])
+                note = f"   (loop not also live: {solo / n:.1%} of kills)"
+            print(f"    {name:<36}{len(k) / n:6.1%} of kills{note}")
+        for T in (6, 7, 8):
+            only = sum(1 for ln in kills if ln[2] and ln[2] <= T
+                       and ln[0] != "loop" and not ln[1])
+            print(f"    by T{T}: games only a non-loop infinite won "
+                  f"= {only / trials:.1%}")
+
+
 if __name__ == "__main__":
     slc.run_cli(__doc__, {"clock": mode_clock, "gcswap": mode_gcswap,
                           "avail": mode_avail, "refit": mode_refit,
-                          "ext": mode_ext})
+                          "ext": mode_ext, "lines": mode_lines})
