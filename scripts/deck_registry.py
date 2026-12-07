@@ -336,6 +336,9 @@ EXTRA_COMMANDERS = {
     # commander None (Hearthhull shuffled into the library). Curves re-harvested after
     # the fix; see PROP correction note.
     "world-shapers-tuned": "Hearthhull, the Worldseed",
+    # 2026-12-07 mono-G Beorn Bear stompy candidate (decks/considering/) — free-pool build
+    # + buy-upgraded sibling; name provisional
+    "bear-market": "Beorn the Fierce",
 }
 
 # Display names for non-roster decks that deck_sim labels (the rest fall back to the stem).

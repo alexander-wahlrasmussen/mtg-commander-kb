@@ -1,0 +1,77 @@
+1 Birds of Paradise
+1 Studious First-Year // Rampant Growth
+1 Lotus Cobra
+1 Three Tree Mascot
+1 Sakura-Tribe Elder
+1 Little Bear
+1 Vastlands Scavenger // Bind to Life
+1 Selvala, Heart of the Wilds
+1 Rishkar, Peema Renegade
+1 Fierce Empath
+1 Eternal Witness
+1 Tireless Tracker
+1 Manglehorn
+1 Goreclaw, Terror of Qal Sisma
+1 The Earth King
+1 Rampaging Yao Guai
+1 Evercoat Ursine
+1 Beorn, Reluctant Host // Till and Tend
+1 Kalonian Hydra
+1 Gigantic Big Bear
+1 Avenger of Zendikar
+1 Craterhoof Behemoth
+1 Ordinary Bear
+1 Ayula, Queen Among Bears
+1 Werebear
+1 Elvish Mystic
+1 Llanowar Elves
+1 Rampaging Baloths
+1 Territory Culler
+1 Triumph of the Hordes
+1 Fyndhorn Elves
+1 Arbor Elf
+1 Sol Ring
+1 Arcane Signet
+1 The One Ring
+1 Thran Dynamo
+1 Utopia Sprawl
+1 Wild Growth
+1 Rampant Growth
+1 Nature's Lore
+1 Cultivate
+1 Kodama's Reach
+1 Skyshroud Claim
+1 Earthcraft
+1 Maskwood Nexus
+1 Garruk's Uprising
+1 The Great Henge
+1 Swiftfoot Boots
+1 Lightning Greaves
+1 Rancor
+1 Worldly Tutor
+1 Return of the Wildspeaker
+1 Harmonize
+1 Titania's Command
+1 Overwhelming Stampede
+1 Beast Within
+1 Rocky Rebuke
+1 Ram Through
+1 Signature Slam
+1 Chocobo Kick
+1 Nature's Claim
+1 Collective Resistance
+1 Heroic Intervention
+1 Snakeskin Veil
+1 Obscuring Haze
+1 Nykthos, Shrine to Nyx
+1 Mosswort Bridge
+1 Boseiju, Who Endures
+1 Rogue's Passage
+1 Misty Rainforest
+1 Verdant Catacombs
+1 Prismatic Vista
+1 Fabled Passage
+1 Myriad Landscape
+25 Forest
+
+1 Beorn the Fierce
