@@ -7,7 +7,13 @@
 | `decks/considering/bear-market-free-20261207.txt` | **Free build.** Every card is owned and in no active deck (`free_pool.py --check`: ALL FREE). |
 | `decks/considering/bear-market-upgraded-20261207.txt` | **Free build + 8 buys** (≈ €18.50). |
 
-Lab: `../scripts/bm_clock_lab.py`, which runs both lists by default.
+Lab: `../scripts/bm_clock_lab.py` (`--mode clock` by default; `stress`, `buys` and `trace` also exist).
+
+> **Stress test 2026-12-07** ([analysis/Bear_Market_Stress_Test_2026-12-07.md](../analysis/Bear_Market_Stress_Test_2026-12-07.md)):
+> - Nine lab bugs were fixed; the figures below are the corrected ones. Notably, the prepared spells never fired, and Earthcraft and the haste equipment were each double-counting.
+> - **T7 decap / T9 table holds.**
+> - Against blockers, upgraded decap-by-T7 falls from 71% to 40% and the pure race from 56% to 34%. One answer to Beorn takes decap-by-T7 to 42%. Ur-Dragon: 56%.
+> - Two owned, free cards were missing, **Unnatural Growth** and **Delighted Halfling**. They are added in `bear-market-free-v2-20261207.txt` and `bear-market-upgraded-v2-20261207.txt`, worth +3 to +4 points for €0.
 
 ## The commander (card text read 2026-12-07)
 
@@ -33,14 +39,15 @@ A Commander Spellbook query over the whole free green pool found **no combo that
 
 **Legality (deck_doctor, both lists):** 100 cards, all legal, mono-G, **2/3 Game Changers: The One Ring, Worldly Tutor.** The third slot is open on purpose. The decided Great Goblin owned-GC build takes the only free Mana Vault, Grim Monolith and Chrome Mox, so Beorn runs The One Ring and Thran Dynamo instead. That costs about 2 points (A/B below).
 
-## Numbers (lab 2026-12-07, 40k trials)
+## Numbers (lab 2026-12-07, corrected model, 20k trials)
 
 | | Free build | Upgraded (+8 buys) |
 |---|---|---|
 | **Clock** | **Clock: T7 decap / T9 table (lab 2026-12-07)** | **Clock: T7 decap / T9 table (lab 2026-12-07)** |
-| decap by T6 / T7 | 21% / 59% | **36% / 72%** |
-| table by T8 / T9 | 29% / 63% | **43% / 74%** |
-| Pure race vs the pod combo player | 46% | **57%** |
+| decap by T6 / T7 | 18% / 57% | **34% / 71%** |
+| table by T8 / T9 | 28% / 62% | **43% / 75%** |
+| Pure race vs the pod combo player | 44% | **56%** |
+| v2 lists (+Unnatural Growth, +Delighted Halfling) | 22% / 60%, race 47% | 38% / 74%, race 58% |
 | Cost | €0 | ≈ €18.50 (8 cards, English printings) |
 
 How to read these:
@@ -65,7 +72,7 @@ Each buy was measured against a free filler, per the lab-before-proposing rule:
 
 The first five alone give decap 35/72% by T6/T7. All eight give 36–39% / 72–75% (Goblin-safe GCs vs Vault/Monolith).
 
-**Tested and flat**, so not recommended for speed: Surrak and Goreclaw, Finale of Devastation, Green Sun's Zenith, Owlbear, Beorn's Hospitality, Concordant Crossroads, Wilson, Overrun, Circle of Dreams Druid. Finale and GSZ are better than the goldfish credits (tutor flexibility after a wipe). That is a resilience case, not a speed case. Concordant Crossroads also gives the pod's creature combos haste.
+**Tested and flat**, so not recommended for speed: Surrak and Goreclaw, Finale of Devastation, Green Sun's Zenith, Owlbear, Beorn's Hospitality, Wilson, Overrun, Circle of Dreams Druid. Finale and GSZ are better than the goldfish credits (tutor flexibility after a wipe). That is a resilience case, not a speed case. **Concordant Crossroads is no longer flat** after the haste-equipment fix (+1.7 points decap-by-T7). It is still left out, because it also gives the pod's creature combos haste. Werebear now measures as noise (−0.6).
 
 **Swaps from free to upgraded (8 for 8):** −Augur of Autumn, −Barkform Harvester, −Ghalta, −Harrow, −Horrific Assault, −Hunter's Insight, −Predatory Rampage, −Tranquil Thicket; **+** the 8 buys above. The upgraded list runs 34 lands (25 Forests), down from 35, because it gains four 1-mana dorks.
 
