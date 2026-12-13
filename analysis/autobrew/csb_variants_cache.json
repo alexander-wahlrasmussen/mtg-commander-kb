@@ -38073,6 +38073,22 @@
 ]
 }
 ],
+"Atraxa, Grand Unifier": [
+{
+"legal": true,
+"popularity": 10,
+"produces": [
+"Near-infinite looting",
+"Near-infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Atraxa, Grand Unifier",
+"Mind Over Matter",
+"Deadeye Navigator"
+]
+}
+],
 "Atsushi, the Blazing Sky": [
 {
 "legal": true,
@@ -40594,6 +40610,2193 @@
 "Baral and Kari Zev": [],
 "Barret Wallace": [],
 "Basim Ibn Ishaq": [],
+"Baylen, the Haymaker": [
+{
+"legal": true,
+"popularity": 3682,
+"produces": [
+"Infinite colored mana",
+"Infinite combat phases",
+"Infinite card draw",
+"Infinite untap of creatures you control",
+"Infinite draw triggers",
+"Infinite mana creatures you control can produce",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Aggravated Assault"
+]
+},
+{
+"legal": true,
+"popularity": 1294,
+"produces": [
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite creature tokens"
+],
+"requires": [],
+"uses": [
+"The Unbeatable Squirrel Girl",
+"Baylen, the Haymaker"
+]
+},
+{
+"legal": true,
+"popularity": 304,
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite lifegain triggers",
+"Infinite lifegain",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite Treasure tokens",
+"Infinite Clue tokens",
+"Infinite Food tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Peregrin Took",
+"Academy Manufactor"
+]
+},
+{
+"legal": true,
+"popularity": 255,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 244,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 234,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 229,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Parallel Lives"
+]
+},
+{
+"legal": true,
+"popularity": 223,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 217,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Peregrin Took",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 216,
+"produces": [
+"Infinite draw triggers",
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Peregrin Took"
+]
+},
+{
+"legal": true,
+"popularity": 213,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 194,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Peregrin Took",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 184,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 175,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 174,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 174,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Parallel Lives"
+]
+},
+{
+"legal": true,
+"popularity": 173,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 170,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Doubling Season",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 164,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Peregrin Took"
+]
+},
+{
+"legal": true,
+"popularity": 154,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Anointed Procession"
+]
+},
+{
+"legal": true,
+"popularity": 149,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 135,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 115,
+"produces": [
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens",
+"Infinite creature ETB"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 113,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 106,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Elspeth, Storm Slayer",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 104,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Doubling Season",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 96,
+"produces": [
+"Infinite creature LTB",
+"Infinite creature ETB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Propagator Drone"
+]
+},
+{
+"legal": true,
+"popularity": 96,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 95,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Peregrin Took",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 95,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 93,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Parallel Lives"
+]
+},
+{
+"legal": true,
+"popularity": 93,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 92,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 92,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 85,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 84,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Peregrin Took"
+]
+},
+{
+"legal": true,
+"popularity": 79,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 76,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Anointed Procession"
+]
+},
+{
+"legal": true,
+"popularity": 75,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 73,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 71,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Ojer Taq, Deepest Foundation // Temple of Civilization"
+]
+},
+{
+"legal": true,
+"popularity": 69,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 59,
+"produces": [
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 50,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 47,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 32,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 25,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Elspeth, Storm Slayer",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 23,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 22,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 19,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Quina, Qu Gourmet",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 18,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Doubling Season",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 16,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 15,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 13,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 11,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 10,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 10,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 10,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 9,
+"produces": [
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite +1/+1 counters on a creature",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 9,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 8,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Peregrin Took"
+]
+},
+{
+"legal": true,
+"popularity": 8,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Reduce the toughness of creatures opponents control to 0",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 8,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Parallel Lives"
+]
+},
+{
+"legal": true,
+"popularity": 8,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 7,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 7,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 7,
+"produces": [
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens",
+"Infinite creature ETB"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Anointed Procession"
+]
+},
+{
+"legal": true,
+"popularity": 6,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 6,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Ojer Taq, Deepest Foundation // Temple of Civilization"
+]
+},
+{
+"legal": true,
+"popularity": 5,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 4,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Peregrin Took"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite tapped creature tokens",
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Doubling Season",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Doubling Season",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Exalted Sunborn",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Elspeth, Storm Slayer",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Adrix and Nev, Twincasters"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Quina, Qu Gourmet",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Peregrin Took",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite card draw"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Queen Allenal of Ruadach",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Ojer Taq, Deepest Foundation // Temple of Civilization",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Primal Vigor",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite +1/+1 counters on a creature",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Elspeth, Storm Slayer",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Anointed Procession",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Exalted Sunborn",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Mondrak, Glory Dominus",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Parallel Lives",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Adrix and Nev, Twincasters",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite draw triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Chatterfang, Squirrel General",
+"Tippy-Toe, Terrific Partner"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite card draw",
+"Infinite draw triggers",
+"Infinite tapped creature tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Baylen, the Haymaker",
+"Ant Queen",
+"Kaya, Geist Hunter",
+"Peregrin Took"
+]
+}
+],
 "Bello, Bard of the Brambles": [
 {
 "legal": true,
@@ -63686,6 +65889,20 @@
 "Exdeath, Void Warlock": [],
 "Fang, Fearless l'Cie": [],
 "Faramir, Field Commander": [],
+"Fire Lord Zuko": [
+{
+"legal": true,
+"popularity": 5555,
+"produces": [
+"Infinite combat phases"
+],
+"requires": [],
+"uses": [
+"Fire Lord Zuko",
+"Hellkite Charger"
+]
+}
+],
 "Flopsie, Bumi's Buddy": [],
 "Freya Crescent": [],
 "Fynn, the Fangbearer": [],
@@ -67189,6 +69406,123 @@
 }
 ],
 "Gladiolus Amicitia": [],
+"Glarb, Calamity's Augur": [
+{
+"legal": true,
+"popularity": 99,
+"produces": [
+"Near-infinite damage",
+"Infinite card draw",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Infinite draw triggers",
+"Near-infinite storm count",
+"Near-infinite power and toughness for certain creatures until end of turn",
+"Near-infinite surveil",
+"Near-infinite untap of some creatures you control"
+],
+"requires": [],
+"uses": [
+"Glarb, Calamity's Augur",
+"Valley Floodcaller",
+"Eye of Duskmantle",
+"Sensei's Divining Top",
+"Aetherflux Reservoir"
+]
+},
+{
+"legal": true,
+"popularity": 61,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite storm count",
+"Near-infinite colored mana",
+"Near-infinite power and toughness for certain creatures until end of turn",
+"Near-infinite untap of some creatures you control",
+"Near-infinite surveil"
+],
+"requires": [],
+"uses": [
+"Glarb, Calamity's Augur",
+"Valley Floodcaller",
+"Disinformation Campaign",
+"Cryptolith Rite"
+]
+},
+{
+"legal": true,
+"popularity": 15,
+"produces": [
+"Infinite self-discard triggers",
+"Infinite draw triggers",
+"Infinite looting"
+],
+"requires": [],
+"uses": [
+"Matoya, Archon Elder",
+"Mind Over Matter",
+"Glarb, Calamity's Augur"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite storm count",
+"Infinite blue mana",
+"Infinite magecraft triggers",
+"Infinite landfall triggers",
+"Infinite Island tokens"
+],
+"requires": [],
+"uses": [
+"Relm's Sketching",
+"Mystic Sanctuary",
+"Sasaya, Orochi Ascendant // Sasaya's Essence",
+"Glarb, Calamity's Augur"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite self-discard triggers",
+"Near-infinite creature ETB",
+"Infinite draw triggers",
+"Infinite looting",
+"Near-infinite creature tokens",
+"Near-infinite untap of all creatures",
+"Near-infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Matoya, Archon Elder",
+"Nadir Kraken",
+"Intruder Alarm",
+"Glarb, Calamity's Augur"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite self-discard triggers",
+"Near-infinite creature ETB",
+"Infinite draw triggers",
+"Infinite looting",
+"Near-infinite creature tokens with haste",
+"Near-infinite untap of all creatures"
+],
+"requires": [],
+"uses": [
+"Matoya, Archon Elder",
+"The Locust God",
+"Intruder Alarm",
+"Glarb, Calamity's Augur"
+]
+}
+],
 "God-Eternal Bontu": [
 {
 "legal": true,
@@ -68950,6 +71284,547 @@
 "Worldgorger Dragon",
 "Gogo, Master of Mimicry",
 "Samut, Voice of Dissent"
+]
+}
+],
+"Golbez, Crystal Collector": [
+{
+"legal": true,
+"popularity": 13,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Time Warp"
+]
+},
+{
+"legal": true,
+"popularity": 9,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Clue tokens"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Thran Vigil",
+"Arcbound Reclaimer",
+"Unshakable Tail"
+]
+},
+{
+"legal": true,
+"popularity": 7,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Temporal Manipulation"
+]
+},
+{
+"legal": true,
+"popularity": 6,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Walk the Aeons"
+]
+},
+{
+"legal": true,
+"popularity": 5,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Capture of Jingzhou"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Time Stretch"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Copy Catchers",
+"Mycosynth Lattice",
+"Krark-Clan Ironworks"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Notorious Throng"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Copy Catchers",
+"Mycosynth Lattice",
+"Ashnod's Altar"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite turns",
+"Lock"
+],
+"requires": [],
+"uses": [
+"Golbez, Crystal Collector",
+"Repository Skaab",
+"Time Walk"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite Clue tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Chalk Outline",
+"Golbez, Crystal Collector",
+"Cloakwood Swarmkeeper",
+"Moss-Pit Skeleton"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite colored mana",
+"Infinite Treasure tokens",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Kheru Goldkeeper",
+"Golbez, Crystal Collector",
+"Cloakwood Swarmkeeper",
+"Moss-Pit Skeleton"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Clue tokens"
+],
+"requires": [],
+"uses": [
+"Rosie Cotton of South Lane",
+"Golbez, Crystal Collector",
+"Arcbound Reclaimer",
+"Unshakable Tail"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Clue tokens"
+],
+"requires": [],
+"uses": [
+"Yotian Dissident",
+"Golbez, Crystal Collector",
+"Arcbound Reclaimer",
+"Unshakable Tail"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Phantom Train"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinite mill",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Grinding Station"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Arcbound Ravager"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Hammerhead, Maggia Boss"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinite colorless mana"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Krark-Clan Ironworks"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Umbral Collar Zealot"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Bartolom\u00e9 del Presidio"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Extruder"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Atog"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely powerful creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Krark-Clan Grunt"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Sarcatog"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Ravenous Intruder"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Lithatog"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite artifact sacrifice triggers",
+"Infinite creature ETB",
+"Infinite creature tokens",
+"Infinite surveil",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Denzilore Fatehold",
+"Scurry Oak",
+"Golbez, Crystal Collector",
+"Sword of the Meek",
+"Megatog"
 ]
 }
 ],
@@ -93749,6 +96624,376 @@
 "Ghostly Flicker",
 "Storm-Kiln Artist",
 "Revolutionist"
+]
+}
+],
+"Kefka, Court Mage": [
+{
+"legal": true,
+"popularity": 15934,
+"produces": [
+"Infinite card draw",
+"Near-infinite lifeloss",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Psychosis Crawler"
+]
+},
+{
+"legal": true,
+"popularity": 11919,
+"produces": [
+"Near-infinite damage",
+"Infinite card draw",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Niv-Mizzet, Parun"
+]
+},
+{
+"legal": true,
+"popularity": 6947,
+"produces": [
+"Near-infinite damage",
+"Infinite self-discard triggers",
+"Infinite draw triggers",
+"Infinite rummaging"
+],
+"requires": [],
+"uses": [
+"Magmakin Artillerist",
+"Kefka, Court Mage // Kefka, Ruler of Ruin"
+]
+},
+{
+"legal": true,
+"popularity": 6478,
+"produces": [
+"Near-infinite damage",
+"Infinite self-discard triggers",
+"Infinite draw triggers",
+"Infinite rummaging"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Glint-Horn Buccaneer"
+]
+},
+{
+"legal": true,
+"popularity": 4556,
+"produces": [
+"Near-infinite damage",
+"Infinite card draw",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Niv-Mizzet, the Firemind"
+]
+},
+{
+"legal": true,
+"popularity": 1800,
+"produces": [
+"Near-infinite damage",
+"Infinite self-discard triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Infinite draw triggers",
+"Infinite rummaging"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Feast of Sanity"
+]
+},
+{
+"legal": true,
+"popularity": 1184,
+"produces": [
+"Infinite card draw",
+"Near-infinite lifegain",
+"Near-infinite lifeloss",
+"Near-infinite lifegain triggers",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Starving Revenant"
+]
+},
+{
+"legal": true,
+"popularity": 329,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite +1/+1 counters on a creature",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Psychic Frog"
+]
+},
+{
+"legal": true,
+"popularity": 184,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Ghostly Pilferer"
+]
+},
+{
+"legal": true,
+"popularity": 157,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite black mana",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Skirge Familiar"
+]
+},
+{
+"legal": true,
+"popularity": 68,
+"produces": [
+"Infinite card draw",
+"Near-infinite lifegain",
+"Near-infinite lifeloss",
+"Near-infinite lifegain triggers",
+"Infinite draw triggers"
+],
+"requires": [],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Queza, Augur of Agonies"
+]
+},
+{
+"legal": true,
+"popularity": 67,
+"produces": [
+"Cast a subset of spells in your library",
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Birgi, God of Storytelling // Harnfel, Horn of Bounty"
+]
+},
+{
+"legal": true,
+"popularity": 65,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Songbird, Sonic Screamer"
+]
+},
+{
+"legal": true,
+"popularity": 53,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Putrid Imp"
+]
+},
+{
+"legal": true,
+"popularity": 20,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite damage"
+],
+"requires": [
+"Hero Creature"
+],
+"uses": [
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Human Torch, Johnny Storm"
+]
+},
+{
+"legal": true,
+"popularity": 16,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Iron-Shield Elf"
+]
+},
+{
+"legal": true,
+"popularity": 10,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Witch-king of Angmar"
+]
+},
+{
+"legal": true,
+"popularity": 4,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage",
+"Near-infinite mana permanents you control can produce",
+"Near-infinite untap of permanents you control"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Mind Over Matter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Hardened Academic"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Aeromoeba"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Prognostic Sphinx"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage",
+"Near-infinite power for a creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Dream Trawler"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite draw triggers",
+"Infinite looting",
+"Infinite self-discard triggers",
+"Near-infinite damage",
+"Near-infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Tinybones, Pocket Nuisance",
+"Kefka, Court Mage // Kefka, Ruler of Ruin",
+"Noose Constrictor"
 ]
 }
 ],
@@ -159243,6 +162488,577 @@
 }
 ],
 "Mr. Foxglove": [],
+"Ms. Bumbleflower": [
+{
+"legal": true,
+"popularity": 3273,
+"produces": [
+"Near-infinite +1/+1 counters on creatures you control",
+"Near-infinite creature ETB",
+"Near-infinite storm count",
+"Near-infinite creature LTB",
+"Infinite card draw for opponents",
+"Infinite draw triggers for each opponent"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Shrieking Drake",
+"Smothering Tithe"
+]
+},
+{
+"legal": true,
+"popularity": 1138,
+"produces": [
+"Infinite card draw for opponents",
+"Infinite draw triggers for each opponent",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Shrieking Drake",
+"Crystalline Crawler"
+]
+},
+{
+"legal": true,
+"popularity": 444,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Mishra's Bauble",
+"Urza's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 393,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Mishra's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 329,
+"produces": [
+"Infinite card draw for opponents",
+"Infinite draw triggers for each opponent",
+"Near-infinite +1/+1 counters on a creature",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Shrieking Drake",
+"Berta, Wise Extrapolator"
+]
+},
+{
+"legal": true,
+"popularity": 272,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Mishra's Bauble",
+"Tormod's Crypt"
+]
+},
+{
+"legal": true,
+"popularity": 258,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Urza's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 187,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Tormod's Crypt"
+]
+},
+{
+"legal": true,
+"popularity": 169,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Urza's Bauble",
+"Tormod's Crypt"
+]
+},
+{
+"legal": true,
+"popularity": 52,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Welding Jar",
+"Tormod's Crypt"
+]
+},
+{
+"legal": true,
+"popularity": 45,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Welding Jar",
+"Mishra's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 41,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Tormod's Crypt"
+]
+},
+{
+"legal": true,
+"popularity": 36,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Mishra's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 32,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Welding Jar",
+"Urza's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 30,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Urza's Bauble"
+]
+},
+{
+"legal": true,
+"popularity": 29,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Welding Jar"
+]
+},
+{
+"legal": true,
+"popularity": 29,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Urza's Bauble",
+"Dark Sphere"
+]
+},
+{
+"legal": true,
+"popularity": 29,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Mishra's Bauble",
+"Dark Sphere"
+]
+},
+{
+"legal": true,
+"popularity": 27,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Tormod's Crypt",
+"Dark Sphere"
+]
+},
+{
+"legal": true,
+"popularity": 27,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Dark Sphere"
+]
+},
+{
+"legal": true,
+"popularity": 25,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Lotus Petal"
+]
+},
+{
+"legal": true,
+"popularity": 21,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Dark Sphere"
+]
+},
+{
+"legal": true,
+"popularity": 20,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Welding Jar"
+]
+},
+{
+"legal": true,
+"popularity": 17,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Welding Jar",
+"Dark Sphere"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Jeweled Lotus",
+"Welding Jar"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Jeweled Lotus",
+"Urza's Bauble"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Jeweled Lotus",
+"Tormod's Crypt"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite card draw at the beginning of the next upkeep",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite draw triggers at the beginning of the next upkeep",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Jeweled Lotus",
+"Mishra's Bauble"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite colored mana",
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Lotus Petal",
+"Jeweled Lotus"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Delif's Cone",
+"Jeweled Lotus"
+]
+},
+{
+"legal": false,
+"popularity": 0,
+"produces": [
+"Infinite storm count",
+"Infinite draw triggers for any number of opponents",
+"Infinite card draw for any number of opponents",
+"Infinite colored mana that can only be spent to cast your commander",
+"Infinite +1/+1 counters on a creature"
+],
+"requires": [],
+"uses": [
+"Ms. Bumbleflower",
+"Evolution Witness",
+"Jeweled Lotus",
+"Dark Sphere"
+]
+}
+],
 "Muldrotha, the Gravetide": [
 {
 "legal": true,
@@ -220826,6 +224642,3750 @@
 ]
 }
 ],
+"Quintorius, History Chaser": [
+{
+"legal": true,
+"popularity": 14,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Phyrexian Altar",
+"Quintorius, History Chaser",
+"Reassembling Skeleton"
+]
+},
+{
+"legal": true,
+"popularity": 9,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 8,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite colored mana"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 5,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Phyrexian Altar",
+"Quintorius, History Chaser",
+"Bloodsoaked Champion"
+]
+},
+{
+"legal": true,
+"popularity": 4,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Umbral Collar Zealot"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Viscera Seer"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Ashnod's Altar"
+]
+},
+{
+"legal": true,
+"popularity": 3,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Goblin Bombardment"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Carrion Feeder"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Altar of Dementia"
+]
+},
+{
+"legal": true,
+"popularity": 2,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Shilgengar, Sire of Famine",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Phyrexian Altar",
+"Quintorius, History Chaser",
+"Cult Conscript"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Carrion Feeder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Bloodflow Connoisseur",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Ashnod's Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Woe Strider",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Goblin Bombardment",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colored mana",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Viscera Seer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Yahenni, Undying Partisan",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Phantom Train",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Umbral Collar Zealot",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite red mana",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Altar of Dementia",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Shilgengar, Sire of Famine",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Bartolom\u00e9 del Presidio",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Blasting Station",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Destroy all creatures opponents control",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Vish Kal, Blood Arbiter"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Bartolom\u00e9 del Presidio"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Woe Strider"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Carrion Feeder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Altar of Dementia",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Phantom Train",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Goblin Bombardment",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Woe Strider",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Umbral Collar Zealot",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Yahenni, Undying Partisan",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Viscera Seer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite red mana",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Bartolom\u00e9 del Presidio",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colored mana",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Ashnod's Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Bloodflow Connoisseur",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Umbral Collar Zealot",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 1,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Altar of Dementia",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Defiant Salvager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Bloodthrone Vampire",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Evereth, Viceroy of Plunder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Spawning Pit",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Hammerhead, Maggia Boss",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact ETB",
+"Infinite artifact LTB",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite tapped creature tokens"
+],
+"requires": [],
+"uses": [
+"The Last Ride",
+"Salvaging Station",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Gollum, Patient Plotter",
+"Skirge Familiar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Reaper of Flight Moonsilver"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers",
+"Infinitely powerful creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Loot, the Anomaly"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Defiant Salvager"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers"
+],
+"requires": [
+"Card Giving Creatures -1/-1"
+],
+"uses": [
+"Sword of the Meek",
+"Hammerhead, Maggia Boss",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Spawning Pit"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Hammerhead, Maggia Boss"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Bloodthrone Vampire"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Evereth, Viceroy of Plunder"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite black mana",
+"Near-infinite death triggers",
+"Near-infinite lifeloss",
+"Near-infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Priest of Forgotten Gods",
+"Thornbite Staff",
+"Gravecrawler",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers",
+"Infinite self-mill",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Six",
+"Phyrexian Altar",
+"Circle of the Land Druid",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Ebondeath, Dracolich",
+"Ashnod's Altar",
+"Pitiless Plunderer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Yahenni, Undying Partisan"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Shilgengar, Sire of Famine"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Blasting Station"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Phantom Train"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Bloodflow Connoisseur"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite red mana",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Thermopod"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Exalted Sunborn"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Elspeth, Storm Slayer"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Anointed Procession"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Kaya, Geist Hunter"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Mondrak, Glory Dominus"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite colorless mana",
+"Near-infinite creature tokens",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Ojer Taq, Deepest Foundation // Temple of Civilization"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Destroy all creatures opponents control",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Vish Kal, Blood Arbiter",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinitely powerful creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Loot, the Anomaly",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Scarland Thrinax",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Defiant Salvager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Reaper of Flight Moonsilver",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Screams from Within",
+"Grimgrin, Corpse-Born",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Hammerhead, Maggia Boss",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Bloodthrone Vampire",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Spawning Pit",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Evereth, Viceroy of Plunder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Gollum, Patient Plotter",
+"Mind Over Matter",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Moss-Pit Skeleton",
+"Quintorius, History Chaser",
+"Thran Vigil",
+"Altar of Dementia"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Moss-Pit Skeleton",
+"Quintorius, History Chaser",
+"Hardened Academic",
+"Altar of Dementia"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite Food tokens",
+"Infinite card draw",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Defiant Salvager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Defiant Salvager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Scarland Thrinax"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Spawning Pit",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Evereth, Viceroy of Plunder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Hammerhead, Maggia Boss",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Bloodthrone Vampire",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite self-discard triggers"
+],
+"requires": [],
+"uses": [
+"Tortured Existence",
+"Pitiless Plunderer",
+"Quintorius, History Chaser",
+"Grimgrin, Corpse-Born"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Spawning Pit",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Norman Osborn // Green Goblin",
+"Squee, the Immortal",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Norman Osborn // Green Goblin",
+"Squee, the Immortal",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Umbral Collar Zealot",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Bartolom\u00e9 del Presidio",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Yahenni, Undying Partisan",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Phantom Train",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Shilgengar, Sire of Famine",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Woe Strider",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Viscera Seer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Ashnod's Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite red mana",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Blasting Station",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Altar of Dementia",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Goblin Bombardment",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Carrion Feeder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Bloodflow Connoisseur",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colored mana",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Krark-Clan Ironworks",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Lithatog",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinitely powerful creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Krark-Clan Grunt",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature sacrifice triggers",
+"Infinitely large creature until end of turn",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Atog",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Extruder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Grinding Station",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Arcbound Ravager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Megatog",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Ravenous Intruder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Sarcatog",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Bartolom\u00e9 del Presidio",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Phantom Train",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Woe Strider",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite colorless mana",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Ashnod's Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite red mana",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Yahenni, Undying Partisan",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Shilgengar, Sire of Famine",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite mill",
+"Infinite creature sacrifice triggers",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Altar of Dementia",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Carrion Feeder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Viscera Seer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Goblin Bombardment",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Bloodflow Connoisseur",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite colored mana",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Phyrexian Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Umbral Collar Zealot",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite Food tokens",
+"Infinite creature LTB",
+"Infinite card draw",
+"Infinite creature tokens",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite draw triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Peregrin Took",
+"Cauldron Familiar",
+"Blasting Station",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Bloodthrone Vampire"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Hammerhead, Maggia Boss"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Spawning Pit"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Evereth, Viceroy of Plunder"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Bloodflow Connoisseur"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Bartolom\u00e9 del Presidio"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count",
+"Infinite surveil"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Umbral Collar Zealot"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite scry 1",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Woe Strider"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Yahenni, Undying Partisan"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite colorless mana",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count",
+"Infinite black mana"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Ashnod's Altar"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite mill",
+"Infinite self-mill",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Altar of Dementia"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Phantom Train"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite Blood tokens",
+"Infinite artifact tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Shilgengar, Sire of Famine"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Carrion Feeder"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Goblin Bombardment"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite scry 1",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Viscera Seer"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite red mana",
+"Infinite storm count",
+"Infinite black mana"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Thermopod"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite colored mana",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Phyrexian Altar"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Bard, King of Dale"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Parallel Lives"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Queen Allenal of Ruadach"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Doubling Season"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Chatterfang, Squirrel General"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Primal Vigor"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Quina, Qu Gourmet"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite landfall triggers"
+],
+"requires": [],
+"uses": [
+"Beifong's Bounty Hunters",
+"Grimgrin, Corpse-Born",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on creatures you control",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"The Wise Mothman",
+"Moss-Pit Skeleton",
+"Quintorius, History Chaser",
+"Altar of Dementia"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Defiant Salvager",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite lifegain",
+"Infinite lifegain triggers",
+"Infinite lifeloss"
+],
+"requires": [],
+"uses": [
+"Ygra, Eater of All",
+"Cauldron Familiar",
+"Grimgrin, Corpse-Born",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinite damage"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Evereth, Viceroy of Plunder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Grimgrin, Corpse-Born",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite charge counters on a permanent",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Spawning Pit",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Hammerhead, Maggia Boss",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite death triggers",
+"Infinitely large creature until end of turn"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Bloodthrone Vampire",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite colorless mana",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Ashnod's Altar",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Bartolom\u00e9 del Presidio",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Yahenni, Undying Partisan",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Woe Strider",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite red mana",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Thermopod",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Phantom Train",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite artifact tokens",
+"Infinite Blood tokens",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Shilgengar, Sire of Famine",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite damage",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Goblin Bombardment",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers",
+"Infinite scry 1"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Viscera Seer",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Carrion Feeder",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite death triggers",
+"Infinite creature sacrifice triggers"
+],
+"requires": [],
+"uses": [
+"Nether Traitor",
+"Kheru Goldkeeper",
+"Bloodflow Connoisseur",
+"Quintorius, History Chaser"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite +1/+1 counters on a creature",
+"Infinite creature ETB",
+"Infinite creature LTB",
+"Infinite creature sacrifice triggers",
+"Infinite creature tokens",
+"Infinite death triggers",
+"Infinite magecraft triggers",
+"Infinite storm count"
+],
+"requires": [],
+"uses": [
+"Eternal Witness",
+"Priest of Gix",
+"Victimize",
+"Quintorius, History Chaser",
+"Grimgrin, Corpse-Born"
+]
+},
+{
+"legal": true,
+"popularity": 0,
+"produces": [
+"Infinite card draw",
+"Infinite draw triggers",
+"Near-infinite creature ETB",
+"Near-infinite creature LTB",
+"Near-infinite damage",
+"Near-infinite death triggers",
+"Near-infinite lifegain",
+"Near-infinite lifegain triggers",
+"Near-infinite creature sacrifice triggers",
+"Near-infinite storm count"
+],
+"requires": [],
+"uses": [
+"Survey Mechan",
+"Mortuary",
+"Ashnod's Altar",
+"Quintorius, History Chaser",
+"Adrix and Nev, Twincasters"
+]
+}
+],
 "Quintorius, Loremaster": [
 {
 "legal": true,
@@ -229855,6 +237415,7 @@
 }
 ],
 "Sauron, Lord of the Rings": [],
+"Sauron, the Dark Lord": [],
 "Selvala, Explorer Returned": [
 {
 "legal": true,
@@ -281318,6 +288879,20 @@
 "Six",
 "Chromatic Sphere",
 "Enthusiastic Mechanaut"
+]
+}
+],
+"The Scarab God": [
+{
+"legal": true,
+"popularity": 268,
+"produces": [
+"Infinite self-mill"
+],
+"requires": [],
+"uses": [
+"The Scarab God",
+"Mirror-Mad Phantasm"
 ]
 }
 ],
