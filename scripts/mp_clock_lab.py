@@ -365,6 +365,21 @@ def goldfish_kill(library, commander, index, rng, use_combo=True, wipe_turns=())
                 or "Walking Ballista" in onb):
             note("combo"); tbl.kill_all(T); return tbl.decap, tbl.table, kind["who"]
 
+        # ---- AGGRAVATED ASSAULT + BAYLEN (inert unless AA is in the list; mode `aa`) ----
+        # Oracle 2026-12-13: AA {2}{R} enchantment, "{3}{R}{R}: Untap all creatures you
+        # control. After this main phase, there is an additional combat phase followed by an
+        # additional main phase. Activate only as a sorcery." Baylen: "Tap two untapped
+        # tokens you control: Add one mana of any color" (no {T}: summoning-sick tokens pay).
+        # Ten tokens that stay home pay {5} for AA, AA untaps them and the attackers, so each
+        # extra main phase pays for the next combat: infinite combats with one attacker.
+        # Gate: Baylen + AA down, >= 1 attacker, and >= 13 creatures (10 mana tokens + the
+        # attacker + ~2 nontoken bodies that can't pay). Goldfish: blockers ignored.
+        if "Aggravated Assault" not in onb and g.has("Aggravated Assault") and g.avail >= 3:
+            g.cast("Aggravated Assault", 3); onb.add("Aggravated Assault")
+        if use_combo and baylen and "Aggravated Assault" in onb \
+                and (ncre + haste_cre) >= 1 and (ncre + new_cre + haste_cre) >= 13:
+            note("aa-combat"); tbl.kill_all(T); return tbl.decap, tbl.table, kind["who"]
+
         # ---- COMBAT step: Craterhoof/Finale alpha > Moonshaker focus > standing board ----
         cmult = 2 if "Twinflame Tyrant" in onb else 1
         atk_cre = ncre + haste_cre
@@ -536,6 +551,32 @@ def mode_wipe(index, aliases, trials, deck=None):
     print("  board-independent axis (Purphoros/Impact burn, Broodscale combo) slips less.")
 
 
+AA_CUT = "Zuko's Exile"   # lab-inert removal slot (judgment cut, not lab output)
+
+
+def mode_aa(index, aliases, trials, deck=None):
+    """Aggravated Assault + Baylen infinite combat: current list vs -Zuko's Exile +AA,
+    plain and after a T6 wipe (paired seeds)."""
+    base, commander = slc.load_parsed(deck or DECK, index, aliases)
+    aa = slc.build_lib(base, index, [AA_CUT], ["Aggravated Assault"])
+    print(f"\n### AA — Baylen + Aggravated Assault   trials={trials} seed={SEED}")
+    print("  " + " " * 30 + "".join(f"  T{t:<3d}" for t in SHOW) + "  median  never")
+    for label, lib, wt in (("current", base, ()), ("+AA", aa, ()),
+                           ("current, wipe T6", base, (6,)), ("+AA, wipe T6", aa, (6,))):
+        rng = random.Random(SEED)
+        raw = [goldfish_kill(lib, commander, index, rng, use_combo=True, wipe_turns=wt)
+               for _ in range(trials)]
+        res = [(d, t) for d, t, _ in raw]
+        cum = slc.cum(res, 1, SHOW)
+        kinds = {}
+        for _, _, k in raw:
+            kinds[k] = kinds.get(k, 0) + 1
+        mix = " ".join(f"{(k or 'none')}:{100*v/trials:.0f}"
+                       for k, v in sorted(kinds.items(), key=lambda x: -x[1]))
+        print(f"  {label:<30}" + "".join(f"{cum[t]:6.0f}" for t in SHOW)
+              + f"  {slc.median(res, 1):>6}  {slc.never_pct(res, 1, trials):4.0f}%   [{mix}]")
+
+
 def mode_ballista(index, aliases, trials, deck=None):
     """LEVER TEST (WF_Kill_Window_Lab Stage 3): does swapping in Walking Ballista move the
     clock or the wipe recovery? A/B: baseline vs (-weakest flex slot +Walking Ballista).
@@ -567,6 +608,6 @@ def mode_ballista(index, aliases, trials, deck=None):
 
 
 if __name__ == "__main__":
-    slc.run_cli(__doc__, {"clock": mode_clock, "nocombo": mode_nocombo, "wipe": mode_wipe,
+    slc.run_cli(__doc__, {"aa": mode_aa, "clock": mode_clock, "nocombo": mode_nocombo, "wipe": mode_wipe,
                           "ballista": mode_ballista},
                 default_trials=40000)
