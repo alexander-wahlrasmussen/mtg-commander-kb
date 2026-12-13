@@ -230,6 +230,12 @@ class Trial:
         self.elves = 0             # elves on bf (Priest of Titania)
         self.kill_line = None      # which infinite closed it (mode lines)
         self.loop_also = False     # was the lifeloop live too at that point
+        self.cmd_tax = 0           # commander tax (raised by wb_wipe_lab only)
+
+    def may_expose(self, nm):
+        """Pilot hook: may this loop half go onto the battlefield now?
+        Always yes here; wb_wipe_lab's HOLD pilot overrides it."""
+        return True
 
     # ---- derived ----
     @property
@@ -417,7 +423,8 @@ class Trial:
             for nm, c in list(BLOOD_HALF.items()) + list(VITO_HALF.items()):
                 if nm not in self.bf and g.has(nm) and not (
                         self.bf & set(BLOOD_HALF) and nm in BLOOD_HALF) and not (
-                        self.bf & set(VITO_HALF) and nm in VITO_HALF):
+                        self.bf & set(VITO_HALF) and nm in VITO_HALF) \
+                        and self.may_expose(nm):
                     self.ritual_boost(c)
                     if g.avail >= c and self.deploy(
                             nm, c, body=nm != "Exquisite Blood" and nm != "Sanguine Bond"):
@@ -465,7 +472,9 @@ class Trial:
                     break
             # 4. commander
             if not self.commander:
-                c = max(2, 8 - self.creatures)
+                # {6}{B}{G}: affinity shrinks the generic part, commander
+                # tax (wb_wipe_lab; 0 here) adds to it. Same as max(2, 8-n).
+                c = 2 + max(0, 6 + self.cmd_tax - self.creatures)
                 # cmdr fix: she is cast from the COMMAND ZONE (pay), never
                 # from hand — the pre-2026-12-06 g.cast() never found her, so
                 # she resolved in 0 of 3000 probe games (all affinity dead).
@@ -658,7 +667,7 @@ class Trial:
         tgt_cmc = {**BLOOD_HALF, **VITO_HALF, "Chain of Smog": 2,
                    "Witherbloom Apprentice": 2}.get(tgt, 3)
         # creature tutors put it straight onto the battlefield
-        if tgt in CREATURE_TARGETS:
+        if tgt in CREATURE_TARGETS and self.may_expose(tgt):
             for nm, base in (("Nature's Rhythm", 2), ("Finale of Devastation", 2)):
                 cost = max(2, tgt_cmc + base - self.aff(tgt_cmc))
                 if g.has(nm):
