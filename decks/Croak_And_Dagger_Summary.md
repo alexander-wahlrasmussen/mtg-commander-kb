@@ -8,8 +8,8 @@
 | **Colors** | Sultai (BUG) |
 | **Archetype** | Topdeck combo-control / inevitability — free Sensei's Top loop → counter-immune burst, with a lands combo and a Torment grind behind it |
 | **Pitch** | Glarb lets you see your top card and play lands and big spells from the top of your library; the deck loops Sensei's Divining Top off the top until it has drawn everything, and Aetherflux Reservoir turns the loop into a lethal burst. If Top is gone, Springheart Nantuko copies a land without limit instead. |
-| **Bracket** | 3 by GC count (3/3). B4-in-spirit (a 3-card combo); the pod accepts infinites/combos (Rule-0 since 2026-06-19). No MLD, no extra turns. |
-| **Game Changers** | Bolas's Citadel, Fierce Guardianship, Seedborn Muse (3 of 3) |
+| **Bracket** | 4, because of the fourth Game Changer and one two-card infinite (Sensei's Divining Top + Fortune Teller's Talent at level 3). No MLD, no extra turns. |
+| **Game Changers** | Bolas's Citadel, Fierce Guardianship, Mana Drain, Seedborn Muse (4 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/5/4/4)** · audited 2026-07-01, axes re-checked after the 2026-12-14 swaps |
 | **Kill Window** | Clock: **T8 decap / T8 table** (lab `glarb_inevitable_lab.py`, 2026-12-14) — the loop kills the whole table at once. Counter-immune Aetherflux payoff; a protection piece is drawn by T7 in ~80% of games. With Top exiled all game: table ~T13. |
 | **Status** | Built — eight-swap rebuild 2026-12-14 on the 2026-07-01 combo shell. Ground truth: `decks/croak-and-dagger-20261214.txt`. **To sleeve:** Mystic Forge and Etherium Sculptor are single copies that come out of Crystal Sickness. |
@@ -131,9 +131,10 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 ### Commander (1)
 - Glarb, Calamity's Augur
 
-### Game Changers (3)
+### Game Changers (4)
 - Bolas's Citadel  *(GC)*
 - Fierce Guardianship  *(GC)*
+- Mana Drain  *(GC)*
 - Seedborn Muse  *(GC)*
 
 ### Combo — Loop & Top-Casters (4)
@@ -207,9 +208,8 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 - Muldrotha, the Gravetide
 - Timeless Witness
 
-### Counterspells (5)
+### Counterspells (4)
 - Force of Negation
-- Mana Drain
 - Muddle the Mixture
 - Pact of Negation
 - Swan Song
@@ -290,5 +290,6 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 
 ## Changelog
 
+- **2026-12-14:** **Now Bracket 4** after WotC's bracket update. Mana Drain became a Game Changer, so the deck runs 4 of 6. No card changes.
 - **2026-12-14:** **Eight swaps to make the Top loop actually free and to survive losing Top** (`croak-and-dagger-20261214.txt`; the 2026-07-01 list is archived). −Tatyova, Benthic Druid +Geist of Saint Thalia · −Three Tree City +Urza's Saga · −Massacre Wurm +Mystic Forge · −Planar Genesis +Etherium Sculptor · −Culling Ritual +Laboratory Maniac · −Archon of Cruelty +Trinket Mage · −Reanimate +Muddle the Mixture · −One with the Multiverse +Springheart Nantuko. GCs unchanged (3/3). Lab rewritten: the old one scored the loop as free when it wasn't, so the old list's T9/T9 was really T11/T11; the new list is **T8/T8**. With Top exiled the deck goes from no combo to table ~T13. Also corrected here: Cellarspawn doesn't kill the table, Green Sun's Zenith can't find Cellarspawn or The Reality Chip, and Emergent Ultimatum can't find colorless cards. Mystic Forge and Etherium Sculptor come out of Crystal Sickness (one copy of each).
 - **2026-07-01:** **Promoted the "Glarb Inevitable" topdeck-combo rebuild to the roster** (`croak-and-dagger-20260701.txt`), replacing the grind-fortress lands build (`…20260623-215731`, archived). −13 (Demonic Tutor, Gray Merchant, Kokusho, Rite of Replication, Submerge, V.A.T.S., Crucible of Worlds, Life from the Loam, Splendid Reclamation, Ramunap Excavator, Titania's Command, Spore Frog, Blossoming Tortoise) / +13 (Bolas's Citadel, Sensei's Divining Top, Aetherflux Reservoir, Ancient Cellarspawn, One with the Multiverse, Fortune Teller's Talent, The Reality Chip, Savvy Trader, Emergent Ultimatum, Insidious Dreams, Tidal Barracuda, Tatyova, Scheming Symmetry). Only GC change: Demonic Tutor → Bolas's Citadel (still 3/3). Clock T13→T9 (lab `glarb_inevitable_lab.py`); CC 18 re-scored (5/4/4/5 → 5/5/4/4); P(beat pod) ~7–8% → ~27–31%. Trade-off: vs Ur-Dragon ~88% → ~78% (the retained Torment grind covers the ~10% brick, so likely ~83–85%). Reconciled the candidate to a legal 100 by restoring Tempt with Discovery (the proposal's Out list was 13; the candidate had over-cut it, leaving 99).
