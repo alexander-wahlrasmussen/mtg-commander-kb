@@ -558,34 +558,34 @@
     "decap": [
       0,
       2,
-      9,
-      24,
-      41,
-      55,
-      66,
-      82,
-      90
+      13,
+      37,
+      62,
+      79,
+      88,
+      96,
+      99
     ],
     "table": [
       0,
       2,
-      9,
-      24,
-      41,
-      55,
-      66,
-      82,
-      90
+      12,
+      36,
+      61,
+      78,
+      87,
+      96,
+      98
     ],
     "med": [
-      "T9",
-      "T9"
+      "T8",
+      "T8"
     ],
     "never": [
-      10,
-      10
+      1,
+      2
     ],
-    "src": "lab glarb_inevitable_lab FULL @20k on croak-and-dagger-20260701.txt (honest dig=selection; 2026-07-01 promotion)"
+    "src": "lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-14 rebuild)"
   },
   "forced_liquidation": {
     "name": "Forced Liquidation",

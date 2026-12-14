@@ -83,7 +83,7 @@ Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physi
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
 | Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
-| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | The 8 Glarb Inevitable combo buys + 2nd Aetherflux Reservoir recorded in the 2026-12-07 CSV |
+| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | % is the pre-swap list. Eight swaps 2026-12-14: Geist of Saint Thalia bought since the 2026-12-07 CSV; Mystic Forge + Etherium Sculptor are zero-surplus shares with Crystal Sickness (own 1 each) |
 | Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
 | Curse of the Scarab       | The Scarab God              | 100%       | —                                  |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |

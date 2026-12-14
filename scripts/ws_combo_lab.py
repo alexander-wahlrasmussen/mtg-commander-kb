@@ -290,7 +290,7 @@ def bench_smoothness(trials):
             ("the-genome-project (smooth ref)",
              ROOT / "decks" / "the-genome-project-20260510.txt"),
             ("croak-and-dagger (grind ref)",
-             ROOT / "decks" / "croak-and-dagger-20260701.txt")]
+             ROOT / "decks" / "croak-and-dagger-20261214.txt")]
     print("\n" + "=" * 78)
     print("  BENCHMARK — mean dead turns (greedy) + keepable%, same seed/trials")
     print("=" * 78)
