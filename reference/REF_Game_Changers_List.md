@@ -1,7 +1,9 @@
 # Commander Game Changers List
 
-*Current as of February 9, 2026 (Farewell added)*
-*52 cards total*
+*Current as of December 14, 2026*
+*59 cards total*
+
+Source: [Commander Brackets Beta Update, December 14, 2026](https://magic.wizards.com/en/news/announcements/commander-brackets-beta-update-december-14-2026). WotC's next Commander updates are due March 8, June 21, October 4 and December 13, 2027.
 
 ---
 
@@ -10,97 +12,178 @@
 1. Ad Nauseam
 2. Ancient Tomb
 3. Aura Shards
-4. Biorhythm
-5. Bolas's Citadel
-6. Braids, Cabal Minion
-7. Chrome Mox
-8. Coalition Victory
-9. Consecrated Sphinx
-10. Crop Rotation
-11. Cyclonic Rift
-12. Demonic Tutor
-13. Drannith Magistrate
-14. Enlightened Tutor
+4. Bolas's Citadel
+5. Braids, Cabal Minion
+6. Chrome Mox
+7. Crop Rotation
+8. Cyclonic Rift
+9. Demonic Consultation
+10. Demonic Tutor
+11. Displacer Kitten
+12. Drannith Magistrate
+13. Enlightened Tutor
+14. Entomb
 15. Farewell
-16. Fierce Guardianship
-17. Field of the Dead
+16. Field of the Dead
+17. Fierce Guardianship
 18. Force of Will
 19. Gaea's Cradle
 20. Gamble
-21. Gifts Ungiven
-22. Glacial Chasm
-23. Grand Arbiter Augustin IV
-24. Grim Monolith
-25. Humility
-26. Imperial Seal
-27. Intuition
-28. Jeska's Will
-29. Lion's Eye Diamond
-30. Mana Vault
-31. Mishra's Workshop
-32. Mox Diamond
-33. Mystical Tutor
-34. Narset, Parter of Veils
-35. Natural Order
-36. Necropotence
-37. Notion Thief
-38. Opposition Agent
-39. Orcish Bowmasters
-40. Panoptic Mirror
-41. Rhystic Study
-42. Seedborn Muse
-43. Serra's Sanctum
-44. Smothering Tithe
-45. Survival of the Fittest
-46. Teferi's Protection
-47. Tergrid, God of Fright
-48. The One Ring
-49. The Tabernacle at Pendrell Vale
-50. Thassa's Oracle
-51. Underworld Breach
-52. Vampiric Tutor
-53. Worldly Tutor
+21. Gemstone Caverns
+22. Gifts Ungiven
+23. Glacial Chasm
+24. Grand Arbiter Augustin IV
+25. Grim Monolith
+26. Griselbrand
+27. Humility
+28. Imperial Seal
+29. Intuition
+30. Jeska's Will
+31. Lion's Eye Diamond
+32. Mana Drain
+33. Mana Vault
+34. Mishra's Workshop
+35. Mox Amber
+36. Mox Diamond
+37. Mox Opal
+38. Mystical Tutor
+39. Narset, Parter of Veils
+40. Natural Order
+41. Necropotence
+42. Notion Thief
+43. Opposition Agent
+44. Orcish Bowmasters
+45. Rhystic Study
+46. Seedborn Muse
+47. Serra's Sanctum
+48. Smothering Tithe
+49. Survival of the Fittest
+50. Sylvan Primordial
+51. Tainted Pact
+52. Teferi's Protection
+53. Tergrid, God of Fright
+54. Thassa's Oracle
+55. The One Ring
+56. The Tabernacle at Pendrell Vale
+57. Underworld Breach
+58. Vampiric Tutor
+59. Worldly Tutor
 
 ---
 
 ## By Category
 
-### Fast Mana (5)
-Ancient Tomb, Chrome Mox, Grim Monolith, Lion's Eye Diamond, Mana Vault, Mishra's Workshop, Mox Diamond
+WotC's own five categories. Every card is in exactly one.
 
-### Tutors (7)
-Crop Rotation, Demonic Tutor, Enlightened Tutor, Gamble, Imperial Seal, Mystical Tutor, Vampiric Tutor, Worldly Tutor
+### Disruption (17)
 
-### Free/Efficient Disruption (3)
-Fierce Guardianship, Force of Will, Opposition Agent
+Make it hard to interact with you, or hard for others to play.
 
-### Resource Engines (8)
-Bolas's Citadel, Consecrated Sphinx, Necropotence, Rhystic Study, Seedborn Muse, Smothering Tithe, The One Ring, Underworld Breach
+- Aura Shards
+- Braids, Cabal Minion
+- Cyclonic Rift
+- Drannith Magistrate
+- Farewell
+- Fierce Guardianship
+- Force of Will
+- Glacial Chasm
+- Grand Arbiter Augustin IV
+- Humility
+- Narset, Parter of Veils
+- Notion Thief
+- Opposition Agent
+- Orcish Bowmasters
+- Teferi's Protection
+- Tergrid, God of Fright
+- The Tabernacle at Pendrell Vale
 
-### Board Warps / Stax (6)
-Aura Shards, Drannith Magistrate, Grand Arbiter Augustin IV, Humility, Narset Parter of Veils, Notion Thief
+### Tutors (15)
 
-### Resets / Mass Removal (2)
-Cyclonic Rift, Farewell
+Search your library for one or more cards.
 
-### Protection (1)
-Teferi's Protection
+- Crop Rotation
+- Demonic Consultation
+- Demonic Tutor
+- Enlightened Tutor
+- Entomb
+- Gamble
+- Gifts Ungiven
+- Imperial Seal
+- Intuition
+- Mystical Tutor
+- Natural Order
+- Survival of the Fittest
+- Tainted Pact
+- Vampiric Tutor
+- Worldly Tutor
 
-### Win Conditions / Combo (4)
-Biorhythm, Coalition Victory, Panoptic Mirror, Thassa's Oracle
+### Resource Advantage (11)
 
-### Lands (4)
-Field of the Dead, Gaea's Cradle, Glacial Chasm, Serra's Sanctum, The Tabernacle at Pendrell Vale
+Give a large resource lead, at once or over time.
 
-### Creatures (5)
-Braids Cabal Minion, Orcish Bowmasters, Tergrid God of Fright
+- Bolas's Citadel
+- Field of the Dead
+- Griselbrand
+- Jeska's Will
+- Mana Drain
+- Necropotence
+- Rhystic Study
+- Seedborn Muse
+- Smothering Tithe
+- Sylvan Primordial
+- The One Ring
 
-### Other (2)
-Ad Nauseam, Jeska's Will, Natural Order, Survival of the Fittest, Gifts Ungiven, Intuition
+### Permanent Fast Mana (12)
+
+**None allowed in Bracket 3, up to 3 in Bracket 4.** The scripts read this section.
+
+- Ancient Tomb
+- Chrome Mox
+- Gaea's Cradle
+- Gemstone Caverns
+- Grim Monolith
+- Lion's Eye Diamond
+- Mana Vault
+- Mishra's Workshop
+- Mox Amber
+- Mox Diamond
+- Mox Opal
+- Serra's Sanctum
+
+### Combo Pieces (4)
+
+Cards whose main job is being part of a combo.
+
+- Ad Nauseam
+- Displacer Kitten
+- Thassa's Oracle
+- Underworld Breach
+
+---
+
+## Cards Added
+
+*Added December 14, 2026:*
+- Demonic Consultation
+- Displacer Kitten
+- Entomb
+- Gemstone Caverns
+- Griselbrand (also unbanned)
+- Mana Drain
+- Mox Amber
+- Mox Opal
+- Sylvan Primordial (also unbanned)
+- Tainted Pact
 
 ---
 
 ## Cards Removed (No Longer GCs)
+
+*Removed December 14, 2026:*
+- Biorhythm
+- Coalition Victory
+- Consecrated Sphinx
+- Panoptic Mirror
 
 *Removed October 21, 2025:*
 - Deflecting Swat
@@ -116,33 +199,39 @@ Ad Nauseam, Jeska's Will, Natural Order, Survival of the Fittest, Gifts Ungiven,
 
 ---
 
-## Quick Reference for Bracket 3
+## Quick Reference: Limits per Bracket
 
-- **Limit:** 3 Game Changers per deck
-- **Bracket 1–2:** No Game Changers
-- **Bracket 4–5:** Unlimited Game Changers
+| Bracket | Game Changers | Fast-mana Game Changers | Two-card combos |
+|---|---|---|---|
+| 1–2 | none | none | no |
+| **3 (Clash)** | up to 3 | none | no |
+| **4 (High-Power)** | up to 6 | up to 3 | yes |
+| 5 (Unlimited) | unlimited | unlimited | yes |
+
+We build to Bracket 3 or 4. House rules on top of these limits: `REF_Bracket_3_House_Rules.md`.
 
 ---
 
 ## Game Changers in Active Decks
 
-**⚠️ WARNING: This table needs a full audit.** Several decks were assessed before the Oct 2025 and Feb 2026 GC list updates. Known discrepancies flagged below.
+*Generated from the decklists on 2026-12-14. For the live count, run `python scripts/deck_doctor.py --all`. **Bold** = fast mana.*
 
-| Deck | Known GCs | Slots Used | Notes |
+| Deck | Target bracket | Game Changers | Used |
 |---|---|---|---|
-| The Loam Cycle (Teval) | Fierce Guardianship, Crop Rotation, Field of the Dead | **3/3** | Verified 2026-05-06; summary updated 2026-05-03 |
-| Curse of the Scarab | Cyclonic Rift, Demonic Tutor, Fierce Guardianship | **3/3** | Verified 2026-05-05 |
-| Crystal Sickness (Golbez) | Chrome Mox, Fierce Guardianship, The One Ring | **3/3** | Verified 2026-05-06 |
-| Replication Crisis (Satya) | Fierce Guardianship, Cyclonic Rift, The One Ring | **3/3** | The One Ring added 2026-05-04 to fill slot opened by Deflecting Swat delisting (Swat remains in deck, no longer counts) |
-| Diminishing Returns (Teysa) | Farewell, Smothering Tithe, Teferi's Protection | **3/3** | Verified 2026-05-05; reassessed during summary audit |
-| Genome Project (Kuja) | Necropotence, Jeska's Will, Underworld Breach | **3/3** | Updated 2026-05-10; Underworld Breach added, Jeska's Will was previously untracked |
-| Earthbend the Meta (Toph) | Crop Rotation, Field of the Dead, Smothering Tithe | **3/3** | Verified 2026-05-06; Doubling Season was mislabeled, corrected April 2026 |
-| Ms. Bumbleflower | — | 0/3 | Verified 2026-05-30 (first formal audit; 15/20). Runs no GCs — room for 3, the deck's clearest upgrade path |
-| Eldrazi Stampede Chaos (Wanderer) | Ancient Tomb, Mana Vault | 2/3 | Verified 2026-05-08 |
-| Lightning War (Azula) | Fierce Guardianship, Opposition Agent, Jeska's Will | **3/3** | Verified 2026-05-05; Mystical Tutor was cut |
-| The Dark Lord's Army (Sauron) | Orcish Bowmasters, Cyclonic Rift, Demonic Tutor | 3/3 | Verified 2026-05-08 |
-| Radiation Sickness (Mothman) | Seedborn Muse, Vampiric Tutor, Cyclonic Rift | **3/3** | Updated 2026-05-13 — Vampiric Tutor in for Fierce Guardianship as part of upgrade pass |
-| The Jasmine Dragon (Iroh) | — | 0/3 | Needs full audit |
-| The Grand Design (Atraxa) | Force of Will, Rhystic Study, Cyclonic Rift | 3/3 | Updated 2026-05-02 per swap doc |
-| **The Exile's Return (Zuko)** | **Jeska's Will, Enlightened Tutor, Teferi's Protection** | **3/3** | |
-| The Calamity Tax (Glarb) | Seedborn Muse, Fierce Guardianship, Demonic Tutor | **3/3** | Verified 2026-05-04 |
+| Mass Production | 3 | Smothering Tithe, Survival of the Fittest | 2 of 3 |
+| Creative Destruction | 4 | Crop Rotation, Gamble, Natural Order | 3 of 6 |
+| Croak and Dagger | 4 | Bolas's Citadel, Fierce Guardianship, Mana Drain, Seedborn Muse | 4 of 6 |
+| Crystal Sickness | 4 | **Chrome Mox**, Fierce Guardianship, Mana Drain, **Mox Amber**, **Mox Opal**, The One Ring | 6 of 6 |
+| Curse of the Scarab | 4 | Cyclonic Rift, Demonic Tutor, Entomb, Fierce Guardianship | 4 of 6 |
+| Eldrazi Stampede Chaos | 4 | **Ancient Tomb**, **Mana Vault**, The One Ring | 3 of 6 |
+| Forced Liquidation | 4 | Demonic Tutor, Displacer Kitten, **Mana Vault**, Notion Thief | 4 of 6 |
+| Lightning War | 4 | Fierce Guardianship, **Gemstone Caverns**, Gifts Ungiven, Mystical Tutor | 4 of 6 |
+| Lorehold Spirits | 4 | Gamble, **Mox Amber**, Smothering Tithe, Teferi's Protection | 4 of 6 |
+| Ms. Bumbleflower | 4 | none | 0 of 6 |
+| Radiation Sickness | 4 | Cyclonic Rift, Seedborn Muse, Vampiric Tutor | 3 of 6 |
+| The Dark Lord's Army | 4 | Cyclonic Rift, Demonic Tutor, Mana Drain, Orcish Bowmasters | 4 of 6 |
+| The Exile's Return | 4 | Enlightened Tutor, Jeska's Will, Teferi's Protection | 3 of 6 |
+| The Genome Project | 4 | Jeska's Will, Necropotence, Underworld Breach | 3 of 6 |
+| The Grand Design | 4 | Cyclonic Rift, Force of Will, Mana Drain, Rhystic Study | 4 of 6 |
+| The Replication Crisis | 4 | Cyclonic Rift, Fierce Guardianship, The One Ring | 3 of 6 |
+| Zero-Sum Game | 4 | Demonic Tutor, **Gemstone Caverns**, Necropotence, Vampiric Tutor | 4 of 6 |

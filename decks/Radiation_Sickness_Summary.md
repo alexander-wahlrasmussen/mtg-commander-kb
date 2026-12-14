@@ -8,8 +8,8 @@
 | **Colors** | Sultai (BUG) |
 | **Archetype** | Proliferate / +1/+1 Counters / Rad Counters |
 | **Pitch** | The Wise Mothman hands every player (you too) rad counters that mill and drain each turn, and every nonland card milled grows your creatures; proliferate pushes both kinds of counter higher until the board or the drain finishes the table. |
-| **Bracket** | 3 — **legal 3/3 GCs** (GC-fix applied 2026-06-15); 1 two-card infinite combo — Mindcrank + Bloodchief Ascension; no MLD; no extra turns |
-| **Game Changers** | **3/3 ✓** — Seedborn Muse, Vampiric Tutor, Cyclonic Rift. (Survival of the Fittest — the uncounted 4th — **cut 2026-06-15** in the 3-for-3 GC-fix: −Survival +Sylvan Library, −Generous Patron +Hedron Crab, −Guardian Project +Sidisi, Brood Tyrant. All adds owned/proxy, $0. List `radiation-sickness-20260622.txt`; per `proposals/Radiation_Sickness_Upgrade_2026-06-13.md`.) |
+| **Bracket** | 4, because of one two-card infinite: Mindcrank + Bloodchief Ascension. No MLD, no extra turns. |
+| **Game Changers** | Seedborn Muse, Vampiric Tutor, Cyclonic Rift (3 of 6; fast mana 0 of 3). Survival of the Fittest was cut 2026-06-15; see Bracket Compliance. |
 | **Conversion Check** | **18/20** (5/5/4/4) — Phase A+B audit upgrade then Phase C consistency/Toxrill add, both 2026-05-13 |
 | **Kill Window** | Clock: **T10 table-win** (median; T6 ≈ 1%, T9 ≈ 49%) / **T7 decap** one opponent (lab 2026-06-13, `rs_clock_lab.py` — coarse engine model) · Through interaction: slower *(unverified)*. The old "Goldfish T6–9" was optimistic for the actual win: this deck's kills (combo / Simic / Triumph) are whole-table kills, and the table median is T10. The "T5–6 combo" is a god-hand (1–4% by T7). See `analysis/Radiation_Sickness_Clock_Lab_2026-06-13.md` |
 | **Ramp** | 13 sources (1 burst / 12 repeatable) · 48 mana sources, 35 land · in band (`ramp_audit.py` 2026-06-21) |
@@ -68,7 +68,7 @@ Grow creatures through proliferate + Mothman distribution + counter doublers unt
 Enchantment: whenever counters are placed on a creature you control, put that many growth counters on Simic Ascendancy. At upkeep, if it has 20+ growth counters, you win. With counter doublers and proliferate (which also hits the growth counters directly), reaching 20 takes 2-3 turns from deployment. Telegraphed but fast with Tekuthal doubling proliferate on the Ascendancy itself.
 
 **Line 3 — Mindcrank + Bloodchief Ascension (infinite combo)**
-Once Bloodchief Ascension has 3 quest counters (proliferate accelerates this — 1-2 turns instead of 3), any life loss triggers Mindcrank → mill → triggers Ascension → more life loss → infinite. Kills all opponents simultaneously. Two-card combo requiring Ascension to be active. Earliest realistic assembly: turn 6-7 with proliferate help. Flag for pod Rule 0 discussion.
+Once Bloodchief Ascension has 3 quest counters (proliferate accelerates this — 1-2 turns instead of 3), any life loss triggers Mindcrank → mill → triggers Ascension → more life loss → infinite. Kills all opponents simultaneously. Two-card combo requiring Ascension to be active. Earliest realistic assembly: turn 6-7 with proliferate help. Allowed in Bracket 4, not in Bracket 3.
 
 **Line 4 — Walking Ballista (counter sink)**
 Enters with X +1/+1 counters, removes them to deal 1 damage. Mothman and proliferate refill the counters. With enough mana and proliferate, this becomes a repeatable removal engine that can also aim at faces. Not an infinite, but with Seedborn Muse + Tekuthal, each opponent's turn adds counters that can be spent.
@@ -149,7 +149,7 @@ The deck graduates from "17/20, multiple deterministic lines with cheap combo as
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
 > ✅ **GC-cap fixed 2026-06-15.** The maindeck previously ran **four** Game Changers — the three
 > below plus Survival of the Fittest (GC #45), which an earlier version mislabeled as a non-GC
@@ -157,12 +157,12 @@ The deck graduates from "17/20, multiple deterministic lines with cheap combo as
 > Crab, −Guardian Project +Sidisi, Brood Tyrant; all owned/proxy, $0) restores a legal **3/3**.
 > Applied in `radiation-sickness-20260622.txt`; per `proposals/Radiation_Sickness_Upgrade_2026-06-13.md`.
 
-**Game Changers (3/3 ✓):**
+**Game Changers (3 of 6, no fast mana):**
 1. Seedborn Muse — untaps all permanents on each opponent's turn; enables Contagion Engine/Viral Drake/Karn's Bastion activation 3x per turn cycle
 2. Vampiric Tutor — 1-mana instant tutor; finds combo pieces (Mindcrank, Bloodchief, Doubling Season) or interaction on demand. Replaced Fierce Guardianship 2026-05-13 to accelerate combo assembly
 3. Cyclonic Rift — asymmetric board reset
 
-**Infinite combo:** Mindcrank + Bloodchief Ascension is a 2-card infinite, but Ascension requires 3 quest counters before it functions. With Doubling Season the threshold is reached in 2 life-loss triggers. Earliest realistic activation: turn 5-6. This is comparable to Combat Celebrant + Satya in The Replication Crisis. Flag for pod Rule 0 discussion.
+**Infinite combo:** Mindcrank + Bloodchief Ascension is a 2-card infinite, but Ascension requires 3 quest counters before it functions. With Doubling Season the threshold is reached in 2 life-loss triggers. Earliest realistic activation: turn 5-6. This is comparable to Combat Celebrant + Satya in The Replication Crisis. Allowed in Bracket 4, not in Bracket 3.
 
 **Extra turns:** None. Sage of Hours deliberately excluded.
 
@@ -182,7 +182,7 @@ The deck graduates from "17/20, multiple deterministic lines with cheap combo as
 > goldfish assumes away, so 71/60/65% is an optimistic ceiling, not a win rate. Under the
 > Grand-Abolisher colour-lock (both his mains —
 > mono-B Acererak, UB Hidetsugu and Kairi — are locked out of white) RS's 12-piece answer suite
-> mostly *resolves*. No tech card fits: the deck is at the 3-GC cap, and the standard hatebears
+> mostly *resolves*. No tech card fits: the standard hatebears
 > (Drannith / Rule of Law / Hushwing / Mindcensor) are off-colour for BUG while Torpor Orb /
 > Cursed Totem shut off RS's own ETB/activated engine. So the lever is **piloting**:
 > - **Don't destroy or bounce his commanders — it helps him.** Destroying **Hidetsugu and Kairi**

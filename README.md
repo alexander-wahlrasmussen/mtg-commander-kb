@@ -6,7 +6,7 @@ Entry point for a fresh LLM session. Read this first, then pull specific docs as
 
 ## What this project is
 
-A structured knowledge base for building, scoring, and maintaining a themed Commander deck collection under a self-imposed Bracket 3 framework.
+A structured knowledge base for building, scoring, and maintaining a themed Commander deck collection for Bracket 3 and Bracket 4 play.
 
 **Player context:** Based in Denmark. Physical collection ordered by card type — MDFC lands go into the lands pile; any multi-type card with "creature" as one of the types goes into the creatures pile. Deck files tracked via Moxfield exports and a custom `deck_safe_collection.xlsx`.
 
@@ -14,10 +14,9 @@ A structured knowledge base for building, scoring, and maintaining a themed Comm
 
 ## Core constraints
 
-- **Max 3 Game Changers per deck.** Cross-reference `REF_Game_Changers_List.md` every time. Never assume.
+- **Every deck has a target bracket, 3 or 4.** Bracket 3: max 3 Game Changers, no fast-mana ones, no two-card combos. Bracket 4: max 6 Game Changers, max 3 fast mana. Cross-reference `REF_Game_Changers_List.md` every time. Never assume.
 - **No mass land denial. No extra turn chains.** Hard exclusions, not preferences.
-- **No early two-card infinites without pod approval.** Assume disallowed unless confirmed.
-- **Target:** Bracket 4-adjacent power, Bracket 3-compliant by the letter.
+- **Infinite combos are fine**, except two-card ones in a Bracket 3 deck.
 
 ---
 

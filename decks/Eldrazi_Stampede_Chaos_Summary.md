@@ -8,8 +8,8 @@
 | **Colors** | Colorless (C) — 100% colorless, Wastes-based |
 | **Archetype** | Big-mana Eldrazi ramp / double-cascade Timmy — every 7+ MV spell from hand is three spells |
 | **Pitch** | Ramp on rocks and Eldrazi lands to Zhulodok, then every 7+ mana colorless spell cast from hand cascades twice — a titan plus two free spells, every turn; annihilator titans focus-fire one player, and Summon: Bahamut's Mega Flare and Glaring Fleshraker chip close the table. |
-| **Bracket** | 3 by GC count (3/3); Bracket-4-in-spirit per house rules. One incidental 2-card infinite (documented below) — infinites accepted in pod 2026-06-19 |
-| **Game Changers** | Ancient Tomb, Mana Vault, The One Ring (3 of 3) |
+| **Bracket** | 4. Fast mana, plus one incidental two-card infinite (documented below). No MLD, no extra turns. |
+| **Game Changers** | Ancient Tomb, Mana Vault, The One Ring (3 of 6; fast mana 2 of 3) |
 | **Conversion Check** | **15/20 (4/4/4/3)** · audited 2026-08-08 |
 | **Kill Window** | Clock: **T9 decap / T11 table** (lab `zhu_clock_lab.py` 2026-12-05) |
 | **Status** | assembling (2026-12-05 physical-build swaps) — `eldrazi-stampede-chaos-20261205.txt` |
@@ -161,13 +161,13 @@ no-touch without explicit ask; row needs updating.)*
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-- **Game Changers:** 3 of 3. At cap.
+- **Game Changers:** 3 of 6. Two are fast mana (Ancient Tomb, Mana Vault), of 3 allowed.
 - **Infinite combos:** **One incidental 2-card infinite: Basalt Monolith + Forsaken
   Monument = infinite {C}** (found via `find_combos.py` 2026-08-08). No damage/win outlet
-  in the 99 — it casts the rest of your hand a turn early. Kept under the pod's
-  infinites-OK ruling (2026-06-19); both cards independently earn their slots.
+  in the 99 — it casts the rest of your hand a turn early. Allowed in
+  Bracket 4, not in Bracket 3; both cards independently earn their slots.
 - **Extra turns:** None. (Emrakul, the Promised End *gives* the mindslaved opponent an
   extra turn — a cost, not a take.)
 - **Mass land denial:** None. All Is Dust doesn't touch lands (lands are colorless).

@@ -45,18 +45,18 @@ The deck argument is flexible: a registry slug (`radiation_sickness`), a decklis
 | singleton | ≤ 1 copy per non-basic (honours "any number" / "up to N" cards) | ERROR |
 | legality | every card legal in Commander (banlist) | ERROR |
 | colour identity | every card ⊆ the commander's identity | ERROR |
-| Game Changers | ≤ 3, reskin-resolved | ERROR |
+| Game Changers | within the target bracket's limits, reskin-resolved: Bracket 3 = 3 and no fast mana, Bracket 4 = 6 with ≤ 3 fast mana | ERROR |
 | unresolved names | every name resolves to oracle data | WARN |
 | buildability | own N of 100 (real + proxy), buy list + indicative € | INFO |
-| bracket / house rules | mass land denial (house-banned); extra-turn chains; WotC bracket estimate | **ERROR** (MLD) / WARN / INFO |
+| bracket / house rules | mass land denial (house-banned); extra-turn chains; target bracket vs lowest bracket the card limits allow | **ERROR** (MLD) / WARN / INFO |
 | consistency vitals `--vitals` | keepable hand % + ramp/draw count-by-turn vs BDD anchors | OK/WARN |
-| combos `--combos` | intended kill line present? + CSB combo DB; repeatable extra-turn = banned | **ERROR** / INFO |
+| combos `--combos` | intended kill line present? + CSB combo DB; repeatable extra-turn = banned; two-card combo in a Bracket 3 deck = banned | **ERROR** / INFO |
 | clock | cached lab decap/table medians + Summary `Clock:` drift | WARN |
 | Conversion Check | the deck's CC score (reported, **not** computed) | INFO |
 
 Exit code is `1` if any ERROR, `2` if the deck can't be resolved, else `0`. `--vitals`,
 `--combos` are opt-in (the MC sim is ~5 s; the combo DB needs network); `--deep` turns both
-on. `--all` does **not** run them (kept fast) — its `brk` column is the GC-only bracket read.
+on. `--all` does **not** run them (kept fast) — its `brk` column is the target bracket, and **two-card combos are not checked there**.
 
 The **singleton** check counts the MAIN deck only (it derives quantities from
 `deck_sim.parse_deck`, which excludes the `SIDEBOARD:` block — re-reading the raw `.txt`
@@ -80,7 +80,7 @@ can't shadow the real, legal Farseek.
 ### `--all` batch dashboard
 
 `--all` runs the **same checks** in quiet mode over every roster deck (`--candidates` adds
-`decks/considering/`) and prints one row each: `size · sing · ill · off · GC · owned/100 ·
+`decks/considering/`) and prints one row each: `size · sing · ill · off · brk · GC · fast · owned/100 ·
 buy €`. A `·` is all-clear; any digit in `sing`/`ill`/`off` is a problem; size `!=100` is
 prefixed `!`; a `+` on the buy-€ flags that some cards in the list are unpriced. FAIL/WARN
 rows float to the top within each group. Drill into any flagged deck with the single-deck
@@ -88,12 +88,17 @@ command. Exit `1` if any deck FAILs.
 
 ### Bracket / house rules (default)
 
-Estimates the WotC bracket from local signals — Game Changer count, **mass land denial**,
-fast-mana density, extra-turn count, and (with `--combos`) 2-card infinites — and enforces
+Every deck is checked against its **target bracket** (`BRACKET_TARGETS` in
+`deck_registry.py`; candidates default to 4). `--bracket 3` or `--bracket 4` checks against
+the other one instead, also with `--all` and `--diff`. The limits live in `brackets.py`.
+
+The section also reports the lowest bracket whose card limits the deck meets, from Game
+Changer count, fast-mana Game Changers, **mass land denial** and (with `--combos`) two-card
+combos, and enforces
 the pod's house rules from `REF_Bracket_3_House_Rules.md`: **MLD is an ERROR** (hard
 exclusion), more than one extra-turn effect is a WARN (allowance is 0–1, no chains), and
-infinite combos are pod-accepted (since 2026-06-19) so they're reported, not penalised. The
-estimate is a heuristic, not a verdict; the pod runs "B3-by-GC / B4-in-spirit".
+infinite combos are reported, not penalised, unless a Bracket 3 deck has a two-card one. That
+is a floor, not a verdict: a fast deck can meet Bracket 3's card limits and still play like a 4.
 
 ### Consistency vitals (`--vitals`)
 

@@ -49,7 +49,7 @@ it is (a) pre-registered and (b) decap/table-split.
 ## Stage 2 — Lab the finalists
 
 - Finalize a real 100-card list for each contender (99 + commander; in-identity;
-  ≤3 GCs per `WF_GC_Verification.md`). Commander goes in a separate END block of
+  within its target bracket's GC limits per `WF_GC_Verification.md`). Commander goes in a separate END block of
   the `.txt` — a line-1 commander breaks the parser.
 - Run the clock lab (20 000 trials, fixed seed, dated). Report **decap and
   table separately** — never one number. Record never-in-12 as the reliability tail.
@@ -113,4 +113,4 @@ to your pod's failure mode.
 - Do not conflate decap and table clock — state both, every candidate.
 - Do not call an owned card free, or quote a price without a sweep or an *(unverified)* flag.
 - Do not pick the goldfish leader without correcting for convention asymmetry across decks.
-- Do not exceed 3 GCs in any candidate list; stop and flag if a build would.
+- Do not exceed the target bracket's GC limits in any candidate list; stop and flag if a build would.

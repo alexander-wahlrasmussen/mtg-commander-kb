@@ -10,8 +10,8 @@
 | **Colors**           | Boros (RW)                                                                                                 |
 | **Archetype**        | Spirit tokens powered by graveyard cycling — recursion *is* the token engine                               |
 | **Pitch** | Every time cards leave your graveyard, Quintorius makes a 3/2 Spirit; the deck discards and mills to fill its graveyard, recurs cards out of it for a stream of Spirits, then gives them double strike or pings the table with Purphoros. |
-| **Bracket**          | 3 (3 Game Changers used; 3-card combo line under house-rules exception; no MLD; no extra turns)            |
-| **Game Changers**    | Gamble, Smothering Tithe, Teferi's Protection — verified against `REF_Game_Changers_List.md` on 2026-05-03 |
+| **Bracket**          | 4, because of Mox Amber. Only a three-card combo, so cutting Mox Amber makes it Bracket 3. No MLD, no extra turns. |
+| **Game Changers**    | Gamble, Mox Amber, Smothering Tithe, Teferi's Protection (4 of 6; fast mana 1 of 3) |
 | **Conversion Check** | **18/20** (5/5/4/4) — Goblin Bombardment acquired 2026-05-30, combo line live                              |
 | **Kill Window**      | **Clock: T8 decap** (median; T7 ≈ 44%) **/ T10 table** (lab 2026-06-13, `lor_clock_lab.py`; **re-run 2026-07-10 on the -20260710 list @40k — clock-neutral**) · Through interaction: slower *(unverified — goldfish only; no graveyard-hate/Cyclonic Rift model)*. The old "T7–9" was the decap window; table is ~2 turns later. See `analysis/Lorehold_Spirits_Clock_Lab_2026-06-13.md`. |
 | **Ramp** | 11 sources (2 burst) · 47 mana sources, 37 land · in band, no flags (`ramp_audit.py` 2026-07-10; Bitterthorn + Relic Retriever cut in the teardown-swap pass) |
@@ -87,7 +87,7 @@ Every card returning from graveyard to battlefield, hand, or library is one or m
 
 - **Gamble** (GC): Tutors any card at random-discard cost. Finds Hofri, Reveillark, Goblin Bombardment, Purphoros, Anointed Procession. Random discard is acceptable in a graveyard deck — discarded targets become recursion fodder.
 - **Smothering Tithe** (GC): Treasure tokens from opponent draws. Treasures sacrificed for mana = potential static triggers.
-- **Mox Amber:** With 9+ legendary permanents in the deck plus a planeswalker commander, effectively turn-1 ramp.
+- **Mox Amber** (GC, fast mana): With 9+ legendary permanents in the deck plus a planeswalker commander, effectively turn-1 ramp.
 
 ### Layer 6 — Combo Finish (Goblin Bombardment)
 
@@ -224,14 +224,15 @@ The structural pattern — 5 in Core Loop and Kill Reliability, 4 in Durability 
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers:** 3 of 3 used.
+**Game Changers:** 4 of 6 used, 1 of 3 fast mana.
 1. **Gamble** — random-discard tutor for any card. Finds engine pieces and combo halves.
 2. **Smothering Tithe** — Treasure tokens from opponent draws. Ramp + resource pressure.
 3. **Teferi's Protection** — instant team phase-out. Pod-killer save.
+4. **Mox Amber** — fast mana (Game Changer since 2026-12-14). Not allowed in Bracket 3.
 
-**Infinite combos:** One 3-card combo line — Reveillark + Karmic Guide + Goblin Bombardment + a 2-or-less creature card in graveyard. House-rules legal under `REF_Bracket_3_House_Rules.md` (3+ cards required, late-game assembly typical T7+). Live as of 2026-05-30 (GB physically acquired). Pod approval recommended before activating in tournament-grade play.
+**Infinite combos:** One 3-card combo line — Reveillark + Karmic Guide + Goblin Bombardment + a 2-or-less creature card in graveyard. Three cards, so it's allowed in both brackets (`REF_Bracket_3_House_Rules.md`). Live as of 2026-05-30 (GB physically acquired).
 
 **Extra turns:** None.
 
@@ -447,7 +448,7 @@ Both reanimator-adjacent, different resources (yard + tokens vs. artifact count 
 6 Mountain
 10 Plains
 
-*Total: 99 mainboard + 1 commander = 100. Game Changers: 3 of 3.*
+*Total: 99 mainboard + 1 commander = 100. Game Changers: 4 of 6.*
 
 ## Don't-Miss Rulings
 

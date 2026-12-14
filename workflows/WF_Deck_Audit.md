@@ -18,7 +18,7 @@ Scoring an existing deck against The Conversion Check.
 
 - Confirm 99 + 1 commander. If the count is off, stop and ask.
 - Identify the commander's color identity. Confirm all cards are in-identity.
-- Verify GC count using `WF_GC_Verification.md`. If above 3, stop and report.
+- Verify GC count using `WF_GC_Verification.md`. If it is over the target bracket's limits, stop and report.
 
 ### 2. Identify the Core Loop
 
@@ -78,7 +78,8 @@ Lowest axis: [name] — [what's driving it]
 Cut candidates if tightening: [list]
 Add candidates if strengthening the low axis: [list]
 
-Game Changer slots: X/3 — [list with aliases]
+Target bracket: [3 | 4]
+Game Changer slots: X/[3 | 6], fast mana X/[0 | 3] — [list with aliases]
 ```
 
 ---

@@ -33,7 +33,9 @@ writing anything. Card-text misreads are the dominant failure mode. Resolve UB n
 
 - Save the Moxfield-format list as `decks/<deck-kebab>-YYYYMMDD*.txt` (dated filename = version
   history; commander in its own block at the end — a line-1 commander breaks the parser).
-- Exactly 100 cards (99 + commander). ≤ 3 Game Changers. Confirm with `scripts/validate.py`.
+- Exactly 100 cards (99 + commander), within the limits of the bracket you're building for (3 or 4;
+  see `REF_Bracket_3_House_Rules.md`). Confirm with `python scripts/deck_doctor.py <list> --bracket N --combos`.
+- When the deck joins the roster, add its target to `BRACKET_TARGETS` in `scripts/deck_registry.py`.
 
 ## Stage 2 — Build the kill lab (the one irreducible artifact)
 
@@ -93,7 +95,7 @@ python scripts/report.py <slug>                 # the full cross-oracle / cross-
 ## Stage 7 — Verify green
 
 ```
-python scripts/validate.py        # 100 cards, ≤3 GC, citation EXISTS, filename unique
+python scripts/validate.py        # 100 cards, bracket limits, citation EXISTS, filename unique
 python scripts/clock_check.py     # the cited decap/table still MATCH the lab (0 DRIFT)
 ```
 

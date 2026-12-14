@@ -10,8 +10,8 @@
 | **Colors** | Dimir (UB) |
 | **Archetype** | Artifact value / drain |
 | **Pitch** | Golbez surveils whenever an artifact enters and, with four artifacts, returns a creature from your graveyard each end step; at eight artifacts each opponent also loses life equal to its power, so the deck floods cheap artifacts and recurs a huge creature like Phyrexian Dreadnought. |
-| **Bracket** | 3 (3 Game Changers: Chrome Mox, Fierce Guardianship, The One Ring) |
-| **Game Changers** | Chrome Mox, Fierce Guardianship, The One Ring |
+| **Bracket** | 4, at both Game Changer limits. No combos. Bracket 3 would mean cutting all three Moxen. |
+| **Game Changers** | Chrome Mox, Fierce Guardianship, Mana Drain, Mox Amber, Mox Opal, The One Ring (6 of 6; fast mana 3 of 3) |
 | **Conversion Check** | **17/20** (5/4/4/4) |
 | **Kill Window** | Clock: **T11 decap** / **T13 table** (lab 2026-06-13, `cs_clock_lab.py`) · Through interaction: slower *(unverified — goldfish only; assumes Golbez/Urza never removed and no artifact-hate)*. The old "Goldfish T7–9" was the optimistic edge: decap median is T11 (T7 ≈ 7%), table median T13. Shape is **mixed** — Golbez drain + Tezzeret +2 hit the whole table (converge), Urza's Construct / Thopters focus-fire (decap leads by ~2). The kill is gated on assembling **8 artifacts *and* a drain bomb in the yard** (3 in the deck; ~50% by T9), not a race. See `analysis/Crystal_Sickness_Clock_Lab_2026-06-13.md` |
 | **Ramp** | 20 sources (3 burst / 14 repeatable) · 47 mana sources, 30 land · in band (`ramp_audit.py` 2026-06-21) |
@@ -192,14 +192,17 @@ Doesn't reach 5 because Dimir has zero enchantment removal. A resolved Rhystic S
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers (3 of 3):**
+**Game Changers (6 of 6, fast mana 3 of 3), so nothing can be added without a cut:**
 1. **Chrome Mox** — fast mana (imprint a nonartifact, nonland card for a mana of its color)
 2. **Fierce Guardianship** — free counterspell with commander in play
 3. **The One Ring** — protection on ETB, escalating card draw engine
+4. **Mana Drain** — counterspell that pays you back in mana (Game Changer since 2026-12-14)
+5. **Mox Opal** — fast mana (since 2026-12-14)
+6. **Mox Amber** — fast mana (since 2026-12-14)
 
-**Notable non-GC power cards:** Mana Drain, Urza Lord High Artificer (removed from GC list Oct 2025), Krark-Clan Ironworks, Mox Opal, Mox Amber, Mystic Forge, Phyrexian Dreadnought, Tezzeret Master of the Bridge, Flare of Denial, Flare of Malice, Skullclamp.
+**Notable non-GC power cards:** Urza Lord High Artificer (removed from GC list Oct 2025), Krark-Clan Ironworks, Mystic Forge, Phyrexian Dreadnought, Tezzeret Master of the Bridge, Flare of Denial, Flare of Malice, Skullclamp.
 
 **Infinite combos:** None identified. The deck does not contain any two-card or three-card infinite loops. KCI enables large burst mana turns but does not go infinite without pieces not in the deck (Scrap Trawler, Myr Retriever). The drain lines require multiple end steps, not a single infinite loop.
 

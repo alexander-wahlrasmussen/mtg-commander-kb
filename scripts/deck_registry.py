@@ -19,7 +19,8 @@ What this module deliberately does NOT own:
   - the oracle P(win) snapshots (RICHER_ORACLE / INTERACTION_ORACLE in
     framework_bakeoff) — also derived lab outputs.
 
-Pure data + tiny helpers, NO heavy imports (no oracle load, no other local module), so
+Pure data + tiny helpers, NO heavy imports (no oracle load; the only local import is the
+equally pure brackets.py), so
 it sits below every consumer with no import cycles. Keyed by slug (underscore form);
 each row's `stem` is the decklist filename prefix (== deck_sim's deck_key). Row ORDER is
 load-bearing — it is the column order of the framework bake-off — so keep it stable.
@@ -33,7 +34,11 @@ Consumers and the accessor they use:
   report.py          the whole row
 """
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brackets  # noqa: E402  (pure data, no imports of its own)
 
 ROOT = Path(__file__).resolve().parent.parent
 DECK_DIR = ROOT / "decks"
@@ -947,6 +952,40 @@ def resolve_deck(stem):
     Same-date ties are won by the more specific (timestamped) file."""
     hits = sorted(DECK_DIR.glob(f"{stem}-*.txt"), key=lambda p: _version_key(p, stem))
     return hits[-1] if hits else None
+
+
+# Target bracket per active deck: what it is BUILT for, so which limits it is checked
+# against (brackets.LIMITS). A Bracket 3 deck can always be played in a Bracket 4 game.
+# Set 2026-12-14 from each deck's Game Changers and two-card combos; 3 = meets every
+# Bracket 3 limit as it stands.
+BRACKET_TARGETS = {
+    "genome_project": 4,          # fits Bracket 3's card limits, but too fast for that table
+    "radiation_sickness": 4,
+    "replication_crisis": 4,
+    "lorehold_spirits": 4,
+    "exiles_return": 4,
+    "zero_sum_game": 4,
+    "curse_of_the_scarab": 4,
+    "bumbleflower": 4,
+    "eldrazi_stampede": 4,
+    "dark_lords_army": 4,
+    "lightning_war": 4,
+    "grand_design": 4,
+    "crystal_sickness": 4,
+    "croak_and_dagger": 4,
+    "forced_liquidation": 4,
+    "creative_destruction": 4,
+    "mass_production": 3,
+}
+
+
+def bracket_for(stem):
+    """Target bracket for a decklist filename stem. Anything that isn't a version of an
+    active deck (candidates, external lists) gets brackets.DEFAULT."""
+    for slug, d in DECKS.items():
+        if stem == d["stem"] or stem.startswith(d["stem"] + "-"):
+            return BRACKET_TARGETS[slug]
+    return brackets.DEFAULT
 
 
 def fb_decks():

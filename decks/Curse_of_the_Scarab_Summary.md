@@ -8,8 +8,8 @@
 | **Colors** | Dimir (UB) |
 | **Archetype** | Zombie tribal / drain |
 | **Pitch** | The Scarab God drains each opponent at your upkeep for every Zombie you control and turns creatures in any graveyard into 4/4 Zombie copies; the deck floods the board with Zombies and grinds the table out. |
-| **Bracket** | 3 (3 Game Changers: Cyclonic Rift, Demonic Tutor, Fierce Guardianship) |
-| **Game Changers** | Cyclonic Rift, Demonic Tutor, Fierce Guardianship |
+| **Bracket** | 4, because of the fourth Game Changer. No two-card combos, so cutting one Game Changer makes it Bracket 3. |
+| **Game Changers** | Cyclonic Rift, Demonic Tutor, Entomb, Fierce Guardianship (4 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **17/20** (5/4/4/4) |
 | **Kill Window** | Clock: **T8 decap** / **T11 table** (lab 2026-06-13, `cos_clock_lab.py`) · Through interaction: slower *(unverified — goldfish only; conservative on Zombie count; no removal/gy-hate)*. The old "Goldfish T7–9" actually **describes the decap clock well** (median T8, in-band — the only sweep deck whose front edge held) but conflated it with the table: table median is **T11**. Two engines — lord **combat** focus-fires the decap (~T8); the modest all-table **Scarab/Gary drain** is the slower table clock (~T11). See `analysis/Curse_of_the_Scarab_Clock_Lab_2026-06-13.md` |
 | **Ramp** | 12 sources (2 burst / 9 repeatable) · 47 mana sources, 36 land · in band (`ramp_audit.py` 2026-06-21) |
@@ -140,7 +140,7 @@ Rooftop Storm makes all zombie spells cost {0}. With Necroduality doubling every
 
 ### Line 7 — Warren Soultrader Loop (Rule 0)
 
-Warren Soultrader + Gravecrawler + Plague Belcher is a three-card mana-neutral loop. Sacrifice Gravecrawler to Warren Soultrader (create Treasure, lose 1 life) → spend Treasure to recast Gravecrawler for {B} → repeat. Each cycle drains an opponent for 1 via Plague Belcher's death trigger. Self-limiting by your life total — at 40 life, deals up to 39 damage. Carrion Feeder is a free alternate outlet for the same loop, but without a Treasure-style mana source the loop becomes mana-limited rather than indefinite. Flagged for pod Rule 0 discussion.
+Warren Soultrader + Gravecrawler + Plague Belcher is a three-card mana-neutral loop. Sacrifice Gravecrawler to Warren Soultrader (create Treasure, lose 1 life) → spend Treasure to recast Gravecrawler for {B} → repeat. Each cycle drains an opponent for 1 via Plague Belcher's death trigger. Self-limiting by your life total — at 40 life, deals up to 39 damage. Carrion Feeder is a free alternate outlet for the same loop, but without a Treasure-style mana source the loop becomes mana-limited rather than indefinite. Three cards, so it's allowed in both brackets.
 
 -----
 
@@ -226,18 +226,19 @@ The 2–3 turn gap between goldfish and through-interaction is held tight by fre
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers (3 of 3 used):**
+**Game Changers (4 of 6 used, no fast mana):**
 1. **Cyclonic Rift** — asymmetric board wipe (overload bounces all opponents' nonland permanents)
 2. **Demonic Tutor** — unrestricted tutor (find any card in library)
 3. **Fierce Guardianship** — free counterspell with commander in play
+4. **Entomb** — one-mana tutor into the graveyard (Game Changer since 2026-12-14)
 
-All three GC slots are occupied — no further Game Changers can be added without a swap.
+Bracket 3 allows three, so one of these has to go before a Bracket 3 game.
 
-**Notable non-GC power cards:** Force of Negation, Kindred Discovery, Rooftop Storm, Living Death, Necroduality, Skullclamp, Gray Merchant of Asphodel, Reanimate, Necromancy, Entomb, Mikaeus the Unhallowed, Liliana Dreadhorde General, Liliana Death's Majesty, Rot Hulk, Toxic Deluge, Buried Alive, Agadeem's Awakening.
+**Notable non-GC power cards:** Force of Negation, Kindred Discovery, Rooftop Storm, Living Death, Necroduality, Skullclamp, Gray Merchant of Asphodel, Reanimate, Necromancy, Mikaeus the Unhallowed, Liliana Dreadhorde General, Liliana Death's Majesty, Rot Hulk, Toxic Deluge, Buried Alive, Agadeem's Awakening.
 
-**Infinite combos:** Warren Soultrader + Gravecrawler + Plague Belcher forms a three-card combo loop. Sacrifice Gravecrawler to Warren Soultrader (create a Treasure, lose 1 life) → spend the Treasure to recast Gravecrawler from the graveyard for {B} → Plague Belcher drain trigger → repeat. Each cycle drains a target opponent for 1. The loop is self-limiting by your life total — each cycle costs you 1 life, so you can loop as many times as you have life points minus 1. At 40 life, this deals up to 39 damage. Carrion Feeder is a free alternate sac outlet but without a Treasure-style mana source the loop becomes mana-limited. This should be flagged for pod Rule 0 discussion per B3 guidelines, as it is a three-card combo that can assemble naturally. Demonic Tutor could find the missing piece, but the loop doesn't consistently assemble before turn 6.
+**Infinite combos:** Warren Soultrader + Gravecrawler + Plague Belcher forms a three-card combo loop. Sacrifice Gravecrawler to Warren Soultrader (create a Treasure, lose 1 life) → spend the Treasure to recast Gravecrawler from the graveyard for {B} → Plague Belcher drain trigger → repeat. Each cycle drains a target opponent for 1. The loop is self-limiting by your life total — each cycle costs you 1 life, so you can loop as many times as you have life points minus 1. At 40 life, this deals up to 39 damage. Carrion Feeder is a free alternate sac outlet but without a Treasure-style mana source the loop becomes mana-limited. It needs three cards, so it's allowed in both Bracket 3 and Bracket 4. Demonic Tutor could find the missing piece, but the loop doesn't consistently assemble before turn 6.
 
 **Extra turns:** None.
 

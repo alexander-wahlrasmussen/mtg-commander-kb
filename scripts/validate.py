@@ -7,7 +7,8 @@ nothing. Safe to wire into a pre-commit hook once the output is trusted.
 
 Checks
   1. Deck size      — every decklist is exactly 100 (99 library + 1 commander).
-  2. Game Changers  — no deck runs more than 3, cross-referenced to the
+  2. Game Changers  — no deck exceeds its target bracket's limits (total, and
+                      fast mana; see brackets.py), cross-referenced to the
                       'Full List' section of reference/REF_Game_Changers_List.md
                       (the 'Cards Removed' section is deliberately excluded).
   3. Filename unique — no basename collisions in the sync set (the sync script
@@ -36,6 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deck_sim import (  # noqa: E402
     ROOT, ORACLE, parse_deck, load_reskin_aliases, load_oracle_index,
 )
+import brackets  # noqa: E402
+from deck_registry import bracket_for  # noqa: E402
 from sync_to_project import collect_candidate_files, detect_collisions  # noqa: E402
 
 # Windows consoles default to cp1252; the docs we echo contain en-dashes and
@@ -49,7 +52,7 @@ for _stream in (sys.stdout, sys.stderr):
             pass
 
 GC_DOC = ROOT / "reference" / "REF_Game_Changers_List.md"
-MAX_GC = 3
+FAST_MANA_HEADING = "permanent fast mana"   # its '### ' section in GC_DOC
 DECK_SIZE = 100
 
 ERROR, WARN, OK = "ERROR", "WARN", "OK"
@@ -84,12 +87,31 @@ def load_game_changers(path=GC_DOC):
     return names
 
 
+def load_fast_mana(path=GC_DOC):
+    """The Game Changers in WotC's 'Permanent Fast Mana' category, as {lower_name}.
+
+    Bracket 3 allows none of these and Bracket 4 at most three, so they are counted
+    separately from the overall Game Changer total (see brackets.LIMITS)."""
+    names, inside = set(), False
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            inside = line.lstrip("# ").lower().startswith(FAST_MANA_HEADING)
+        elif inside and line.startswith("- "):
+            names.add(line[2:].strip().lower())
+    if not names:
+        sys.exit(f"ERROR: no '### Permanent Fast Mana' cards found in {path}")
+    return names
+
+
 # ---------------------------------------------------------------------------
 # Deck checks
 # ---------------------------------------------------------------------------
 
 def check_deck(path, index, aliases, gc_names, oracle_loaded):
-    """Return (total_cards, commander, gc_hits, issues) for one decklist."""
+    """Return (total_cards, commander, gc_hits, issues) for one decklist.
+
+    Game Changers are checked against the deck's target bracket."""
     library, commander, diag = parse_deck(path, index, aliases)
     total = len(library) + (1 if commander else 0)
     issues = []
@@ -109,9 +131,9 @@ def check_deck(path, index, aliases, gc_names, oracle_loaded):
         canon = aliases.get(n.lower(), n).lower()
         if canon in gc_names:
             gc_hits[canon] = gc_names[canon]
-    if len(gc_hits) > MAX_GC:
-        issues.append((ERROR, f"{len(gc_hits)} Game Changers (max {MAX_GC}): "
-                              + ", ".join(sorted(gc_hits.values()))))
+    fast = [gc_hits[c] for c in gc_hits if c in load_fast_mana()]
+    for msg in brackets.gc_problems(bracket_for(path.stem), gc_hits.values(), fast):
+        issues.append((ERROR, msg))
 
     # 3. unresolved card names — only meaningful when oracle data is loaded.
     if oracle_loaded and diag["unresolved"]:
@@ -126,7 +148,9 @@ def report_deck(path, total, commander, gc_hits, issues):
     sev = (ERROR if any(s == ERROR for s, _ in issues)
            else WARN if any(s == WARN for s, _ in issues)
            else OK)
-    print(f"  [{sev:5}] {path.name}  ({total} cards | GC {len(gc_hits)}/{MAX_GC} | {commander or '?'})")
+    b = bracket_for(path.stem)
+    print(f"  [{sev:5}] {path.name}  ({total} cards | B{b} | "
+          f"GC {len(gc_hits)}/{brackets.LIMITS[b].max_gc} | {commander or '?'})")
     for s, m in issues:
         print(f"           {s}: {m}")
 

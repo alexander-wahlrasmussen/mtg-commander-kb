@@ -49,7 +49,7 @@ The per-deck tables below give the full mapping.
 | `collection_by_tag.py` | Group the owned collection by Scryfall function-tag → `collection/collection_by_tag.md` (deck-building shortlist: "what ramp/draw do I own?"). Derived, deterministic; `--tags ramp,draw` filtered stdout; gap-fill cuts `--color`, `--exclude-deck`, `--max-cmc`, `--permanents`, `--no-lands`. |
 | `sync_to_project.py` | Flatten the KB into `_sync_drop/` for Claude Project upload. |
 | `build-collection.ps1` | Build the DeckSafe collection from the latest Moxfield export. |
-| `validate.py` | Read-only linter for the KB hard rules (100 cards, GC cap…). |
+| `validate.py` | Read-only linter for the KB hard rules (100 cards, bracket limits…). |
 | `clock_check.py` | Flag Summary `Clock:` citations that drifted from the labs. |
 | `lint_links.py` | Flag broken intra-repo file references in the markdown corpus. |
 | `keep_spec.py` | Generate per-deck mulligan KEEP specs. |

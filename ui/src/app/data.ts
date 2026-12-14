@@ -189,7 +189,7 @@ export interface BriefKill { idx: string; tag: string; title: string; primary: b
 
 export interface DeckPage {
   slug: string; name: string; commander: string; colors: string; pips: string[];
-  archetype: string; status: string; bracket: number; score: number | null;
+  archetype: string; status: string; bracket: number; gcMax?: number; score: number | null;
   axes: { label: string; score: number }[]; axesTotal: string; gc: string[];
   // redesigned scouting report — hero / brief identity (derived in the pipeline; OVERRIDES refine)
   kicker: string; corner: string; tagline: string; colorLine: string; idea: string;
@@ -263,7 +263,8 @@ export interface TierListData {
 export interface DoctorNote { sev: "ERROR" | "WARN" | "INFO"; sec: string; msg: string; }
 export interface DoctorFacts {
   size?: number; singleton?: number; illegal?: number; missing?: number; offcolor?: number;
-  mld?: number; extra_turns?: number; gc?: number; bracket?: number; drift?: number;
+  mld?: number; extra_turns?: number; gc?: number; gc_max?: number; fast_gc?: number;
+  target?: number; bracket?: number; drift?: number;
   intxn_gaps?: number; footprint_pct?: number; fragility_pct?: number;
   keepable?: number; mean_dead?: number; hellbent8?: number;
 }
