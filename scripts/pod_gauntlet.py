@@ -197,7 +197,7 @@ PROTECT = {
     "grand_design":        0.40,  # 5 counters (FoW free) + Glen Elendra recursion; Grand Abolisher CUT 2026-06-23; Finale/Craterhoof IS counterable
     "dark_lords_army":     0.45,  # 7 counters (reactive grind shell)
     "curse_of_the_scarab": 0.40,  # 5 counters + zombie-army board kill
-    "croak_and_dagger":        0.50,  # 5 counters + Tidal Barracuda; Aetherflux kill is an ABILITY (counter-immune). 2026-07-01: was 0.35 for the counterable-Torment grind
+    "croak_and_dagger":        0.50,  # 6 counters (Muddle the Mixture added 2026-12-14) + Tidal Barracuda; Aetherflux kill is an ABILITY (counter-immune). 2026-07-01: was 0.35 for the counterable-Torment grind
     "crystal_sickness":    0.30,  # 4 counters
     "exiles_return":       0.30,  # 1 counter + its OWN Grand Abolisher (protect-own) + Kiki/combat kill
     "zero_sum_game":       0.30,  # board-independent, Abolisher-proof lifeloop kill + Veil
@@ -368,14 +368,15 @@ CLOCKS = {
         med=("T11", "T13"), never=(20, 34), src="lab cs_clock_lab @8k"),
     "croak_and_dagger": dict(
         name="Croak and Dagger", score="18", disrupt_class="warn",
-        lab=None, sel=None,                       # assembly-clock lab (glarb_inevitable_lab); not a decap/table row
-        # 2026-07-01: PROMOTED to the "inevitable" topdeck combo. decap == table (loop kills the
-        # table by construction, like a Thoracle line). Was the T13/>T14 grind-fortress curve.
+        lab=("glarb_inevitable_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
+        # 2026-12-14: eight-swap rebuild on a rewritten, stricter lab (the 07-01 curve scored the
+        # Top loop as free when it wasn't; that list reads T11/T11 under these rules). The loop
+        # kills the table at once, so decap leads by a point at most.
         grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[0, 2, 9, 24, 41, 55, 66, 82, 90],
-        table=[0, 2, 9, 24, 41, 55, 66, 82, 90],
-        med=("T9", "T9"), never=(10, 10),
-        src="lab glarb_inevitable_lab FULL @20k on croak-and-dagger-20260701.txt (honest dig=selection; 2026-07-01 promotion)"),
+        decap=[0, 2, 13, 37, 62, 79, 88, 96, 99],
+        table=[0, 2, 12, 36, 61, 78, 87, 96, 98],
+        med=("T8", "T8"), never=(1, 2),
+        src="lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-14 rebuild)"),
     "forced_liquidation": dict(
         name="Forced Liquidation", score="16", disrupt_class="warn",
         lab=("kfk_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
@@ -414,7 +415,7 @@ SWAP_BUCKET = {"static": (0.55, 0.30)}      # Exile's +Drannith: Abolisher-proof
 
 SWAPS = {
     # croak_and_dagger "inevitable" combo rebuild APPLIED 2026-07-01 (now the committed list,
-    # decks/croak-and-dagger-20260701.txt) — entry removed. Its T9 clock now comes straight
+    # decks/croak-and-dagger-*.txt) — entry removed. Its clock now comes straight
     # from CLOCKS["croak_and_dagger"] (the promotion folded the old pending swap in).
     # grand_design ramp+Craterhoof swap APPLIED 2026-06-23 (now the committed list,
     # decks/the-grand-design-20260623.txt) — entry removed. Its baseline clock now comes

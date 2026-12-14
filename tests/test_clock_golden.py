@@ -60,8 +60,7 @@ TRIALS = 800
 # gate. Pin the CI golden job to this interpreter to keep EXACT live there.
 PYVER = f"{sys.version_info.major}.{sys.version_info.minor}"
 
-# Every deck whose clock comes from a single-deck lab. croak_and_dagger has
-# lab=None (multi-variant; its curve is baked, not harvested) — nothing to rerun.
+# Every deck whose clock comes from a single-deck lab (all of them since 2026-12-14).
 LABS = {s: c for s, c in pg.CLOCKS.items() if c["lab"]}
 
 pytestmark = [

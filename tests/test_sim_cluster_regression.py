@@ -117,17 +117,17 @@ def test_clock_check_parses_header_format_clock_line():
     assert out["table"] == (9, False), out
 
 
-# --- Croak PROMOTED 2026-07-01 to the "inevitable" topdeck combo (T9 assembly clock) ---
+# --- Croak's published clock is the topdeck-combo assembly clock (T8 since the 2026-12-14 rebuild) ---
 def test_croak_published_clock_is_the_promoted_combo():
     """The live Croak clock (merged_clocks -> analysis/pod_gauntlet_clocks.json) is the promoted
-    "inevitable" topdeck-combo assembly clock: median T9, decap == table (the loop kills the table
-    by construction, like a Thoracle line). This T9 is a LEGITIMATE combo clock from
+    topdeck-combo assembly clock: median T8, decap and table together (the loop kills the table
+    at once, like a Thoracle line). This T8 is a LEGITIMATE combo clock from
     glarb_inevitable_lab (dig=SELECTION), NOT the historical dig=2 raw-draw bug that once inflated
     the GRIND shell to a fictional ~T10 — so the src must name glarb_inevitable_lab / dig=selection,
     never a raw-draw model."""
     import json
     c = json.loads((ROOT / "analysis" / "pod_gauntlet_clocks.json").read_text(encoding="utf-8"))["croak_and_dagger"]
-    assert c["decap"] == c["table"], "combo: decap == table by construction"
-    assert c["med"] == ["T9", "T9"], c["med"]
+    assert all(0 <= d - t <= 2 for d, t in zip(c["decap"], c["table"])), "combo: the table dies with the first opponent"
+    assert c["med"] == ["T8", "T8"], c["med"]
     assert "glarb_inevitable_lab" in c["src"] and "selection" in c["src"], c["src"]
     assert c["name"] == "Croak and Dagger"          # not the stale "The Calamity Tax"

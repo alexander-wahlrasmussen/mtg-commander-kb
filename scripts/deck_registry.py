@@ -201,7 +201,9 @@ DECKS = {
     },
     "croak_and_dagger": {
         "name": "Croak and Dagger", "stem": "croak-and-dagger",
-        "commander": "Glarb, Calamity's Augur", "lab": None,   # assembly-clock lab (glarb_inevitable_lab); not a decap/table row
+        "commander": "Glarb, Calamity's Augur", "lab": ("glarb_inevitable_lab", "clock"),
+        # 2026-12-14: eight-swap rebuild (free Top loop via Geist / Sculptor; Springheart Nantuko
+        # as a Top-free second combo). CC 18 re-checked, axes unchanged.
         # 2026-07-01: PROMOTED to the "inevitable" topdeck-combo rebuild (Aetherflux/Bolas's
         # Citadel/Sensei's Top). CC re-scored 18 (5/5/4/4) — kill +1 (redundant counter-immune
         # combo, median T9 vs the old single mana-gated Torment) / interaction -1 (dropped
@@ -209,16 +211,18 @@ DECKS = {
         "cc": 18, "cc_axes": (5, 5, 4, 4),
         "win_line": {"pieces": ["Sensei's Divining Top", "Bolas's Citadel", "Aetherflux Reservoir"],
                      "fuzzy": True,
-                     "line": "Sensei's Top + any top-caster (Bolas's Citadel / One with the Multiverse / "
-                             "Fortune Teller's Talent / The Reality Chip) + Aetherflux Reservoir -> loop the "
-                             "library -> Pay 50: deal 50 (counter-immune); Torment of Hailfire grind backup"},
+                     "line": "Sensei's Top + Bolas's Citadel, or + another top-caster (Mystic Forge / The Reality "
+                             "Chip / Fortune Teller's Talent) and a cost-reducer (Geist / Sculptor / Savvy "
+                             "Trader) -> loop the library -> Aetherflux Reservoir, Pay 50: deal 50; "
+                             "Springheart Nantuko landfall loop if Top is gone; Torment grind backup"},
         "bottleneck": "FINDING", "min_lands": 2, "max_lands": 4, "hi_curve": False,
-        "mixed": "redundant 3-category combo (4 enablers x 2 payoffs); ramp -> Torment is the MANA-gated backup",
+        "mixed": "Top + top-caster + cost-reducer (or Citadel); Nantuko landfall loop and ramp -> Torment are the backups",
         "also": ["MANA"],
         # key_extra (2026-07-03 re-tune): one-representative-per-category key_cards hid the combo's
-        # actual redundancy (4 enablers x 2 payoffs) from the keep and from the tutor-bridge check.
-        "key_extra": ["One with the Multiverse", "Fortune Teller's Talent",
-                      "The Reality Chip", "Ancient Cellarspawn"],
+        # actual redundancy from the keep and from the tutor-bridge check. 2026-12-14: the spare
+        # top-casters and the two cheap cost-reducers; Nantuko's pieces stay out (backup plan).
+        "key_extra": ["Mystic Forge", "Fortune Teller's Talent", "The Reality Chip",
+                      "Geist of Saint Thalia", "Etherium Sculptor"],
     },
     "forced_liquidation": {
         "name": "Forced Liquidation", "stem": "forced-liquidation",
@@ -616,21 +620,21 @@ KILL_TREES = {
     "croak-and-dagger": {
         "reg_slug": "croak_and_dagger",
         "title": "Croak and Dagger — Glarb, Calamity's Augur",
-        "root": "Glarb + Sensei's Divining Top online ({T}: draw a card, put Top back on top)<br/>a no-MV-restriction top-caster lets you RECAST Top off the library each loop → chain the deck",
+        "root": "Glarb + Sensei's Divining Top online ({T}: draw a card, put Top back on top)<br/>a top-caster lets you RECAST Top off the library — free with Bolas's Citadel (1 life) or a cost-reducer → draw the deck",
         "background": None,
         "lines": [
-            ("aetherflux", "Sensei's Top + a top-caster (Bolas's Citadel / One with the Multiverse /<br/>Fortune Teller's Talent level 2 / Reality Chip) + Aetherflux Reservoir",
-             "loop Top casts → bank 50+ life → Pay 50: deal 50 to each opponent (a counter-immune ability)", "table T9", "combo"),
-            ("cellarspawn", "same loop, Ancient Cellarspawn as the payoff<br/>(drain on each under-costed cast)",
-             "every free / discounted Top recast drains an opponent → table (redundant 2nd payoff)", "table T9", "combo"),
-            ("tutor", "topdeck tutors (Insidious Dreams / Emergent Ultimatum / Scheming Symmetry)<br/>stack the missing category on top for Glarb / Citadel",
-             "assemble the 3-category loop a turn or two sooner (GSZ / Chord / Finale fetch the creature pieces)", "enabler → table T9", "enabler"),
-            ("torment", "Torment of Hailfire X=12+ (~14 mana via Cabal Coffers + Urborg)<br/>— the board-independent grind backup when the combo bricks (~10%)",
+            ("aetherflux", "Sensei's Top + Bolas's Citadel, OR + Mystic Forge / Reality Chip / Fortune Teller's Talent level 2<br/>with Geist of Saint Thalia / Etherium Sculptor / Savvy Trader making Top free",
+             "loop Top → draw the library, find Aetherflux Reservoir → bank life → Pay 50: deal 50 to each opponent<br/>(a counter-immune ability; Laboratory Maniac wins instead if Reservoir is gone)", "table T8", "combo"),
+            ("nantuko", "Top gone? Springheart Nantuko bestowed on a land Ba Sing Se earthbent<br/>+ Lotus Cobra or Nissa, Resurgent Animist + a land drop",
+             "each landfall pays for another copy of the land → unlimited lands, so unlimited mana next turn<br/>→ Torment of Hailfire / Finale of Devastation X≥10, or Aesi draws the deck into Laboratory Maniac", "table ~T13 with Top exiled all game", "combo"),
+            ("tutor", "Urza's Saga and Trinket Mage find Top; Muddle the Mixture finds any 2-drop piece<br/>Insidious Dreams / Scheming Symmetry find anything (to the top of the library)",
+             "assemble the loop sooner (Chord / Finale fetch the creature pieces; Green Sun's Zenith only the green ones)", "enabler → table T8", "enabler"),
+            ("torment", "Torment of Hailfire X=12+ (~14 mana via Cabal Coffers + Urborg)<br/>— the board-independent grind backup when neither combo comes together",
              "each opponent: 12× lose-3 / sac / discard → lethal table drain", "table (backup)", "table"),
-            ("combat", "Archon of Cruelty / Massacre Wurm value + Glarb beats<br/>(fallback)",
-             "focus one opponent", "decap (grind)", "combat"),
+            ("cellarspawn", "the free Top loop with Ancient Cellarspawn<br/>(1 life per free Top cast)",
+             "about a library's worth of drain → one opponent, not the table", "decap", "combat"),
         ],
-        "stall": "dig with Glarb surveil 2 + Top + Sylvan toward Top + any enabler + any payoff;<br/>combo on YOUR turn behind the counter suite + Tidal Barracuda (opponents can't cast on your turn)",
+        "stall": "dig with Glarb surveil 2 + Top + Sylvan toward Top + a top-caster + a cost-reducer;<br/>combo on YOUR turn behind the counter suite + Tidal Barracuda (opponents can't cast on your turn)",
         "src": "glarb_inevitable_lab.py + Croak_And_Dagger_Summary.md",
     },
     "forced-liquidation": {
@@ -714,12 +718,13 @@ KILL_TREE_POD = {
         "titles": ["Mazirek + Basking Broodscale", "Hearthhull's land drain"],
     },
     "croak_and_dagger": {
-        "note": "Sensei's Divining Top draws a card and puts itself back on top of your library; a card that lets you cast from the top of your library lets you recast it again and again, cycling through the whole deck.",
+        "note": "Sensei's Divining Top draws a card and puts itself back on top of your library; a card that lets you cast from the top of your library lets you recast it again and again, drawing the whole deck.",
         "lines": [
-            "Loop Top with Bolas's Citadel, One with the Multiverse, Fortune Teller's Talent or The Reality Chip while Aetherflux Reservoir gains you life for every spell. With life to spare, pay 50 at a time to deal 50 damage to each opponent in turn.",
-            "The same loop with Ancient Cellarspawn instead: every Top cast for less than its cost makes an opponent lose life, until the table is gone.",
+            "Loop Top with Bolas's Citadel, or with Mystic Forge, The Reality Chip or Fortune Teller's Talent while Geist of Saint Thalia or Etherium Sculptor makes it free. Aetherflux Reservoir gains you life for every spell; pay 50 at a time to deal 50 damage to each opponent in turn.",
+            "If Top is gone, put Springheart Nantuko on a land that Ba Sing Se turned into a creature. With Lotus Cobra or Nissa, each land that enters pays for a copy of itself, as many times as you like. Next turn all that mana goes into Torment of Hailfire.",
         ],
-        "titles": ["Top + Aetherflux Reservoir", "Top + Ancient Cellarspawn"],
+        "titles": ["Top + Aetherflux Reservoir", "Springheart Nantuko + Ba Sing Se"],
+        "clocks": [None, "kills the table the turn after it starts"],
     },
     "crystal_sickness": {
         "lines": [
@@ -848,8 +853,8 @@ HOW_TO_BEAT = {
         "Board wipes barely hurt it, but graveyard hate slows the land recursion (Splendid Reclamation, Life from the Loam) its fair plan leans on.",
     ],
     "croak_and_dagger": [
-        "The combo pieces sit on the battlefield: Sensei's Divining Top, Bolas's Citadel, Aetherflux Reservoir. Artifact removal on them sets it back.",
-        "Graveyard hate like Rest in Peace shuts off Muldrotha, Reanimate and the rest of its recursion at once.",
+        "Nearly every win runs through Sensei's Divining Top. Exile it and the deck falls back on a slower lands combo. Respond when Top is tapped to draw: tapping it is also how it dodges removal.",
+        "The lands combo needs Lotus Cobra or Nissa and a land that has become a creature. Kill either one, or use the turn it gives you before the mana arrives.",
         "Bolas's Citadel is paid for with life. Pressure its life total and digging with it gets dangerous.",
     ],
     "crystal_sickness": [

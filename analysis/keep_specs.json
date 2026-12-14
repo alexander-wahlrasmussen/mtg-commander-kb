@@ -732,31 +732,34 @@
     "cmdr_cmc": 3.0,
     "key_cards": [
       "aetherflux reservoir",
-      "ancient cellarspawn",
       "bolas's citadel",
+      "etherium sculptor",
       "fortune teller's talent",
-      "one with the multiverse",
+      "geist of saint thalia",
+      "mystic forge",
       "sensei's divining top",
       "the reality chip"
     ],
     "key_extra": [
-      "ancient cellarspawn",
+      "etherium sculptor",
       "fortune teller's talent",
-      "one with the multiverse",
+      "geist of saint thalia",
+      "mystic forge",
       "the reality chip"
     ],
     "n_key_needed": 1,
     "tutors": [
       "chord of calling",
       "emergent ultimatum",
-      "insidious dreams"
+      "insidious dreams",
+      "muddle the mixture",
+      "trinket mage"
     ],
     "tutors_unbridged": [
       "green sun's zenith"
     ],
     "ramp": [
       "birds of paradise",
-      "culling ritual",
       "farseek",
       "hour of promise",
       "lotus cobra",
@@ -771,13 +774,11 @@
     ],
     "selection": [
       "aesi, tyrant of gyre strait",
-      "archon of cruelty",
       "sensei's divining top",
-      "tatyova, benthic druid",
       "veil of summer"
     ],
     "n_selection_needed": 2,
-    "mixed": "redundant 3-category combo (4 enablers x 2 payoffs); ramp -> Torment is the MANA-gated backup",
+    "mixed": "Top + top-caster + cost-reducer (or Citadel); Nantuko landfall loop and ramp -> Torment are the backups",
     "key_missing": []
   },
   "forced-liquidation": {
