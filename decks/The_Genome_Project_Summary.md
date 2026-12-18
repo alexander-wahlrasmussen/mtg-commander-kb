@@ -4,7 +4,7 @@
 **Colors:** Rakdos (BR)  
 **Archetype:** Wizard-token spellslinger burn  
 **Pitch:** Kuja makes a Wizard token every end step that pings each opponent whenever you cast a noncreature spell; at four Wizards he flips and doubles their damage, and a chain of cheap spells burns the whole table at once.  
-**Bracket:** 3 (3 Game Changers: Necropotence, Jeska's Will, Underworld Breach)  
+**Bracket:** 4 (3 of 6 Game Changers: Necropotence, Jeska's Will, Underworld Breach; no fast mana, no two-card combos). It fits Bracket 3's card limits but is too fast for that table: see Kill Window.  
 **Conversion Check:** 15/20 (4/4/3/4)  
 **Kill Window:** Clock: T7 decap / T8 table **(spell, sorcery)** (lab 2026-06-10, `gp_clock_lab.py`) · Through interaction: T9–12 *(unverified — goldfish lab only; no interaction model)*  
 **Ramp:** 18 sources (6 burst / 11 repeatable) · 54 mana sources, 37 land · over band, 4 payoffs cmc>=6 (`ramp_audit.py` 2026-06-21)  
@@ -146,9 +146,11 @@ Docked from 5 because Rakdos fundamentally cannot interact with the stack beyond
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers (3/3):**
+**Target: Bracket 4.** The cards fit Bracket 3's limits, but the simulated clock kills one player by turn 7 in 82% of games and the table by turn 8 in 78% (lab 2026-06-10), which is too fast for a Bracket 3 table.
+
+**Game Changers (3 of 6, no fast mana):**
 1. Necropotence — pay-life card engine, the deck's primary draw source for assembling combo pieces
 2. Jeska's Will — massive mana generation + card exile, feeds explosive turns
 3. Underworld Breach — graveyard escape engine; in a spellslinger that wins by chaining noncreature spells, every escaped instant/sorcery is another Wizard-token ping trigger and another Storm-Kiln Treasure. Sacrifices at end step, but the deck wins in single explosive turns anyway.

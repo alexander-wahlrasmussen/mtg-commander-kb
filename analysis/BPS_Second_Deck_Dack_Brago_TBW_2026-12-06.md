@@ -116,7 +116,7 @@ Dack's weak spot is a single counter or Stifle on the cast. Commander tax then p
 - **Free Game Changers.** Mana Vault, Chrome Mox, Grim Monolith, Worldly Tutor, Jeska's Will and Opposition Agent. The last two were not modelled.
 - **Method.**
   - Each add was labbed alone (one-for-one) against the full list, then stacked.
-  - Lists: `decks/considering/{tom-bert-william,great-goblin}-owned-{gc,max}-20261206.txt`.
+  - Lists: `decks/considering/tom-bert-william-owned-gc-20261206.txt`, `decks/considering/tom-bert-william-owned-max-20261206.txt`, `decks/considering/great-goblin-owned-gc-20261206.txt`, `decks/considering/great-goblin-owned-max-20261206.txt`.
   - The `-gc` lists add only the 3 owned Game Changers. The `-max` lists add more, by cutting interaction.
 
 **One owned card added to the full list** (20k trials, P(table) by T7; base TBW 56%, Goblin 50%):

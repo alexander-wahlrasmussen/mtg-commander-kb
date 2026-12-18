@@ -472,7 +472,7 @@ flowchart TD
 
 ## Croak and Dagger — Glarb, Calamity's Augur
 
-The inevitable topdeck combo (promoted 2026-07-01): Sensei's Top loop + a top-caster into Aetherflux Reservoir — a counter-immune table kill (T9), with Torment of Hailfire as the grind backup.
+The topdeck combo (rebuilt 2026-12-14): a free Sensei's Top loop into Aetherflux Reservoir — a counter-immune table kill (T8). If Top is exiled, the Springheart Nantuko landfall combo takes over, with Torment of Hailfire as the grind backup.
 
 ```mermaid
 flowchart TD
@@ -485,18 +485,18 @@ flowchart TD
     classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
     classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
 
-    S(["Glarb + Sensei's Divining Top online ({T}: draw a card, put Top back on top)<br/>a no-MV-restriction top-caster lets you RECAST Top off the library each loop → chain the deck"]):::root
-    S --> A1{"Sensei's Top + a top-caster (Bolas's Citadel / One with the Multiverse /<br/>Fortune Teller's L2 / Reality Chip) + Aetherflux Reservoir"}:::ask
-    A1 -- assembled --> K1["<b>loop Top casts → bank 50+ life → Pay 50: deal 50 to each opponent (a counter-immune ability)</b><br/>⏱ table T9"]:::combo
-    A1 --> A2{"same loop, Ancient Cellarspawn as the payoff<br/>(drain on each under-costed cast)"}:::ask
-    A2 -- assembled --> K2["<b>every free / discounted Top recast drains an opponent → table (redundant 2nd payoff)</b><br/>⏱ table T9"]:::combo
-    A2 --> A3{"topdeck tutors (Insidious Dreams / Emergent Ultimatum / Scheming Symmetry)<br/>stack the missing category on top for Glarb / Citadel"}:::ask
-    A3 -- assembled --> K3["<b>assemble the 3-category loop a turn or two sooner (GSZ / Chord / Finale fetch the creature pieces)</b><br/>⏱ enabler → table T9"]:::enabler
-    A3 --> A4{"Torment of Hailfire X=12+ (~14 mana via Cabal Coffers + Urborg)<br/>— the board-independent grind backup when the combo bricks (~10%)"}:::ask
+    S(["Glarb + Sensei's Divining Top online ({T}: draw a card, put Top back on top)<br/>a top-caster lets you RECAST Top off the library — free with Bolas's Citadel (1 life) or a cost-reducer → draw the deck"]):::root
+    S --> A1{"Sensei's Top + Bolas's Citadel, OR + Mystic Forge / Reality Chip / Fortune Teller's Talent level 2<br/>with Geist of Saint Thalia / Etherium Sculptor / Savvy Trader making Top free"}:::ask
+    A1 -- assembled --> K1["<b>loop Top → draw the library, find Aetherflux Reservoir → bank life → Pay 50: deal 50 to each opponent<br/>(a counter-immune ability; Laboratory Maniac wins instead if Reservoir is gone)</b><br/>⏱ table T8"]:::combo
+    A1 --> A2{"Top gone? Springheart Nantuko bestowed on a land Ba Sing Se earthbent<br/>+ Lotus Cobra or Nissa, Resurgent Animist + a land drop"}:::ask
+    A2 -- assembled --> K2["<b>each landfall pays for another copy of the land → unlimited lands, so unlimited mana next turn<br/>→ Torment of Hailfire / Finale of Devastation X≥10, or Aesi draws the deck into Laboratory Maniac</b><br/>⏱ table ~T13 with Top exiled all game"]:::combo
+    A2 --> A3{"Urza's Saga and Trinket Mage find Top; Muddle the Mixture finds any 2-drop piece<br/>Insidious Dreams / Scheming Symmetry find anything (to the top of the library)"}:::ask
+    A3 -- assembled --> K3["<b>assemble the loop sooner (Chord / Finale fetch the creature pieces; Green Sun's Zenith only the green ones)</b><br/>⏱ enabler → table T8"]:::enabler
+    A3 --> A4{"Torment of Hailfire X=12+ (~14 mana via Cabal Coffers + Urborg)<br/>— the board-independent grind backup when neither combo comes together"}:::ask
     A4 -- assembled --> K4["<b>each opponent: 12× lose-3 / sac / discard → lethal table drain</b><br/>⏱ table (backup)"]:::table
-    A4 --> A5{"Archon of Cruelty / Massacre Wurm value + Glarb beats<br/>(fallback)"}:::ask
-    A5 -- assembled --> K5["<b>focus one opponent</b><br/>⏱ decap (grind)"]:::combat
-    A5 -- not yet --> STALL["dig with Glarb surveil 2 + Top + Sylvan toward Top + any enabler + any payoff;<br/>combo on YOUR turn behind the counter suite + Tidal Barracuda (opponents can't cast on your turn)"]:::stall
+    A4 --> A5{"the free Top loop with Ancient Cellarspawn<br/>(1 life per free Top cast)"}:::ask
+    A5 -- assembled --> K5["<b>about a library's worth of drain → one opponent, not the table</b><br/>⏱ decap"]:::combat
+    A5 -- not yet --> STALL["dig with Glarb surveil 2 + Top + Sylvan toward Top + a top-caster + a cost-reducer;<br/>combo on YOUR turn behind the counter suite + Tidal Barracuda (opponents can't cast on your turn)"]:::stall
 ```
 
 ## Forced Liquidation — Kefka, Court Mage

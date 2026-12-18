@@ -8,8 +8,8 @@
 | **Colors** | Bant (GWU) |
 | **Archetype** | Spellslinger / tempo-control (draw engine + counter/steal) |
 | **Pitch** | Every spell you cast makes an opponent draw and grows one of your creatures, and your second spell each turn draws you two; the deck casts cheap spells to bury the table in cards, then wins with Approach of the Second Sun, a Jolrael-pumped board, or by making opponents draw out. |
-| **Bracket** | 3 by GC count (0 Game Changers); ~4 in spirit (infinite line, pod-accepted 2026-06-19) |
-| **Game Changers** | None — 0/3 used |
+| **Bracket** | 4, because of its two-card combos (Intruder Alarm + Shrieking Drake or Whitemane Lion, Fathom Mage + Wizard Class, Approach + Reprieve). |
+| **Game Changers** | None (0 of 6) |
 | **Conversion Check** | **16/20** (4/4/3/5) — Kill Reliability 3→4, 2026-07-03 quiet-exits package |
 | **Kill Window** | **Clock: T8 decap** (median; goldfish **ceiling** — see caveat) **/ T11 table** (lab 2026-07-03, `bmf_clock_lab.py` @40k, all-lines) · Table front edge: **T9 15% / T10 35%** (was 3%/17% pre-package) · Close-mixture: **60% combat / 32% Approach / 8% Alarm** · Through interaction: slower *(unverified — goldfish only)*. **Ceiling caveat:** the goldfish dumps the deck's interaction proactively for Bumbleflower triggers; the real control deck holds it up and closes slower — but the Approach/Alarm exits are exactly the lines that *don't* need the dump. Willbreaker theft is goldfish-invisible. See `analysis/Ms_Bumbleflower_FeelsGreat_Rebuild_2026-07-03.md`. |
 | **Ramp** | 13 sources (Misleading Signpost cut 2026-07-03; was 14, in band per `ramp_audit.py` 2026-06-21) · 38 land |
@@ -152,13 +152,13 @@ The 2026-07-03 package raised the old lowest axis (Kill Reliability 3→4): the 
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers (0 of 3 used):** None — deliberately. The 2026-07-03 upgrade chose exits that stay off the GC list and off the archenemy radar (no Rhystic/Tithe-class salience spikes). The 3-GC budget remains fully in reserve.
+**Game Changers (0 of 6 used):** None — deliberately. The 2026-07-03 upgrade chose exits that stay off the GC list and off the archenemy radar (no Rhystic/Tithe-class salience spikes). The whole Game Changer budget remains in reserve.
 
 **Notable non-GC power cards:** Willbreaker, Esper Sentinel, Snapcaster Mage, Faerie Mastermind, Ledger Shredder, Tishana's Tidebinder, Fractured Identity, Tragic Arrogance, Approach of the Second Sun.
 
-**Infinite combos:** One — **Intruder Alarm + Shrieking Drake/Whitemane Lion + a repeatable dork + the commander** (infinite casts / infinite forced opponent draws → table decks out). Pod-accepted per the 2026-06-19 house-rule revision (infinites OK; no MLD, no extra-turn chains — this is neither). Willbreaker + Bumbleflower remains a bounded, non-infinite theft engine.
+**Infinite combos:** The main one is **Intruder Alarm + Shrieking Drake/Whitemane Lion + a repeatable dork + the commander** (infinite casts / infinite forced opponent draws → table decks out). Alarm + Drake or Lion counts as a two-card combo, and so do Fathom Mage + Wizard Class and Approach of the Second Sun + Reprieve or Consult the Star Charts (Commander Spellbook, 2026-12-14). Allowed in Bracket 4, not in Bracket 3. Willbreaker + Bumbleflower remains a bounded, non-infinite theft engine.
 
 **Extra turns:** None.
 

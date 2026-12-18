@@ -8,8 +8,8 @@
 | **Colors** | Naya ({R}{G}{W}) |
 | **Archetype** | Go-wide tokens — swarm/overrun, fully-owned zero-contention build |
 | **Pitch** | Baylen taps your tokens for mana and cards, so the deck makes tokens fast and doubles or triples them, then wins with one big pumped attack or with Legion Loyalty copying every attacker at each opponent. |
-| **Bracket** | 3 by GC count (2/3). No infinites in this build (the Broodscale combo lives in the archived premium draft). |
-| **Game Changers** | Smothering Tithe, Survival of the Fittest (2 of 3) |
+| **Bracket** | 3. No combos in this build (the Broodscale combo lives in the archived premium draft). |
+| **Game Changers** | Smothering Tithe, Survival of the Fittest (2 of 3; no fast mana) |
 | **Conversion Check** | **15/20 (B)** · self-assessed 2026-07-11 (not yet framework-audited) |
 | **Kill Window** | Clock: **T7 decap / T10 table (board)** (lab 2026-07-17, `mp_clock_lab.py`) · through interaction slower *(unverified)* |
 | **Status** | **ACTIVE ROSTER — promoted 2026-07-11** (17th seat, no retirement) — ground truth `decks/mass-production-owned-20260717.txt` |

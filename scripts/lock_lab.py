@@ -162,8 +162,8 @@ DECKS = {
     "lightning_war":      "decks/lightning-war-20260706.txt",
     "grand_design":       "decks/the-grand-design-20260623.txt",
     "crystal_sickness":   "decks/crystal-sickness-20260322-152311.txt",
-    "croak_and_dagger":       "decks/croak-and-dagger-20260701.txt",
-    "creative_destruction": "decks/creative-destruction-20260711.txt",
+    "croak_and_dagger":       "decks/croak-and-dagger-20261214.txt",
+    "creative_destruction": "decks/creative-destruction-20260720.txt",
     "kefka":              "decks/forced-liquidation-20260707.txt",
 }
 NAMES = {  # display names (match the gauntlet where they overlap)

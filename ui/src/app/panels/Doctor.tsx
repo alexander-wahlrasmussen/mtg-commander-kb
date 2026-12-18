@@ -121,8 +121,8 @@ export function Doctor() {
             {th("ill", "Commander-banned cards")}
             {th("off", "off-colour-identity cards")}
             {th("MLD", "house-banned mass land destruction")}
-            {th("GC", "Game Changers (max 3)")}
-            {th("brk", "estimated WotC bracket")}
+            {th("GC", "Game Changers used / allowed in the target bracket")}
+            {th("brk", "bracket the deck is built for")}
             {th("drift", "Summary Clock: line vs lab medians")}
             {th("gap", "interaction-coverage holes (0-6)")}
             {th("fp%", "nonland cards dead without the engine")}
@@ -157,10 +157,10 @@ export function Doctor() {
                   <Flag v={f.illegal ?? 0} bad={(f.illegal ?? 0) > 0} />
                   <Flag v={f.offcolor ?? 0} bad={(f.offcolor ?? 0) > 0} />
                   <Flag v={f.mld ?? 0} bad={(f.mld ?? 0) > 0} />
-                  <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, fontWeight: (f.gc ?? 0) > 3 ? 700 : 400, color: (f.gc ?? 0) > 3 ? "var(--acc)" : "var(--muted)" }}>
-                    {f.gc ?? "—"}/3
+                  <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, fontWeight: (f.gc ?? 0) > (f.gc_max ?? 3) ? 700 : 400, color: (f.gc ?? 0) > (f.gc_max ?? 3) ? "var(--acc)" : "var(--muted)" }}>
+                    {f.gc ?? "—"}/{f.gc_max ?? 3}
                   </td>
-                  <Info text={f.bracket != null ? String(f.bracket) : "—"} />
+                  <Info text={String(f.target ?? f.bracket ?? "—")} />
                   <Flag v={f.drift} bad={(f.drift ?? 0) > 0} />
                   <Info text={f.intxn_gaps != null ? (f.intxn_gaps === 0 ? "·" : String(f.intxn_gaps)) : "—"} amber={(f.intxn_gaps ?? 0) > 0} />
                   <Info text={f.footprint_pct != null ? `${f.footprint_pct}` : "—"} />

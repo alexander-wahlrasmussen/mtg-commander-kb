@@ -34,8 +34,9 @@ DISCIPLINE -- this is a SCREENING instrument:
     deck_sim.load_reskin_aliases. Availability contention (a card physically
     deployed in an active deck) is NOT enforced here -- run
     availability_check.py before physically building anything proposed.
-  * House rules enforced during the brew: max 3 Game Changers (commander
-    counted), mass land denial excluded outright, at most one extra-turn
+  * Limits enforced during the brew: the target bracket's Game Changer
+    and fast-mana limits (commander counted; --bracket 3 or 4, see
+    brackets.py), no two-card combos at Bracket 3, mass land denial excluded outright, at most one extra-turn
     card, no combo whose CSB "produces" mentions turns.
 
 Usage:
@@ -60,6 +61,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brackets  # noqa: E402  (pure data)
 
 OUT_DIR = ROOT / "analysis" / "autobrew"
 LISTS_DIR = OUT_DIR / "lists"
@@ -71,7 +73,6 @@ CSB_VARIANTS = "https://backend.commanderspellbook.com/variants/"
 
 # --- brew template ----------------------------------------------------------
 LANDS_TARGET = 37
-GC_CAP = 3            # validate.MAX_GC; kept literal so the pure core stays I/O-free
 XTURN_CAP = 1         # house allowance: 0-1 extra-turn cards, no chains
 BIG_CMC = 6           # curve guard threshold ...
 BIG_CAP = 9           # ... and how many >=BIG_CMC cards a brew may run
@@ -98,7 +99,8 @@ TYPE_DASH = "—"
 PoolCard = namedtuple(
     "PoolCard",
     "disp oid ci cmc type_line text tags produced pips "
-    "is_land is_cmdr is_gc is_mld is_xturn")
+    "is_land is_cmdr is_gc is_mld is_xturn is_fast",
+    defaults=(False,))      # is_fast: a Permanent Fast Mana Game Changer
 
 Brew = namedtuple(
     "Brew",
@@ -259,12 +261,14 @@ def _combo_is_house_legal(row):
     return not any("turn" in p.lower() for p in row.get("produces", []))
 
 
-def brew_deck(cmdr, pool, combos, lands_target=LANDS_TARGET):
+def brew_deck(cmdr, pool, combos, lands_target=LANDS_TARGET,
+              bracket=brackets.DEFAULT):
     """Assemble a screening 99 for `cmdr` (a PoolCard) from `pool` (PoolCards
     already CI-filtered, commander excluded). `combos` = complete-combo rows
     [{'pieces': [names], 'produces': [features], 'popularity': int}].
     Deterministic: no randomness, all ties broken by name."""
     spell_target = 99 - lands_target
+    limits = brackets.LIMITS[bracket]
     by_oid = {}
     for pc in pool:
         by_oid.setdefault(pc.oid, pc)
@@ -276,14 +280,16 @@ def brew_deck(cmdr, pool, combos, lands_target=LANDS_TARGET):
 
     chosen = {}
     notes = []
-    state = {"gc": 1 if cmdr.is_gc else 0, "xturn": 0, "big": 0}
+    state = {"gc": 1 if cmdr.is_gc else 0, "fast": 0, "xturn": 0, "big": 0}
     if cmdr.is_gc:
         notes.append("commander is a Game Changer (counts toward the cap)")
 
     def addable(pc):
         if pc.oid in chosen or len(chosen) >= spell_target:
             return False
-        if pc.is_gc and state["gc"] >= GC_CAP:
+        if pc.is_gc and state["gc"] >= limits.max_gc:
+            return False
+        if pc.is_fast and state["fast"] >= limits.max_fast:
             return False
         if pc.is_xturn and state["xturn"] >= XTURN_CAP:
             return False
@@ -294,6 +300,7 @@ def brew_deck(cmdr, pool, combos, lands_target=LANDS_TARGET):
             return False
         chosen[pc.oid] = pc
         state["gc"] += 1 if pc.is_gc else 0
+        state["fast"] += 1 if pc.is_fast else 0
         state["xturn"] += 1 if pc.is_xturn else 0
         state["big"] += 1 if pc.cmc >= BIG_CMC else 0
         return True
@@ -311,6 +318,11 @@ def brew_deck(cmdr, pool, combos, lands_target=LANDS_TARGET):
         if not _combo_is_house_legal(row):
             notes.append("skipped combo (produces turns, house-banned): "
                          + " + ".join(row["pieces"]))
+            continue
+        # `pieces` leaves out the commander, so one piece = a two-card combo
+        if len(row["pieces"]) <= 1 and not limits.two_card_combos:
+            notes.append(f"skipped two-card combo (not allowed in Bracket {bracket}): "
+                         f"{cmdr.disp} + " + " + ".join(row["pieces"]))
             continue
         pcs = [name_ix.get(front(p).lower()) or name_ix.get(p.lower())
                for p in row["pieces"]]
@@ -466,7 +478,7 @@ def load_context():
     from unlock_optimizer import load_owned, latest_csv
     from deck_doctor import (load_full_index, lookup, _all_text, is_mld,
                              is_extra_turn, _commander_legal, SKIP_LAYOUTS)
-    from validate import load_game_changers
+    from validate import load_game_changers, load_fast_mana
     import deck_registry as reg
 
     full = load_full_index()
@@ -482,6 +494,7 @@ def load_context():
     tags_by_oid = json.loads(TAGS_FILE.read_text(encoding="utf-8")) \
         .get("by_oracle_id", {})
     gc_names = load_game_changers()
+    fast_names = load_fast_mana()
 
     pool = {}
     for key in counts:
@@ -506,6 +519,7 @@ def load_context():
             pips=_pips_of(rec), is_land="land" in front_tl.lower(),
             is_cmdr=can_be_commander(rec),
             is_gc=(low in gc_names or front(disp).lower() in gc_names),
+            is_fast=(low in fast_names),
             is_mld=is_mld(low, rec), is_xturn=is_extra_turn(rec))
 
     roster, known = set(), set()
@@ -1051,7 +1065,7 @@ def cmd_brew(args):
             combos_for(ctx, pc, cache, refresh=args.refresh_combos))
     if rows.get("fetched"):
         save_cache(cache)
-    brew = brew_deck(pc, ci_pool(ctx, pc), rows["complete"])
+    brew = brew_deck(pc, ci_pool(ctx, pc), rows["complete"], bracket=args.bracket)
     metrics = screen_score(brew, rows["complete"], trials=args.trials)
     print_brew(brew, metrics)
     if rows["template_gated"]:
@@ -1092,7 +1106,8 @@ def cmd_sweep(args):
                    "fetched": False}
                   if args.no_combos else
                   combos_for(ctx, pc, cache, refresh=args.refresh_combos))
-        brew = brew_deck(pc, ci_pool(ctx, pc), rows_c["complete"])
+        brew = brew_deck(pc, ci_pool(ctx, pc), rows_c["complete"],
+                             bracket=args.bracket)
         metrics = screen_score(brew, rows_c["complete"], trials=args.trials)
         results.append({
             "commander": pc.disp, "ci": brew.ci, "status": st, "pool": n,
@@ -1143,7 +1158,8 @@ def cmd_sweep(args):
         for r in results[:args.top]:
             pc = _find_commander(ctx, r["commander"])
             rows_c = combos_for(ctx, pc, cache, network=False)
-            brew = brew_deck(pc, ci_pool(ctx, pc), rows_c["complete"])
+            brew = brew_deck(pc, ci_pool(ctx, pc), rows_c["complete"],
+                             bracket=args.bracket)
             p = write_list(brew, args.date)
             print(f"  wrote {p.relative_to(ROOT)}")
 
@@ -1179,6 +1195,11 @@ def main(argv=None):
     p.add_argument("--include-known", action="store_true")
     p.add_argument("--write", action="store_true")
     p.set_defaults(fn=cmd_sweep)
+
+    for name in ("brew", "sweep"):
+        sub.choices[name].add_argument(
+            "--bracket", type=int, choices=sorted(brackets.LIMITS), default=brackets.DEFAULT,
+            help=f"bracket to build for (default {brackets.DEFAULT})")
 
     args = ap.parse_args(argv)
     import datetime as _dt

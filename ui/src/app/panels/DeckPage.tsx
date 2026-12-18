@@ -112,7 +112,7 @@ function Head({ d }: { d: DeckPageData }) {
         <ul className={a.facts}>
           {d.archetype && <li className={a.factLead}>{d.archetype}</li>}
           <li>Bracket <b>{d.bracket}</b></li>
-          <li>Game Changers <b>{d.gc.length} of 3</b></li>
+          <li>Game Changers <b>{d.gc.length} of {d.gcMax ?? 3}</b></li>
         </ul>
       </Frame>
       {figs.length > 0 && (

@@ -274,7 +274,8 @@ LIGHTNING_WAR = {   # reconciled 2026-06-28; repointed to -20260706 (2026-07-06 
     },
 }
 
-CROAK = {   # Croak and Dagger (croak-and-dagger-20260701) — the Glarb Inevitable rebuild
+CROAK = {   # Croak and Dagger (croak-and-dagger-20261214) — two-combo Glarb rebuild
+    # 2026-12-14: Culling Ritual + Massacre Wurm cut, Muddle the Mixture added
     # 2026-07-09: Submerge + V.A.T.S. removed — cut in the 07-01 rebuild (−13 batch)
     "answers": {
         "Pact of Negation":         ({"C"}, 0, {"ios", "inst"}),
@@ -286,8 +287,7 @@ CROAK = {   # Croak and Dagger (croak-and-dagger-20260701) — the Glarb Inevita
         "Deadly Rollick":           ({"R", "P"}, 0, {"ios", "inst"}),
         "Beast Within":             ({"R", "P"}, 3, {"ios", "inst"}),
         "Toxic Deluge":             ({"P"}, 3, {"ios"}),
-        "Culling Ritual":           ({"P"}, 4, {"ios"}),           # sweeps MV<=2 setups
-        "Massacre Wurm":            ({"P"}, 6, {"crea"}),
+        "Muddle the Mixture":       ({"C"}, 2, {"ios", "inst"}),   # instants and sorceries only
         "The Meathook Massacre":    ({"P"}, 4, {"ios"}),           # X=2
         # excluded: Veil of Summer (protect-own), Force of Vigor (narrow artifact/ench.)
     },
@@ -483,10 +483,10 @@ ROSTER = {
     "dark_lords_army": ("the-dark-lords-army-20260630.txt", DARKLORD),
     "crystal_sickness": ("crystal-sickness-20260322-152311.txt", CRYSTAL),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),
-    "croak_and_dagger": ("croak-and-dagger-20260701.txt", CROAK),
+    "croak_and_dagger": ("croak-and-dagger-20261214.txt", CROAK),
     "grand_design": ("the-grand-design-20260623.txt", GRAND_DESIGN),
     "forced_liquidation": ("forced-liquidation-20260707.txt", FORCED_LIQUIDATION),
-    "creative_destruction": ("creative-destruction-20260711.txt", CREATIVE),
+    "creative_destruction": ("creative-destruction-20260720.txt", CREATIVE),
     "mass_production": ("mass-production-owned-20260717.txt", MASS_PRODUCTION),
 }
 
@@ -674,7 +674,7 @@ def main():
                              if n not in PORT_REMOVES} | PORT_ADDS,
                  "tutors": KEFKA_BURN["tutors"]}
     lw = L(dks / "lightning-war-20260706.txt")
-    croak = L(dks / "croak-and-dagger-20260701.txt")
+    croak = L(dks / "croak-and-dagger-20261214.txt")
     gd = L(dks / "the-grand-design-20260623.txt")
 
     raw_configs = [

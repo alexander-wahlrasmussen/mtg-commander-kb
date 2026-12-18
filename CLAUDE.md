@@ -46,8 +46,8 @@ If a summary and decklist disagree on what cards are in a deck, the `.txt` wins.
 - **Verify cross-deck availability before recommending a swap or addition.** A card in the Moxfield collection may be physically deployed in another deck. Check `collection/deck_safe_collection.xlsx` (Shared Cards / Shopping List tabs) or grep `decks/*.txt` for the card name. High-value staples (counterspells, tutors, fast mana, premium removal) are the most likely to already be in use.
 - **Never modify a `.txt` decklist without bumping the date in the filename.** The dated filename is the version history. If you change `the-exiles-return-20260417-194010.txt`, rename it `the-exiles-return-<today>.txt` and move the old version to `archive/old_decklists/`.
 - **Never declare a card unowned without checking `REF_Reskin_Aliases.md` first.** Universes Beyond cards print under different names; the alias table resolves them.
-- **Never assume Game Changer status.** Always check `REF_Game_Changers_List.md`. The list changes. Doubling Season is not a GC. Deflecting Swat was removed in October 2025.
-- **Max 3 Game Changers per deck.** If an edit would push a deck above 3, flag it and stop — don't silently make a cut.
+- **Never assume Game Changer status.** Always check `REF_Game_Changers_List.md`. The list changes. Doubling Season is not a GC. Deflecting Swat was removed in October 2025; Mana Drain, Entomb, Mox Opal and Mox Amber were added in December 2026.
+- **Respect the deck's target bracket** (`BRACKET_TARGETS` in `scripts/deck_registry.py`; candidates default to 4). Bracket 3: max 3 Game Changers, none of them fast mana, no two-card combos. Bracket 4: max 6 Game Changers, max 3 of them fast mana. If an edit would break a limit, flag it and stop — don't silently make a cut or change the target.
 - **Decks must be exactly 100 cards** (99 main + 1 commander). Count before committing a decklist change.
 - **Kill-window claims must cite a simulation or be flagged unverified.** Five speed labs falsified five hand-estimated goldfish windows — all optimistic (2026-06-08/09). Don't write or keep a turn-window claim in a Summary/proposal without a `scripts/*_speed_lab.py` (or `deck_sim.py`) run backing it, or an explicit *(unverified)* flag. Format: `Clock: Tx–y decap / Tz table (lab YYYY-MM-DD)` — see "Verification rule" in `REF_The_Conversion_Check.md`. Decap and table are different clocks; state both.
 
@@ -119,4 +119,4 @@ Output `collection/deck_safe_collection.xlsx` is committed. See `WF_Deck_Safe_Co
 - `reference/REF_Game_Changers_List.md` — authoritative GC list
 - `reference/REF_Reskin_Aliases.md` — UB alias mappings
 - `reference/REF_Domain_Principles.md` — hard-won lessons, card text gotchas
-- `reference/REF_Bracket_3_House_Rules.md` — explicit house rules
+- `reference/REF_Bracket_3_House_Rules.md` — explicit house rules for Bracket 3 and Bracket 4 decks

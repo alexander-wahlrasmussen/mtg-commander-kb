@@ -9,6 +9,8 @@ on synthetic PoolCards in the tests/helpers.py spirit.
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from auto_brewer import (  # noqa: E402
@@ -24,12 +26,13 @@ from auto_brewer import (  # noqa: E402
 
 def pc(disp, ci="B", cmc=2.0, tl="Creature — Human", text="",
        tags=(), produced=(), pips=None, land=False, cmdr=False,
-       gc=False, mld=False, xturn=False):
+       gc=False, mld=False, xturn=False, fast=False):
     return PoolCard(
         disp=disp, oid="oid-" + disp, ci=frozenset(ci), cmc=float(cmc),
         type_line=tl, text=text.lower(), tags=tuple(tags),
         produced=tuple(produced), pips=pips or {}, is_land=land,
-        is_cmdr=cmdr, is_gc=gc, is_mld=mld, is_xturn=xturn)
+        is_cmdr=cmdr, is_gc=gc, is_mld=mld, is_xturn=xturn,
+        is_fast=fast)
 
 
 CMDR = pc("Gravelord, the Testcase", ci="B", cmc=4,
@@ -161,19 +164,39 @@ def test_brew_meets_quotas_when_pool_allows():
         assert have >= target, f"quota {label}: {have}/{target}"
 
 
-def test_gc_cap_holds_even_when_gcs_score_high():
-    # 5 high-synergy GCs (tribal zombies): only 3 may make the deck.
-    pool = big_pool(n_gc=5, gc_kw="other zombies you control get +1/+1")
-    brew = brew_deck(CMDR, pool, [])
-    assert len(brew.gc_hits) <= 3
+@pytest.mark.parametrize("bracket, cap", [(3, 3), (4, 6)])
+def test_gc_cap_holds_even_when_gcs_score_high(bracket, cap):
+    # 9 high-synergy GCs (tribal zombies): only the bracket's limit may make the deck.
+    pool = big_pool(n_gc=9, gc_kw="other zombies you control get +1/+1")
+    brew = brew_deck(CMDR, pool, [], bracket=bracket)
+    assert len(brew.gc_hits) == cap
     assert deck_size(brew) == 99
 
 
-def test_gc_commander_counts_toward_cap():
+@pytest.mark.parametrize("bracket, cap", [(3, 3), (4, 6)])
+def test_gc_commander_counts_toward_cap(bracket, cap):
     gc_cmdr = CMDR._replace(is_gc=True)
-    pool = big_pool(n_gc=5, gc_kw="other zombies you control get +1/+1")
-    brew = brew_deck(gc_cmdr, pool, [])
-    assert len(brew.gc_hits) <= 2   # commander occupies one GC slot
+    pool = big_pool(n_gc=9, gc_kw="other zombies you control get +1/+1")
+    brew = brew_deck(gc_cmdr, pool, [], bracket=bracket)
+    assert len(brew.gc_hits) == cap - 1   # commander occupies one GC slot
+
+
+@pytest.mark.parametrize("bracket, cap", [(3, 0), (4, 3)])
+def test_fast_mana_game_changers_have_their_own_cap(bracket, cap):
+    pool = big_pool() + [pc(f"Fast Rock {i}", cmc=0, gc=True, fast=True, tags=("ramp",),
+                            text="other zombies you control get +1/+1") for i in range(5)]
+    brew = brew_deck(CMDR, pool, [], bracket=bracket)
+    assert len(brew.gc_hits) == cap
+
+
+def test_bracket_3_skips_two_card_combos():
+    # `pieces` excludes the commander: one piece = a two-card combo, two = three cards.
+    pool = big_pool()
+    two = {"pieces": ["Filler 000"], "produces": ["Infinite damage"], "popularity": 9}
+    three = {"pieces": ["Filler 001", "Filler 002"], "produces": ["Infinite damage"], "popularity": 9}
+    assert brew_deck(CMDR, pool, [two], bracket=4).combos_seeded == 1
+    assert brew_deck(CMDR, pool, [two], bracket=3).combos_seeded == 0
+    assert brew_deck(CMDR, pool, [three], bracket=3).combos_seeded == 1
 
 
 def test_mld_is_always_excluded():

@@ -51,8 +51,10 @@ Hard-won lessons from prior analysis. Each entry exists because a mistake was ma
 Ground truth is `REF_Game_Changers_List.md`. These are common points of confusion:
 
 - **Deflecting Swat: OFF the list** (removed October 2025).
+- **Added December 2026:** Mana Drain, Entomb, Displacer Kitten, Mox Opal, Mox Amber, Gemstone Caverns, Demonic Consultation, Tainted Pact, Griselbrand, Sylvan Primordial.
+- **Fast mana is counted separately.** None of WotC's Permanent Fast Mana cards are allowed in Bracket 3, and at most three in Bracket 4. Jeska's Will is not one of them.
 - **Doubling Season: NOT a Game Changer.** Frequently assumed to be; it isn't.
-- **On the list and commonly relevant:** Smothering Tithe, Gamble, Jeska's Will, Teferi's Protection (→ Aang's Shelter), Enlightened Tutor, Mana Drain, Cyclonic Rift, Drannith Magistrate, Fierce Guardianship, Rhystic Study, Mystic Remora.
+- **On the list and commonly relevant:** Smothering Tithe, Gamble, Jeska's Will, Teferi's Protection (→ Aang's Shelter), Enlightened Tutor, Mana Drain, Cyclonic Rift, Drannith Magistrate, Fierce Guardianship, Rhystic Study.
 
 Always re-verify against the current list before finalizing a deck.
 

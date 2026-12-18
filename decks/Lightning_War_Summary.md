@@ -8,8 +8,8 @@
 | **Colors** | Grixis (UBR) |
 | **Archetype** | Combo-Race spellslinger — Azula infinite combo (primary) + copy-amplified X-spell burn (backup) |
 | **Pitch** | While Fire Lord Azula attacks, every spell you cast is copied — twice with Twinning Staff out; the deck builds to the one swing where that turns an infinite mana loop or a big burn spell lethal for the whole table. |
-| **Bracket** | 3 by GC count (3/3). B4-in-spirit; infinites pod-approved ([[infinites_ok_in_pod]]); no MLD, no repeatable extra turns. |
-| **Game Changers** | Fierce Guardianship, Gifts Ungiven, Mystical Tutor (3 of 3) |
+| **Bracket** | 4. Fast mana, plus two-card combos such as Turnabout + Reiterate. No MLD, no repeatable extra turns. |
+| **Game Changers** | Fierce Guardianship, Gemstone Caverns, Gifts Ungiven, Mystical Tutor (4 of 6; fast mana 1 of 3) |
 | **Conversion Check** | **19/20 (A)** · audited 2026-06-28 |
 | **Kill Window** | Clock: **T8 decap / T9 table** best-line goldfish · burn race ∪ Reiterate/Seething Song combo raced on ONE game (lw_clock_lab.py --mode bestline, 2026-06-28). Race-only was T10/>T14; the combo (CAST ~T9) is the fast table kill. Per-line clocks in Kill Window below. |
 | **Status** | built — `lightning-war-20260706.txt` (ground truth) |
@@ -214,7 +214,7 @@ Verified via `card_lookup.py` (read the card + rulings).
 - Command Beacon
 - Command Tower
 - Fiery Islet
-- Gemstone Caverns
+- Gemstone Caverns  *(GC)*
 - Haunted Ridge
 - Horizon of Progress
 - Island
