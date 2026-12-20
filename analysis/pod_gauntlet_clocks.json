@@ -15,7 +15,7 @@
     "decap": [
       17,
       49,
-      78,
+      77,
       92,
       98,
       99,
@@ -140,6 +140,48 @@
     ],
     "src": "lab bps_clock_lab --mode goblin_owned_gc @20k on collateral-damage-20261220.txt (six infinites; promoted 2026-12-20)"
   },
+  "mass_production": {
+    "name": "Mass Production",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "decap": [
+      6,
+      27,
+      58,
+      80,
+      90,
+      95,
+      99,
+      100
+    ],
+    "table": [
+      0,
+      1,
+      7,
+      22,
+      44,
+      65,
+      88,
+      96
+    ],
+    "med": [
+      "T7",
+      "T10"
+    ],
+    "never": [
+      0,
+      4
+    ],
+    "src": "lab mp_clock_lab @20k on mass-production-owned-20260717.txt (go-wide swarm; Akroma swap 2026-07-17)"
+  },
   "genome_project": {
     "name": "The Genome Project",
     "grid": [
@@ -196,11 +238,11 @@
     ],
     "decap": [
       3,
-      19,
-      63,
-      87,
-      94,
-      97,
+      17,
+      62,
+      86,
+      93,
+      96,
       99,
       100
     ],
@@ -209,10 +251,10 @@
       0,
       2,
       13,
-      38,
-      63,
-      94,
-      99
+      37,
+      64,
+      93,
+      98
     ],
     "med": [
       "T7",
@@ -281,10 +323,10 @@
     "decap": [
       4,
       18,
-      46,
-      69,
-      82,
-      89,
+      44,
+      67,
+      81,
+      88,
       96,
       99
     ],
@@ -293,10 +335,10 @@
       0,
       3,
       16,
-      40,
-      61,
-      85,
-      95
+      39,
+      59,
+      83,
+      94
     ],
     "med": [
       "T8",
@@ -323,19 +365,19 @@
       0,
       1,
       11,
-      48,
-      76,
+      47,
+      78,
       96,
       99
     ],
     "table": [
       0,
       0,
-      2,
-      6,
+      1,
+      7,
       16,
       58,
-      85
+      86
     ],
     "med": [
       "T8",
@@ -404,7 +446,7 @@
     "decap": [
       3,
       12,
-      29,
+      30,
       54,
       74,
       86,
@@ -413,11 +455,11 @@
     ],
     "table": [
       0,
-      0,
+      1,
       3,
       11,
       26,
-      44,
+      45,
       75,
       91
     ],
@@ -530,7 +572,7 @@
     "decap": [
       4,
       16,
-      36,
+      37,
       57,
       68,
       84,
@@ -570,17 +612,17 @@
       14
     ],
     "decap": [
-      12,
-      29,
+      11,
+      28,
       42,
       56,
       71,
-      83,
+      84,
       96,
       99
     ],
     "table": [
-      12,
+      11,
       28,
       38,
       45,
@@ -639,7 +681,7 @@
       5,
       62
     ],
-    "src": "lab gd_clock_lab @8k"
+    "src": "lab gd_clock_lab @40k (2026-06-23 ramp+Craterhoof swap; --refresh)"
   },
   "crystal_sickness": {
     "name": "Crystal Sickness",
@@ -814,47 +856,5 @@
       2
     ],
     "src": "lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)"
-  },
-  "mass_production": {
-    "name": "Mass Production",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "decap": [
-      6,
-      25,
-      56,
-      78,
-      89,
-      94,
-      99,
-      100
-    ],
-    "table": [
-      0,
-      1,
-      6,
-      20,
-      42,
-      63,
-      87,
-      96
-    ],
-    "med": [
-      "T7",
-      "T10"
-    ],
-    "never": [
-      0,
-      4
-    ],
-    "src": "lab mp_clock_lab @20k on mass-production-owned-20260717.txt (go-wide swarm; Akroma swap 2026-07-17)"
   }
 }

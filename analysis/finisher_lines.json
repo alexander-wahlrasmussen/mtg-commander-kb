@@ -10,954 +10,6 @@
     "status": "PILOT \u2014 only lightning_war is split (real per-line labs); the rest are single pass-through lines until their labs emit per-line turns. UNCALIBRATED.",
     "trials": 8000
   },
-  "genome_project": {
-    "name": "The Genome Project",
-    "grid": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "storm",
-        "decap": [
-          1,
-          8,
-          41,
-          82,
-          95,
-          98,
-          99,
-          99
-        ],
-        "table": [
-          0,
-          2,
-          18,
-          49,
-          78,
-          93,
-          97,
-          99
-        ],
-        "med": [
-          "T7",
-          "T8"
-        ],
-        "never": [
-          0,
-          1
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab gp_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "radiation_sickness": {
-    "name": "Radiation Sickness",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combat",
-        "decap": [
-          6,
-          34,
-          76,
-          91,
-          95,
-          98,
-          99,
-          100
-        ],
-        "table": [
-          0,
-          1,
-          5,
-          22,
-          50,
-          75,
-          96,
-          99
-        ],
-        "med": [
-          "T7",
-          "T10"
-        ],
-        "never": [
-          0,
-          1
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab rs_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "replication_crisis": {
-    "name": "The Replication Crisis",
-    "grid": [
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combo",
-        "decap": [
-          0,
-          0,
-          4,
-          18,
-          59,
-          80,
-          94,
-          99
-        ],
-        "table": [
-          0,
-          0,
-          2,
-          5,
-          9,
-          13,
-          41,
-          80
-        ],
-        "med": [
-          "T7",
-          "T10"
-        ],
-        "never": [
-          1,
-          20
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab rc_speed_lab @8k (ALL-IN ceiling; SQUAD defended proxy ~1 turn slower)); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "lorehold_spirits": {
-    "name": "Lorehold Spirits",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combat",
-        "decap": [
-          4,
-          18,
-          46,
-          69,
-          82,
-          89,
-          96,
-          99
-        ],
-        "table": [
-          0,
-          0,
-          3,
-          16,
-          40,
-          61,
-          85,
-          95
-        ],
-        "med": [
-          "T8",
-          "T10"
-        ],
-        "never": [
-          1,
-          5
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab lor_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "exiles_return": {
-    "name": "The Exile's Return",
-    "grid": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "finisher",
-        "decap": [
-          0,
-          1,
-          9,
-          39,
-          70,
-          94,
-          99
-        ],
-        "table": [
-          0,
-          0,
-          1,
-          6,
-          15,
-          54,
-          83
-        ],
-        "med": [
-          "T8",
-          "T10"
-        ],
-        "never": [
-          1,
-          12
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab er_speed_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "zero_sum_game": {
-    "name": "Zero-Sum Game",
-    "grid": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combo",
-        "decap": [
-          3,
-          12,
-          25,
-          37,
-          48,
-          56,
-          64,
-          75
-        ],
-        "table": [
-          3,
-          12,
-          25,
-          37,
-          48,
-          56,
-          64,
-          75
-        ],
-        "med": [
-          "T9",
-          "T9"
-        ],
-        "never": [
-          25,
-          25
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab wb_clock_lab @8k (combo lifeloop, board-independent -> converge)); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "curse_of_the_scarab": {
-    "name": "Curse of the Scarab",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combat",
-        "decap": [
-          3,
-          13,
-          32,
-          56,
-          75,
-          86,
-          96,
-          99
-        ],
-        "table": [
-          0,
-          1,
-          4,
-          12,
-          28,
-          46,
-          76,
-          91
-        ],
-        "med": [
-          "T8",
-          "T11"
-        ],
-        "never": [
-          1,
-          9
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab cos_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "bumbleflower": {
-    "name": "Ms. Bumbleflower",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "finisher",
-        "decap": [
-          0,
-          7,
-          38,
-          82,
-          96,
-          99,
-          100,
-          100
-        ],
-        "table": [
-          0,
-          0,
-          0,
-          0,
-          3,
-          17,
-          82,
-          97
-        ],
-        "med": [
-          "T8",
-          "T11"
-        ],
-        "never": [
-          0,
-          2
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab bmf_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "eldrazi_stampede": {
-    "name": "Eldrazi Stampede Chaos",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combat",
-        "decap": [
-          3,
-          10,
-          28,
-          52,
-          73,
-          87,
-          97,
-          99
-        ],
-        "table": [
-          0,
-          0,
-          1,
-          3,
-          11,
-          26,
-          67,
-          91
-        ],
-        "med": [
-          "T8",
-          "T12"
-        ],
-        "never": [
-          1,
-          8
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab esc_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "dark_lords_army": {
-    "name": "The Dark Lord's Army",
-    "grid": [
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14,
-      16
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "chip",
-        "decap": [
-          4,
-          16,
-          36,
-          57,
-          68,
-          84,
-          93,
-          97
-        ],
-        "table": [
-          0,
-          0,
-          1,
-          6,
-          19,
-          58,
-          78,
-          90
-        ],
-        "med": [
-          "T9",
-          "T12"
-        ],
-        "never": [
-          3,
-          10
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab dla_clock_lab @8k (MID pod tempo \u2014 engine is opponent-driven)); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "lightning_war": {
-    "name": "Lightning War",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": true,
-    "lines": [
-      {
-        "grid": [
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          12,
-          14
-        ],
-        "decap": [
-          0,
-          1,
-          7,
-          21,
-          44,
-          65,
-          89,
-          98
-        ],
-        "table": [
-          0,
-          0,
-          0,
-          1,
-          3,
-          7,
-          21,
-          42
-        ],
-        "med": [
-          "T10",
-          ">T (never in horizon)"
-        ],
-        "never": [
-          2,
-          58
-        ],
-        "line_id": "burn",
-        "kind": "finisher",
-        "disablers": [
-          "rule_of_law"
-        ],
-        "note": "X-burn race + per-cast pinger chip \u2014 needs to CHAIN several noncreature spells a turn; a one-spell lock collapses it. Graveyard-independent."
-      },
-      {
-        "grid": [
-          5,
-          6,
-          7,
-          8,
-          9,
-          10,
-          12,
-          14
-        ],
-        "decap": [
-          11,
-          27,
-          38,
-          45,
-          51,
-          56,
-          65,
-          71
-        ],
-        "table": [
-          11,
-          27,
-          38,
-          45,
-          51,
-          56,
-          65,
-          71
-        ],
-        "med": [
-          "T9",
-          "T9"
-        ],
-        "never": [
-          29,
-          29
-        ],
-        "line_id": "combo",
-        "kind": "combo",
-        "disablers": [
-          "rule_of_law"
-        ],
-        "note": "Reiterate+Seething Song / Narset \u2014 the go-off turn casts MULTIPLE noncreature spells, so a one-spell lock stops it. Primary assembly is from hand, so graveyard hate does NOT disable it."
-      }
-    ],
-    "bestline_check": {
-      "grid": [
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        12,
-        14
-      ],
-      "decap": [
-        11,
-        28,
-        41,
-        55,
-        70,
-        83,
-        96,
-        99
-      ],
-      "table": [
-        11,
-        27,
-        38,
-        45,
-        52,
-        59,
-        71,
-        83
-      ],
-      "med": [
-        "T8",
-        "T9"
-      ],
-      "never": [
-        1,
-        17
-      ]
-    }
-  },
-  "grand_design": {
-    "name": "The Grand Design",
-    "grid": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "finisher",
-        "decap": [
-          0,
-          0,
-          3,
-          12,
-          33,
-          59,
-          79,
-          95
-        ],
-        "table": [
-          0,
-          0,
-          0,
-          0,
-          2,
-          6,
-          13,
-          38
-        ],
-        "med": [
-          "T9",
-          ">T12"
-        ],
-        "never": [
-          5,
-          62
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab gd_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "crystal_sickness": {
-    "name": "Crystal Sickness",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "chip",
-        "decap": [
-          0,
-          1,
-          7,
-          19,
-          34,
-          48,
-          68,
-          79
-        ],
-        "table": [
-          0,
-          0,
-          1,
-          6,
-          15,
-          27,
-          50,
-          66
-        ],
-        "med": [
-          "T11",
-          "T13"
-        ],
-        "never": [
-          20,
-          34
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab cs_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "croak_and_dagger": {
-    "name": "The Calamity Tax",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "finisher",
-        "decap": [
-          0,
-          3,
-          11,
-          25,
-          44,
-          63,
-          87,
-          96
-        ],
-        "table": [
-          0,
-          3,
-          10,
-          22,
-          36,
-          51,
-          74,
-          86
-        ],
-        "med": [
-          "T10",
-          "T10"
-        ],
-        "never": [
-          4,
-          14
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab ct_speed_lab kill_turns on croak-and-dagger-20260623.txt @12k dig=2 (deployed grind-fortress + anti-dragon pkg; dig-band: T13 floor@0 / T9 ceiling@3; 2026-06-15)); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "forced_liquidation": {
-    "name": "Forced Liquidation",
-    "grid": [
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "finisher",
-        "decap": [
-          1,
-          5,
-          15,
-          34,
-          56,
-          74,
-          86,
-          96
-        ],
-        "table": [
-          0,
-          3,
-          9,
-          21,
-          40,
-          59,
-          73,
-          89
-        ],
-        "med": [
-          "T8",
-          "T9"
-        ],
-        "never": [
-          4,
-          11
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab kfk_clock_lab @40k 2026-06-28); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "creative_destruction": {
-    "name": "Creative Destruction",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14,
-      16
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "chip",
-        "decap": [
-          0,
-          1,
-          6,
-          23,
-          50,
-          73,
-          93,
-          97,
-          99
-        ],
-        "table": [
-          0,
-          1,
-          3,
-          7,
-          17,
-          36,
-          76,
-          93,
-          98
-        ],
-        "med": [
-          "T10",
-          "T11"
-        ],
-        "never": [
-          1,
-          2
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab ws_clock_lab @40k on creative-destruction-20260711.txt (Mazirek combo + land-sac drain; promoted 2026-07-11)); not yet split into per-line CDFs"
-      }
-    ]
-  },
-  "mass_production": {
-    "name": "Mass Production",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "combat",
-        "decap": [
-          6,
-          25,
-          56,
-          78,
-          89,
-          94,
-          99,
-          100
-        ],
-        "table": [
-          0,
-          1,
-          6,
-          20,
-          42,
-          63,
-          87,
-          96
-        ],
-        "med": [
-          "T7",
-          "T10"
-        ],
-        "never": [
-          0,
-          4
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab mp_clock_lab @20k on mass-production-owned-20260717.txt (go-wide swarm; Akroma swap 2026-07-17)); not yet split into per-line CDFs"
-      }
-    ]
-  },
   "gold_standard": {
     "name": "Gold Standard",
     "grid": [
@@ -979,7 +31,7 @@
         "decap": [
           17,
           49,
-          78,
+          77,
           92,
           98,
           99,
@@ -1120,6 +172,957 @@
         ],
         "disablers": [],
         "note": "single harvested pod_gauntlet line (lab bps_clock_lab --mode goblin_owned_gc @20k on collateral-damage-20261220.txt (six infinites; promoted 2026-12-20)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "mass_production": {
+    "name": "Mass Production",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combat",
+        "decap": [
+          6,
+          27,
+          58,
+          80,
+          90,
+          95,
+          99,
+          100
+        ],
+        "table": [
+          0,
+          1,
+          7,
+          22,
+          44,
+          65,
+          88,
+          96
+        ],
+        "med": [
+          "T7",
+          "T10"
+        ],
+        "never": [
+          0,
+          4
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab mp_clock_lab @20k on mass-production-owned-20260717.txt (go-wide swarm; Akroma swap 2026-07-17)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "genome_project": {
+    "name": "The Genome Project",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "storm",
+        "decap": [
+          1,
+          8,
+          41,
+          82,
+          95,
+          98,
+          99,
+          99
+        ],
+        "table": [
+          0,
+          2,
+          18,
+          49,
+          78,
+          93,
+          97,
+          99
+        ],
+        "med": [
+          "T7",
+          "T8"
+        ],
+        "never": [
+          0,
+          1
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab gp_clock_lab @8k); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "radiation_sickness": {
+    "name": "Radiation Sickness",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combat",
+        "decap": [
+          3,
+          17,
+          62,
+          86,
+          93,
+          96,
+          99,
+          100
+        ],
+        "table": [
+          0,
+          0,
+          2,
+          13,
+          37,
+          64,
+          93,
+          98
+        ],
+        "med": [
+          "T7",
+          "T10"
+        ],
+        "never": [
+          0,
+          1
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab rs_clock_lab @8k \u00b7 Mothman summoning-sickness fix 2026-06-29 \u00b7 Mindcrank-amp gated on Bloodchief 2026-07-02 (table -2pp; med T7/T10 holds)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "replication_crisis": {
+    "name": "The Replication Crisis",
+    "grid": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combo",
+        "decap": [
+          0,
+          0,
+          4,
+          18,
+          59,
+          80,
+          94,
+          99
+        ],
+        "table": [
+          0,
+          0,
+          2,
+          5,
+          9,
+          13,
+          41,
+          80
+        ],
+        "med": [
+          "T7",
+          "T10"
+        ],
+        "never": [
+          1,
+          20
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab rc_speed_lab @8k (ALL-IN ceiling; SQUAD defended proxy ~1 turn slower)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "lorehold_spirits": {
+    "name": "Lorehold Spirits",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combat",
+        "decap": [
+          4,
+          18,
+          44,
+          67,
+          81,
+          88,
+          96,
+          99
+        ],
+        "table": [
+          0,
+          0,
+          3,
+          16,
+          39,
+          59,
+          83,
+          94
+        ],
+        "med": [
+          "T8",
+          "T10"
+        ],
+        "never": [
+          1,
+          5
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab lor_clock_lab @8k); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "exiles_return": {
+    "name": "The Exile's Return",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "finisher",
+        "decap": [
+          0,
+          1,
+          11,
+          47,
+          78,
+          96,
+          99
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          7,
+          16,
+          58,
+          86
+        ],
+        "med": [
+          "T8",
+          "T10"
+        ],
+        "never": [
+          1,
+          12
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab er_speed_lab @8k (Zuko MV3 fix 2026-06-29)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "zero_sum_game": {
+    "name": "Zero-Sum Game",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combo",
+        "decap": [
+          7,
+          20,
+          36,
+          50,
+          61,
+          70,
+          76,
+          85
+        ],
+        "table": [
+          7,
+          20,
+          36,
+          50,
+          61,
+          70,
+          76,
+          85
+        ],
+        "med": [
+          "T7",
+          "T7"
+        ],
+        "never": [
+          15,
+          15
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab wb_clock_lab @40k (2026-12-06: refit + Tooth and Nail rev; combo lifeloop, board-independent -> converge)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "curse_of_the_scarab": {
+    "name": "Curse of the Scarab",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combat",
+        "decap": [
+          3,
+          12,
+          30,
+          54,
+          74,
+          86,
+          96,
+          99
+        ],
+        "table": [
+          0,
+          1,
+          3,
+          11,
+          26,
+          45,
+          75,
+          91
+        ],
+        "med": [
+          "T8",
+          "T11"
+        ],
+        "never": [
+          1,
+          9
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab cos_clock_lab @8k \u00b7 Diregraf no-self-token fix 2026-06-29 (~1pp; med T8/T11 holds)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "bumbleflower": {
+    "name": "Ms. Bumbleflower",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "finisher",
+        "decap": [
+          1,
+          7,
+          36,
+          78,
+          95,
+          98,
+          100,
+          100
+        ],
+        "table": [
+          0,
+          1,
+          2,
+          5,
+          15,
+          35,
+          86,
+          98
+        ],
+        "med": [
+          "T8",
+          "T11"
+        ],
+        "never": [
+          0,
+          2
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab bmf_clock_lab @40k (2026-07-03 quiet-exits package: +Approach/+Alarm/+Wizard Class on this-bunny-goes-to-market-20260703.txt; close-mixture 60% combat / 32% Approach / 8% Alarm)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "eldrazi_stampede": {
+    "name": "Eldrazi Stampede Chaos",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combat",
+        "decap": [
+          1,
+          7,
+          22,
+          47,
+          70,
+          84,
+          95,
+          99
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          3,
+          12,
+          29,
+          71,
+          91
+        ],
+        "med": [
+          "T9",
+          "T11"
+        ],
+        "never": [
+          1,
+          9
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab zhu_clock_lab @40k (2026-12-05 physical-build swaps on eldrazi-stampede-chaos-20261205.txt: Urza lands/Ornithopter/Vanquisher's Banner; 2026-08-08 Zhulodok rebuild)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "dark_lords_army": {
+    "name": "The Dark Lord's Army",
+    "grid": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "chip",
+        "decap": [
+          4,
+          16,
+          37,
+          57,
+          68,
+          84,
+          93,
+          97
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          6,
+          19,
+          58,
+          78,
+          90
+        ],
+        "med": [
+          "T9",
+          "T12"
+        ],
+        "never": [
+          3,
+          10
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab dla_clock_lab @8k (MID pod tempo \u2014 engine is opponent-driven)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "lightning_war": {
+    "name": "Lightning War",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": true,
+    "lines": [
+      {
+        "grid": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14
+        ],
+        "decap": [
+          0,
+          1,
+          6,
+          21,
+          43,
+          64,
+          90,
+          98
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          1,
+          3,
+          7,
+          22,
+          44
+        ],
+        "med": [
+          "T10",
+          ">T (never in horizon)"
+        ],
+        "never": [
+          2,
+          56
+        ],
+        "line_id": "burn",
+        "kind": "finisher",
+        "disablers": [
+          "rule_of_law"
+        ],
+        "note": "X-burn race + per-cast pinger chip \u2014 needs to CHAIN several noncreature spells a turn; a one-spell lock collapses it. Graveyard-independent."
+      },
+      {
+        "grid": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14
+        ],
+        "decap": [
+          12,
+          28,
+          38,
+          45,
+          50,
+          55,
+          64,
+          71
+        ],
+        "table": [
+          12,
+          28,
+          38,
+          45,
+          50,
+          55,
+          64,
+          71
+        ],
+        "med": [
+          "T9",
+          "T9"
+        ],
+        "never": [
+          29,
+          29
+        ],
+        "line_id": "combo",
+        "kind": "combo",
+        "disablers": [
+          "rule_of_law"
+        ],
+        "note": "Reiterate+Seething Song / Narset \u2014 the go-off turn casts MULTIPLE noncreature spells, so a one-spell lock stops it. Primary assembly is from hand, so graveyard hate does NOT disable it."
+      }
+    ],
+    "bestline_check": {
+      "grid": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12,
+        14
+      ],
+      "decap": [
+        12,
+        29,
+        42,
+        56,
+        71,
+        83,
+        96,
+        99
+      ],
+      "table": [
+        12,
+        28,
+        38,
+        45,
+        52,
+        59,
+        73,
+        84
+      ],
+      "med": [
+        "T8",
+        "T9"
+      ],
+      "never": [
+        1,
+        16
+      ]
+    }
+  },
+  "grand_design": {
+    "name": "The Grand Design",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "finisher",
+        "decap": [
+          0,
+          0,
+          3,
+          12,
+          33,
+          59,
+          79,
+          95
+        ],
+        "table": [
+          0,
+          0,
+          0,
+          0,
+          2,
+          6,
+          13,
+          38
+        ],
+        "med": [
+          "T9",
+          ">T12"
+        ],
+        "never": [
+          5,
+          62
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab gd_clock_lab @40k (2026-06-23 ramp+Craterhoof swap; --refresh)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "crystal_sickness": {
+    "name": "Crystal Sickness",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "chip",
+        "decap": [
+          0,
+          1,
+          7,
+          19,
+          34,
+          48,
+          68,
+          79
+        ],
+        "table": [
+          0,
+          0,
+          1,
+          6,
+          15,
+          27,
+          50,
+          66
+        ],
+        "med": [
+          "T11",
+          "T13"
+        ],
+        "never": [
+          20,
+          34
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab cs_clock_lab @8k); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "croak_and_dagger": {
+    "name": "Croak and Dagger",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "finisher",
+        "decap": [
+          0,
+          2,
+          13,
+          37,
+          62,
+          79,
+          88,
+          96,
+          99
+        ],
+        "table": [
+          0,
+          2,
+          12,
+          36,
+          61,
+          78,
+          87,
+          96,
+          98
+        ],
+        "med": [
+          "T8",
+          "T8"
+        ],
+        "never": [
+          1,
+          2
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-14 rebuild)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "forced_liquidation": {
+    "name": "Forced Liquidation",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "finisher",
+        "decap": [
+          0,
+          2,
+          8,
+          21,
+          42,
+          60,
+          75,
+          92
+        ],
+        "table": [
+          0,
+          1,
+          4,
+          13,
+          27,
+          45,
+          61,
+          82
+        ],
+        "med": [
+          "T9",
+          "T10"
+        ],
+        "never": [
+          8,
+          18
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab kfk_clock_lab @40k \u00b7 lethal-or-bust >=2-punisher gate + Kefka summoning-sickness fix 2026-07-02 (was T8/T9; +1 turn)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "creative_destruction": {
+    "name": "Creative Destruction",
+    "grid": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "chip",
+        "decap": [
+          0,
+          1,
+          6,
+          24,
+          53,
+          75,
+          93,
+          98,
+          99
+        ],
+        "table": [
+          0,
+          1,
+          3,
+          7,
+          17,
+          35,
+          76,
+          93,
+          98
+        ],
+        "med": [
+          "T9",
+          "T11"
+        ],
+        "never": [
+          1,
+          2
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)); not yet split into per-line CDFs"
       }
     ]
   }

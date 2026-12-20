@@ -84,7 +84,7 @@ Board wipes feed the plan rather than break it: sacrificed and killed lands recu
 
 ## Known Weaknesses
 
-- **Slow decap (median T10).** It cannot win a race — against the T6–7 pod it must survive to grind, leaning heavily on its removal + the Abolisher-proof combo (pure-race P(decap) is only ~8%; measured P(win) 23% rides its disruption).
+- **Slow decap (median T9).** It cannot win a race — against the T6–7 pod it must survive to grind, leaning heavily on its removal + the Abolisher-proof combo (pure-race P(decap) is only ~9%; measured P(win) 24% rides its disruption — `pod_gauntlet.py` 2026-12-20).
 - **Combo is two singletons + only three tutors.** No redundancy in the Broodscale slot; Natural Order can't fetch the devoid half. A well-timed graveyard-hate piece also slows the Splendid Reclamation recursion the fair plan leans on.
 - **Station gate on the drain.** Until Hearthhull reaches 8 charge (median T8–9), the commander is a draw engine only — the drain is not a fast clock, it's an accelerant.
 
