@@ -228,7 +228,10 @@ FORCED_LIQUIDATION = {
         "Swan Song":                ({"C"}, 1, {"ios"}),
         "An Offer You Can't Refuse": ({"C"}, 1, {"ios"}),
         "Arcane Denial":            ({"C"}, 2, {"ios"}),
-        "Drown in the Loch":        ({"C", "R", "P"}, 2, {"ios"}),  # genuinely both modes
+        # 2026-12-20: repointed to the 07-07 swaps (Drown in the Loch -> Abrade,
+        # Deflecting Swat -> Spell Pierce, Blasphemous Act -> Deadly Tempest)
+        "Spell Pierce":             ({"C"}, 1, {"ios"}),            # soft counter vs noncreature
+        "Abrade":                   ({"R", "P"}, 2, {"ios"}),       # 3 to a creature or destroy an artifact
         "Soul Shatter":             ({"R", "P"}, 3, {"ios"}),       # edict on highest-MV: hits combo bodies
         "Heartless Act":            ({"R", "P"}, 2, {"ios"}),
         "Go for the Throat":        ({"R", "P"}, 2, {"ios"}),
@@ -236,7 +239,7 @@ FORCED_LIQUIDATION = {
         "Rakdos Charm":             ({"R", "P"}, 2, {"ios"}),
         "Chaos Warp":               ({"R", "P"}, 3, {"ios"}),
         "Bloodchief's Thirst":      ({"P"}, 1, {"ios"}),            # SORCERY: preempt only
-        "Blasphemous Act":          ({"P"}, 5, {"ios"}),            # cost-reduction judgment override (MV9)
+        "Deadly Tempest":           ({"P"}, 6, {"ios"}),            # SORCERY wipe: preempt only
         "Cursed Totem":             ({"S"}, 2, set()),
     },
     "tutors": {

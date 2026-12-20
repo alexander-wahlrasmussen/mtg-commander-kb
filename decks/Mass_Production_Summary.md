@@ -64,7 +64,7 @@ Scored from the list per `reference/REF_The_Conversion_Check.md`. Four judged ax
 | **Core Loop** | **5/5** | 22 token makers + 4 doublers/tripler + 2 counter-doublers serve one machine; immediately recognizable, highly redundant. |
 | **Kill Reliability** | **4/5** | Fast (decap T7 measured) with redundant, card-independent finishers — but they share ONE mechanism (combat), so the redundancy is in pieces, not axes. |
 | **Durability** | **3/5** | Measured: +2/+3 turn recovery from a wrath; cheap redundant rebuilds + surviving enchantment doublers; three protection instants (Akroma's Will added 07-17) blunt the sweeper tax the lab can't model. |
-| **Interaction** | **3/5** | 10 pieces (7 removal + 3 team protection), all instant-speed after the 07-17 swap — but zero stack interaction and zero proactive statics (delay_lab: 48% answer T7 → 5% under Abolisher, pre-swap; Stroke-for-Skyclave is strictly faster, not re-run). |
+| **Interaction** | **3/5** | 10 pieces (7 removal + 3 team protection), all instant-speed after the 07-17 swap — but zero stack interaction and zero proactive statics (delay_lab 2026-12-20, post-swap spec: 54% answer T7 → 5% under Abolisher). |
 
 **Reading:** Solid B. The limiting structure is **axis-monotony** (everything is combat) — priced at 50% vs a blocking wall and 5% disruption under Abolisher, both measured.
 
@@ -78,7 +78,7 @@ Scored from the list per `reference/REF_The_Conversion_Check.md`. Four judged ax
 
 ## Interaction Package
 
-**10 pieces total.** Removal: 7 — Swords to Plowshares, Path to Exile, Generous Gift, Beast Within, Stroke of Midnight, Zuko's Exile, Battle Menu (modal). Counters: 0 (off-color). Protection: Heroic Intervention, Flawless Maneuver (free), Akroma's Will. Instant speed: 100%. Measured availability (delay_lab, pre-swap spec): 48% hold-an-answer on the pod's T7 — **collapsing to 5% under Grand Abolisher** (no statics, no own-turn locks). The 07-17 Stroke-for-Skyclave swap makes the suite strictly faster (instant vs ETB body); not re-run.
+**10 pieces total.** Removal: 7 — Swords to Plowshares, Path to Exile, Generous Gift, Beast Within, Stroke of Midnight, Zuko's Exile, Battle Menu (modal). Counters: 0 (off-color). Protection: Heroic Intervention, Flawless Maneuver (free), Akroma's Will. Instant speed: 100%. Measured availability (delay_lab 2026-12-20, post-swap spec with Stroke of Midnight): 54% hold-an-answer on the pod's T7 (was 48% with Skyclave Apparition) — **collapsing to 5% under Grand Abolisher** (no statics, no own-turn locks).
 
 -----
 
