@@ -1,6 +1,8 @@
-# Proposal: "Dwarven Hoard": Magda, Brazen Outlaw (mono-R Treasure loop combo)
+# Proposal: "Gold Standard": Magda, Brazen Outlaw (mono-R Treasure loop combo)
 
 *Status: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
+
+*Named 2026-12-20: **Gold Standard** (working name was "Dwarven Hoard"; the `dwarven-hoard-*` list files keep their names).*
 
 *Updated 2026-12-05: **build list is now `decks/considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`**. The Eldrazi Zhulodok rebuild takes Roaming Throne, Inventors' Fair and Blast Zone. They are replaced by owned, free Storm-Kiln Artist, Treasure Vault and a Mountain. The buy list is unchanged (re-checked with `buy_list.py`'s ownership logic: the same 120 cards). Clock cost is about 3 points by T5; see "After the Zhulodok rebuild" below.*
 
