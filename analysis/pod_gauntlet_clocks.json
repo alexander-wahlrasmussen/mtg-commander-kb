@@ -1,4 +1,145 @@
 {
+  "gold_standard": {
+    "name": "Gold Standard",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "decap": [
+      17,
+      49,
+      78,
+      92,
+      98,
+      99,
+      100,
+      100,
+      100
+    ],
+    "table": [
+      17,
+      49,
+      77,
+      92,
+      98,
+      99,
+      100,
+      100,
+      100
+    ],
+    "med": [
+      "T6",
+      "T6"
+    ],
+    "never": [
+      0,
+      0
+    ],
+    "src": "lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220.txt (Treasure loop; promoted 2026-12-20)"
+  },
+  "foreign_aid": {
+    "name": "Foreign Aid",
+    "grid": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "decap": [
+      6,
+      38,
+      66,
+      79,
+      86,
+      91,
+      95,
+      97,
+      99,
+      100
+    ],
+    "table": [
+      6,
+      38,
+      66,
+      79,
+      86,
+      91,
+      95,
+      97,
+      99,
+      100
+    ],
+    "med": [
+      "T5",
+      "T5"
+    ],
+    "never": [
+      0,
+      0
+    ],
+    "src": "lab bps_clock_lab --mode dack @20k on foreign-aid-20261220.txt (Dack resolves = kill; promoted 2026-12-20)"
+  },
+  "collateral_damage": {
+    "name": "Collateral Damage",
+    "grid": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "decap": [
+      1,
+      5,
+      19,
+      38,
+      55,
+      69,
+      78,
+      85,
+      93,
+      97
+    ],
+    "table": [
+      1,
+      5,
+      19,
+      38,
+      55,
+      69,
+      78,
+      85,
+      93,
+      97
+    ],
+    "med": [
+      "T7",
+      "T7"
+    ],
+    "never": [
+      3,
+      3
+    ],
+    "src": "lab bps_clock_lab --mode goblin_owned_gc @20k on collateral-damage-20261220.txt (six infinites; promoted 2026-12-20)"
+  },
   "genome_project": {
     "name": "The Genome Project",
     "grid": [

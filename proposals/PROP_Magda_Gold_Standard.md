@@ -1,14 +1,14 @@
 # Proposal: "Gold Standard": Magda, Brazen Outlaw (mono-R Treasure loop combo)
 
-*Status: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
+*Status: **BUILT, promoted 2026-12-20** as Gold Standard — list `../decks/gold-standard-20261220.txt`, Summary `../decks/Gold_Standard_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
 
 *Named 2026-12-20: **Gold Standard** (working name was "Dwarven Hoard"; the `dwarven-hoard-*` list files keep their names).*
 
-*Updated 2026-12-05: **build list is now `decks/considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`**. The Eldrazi Zhulodok rebuild takes Roaming Throne, Inventors' Fair and Blast Zone. They are replaced by owned, free Storm-Kiln Artist, Treasure Vault and a Mountain. The buy list is unchanged (re-checked with `buy_list.py`'s ownership logic: the same 120 cards). Clock cost is about 3 points by T5; see "After the Zhulodok rebuild" below.*
+*Updated 2026-12-05: **build list is now `decks/gold-standard-20261220.txt` (was `considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`)**. The Eldrazi Zhulodok rebuild takes Roaming Throne, Inventors' Fair and Blast Zone. They are replaced by owned, free Storm-Kiln Artist, Treasure Vault and a Mountain. The buy list is unchanged (re-checked with `buy_list.py`'s ownership logic: the same 120 cards). Clock cost is about 3 points by T5; see "After the Zhulodok rebuild" below.*
 
 | List | Role |
 |---|---|
-| `decks/considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt` | **Build this one.** The hybrid with the three Zhulodok-contended cards swapped for free substitutes. Pulls no cards from active decks. |
+| `decks/gold-standard-20261220.txt` (was `considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`) | **Build this one.** The hybrid with the three Zhulodok-contended cards swapped for free substitutes. Pulls no cards from active decks. |
 | `decks/considering/dwarven-hoard-magda-hybrid-free-20261128.txt` | The hybrid as first recommended (superseded 2026-12-05: needs Throne / Fair / Blast Zone, now in Eldrazi Stampede). The external shell plus our turbo speed package. |
 | `decks/considering/dwarven-hoard-magda-hybrid-hate-20261205.txt` | Optional: the build list −Storm-Kiln Artist −Strike It Rich +Spine of Ish Sah +Disruptor Flute. A wash in this pod; keep in mind if the pod speeds up. |
 | `decks/considering/dwarven-hoard-magda-external-20261128.txt` | Budget Pub Stomper's "Magda Budget Comp 2026" (YouTube `2XtkdPyWWdo`, guide `l-C0QXRWx7k`). More engaging, slower. |

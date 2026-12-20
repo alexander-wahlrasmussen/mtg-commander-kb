@@ -1,0 +1,20 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Naya go-wide tokens — 22 makers feed 3 token doublers + Ojer Taq's tripler (multiplicative)<br/>Baylen converts the wide board into mana (tap 2) and cards (tap 3)"]):::root
+    S --> A1{"any of 4 redundant pumps: Jazal Goldmane / Blossoming Bogbeast<br/>/ Salvation Colossus / Elesh Norn, Grand Cenobite"}:::ask
+    A1 -- assembled --> K1["<b>team +X/+X (Jazal quadratic) -> one-turn alpha over the swarm</b><br/>⏱ decap T7"]:::combat
+    A1 --> A2{"Legion Loyalty (all creatures have myriad)"}:::ask
+    A2 -- assembled --> K2["<b>every attacker replicates at each opponent -> the alpha hits the whole table at once</b><br/>⏱ table T10"]:::combat
+    A2 --> A3{"Colossus of the Blood Age ETB x Twinflame Tyrant<br/>(3 -> 6 to each opponent; Twinflame also doubles combat)"}:::ask
+    A3 -- assembled --> K3["<b>the only board-independent damage — chip, not a standalone kill</b><br/>⏱ support"]:::enabler
+    A3 -- not yet --> STALL["develop the swarm and tap tokens with Baylen for gas; hold Heroic Intervention / Flawless Maneuver<br/>once presenting lethal (wrath costs a measured +2-3 turns); race walls early — never grind into a flying board"]:::stall
+    BG[["a wide token board (doubler online)<br/>+ Baylen tapping surplus tokens for mana/cards"]]:::bg
+    BG -. always on .-> KBG["<b>swarm width -> mana, cards, and a lethal alpha</b><br/>⏱ decap T7 / table T10"]:::combat

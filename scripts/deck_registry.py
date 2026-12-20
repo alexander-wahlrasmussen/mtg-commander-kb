@@ -276,6 +276,45 @@ DECKS = {
         "bottleneck": "BOARD", "min_lands": 2, "max_lands": 5, "hi_curve": False,
         "mixed": "swarm-gated: keep wants land + an early token maker; finishers are redundant, any one keeps",
     },
+    # 2026-12-20: three builds from the 2026-12-06 buy, promoted together (Budget Pub Stomper
+    # $100 shells). Labs pin the new dated files; Summaries audited 2026-12-20 (pre-pod).
+    "gold_standard": {
+        "name": "Gold Standard", "stem": "gold-standard",
+        "commander": "Magda, Brazen Outlaw", "lab": ("hob_clock_lab", "magda_hybrid_zhu"),
+        "cc": 16, "cc_axes": (5, 4, 3, 4),   # self-assessed 2026-12-20 (Summary); promoted 2026-12-20
+        "win_line": {"pieces": ["Clock of Omens", "Universal Automaton", "Grinding Station"],
+                     "line": "Magda + Clock of Omens + an artifact Dwarf -> endless Treasures -> "
+                             "fetch Grinding Station, mill the table (98% of lab kills)"},
+        # Mono-R Treasure loop: Magda's five-Treasure fetch finds the loop pieces, so the keep
+        # wants Magda's FUEL (Dwarves + tappers), not the pieces themselves.
+        "bottleneck": "BOARD", "min_lands": 2, "max_lands": 4, "hi_curve": False,
+        "mixed": "Treasure-gated: keep wants a Dwarf + a tapper (Vehicle / Drum); Magda fetches the loop",
+    },
+    "foreign_aid": {
+        "name": "Foreign Aid", "stem": "foreign-aid",
+        "commander": "Dack Fayden, Helping Hand", "lab": ("bps_clock_lab", "dack"),
+        "cc": 16, "cc_axes": (4, 4, 3, 5),   # self-assessed 2026-12-20 (Summary); promoted 2026-12-20
+        # override 6 = Dack alone: the blinkers and Radiant Solar arrive free off his reveals
+        # (Line 1, 90% of lab kills); Solar is named as the payoff piece, not paid for.
+        "win_line": {"pieces": ["Radiant Solar"], "override": 6,
+                     "line": "Dack resolves -> his three creatures' ETBs are ours -> Restoration Angel + "
+                             "Felidar Guardian blink loop + Radiant Solar ventures (commander IS the kill)"},
+        # One-card win from the command zone: the keep is pure mana to six (5 with Pearl Medallion).
+        "bottleneck": "MANA", "min_lands": 2, "max_lands": 5, "hi_curve": True,
+        "mixed": "mana-gated: keep lands + rocks that reach six by T5; a lock piece is a bonus",
+    },
+    "collateral_damage": {
+        "name": "Collateral Damage", "stem": "collateral-damage",
+        "commander": "The Great Goblin", "lab": ("bps_clock_lab", "goblin_owned_gc"),
+        "cc": 16, "cc_axes": (4, 5, 3, 4),   # self-assessed 2026-12-20 (Summary); promoted 2026-12-20
+        "win_line": {"pieces": ["Murderous Redcap", "Metallic Mimic"],
+                     "line": "The Great Goblin + Murderous Redcap + a counter source: persist loop, "
+                             "2 damage per return (42% of lab kills; five backup infinites)"},
+        # Finding-gated: 11 tutors find one of six infinites; GC fast mana pays for it.
+        "bottleneck": "FINDING", "min_lands": 2, "max_lands": 4, "hi_curve": False,
+        "mixed": "finding-gated: keep a tutor or two pieces of one line; commander on T3",
+        "also": ["BOARD"],
+    },
 }
 
 
@@ -701,6 +740,57 @@ KILL_TREES = {
         "stall": "develop the swarm and tap tokens with Baylen for gas; hold Heroic Intervention / Flawless Maneuver<br/>once presenting lethal (wrath costs a measured +2-3 turns); race walls early — never grind into a flying board",
         "src": "mp_clock_lab.py + Mass_Production_Summary.md",
     },
+    "gold-standard": {
+        "reg_slug": "gold_standard",
+        "title": "Gold Standard — Magda, Brazen Outlaw",
+        "root": "Mono-red Dwarves — every Dwarf that becomes tapped makes a Treasure<br/>five Treasures fetch any artifact (or Dragon) onto the battlefield",
+        "background": ("Dwarves tapped by Vehicles / Springleaf Drum / attacks<br/>+ Magda making a Treasure each time",
+                       "five Treasures -> Magda fetches the loop", "T5-6", "enabler"),
+        "lines": [
+            ("clock", "Magda + Clock of Omens + an artifact Dwarf<br/>(Universal Automaton / Metallic Mimic / a changeling / Liquimetal Coating on Magda)",
+             "endless Treasures -> fetch Grinding Station -> mill every library", "table T6", "table"),
+            ("hellkite", "the loop + Maskwood Nexus<br/>-> fetch Xorn and Skarrgan Hellkite as Dragons",
+             "Xorn makes the loop produce mana -> Hellkite pings the table", "table T6", "table"),
+            ("golem", "Battered Golem + Maskwood Nexus + a Vehicle",
+             "Golem crews, the Treasure untaps it -> endless Treasures without Clock", "backup", "combo"),
+        ],
+        "stall": "fetch after combat too (attacking Dwarves pay Treasure); hold the assembled loop for an opponent's end step;<br/>keep five spare Treasures to replace an answered piece",
+        "src": "hob_clock_lab.py + Gold_Standard_Summary.md",
+    },
+    "foreign-aid": {
+        "reg_slug": "foreign_aid",
+        "title": "Foreign Aid — Dack Fayden, Helping Hand",
+        "root": "Mono-white stax + rocks to six mana<br/>Dack gives each opponent a creature, but their enter triggers stay yours",
+        "background": ("lock and tax pieces (Rule of Law, Damping Sphere, Thorn of Amethyst)<br/>+ 17 mana rocks",
+                       "ramp to Dack while the table is slowed", "T4-5", "enabler"),
+        "lines": [
+            ("chain", "Dack resolves -> Felidar Guardian / Restoration Angel blink him again<br/>+ Radiant Solar on your side",
+             "Restoration Angel + Felidar Guardian loop forever -> every blink ventures -> the dungeon drains the table", "table T5", "table"),
+            ("abdel", "Dack resolves with Radiant Solar in hand<br/>+ Abdel Adrian + a blinker",
+             "blinked rocks return untapped -> infinite mana -> cast Solar, then loop", "table T5", "combo"),
+        ],
+        "stall": "make the Dack turn safe: Mandate of Peace in combat or Calamity's Wake, then Dack;<br/>hold Mana Tithe / Reprieve / Bilbo's Gambit for the counterspell",
+        "src": "bps_clock_lab.py + Foreign_Aid_Summary.md",
+    },
+    "collateral-damage": {
+        "reg_slug": "collateral_damage",
+        "title": "Collateral Damage — The Great Goblin",
+        "root": "Rakdos Goblin pile — any counter on a Goblin = 2 damage to an opponent<br/>eleven tutors + three fast-mana Game Changers",
+        "background": ("Goblin tokens + Skullclamp + the commander's death trigger<br/>keep cards flowing while it tutors",
+                       "find two or three pieces of one infinite", "T6-7", "enabler"),
+        "lines": [
+            ("redcap", "The Great Goblin + Murderous Redcap<br/>+ Metallic Mimic / Thran Vigil / Gev, Scaled Scorch",
+             "Redcap shoots itself, persists back, the counters cancel -> 2 damage per return, forever", "table T7", "table"),
+            ("pile", "Goblin Recruiter (or Doomsday) stacks Conspicuous Snoop + Torch Courier + Kiki-Jiki",
+             "the commander's death trigger exiles Snoop -> endless hasty Snoop copies", "table T7", "combo"),
+            ("dualcaster", "Dualcaster Mage + Twinflame / Electroduplicate / Heat Shimmer<br/>(no commander)",
+             "endless hasty Dualcasters", "table T7", "combo"),
+            ("kiki", "Kiki-Jiki + Zealous Conscripts (no commander)",
+             "endless hasty 3/3s", "backup", "combo"),
+        ],
+        "stall": "lead with a line that doesn't need the commander when removal is up;<br/>hold Goblin Recruiter for the winning turn and keep Kiki-Jiki in the library",
+        "src": "bps_clock_lab.py + Collateral_Damage_Summary.md",
+    },
 }
 
 # Plain-language "How it wins" for the pod-facing deck page (critique 2026-12-05 F11).
@@ -841,6 +931,27 @@ KILL_TREE_POD = {
         ],
         "titles": ["A life-drain pair", "Chain of Smog + Witherbloom Apprentice"],
     },
+    "gold_standard": {
+        "lines": [
+            "Magda makes a Treasure whenever a Dwarf taps. Clock of Omens untaps an artifact Dwarf, so the loop makes Treasures forever, and Grinding Station uses them to mill every opponent's library away.",
+            "With the same loop, Maskwood Nexus lets Magda fetch Xorn and Skarrgan Hellkite. Xorn turns the loop into endless mana, and the Hellkite spends it pinging the table to death.",
+        ],
+        "titles": ["Clock of Omens loop + Grinding Station", "Xorn + Skarrgan Hellkite"],
+    },
+    "foreign_aid": {
+        "lines": [
+            "When you cast Dack, each opponent gets a creature off the top of your library, but its enter abilities are yours. Restoration Angel and Felidar Guardian end up blinking each other forever, and with Radiant Solar on your side every blink ventures into the dungeon, which drains the table.",
+            "If Radiant Solar is in your hand instead, Abdel Adrian and a blinker untap your mana rocks over and over: endless mana to cast Solar and start the same loop.",
+        ],
+        "titles": ["One Dack, endless blinks", "Abdel Adrian mana into Radiant Solar"],
+    },
+    "collateral_damage": {
+        "lines": [
+            "The Great Goblin deals 2 damage whenever a Goblin gets a counter. Murderous Redcap shoots itself, comes back with persist, and Metallic Mimic's extra counter cancels the persist counter, so it can come back again, forever.",
+            "Goblin Recruiter stacks Conspicuous Snoop, Torch Courier and Kiki-Jiki on top of the library. When a Goblin dies, the commander lets you play Snoop off the top, and Snoop borrows Kiki-Jiki's copy ability for endless hasty Goblins.",
+        ],
+        "titles": ["Murderous Redcap persist loop", "Goblin Recruiter pile"],
+    },
 }
 
 # "How to beat it" for the pod-facing deck page (critique 2026-12-05 F6): playing against a
@@ -935,6 +1046,21 @@ HOW_TO_BEAT = {
         "It has few ways to stop opponents and bets on racing. Interact early and race it.",
         "Chain of Smog with Witherbloom Apprentice is a backup that needs neither half, so watch for both.",
     ],
+    "gold_standard": [
+        "Kill Magda. Every infinite needs her, and without her there are no Treasures and no fetch.",
+        "Artifact removal on Clock of Omens or Grinding Station breaks the main line; anything that stops artifacts' abilities shuts it down.",
+        "It mills rather than kills on the spot, so a deck that shuffles its graveyard back, or wins on its own turn first, can beat the mill.",
+    ],
+    "foreign_aid": [
+        "Counter the commander when it is cast. It is the whole deck, the recast costs 8, and killing it after it resolves does nothing.",
+        "Save the counter for Dack: its protection is Mana Tithe, Reprieve, Bilbo's Gambit, and Mandate of Peace or Calamity's Wake cast first.",
+        "Its lock pieces (Rule of Law, Damping Sphere, Thorn of Amethyst) slow you too; remove them before a big turn.",
+    ],
+    "collateral_damage": [
+        "Graveyard hate like Rest in Peace stops persist, which kills the Murderous Redcap and Putrid Goblin loops.",
+        "Kill The Great Goblin to take out its main line, but Dualcaster Mage and Kiki-Jiki still win without it.",
+        "It needs two or three pieces and tutors for them; a counter on a tutor or a key piece buys a turn or two.",
+    ],
 }
 
 
@@ -984,6 +1110,9 @@ BRACKET_TARGETS = {
     "forced_liquidation": 4,
     "creative_destruction": 4,
     "mass_production": 3,
+    "gold_standard": 4,           # fits Bracket 3's card limits (0 GC, no two-card combo), but too fast (T6) for that table
+    "foreign_aid": 4,             # Restoration Angel + Felidar Guardian two-card infinite
+    "collateral_damage": 4,       # 3 fast-mana GCs + several two-card infinites
 }
 
 

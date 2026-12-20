@@ -271,5 +271,54 @@
     "protect": 0.15,
     "race": false,
     "note": "ground token swarm + Overrun-class pumps; Legion Loyalty myriad copies still blockable, only Angel/Herald fly -> WALLED"
+  },
+  "gold_standard": {
+    "name": "Gold Standard",
+    "axis": "over",
+    "p_win": 0.9978,
+    "wraths": [
+      "Bloodfire Dwarf"
+    ],
+    "fogs": [],
+    "taxes": [],
+    "spot": 11,
+    "maze": [],
+    "lifegain": 0,
+    "protect": 0.3,
+    "race": false,
+    "note": "Clock of Omens Treasure loop -> Grinding Station mill (or Hellkite pings): no combat, goes over any board"
+  },
+  "foreign_aid": {
+    "name": "Foreign Aid",
+    "axis": "over",
+    "p_win": 0.983,
+    "wraths": [
+      "Day of Judgment",
+      "Vanquish the Horde"
+    ],
+    "fogs": [
+      "Surge of Salvation"
+    ],
+    "taxes": [],
+    "spot": 5,
+    "maze": [],
+    "lifegain": 3,
+    "protect": 0.45,
+    "race": false,
+    "note": "Dack resolves -> blink loop + Radiant Solar venture drain: no combat, goes over any board"
+  },
+  "collateral_damage": {
+    "name": "Collateral Damage",
+    "axis": "over",
+    "p_win": 0.792,
+    "wraths": [],
+    "fogs": [],
+    "taxes": [],
+    "spot": 8,
+    "maze": [],
+    "lifegain": 1,
+    "protect": 0.4,
+    "race": false,
+    "note": "Redcap persist loop / Great Goblin pings / Bombardment outlets: infinite, board-independent"
   }
 }

@@ -470,6 +470,59 @@ MASS_PRODUCTION = _A(  # Baylen (Naya go-wide, promoted 2026-07-11) — targeted
     ("Zuko's Exile",         ({"R", "P"}, 5, {"ios"})),   # instant exile art/crea/ench
     ("Stroke of Midnight",   ({"R", "P"}, 3, {"ios"})))   # instant destroy nonland (2026-07-17 swap; was Skyclave Apparition {"P"},3,{"crea"})
 
+# 2026-12-20 promotions. Suites copied from magda_meta_lab.py (EXT_ANS / DACK_ANS /
+# goblin_owned_gc), where they were card-checked 2026-11-28 and 2026-12-06.
+GOLD_STANDARD = _A(  # Magda (mono-R Treasure loop) — instant burn + artifact hits + REB / redirects
+    ("Lightning Bolt",      ({"R", "P"}, 1, {"ios"})),
+    ("Galvanic Blast",      ({"R", "P"}, 1, {"ios"})),
+    ("Abrade",              ({"R", "P"}, 2, {"ios"})),
+    ("Zoyowa's Justice",    ({"R", "P"}, 2, {"ios"})),
+    ("Stoke the Flames",    ({"R", "P"}, 4, {"ios"})),
+    ("Bottle-Cap Blast",    ({"R", "P"}, 2, {"ios"})),   # improvise off the Treasure pile
+    ("Pyrokinesis",         ({"R", "P"}, 0, {"ios"})),   # pitch a red card
+    ("Thunderclap",         ({"R", "P"}, 0, {"ios"})),   # sacrifice a Mountain
+    ("Mogg Salvage",        ({"R", "P"}, 3, {"ios"})),
+    ("Wild Magic Surge",    ({"R", "P"}, 2, {"ios"})),
+    ("Return the Favor",    ({"R", "P"}, 3, {"ios"})),
+    ("Ricochet Trap",       ({"R", "P"}, 2, {"ios"})),
+    ("Red Elemental Blast", ({"C"}, 1, {"ios"})),
+    ("Pithing Needle",      ({"P"}, 1, set())))
+FOREIGN_AID = _A(  # Dack (mono-W stax) — cheap exile + Mana Tithe / Reprieve / Bilbo's + wipes + statics
+    ("Swords to Plowshares", ({"R", "P"}, 1, {"ios"})),
+    ("Path to Exile",        ({"R", "P"}, 1, {"ios"})),
+    ("Get Lost",             ({"R", "P"}, 2, {"ios"})),
+    ("March of Otherworldly Light", ({"R", "P"}, 2, {"ios"})),
+    ("Unexpectedly Absent",  ({"R", "P"}, 2, {"ios"})),
+    ("Unexplained Absence",  ({"R", "P"}, 4, {"ios"})),
+    ("Soul Partition",       ({"R", "P"}, 2, {"ios"})),
+    ("Disenchant",           ({"R", "P"}, 2, {"ios"})),
+    ("Abolish",              ({"R", "P"}, 0, {"ios"})),   # pitch a Plains
+    ("Heliod's Intervention", ({"R", "P"}, 3, {"ios"})),
+    ("Seal of Cleansing",    ({"R", "P"}, 2, set())),
+    ("Touch the Spirit Realm", ({"R", "P"}, 2, {"ios"})),
+    ("Mana Tithe",           ({"C"}, 1, {"ios"})),
+    ("Reprieve",             ({"C"}, 2, {"ios"})),
+    ("Bilbo's Gambit",       ({"C"}, 2, {"ios"})),
+    ("Warping Wail",         ({"C"}, 2, {"ios"})),
+    ("Split Up",             ({"P"}, 3, set())),
+    ("Day of Judgment",      ({"P"}, 4, set())),
+    ("Vanquish the Horde",   ({"P"}, 5, set())),
+    ("Grasp of Fate",        ({"P"}, 3, set())),
+    ("Out of Time",          ({"P"}, 3, set())),
+    ("Cursed Totem",         ({"S"}, 2, set())),
+    ("Pithing Needle",       ({"S"}, 1, set())),
+    ("Disruptor Flute",      ({"S"}, 2, set())))
+COLLATERAL_DAMAGE = _A(  # Great Goblin (BR) — instant removal + Pyroblast / Tibalt's + redirects
+    ("Abrade",               ({"R", "P"}, 2, {"ios"})),
+    ("Fatal Push",           ({"R", "P"}, 1, {"ios"})),
+    ("Fire Covenant",        ({"R", "P"}, 3, {"ios"})),
+    ("Long Goodbye",         ({"R", "P"}, 2, {"ios"})),
+    ("Ricochet Trap",        ({"R", "P"}, 4, {"ios"})),   # {R} if an opponent cast a blue spell
+    ("Untimely Malfunction", ({"R", "P"}, 2, {"ios"})),
+    ("Goblin Cratermaker",   ({"P"}, 2, set())),          # creature: own-turn preempt only
+    ("Tibalt's Trickery",    ({"C"}, 2, {"ios"})),
+    ("Pyroblast",            ({"C"}, 1, {"ios"})))
+
 ROSTER = {
     "genome_project": ("the-genome-project-20260510.txt", GENOME),
     "radiation_sickness": ("radiation-sickness-20260707.txt", RADIATION),
@@ -488,6 +541,9 @@ ROSTER = {
     "forced_liquidation": ("forced-liquidation-20260707.txt", FORCED_LIQUIDATION),
     "creative_destruction": ("creative-destruction-20260720.txt", CREATIVE),
     "mass_production": ("mass-production-owned-20260717.txt", MASS_PRODUCTION),
+    "gold_standard": ("gold-standard-20261220.txt", GOLD_STANDARD),
+    "foreign_aid": ("foreign-aid-20261220.txt", FOREIGN_AID),
+    "collateral_damage": ("collateral-damage-20261220.txt", COLLATERAL_DAMAGE),
 }
 
 

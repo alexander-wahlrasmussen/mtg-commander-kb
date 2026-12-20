@@ -149,6 +149,9 @@ CATALOG = {
 # gauntlet but is the deck this model most illuminates).
 DECKS = {
     "mass_production":     "decks/mass-production-owned-20260717.txt",
+    "gold_standard":       "decks/gold-standard-20261220.txt",       # promoted 2026-12-20
+    "foreign_aid":         "decks/foreign-aid-20261220.txt",         # promoted 2026-12-20
+    "collateral_damage":   "decks/collateral-damage-20261220.txt",   # promoted 2026-12-20
     "genome_project":     "decks/the-genome-project-20260510.txt",
     "radiation_sickness": "decks/radiation-sickness-20260707.txt",
     "replication_crisis": "decks/the-replication-crisis-20260630.txt",
@@ -168,6 +171,8 @@ DECKS = {
 }
 NAMES = {  # display names (match the gauntlet where they overlap)
     "mass_production": "Mass Production",
+    "gold_standard": "Gold Standard", "foreign_aid": "Foreign Aid",
+    "collateral_damage": "Collateral Damage",
     "genome_project": "The Genome Project", "radiation_sickness": "Radiation Sickness",
     "replication_crisis": "The Replication Crisis", "lorehold_spirits": "Lorehold Spirits",
     "exiles_return": "The Exile's Return",

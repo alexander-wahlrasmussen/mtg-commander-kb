@@ -2,8 +2,17 @@
 
 Cross-deck collection rollup — what's owned, deployed, and shared across decks (DeckSafe snapshot). Deck *contents* are ground-truthed by each `.txt`; this is the collection-wide view.
 
-Last updated: **2026-12-18 (real DeckSafe run, 17 decks).**
-Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run against the 17 active digitized decks.
+Last updated: **2026-12-20 (real DeckSafe run, 20 decks).**
+Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run against the 20 active digitized decks.
+
+> **2026-12-20 — Gold Standard, Foreign Aid and Collateral Damage promoted: three NEW seats, no retirement (17 → 20).**
+> Same 2026-12-18 CSV; rebuilt `collection/deck_safe_collection.xlsx`: **20 decks, 9 short copies, 272 shared cards**.
+> The three new decks show **Collateral Damage 98%, Foreign Aid 99%, Gold Standard 99%**, but only two gaps are real buys:
+> **Magda, Brazen Outlaw** and **Kiki-Jiki, Mirror Breaker** are in the post, and **Imperial Recruiter** needs a 3rd copy
+> (Collateral Damage, Exile's Return and Replication Crisis each run one). **S.H.I.E.L.D. Spy Satellite** (= Fellwar Stone)
+> and **Vibranium Dynamo** are reskins missing from DeckSafe's alias table: owned, shown short. Zero-surplus shares rose
+> 108 → **150**; 43 touch a new deck (e.g. Path to Exile 7/7, Dark Ritual 6/6, Restoration Angel 4/4, Mana Vault 3/3).
+>
 
 > **2026-12-18 — fresh Moxfield export.** +365 copies / +231 unique names (7,286 → 7,651 copies;
 > 3,368 → 3,599 unique). Most new rows are **Reality Fracture (fra, 120 rows)**; the rest are singles. Notable ones:
@@ -90,16 +99,19 @@ Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run agains
 
 ## Per-deck completion
 
-Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-18 DeckSafe run.
+Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-20 DeckSafe run.
 
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
 | Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
 | Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps) verified on the 2026-12-18 CSV. Mystic Forge + Etherium Sculptor still also sit in the Crystal Sickness list (own 1 each), so the pool is 1 copy short of each until that list drops them |
+| Collateral Damage         | The Great Goblin            | 98%        | **Promoted 2026-12-20.** Kiki-Jiki in the post; Imperial Recruiter needs a 3rd copy; S.H.I.E.L.D. Spy Satellite is an alias gap (owned as Fellwar Stone) |
 | Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
 | Curse of the Scarab       | The Scarab God              | 100%       | —                                  |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |
 | Forced Liquidation        | Kefka, Court Mage           | 100%       | **Physically assembled 2026-07-08** (final card — Lightning Greaves — from the DR teardown); DeckSafe-verified |
+| Foreign Aid               | Dack Fayden, Helping Hand   | 99%        | **Promoted 2026-12-20.** Vibranium Dynamo is an alias gap (owned reskin), not a buy |
+| Gold Standard             | Magda, Brazen Outlaw        | 99%        | **Promoted 2026-12-20.** Magda, Brazen Outlaw (the commander) is in the post |
 | Lightning War             | Fire Lord Azula             | 100%       | —                                  |
 | Lorehold Spirits          | Quintorius, History Chaser  | 100%       | —                                  |
 | Mass Production           | Baylen, the Haymaker        | 100%       | Built from free copies 2026-07-11; Akroma swap 07-17 |
@@ -135,7 +147,7 @@ These appear in `Deck_Index.md` but have no `.txt` in `decks/`. Not tracked by D
 
 ## Shopping list
 
-The 4 cards short across the full demand pool (2026-12-18 run, 17 decks). Imperial Recruiter is off the list (2nd copy recorded). Mystic Forge and Etherium Sculptor are on it only because the Crystal Sickness list still names them after they moved to Croak and Dagger on 2026-12-14.
+The 9 copies short across the full demand pool (2026-12-20 run, 20 decks). Two of them (S.H.I.E.L.D. Spy Satellite, Vibranium Dynamo) are alias gaps, not buys; Magda and Kiki-Jiki are already ordered. Mystic Forge and Etherium Sculptor are on it only because the Crystal Sickness list still names them after they moved to Croak and Dagger on 2026-12-14.
 
 | Card                    | Need | Have | Decks                                          |
 | ----------------------- | ---- | ---- | ---------------------------------------------- |
@@ -143,6 +155,11 @@ The 4 cards short across the full demand pool (2026-12-18 run, 17 decks). Imperi
 | Approach of the Second Sun | 1 | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
 | Mystic Forge            | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
 | Etherium Sculptor       | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
+| Imperial Recruiter      | 3    | 2    | Collateral Damage, The Exile's Return, The Replication Crisis (**real buy**) |
+| Magda, Brazen Outlaw    | 1    | 0    | Gold Standard (ordered, in the post) |
+| Kiki-Jiki, Mirror Breaker | 1  | 0    | Collateral Damage (ordered, in the post) |
+| S.H.I.E.L.D. Spy Satellite | 1 | 0    | Collateral Damage — alias gap: owned as Fellwar Stone |
+| Vibranium Dynamo        | 1    | 0    | Foreign Aid — alias gap: owned reskin |
 
 See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Google Sheet](https://docs.google.com/spreadsheets/d/1UjtdLELu2PzlvE99_r1vbvzPb22Vmi0qVBpo6nnt6UY).
 
@@ -150,7 +167,7 @@ See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Goo
 
 ## Zero-surplus shared cards (physical swap required to play both decks)
 
-Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **108** cards sit at zero surplus (2026-12-18 run, 17 decks); top instances by deck count:
+Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **150** cards sit at zero surplus (2026-12-20 run, 20 decks; the table below is the 2026-12-18 ranking); top instances by deck count:
 
 | Card                       | Copies | # Decks |
 | -------------------------- | ------ | ------- |
