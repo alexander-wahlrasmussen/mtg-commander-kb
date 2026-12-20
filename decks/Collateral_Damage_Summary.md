@@ -224,6 +224,6 @@ A board wipe hurts: the combos are creatures, and the lab puts a T6 wipe at abou
 
 ## Changelog
 
-- **2026-12-20:** Promoted to the active roster as **Collateral Damage**. The list is `great-goblin-owned-gc-20261206.txt` unchanged, saved as `collateral-damage-20261220.txt`. Clock re-run on the new file: T7 / T7.
+- **2026-12-20:** Promoted to the active roster as **Collateral Damage**. The list is the considering list great-goblin-owned-gc-20261206 unchanged, saved as `collateral-damage-20261220.txt`. Clock re-run on the new file: T7 / T7.
 - **2026-12-06:** Owned Game Changers in: +Mana Vault, +Chrome Mox, +Grim Monolith; −Conqueror's Flail, −Goldhound, −Thrum of the Vestige. Red Elemental Blast swapped for the owned Pyroblast (Gold Standard keeps the only REB). 80% → 81% against the pod; median still T7.
 - **2026-11-28:** Tuned from Budget Pub Stomper's $100 list (YouTube `f3B-1IG10sI`) with 12 lab-tested swaps. See `analysis/BPS_Alternatives_vs_Magda_2026-11-28.md`.

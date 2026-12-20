@@ -216,5 +216,5 @@ Foreign Aid shrugs off most of what hurts other decks. Board wipes and creature 
 
 ## Changelog
 
-- **2026-12-20:** Promoted to the active roster as **Foreign Aid**. The list is `dack-fayden-ext-20261206.txt` (Budget Pub Stomper's $100 list, YouTube `8Dt0vm1hSkA`) unchanged, saved as `foreign-aid-20261220.txt`. Clock re-run on the new file: T5 / T5.
+- **2026-12-20:** Promoted to the active roster as **Foreign Aid**. The list is the considering list dack-fayden-ext-20261206 (Budget Pub Stomper's $100 list, YouTube `8Dt0vm1hSkA`) unchanged, saved as `foreign-aid-20261220.txt`. Clock re-run on the new file: T5 / T5.
 - **2026-12-06:** Picked as a build beside Magda and The Great Goblin. See `analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`.

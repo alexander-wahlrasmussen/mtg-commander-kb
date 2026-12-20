@@ -8,7 +8,7 @@
 
 | Deck | File | Source |
 |---|---|---|
-| Dack Fayden, Helping Hand (mono-W stax) | `decks/foreign-aid-20261220.txt` (was `considering/dack-fayden-ext-20261206.txt`) | YouTube 8Dt0vm1hSkA |
+| Dack Fayden, Helping Hand (mono-W stax) | `decks/foreign-aid-20261220.txt` (was the considering list dack-fayden-ext-20261206) | YouTube 8Dt0vm1hSkA |
 | Brago, King Eternal (UW blink-control) | `decks/considering/brago-ext-20261206.txt` | YouTube ILg79DR_q20 |
 | Tom, Bert, and William (BG Hulk) | `decks/considering/tom-bert-william-ext-20261206.txt` | YouTube xeTaX_8F_f8, Moxfield NDyw3DTC_kSfRz_UXRim0Q |
 
@@ -53,7 +53,7 @@
 What each column comes from:
 - **Clock:** `bps_clock_lab.py --mode dack|brago|tbw|goblin_tuned`, 20k trials. Every kill is infinite, so decap equals table.
 - **Roster INTER and vs pod:** `magda_meta_lab.py` (roster overlay, and `--pod`).
-- **Cost:** `buy_list.py` with the candidate pooled with `dwarven-hoard-magda-hybrid-zhu-20261205.txt`. Cheapest English printing; second copies included.
+- **Cost:** `buy_list.py` with the candidate pooled with the considering list dwarven-hoard-magda-hybrid-zhu-20261205. Cheapest English printing; second copies included.
 
 Second copies inside those costs:
 - **Dack:** 13 second copies, all cheap (≈€11). Felidar Guardian, Restoration Angel, Flickerwisp and Cursed Totem are already in active decks.
@@ -116,7 +116,7 @@ Dack's weak spot is a single counter or Stifle on the cast. Commander tax then p
 - **Free Game Changers.** Mana Vault, Chrome Mox, Grim Monolith, Worldly Tutor, Jeska's Will and Opposition Agent. The last two were not modelled.
 - **Method.**
   - Each add was labbed alone (one-for-one) against the full list, then stacked.
-  - Lists: `decks/considering/tom-bert-william-owned-gc-20261206.txt`, `decks/considering/tom-bert-william-owned-max-20261206.txt`, `decks/collateral-damage-20261220.txt` (was `considering/great-goblin-owned-gc-20261206.txt`), `decks/considering/great-goblin-owned-max-20261206.txt`.
+  - Lists: `decks/considering/tom-bert-william-owned-gc-20261206.txt`, `decks/considering/tom-bert-william-owned-max-20261206.txt`, `decks/collateral-damage-20261220.txt` (was the considering list great-goblin-owned-gc-20261206), `decks/considering/great-goblin-owned-max-20261206.txt`.
   - The `-gc` lists add only the 3 owned Game Changers. The `-max` lists add more, by cutting interaction.
 
 **One owned card added to the full list** (20k trials, P(table) by T7; base TBW 56%, Goblin 50%):
@@ -180,9 +180,9 @@ The user picked **both** Dack Fayden and the Great Goblin, alongside Magda.
 
 | Deck | List | Game Changers |
 |---|---|---|
-| Magda | `decks/gold-standard-20261220-212549.txt` (was `considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`) | 0 |
-| Dack | `decks/foreign-aid-20261220.txt` (was `considering/dack-fayden-ext-20261206.txt`) (unchanged) | 0 |
-| Goblin | `decks/collateral-damage-20261220.txt` (was `considering/great-goblin-owned-gc-20261206.txt`) | 3/3 |
+| Magda | `decks/gold-standard-20261220-223731.txt` (was the considering list dwarven-hoard-magda-hybrid-zhu-20261205) | 0 |
+| Dack | `decks/foreign-aid-20261220.txt` (was the considering list dack-fayden-ext-20261206) (unchanged) | 0 |
+| Goblin | `decks/collateral-damage-20261220.txt` (was the considering list great-goblin-owned-gc-20261206) | 3/3 |
 
 Changes to the Goblin list:
 - Adds the owned Mana Vault, Chrome Mox and Grim Monolith.

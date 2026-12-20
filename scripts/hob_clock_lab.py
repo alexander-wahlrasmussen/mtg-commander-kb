@@ -78,7 +78,7 @@ DECKS = {
     "magda_hybrid": (CONS / "dwarven-hoard-magda-hybrid-free-20261128.txt", "Magda, Brazen Outlaw"),
     # 2026-12-05: hybrid after the Zhulodok rebuild took Throne / Fair / Blast Zone (free subs),
     # and that list with Spine of Ish Sah + Disruptor Flute back in (the external list's hate).
-    "magda_hybrid_zhu": (ROOT / "decks" / "gold-standard-20261220-212549.txt", "Magda, Brazen Outlaw"),  # promoted 2026-12-20 as Gold Standard; was considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt
+    "magda_hybrid_zhu": (ROOT / "decks" / "gold-standard-20261220-223731.txt", "Magda, Brazen Outlaw"),  # promoted 2026-12-20 as Gold Standard; was considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt
     "magda_hybrid_hate": (CONS / "dwarven-hoard-magda-hybrid-hate-20261205.txt", "Magda, Brazen Outlaw"),
 }
 CMD_LETHAL = 21

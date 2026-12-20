@@ -14,8 +14,8 @@
     ],
     "decap": [
       17,
-      49,
-      77,
+      50,
+      78,
       92,
       98,
       99,
@@ -25,10 +25,10 @@
     ],
     "table": [
       17,
-      49,
-      77,
+      50,
+      78,
       92,
-      98,
+      97,
       99,
       100,
       100,
@@ -42,7 +42,7 @@
       0,
       0
     ],
-    "src": "lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-212549.txt (Treasure loop; promoted 2026-12-20)"
+    "src": "lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-223731.txt (Treasure loop; promoted 2026-12-20)"
   },
   "foreign_aid": {
     "name": "Foreign Aid",

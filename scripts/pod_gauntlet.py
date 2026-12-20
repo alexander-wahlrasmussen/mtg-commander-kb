@@ -269,9 +269,9 @@ CLOCKS = {
         name="Gold Standard", score="16", disrupt_class="warn",
         lab=("hob_clock_lab", "magda_hybrid_zhu"), sel=("decap (one opponent", "table (all three)"),
         grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[17, 49, 77, 92, 98, 99, 100, 100, 100], table=[17, 49, 77, 92, 98, 99, 100, 100, 100],
+        decap=[17, 50, 78, 92, 98, 99, 100, 100, 100], table=[17, 50, 78, 92, 97, 99, 100, 100, 100],
         med=("T6", "T6"), never=(0, 0),
-        src="lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-212549.txt (Treasure loop; promoted 2026-12-20)"),
+        src="lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-223731.txt (Treasure loop; promoted 2026-12-20)"),
     "foreign_aid": dict(
         name="Foreign Aid", score="16", disrupt_class="warn",
         lab=("bps_clock_lab", "dack"), sel=("decap (one opponent", "table (all three)"),
