@@ -149,7 +149,7 @@ CATALOG = {
 # gauntlet but is the deck this model most illuminates).
 DECKS = {
     "mass_production":     "decks/mass-production-owned-20260717.txt",
-    "gold_standard":       "decks/gold-standard-20261220.txt",       # promoted 2026-12-20
+    "gold_standard":       "decks/gold-standard-20261220-212549.txt",       # promoted 2026-12-20
     "foreign_aid":         "decks/foreign-aid-20261220.txt",         # promoted 2026-12-20
     "collateral_damage":   "decks/collateral-damage-20261220.txt",   # promoted 2026-12-20
     "genome_project":     "decks/the-genome-project-20260510.txt",

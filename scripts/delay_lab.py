@@ -485,6 +485,7 @@ GOLD_STANDARD = _A(  # Magda (mono-R Treasure loop) — instant burn + artifact 
     ("Wild Magic Surge",    ({"R", "P"}, 2, {"ios"})),
     ("Return the Favor",    ({"R", "P"}, 3, {"ios"})),
     ("Ricochet Trap",       ({"R", "P"}, 2, {"ios"})),
+    ("Redirect Lightning",  ({"R", "P"}, 1, {"ios"})),   # {R} + 5 life: send their removal or combo piece elsewhere
     ("Red Elemental Blast", ({"C"}, 1, {"ios"})),
     ("Pithing Needle",      ({"P"}, 1, set())))
 FOREIGN_AID = _A(  # Dack (mono-W stax) — cheap exile + Mana Tithe / Reprieve / Bilbo's + wipes + statics
@@ -541,7 +542,7 @@ ROSTER = {
     "forced_liquidation": ("forced-liquidation-20260707.txt", FORCED_LIQUIDATION),
     "creative_destruction": ("creative-destruction-20260720.txt", CREATIVE),
     "mass_production": ("mass-production-owned-20260717.txt", MASS_PRODUCTION),
-    "gold_standard": ("gold-standard-20261220.txt", GOLD_STANDARD),
+    "gold_standard": ("gold-standard-20261220-212549.txt", GOLD_STANDARD),
     "foreign_aid": ("foreign-aid-20261220.txt", FOREIGN_AID),
     "collateral_damage": ("collateral-damage-20261220.txt", COLLATERAL_DAMAGE),
 }

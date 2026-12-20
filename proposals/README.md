@@ -59,7 +59,7 @@ delay lab). Methodology: `../workflows/WF_Candidate_Bakeoff.md`.
 
 | File | Cited by |
 |---|---|
-| `PROP_Magda_Gold_Standard.md` | `decks/Gold_Standard_Summary.md` — **BUILT, promoted 2026-12-20** as Gold Standard (`gold-standard-20261220.txt` = the hybrid-zhu list). Proposal-of-record for the bake-off pick. |
+| `PROP_Magda_Gold_Standard.md` | `decks/Gold_Standard_Summary.md` — **BUILT, promoted 2026-12-20** as Gold Standard (`gold-standard-20261220-212549.txt` = the hybrid-zhu list). Proposal-of-record for the bake-off pick. |
 | `PROP_Great_Goblin_Collateral_Damage.md` | `decks/Collateral_Damage_Summary.md` — **BUILT, promoted 2026-12-20** as Collateral Damage (`collateral-damage-20261220.txt` = the owned-GC list). |
 | `Zero_Sum_Game_Tutor_Package_2026-12-06.md` | `decks/Zero_Sum_Game_Summary.md` — **LIVE, not bought (user 2026-12-06).** Three cheap tutor buys from the creator's cEDH/budget Witherbloom lists (+Diabolic Tutor +Final Parting +Behold the Beyond); the free fourth card, Tooth and Nail, was already applied (T8→T7). Candidate list `decks/considering/zero-sum-game-tutor-pkg-20261206.txt`; lab `wb_clock_lab.py --mode ext`. |
 | `Radiation_Sickness_Upgrade_2026-06-13.md` | `decks/Radiation_Sickness_Summary.md` — GC-fix (resolves the 4-GC violation) + Loam synergy adds (Sylvan/Hedron Crab/Sidisi); lab: reliability not speed (decap T7 / table T9; front edge +5pp). |

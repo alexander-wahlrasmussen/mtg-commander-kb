@@ -180,7 +180,7 @@ The user picked **both** Dack Fayden and the Great Goblin, alongside Magda.
 
 | Deck | List | Game Changers |
 |---|---|---|
-| Magda | `decks/gold-standard-20261220.txt` (was `considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`) | 0 |
+| Magda | `decks/gold-standard-20261220-212549.txt` (was `considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt`) | 0 |
 | Dack | `decks/foreign-aid-20261220.txt` (was `considering/dack-fayden-ext-20261206.txt`) (unchanged) | 0 |
 | Goblin | `decks/collateral-damage-20261220.txt` (was `considering/great-goblin-owned-gc-20261206.txt`) | 3/3 |
 

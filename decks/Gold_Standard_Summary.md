@@ -12,7 +12,7 @@
 | **Game Changers** | None (0 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **16/20 (5/4/3/4)** · audited 2026-12-20 from the list (pre-pod; re-audit after first games) |
 | **Kill Window** | Clock: **T6 decap / T6 table** (lab `hob_clock_lab.py --mode magda_hybrid_zhu`, 2026-12-20) — the loop kills the whole table at once; 49% of games by T5. |
-| **Status** | Promoted 2026-12-20; cards bought (Magda, Brazen Outlaw still in the post). Ground truth: `decks/gold-standard-20261220.txt`. Proposal: `proposals/PROP_Magda_Gold_Standard.md`. |
+| **Status** | Promoted 2026-12-20; cards bought (Magda, Brazen Outlaw still in the post). Ground truth: `decks/gold-standard-20261220-212549.txt`. Proposal: `proposals/PROP_Magda_Gold_Standard.md`. |
 
 -----
 
@@ -49,7 +49,7 @@ The deck turns tapping into Treasure. About 25 Dwarves, artifact Dwarves and cha
 
 ## Kill Window
 
-- **Goldfish:** Clock **T6 decap / T6 table** (lab `scripts/hob_clock_lab.py --mode magda_hybrid_zhu`, 20k trials, on `gold-standard-20261220.txt`, 2026-12-20). Kill by T4 17%, T5 49%, T6 77%, T7 92%, T8 98%; 0% never in 14 turns. Every kill is infinite, so decap equals table.
+- **Goldfish:** Clock **T6 decap / T6 table** (lab `scripts/hob_clock_lab.py --mode magda_hybrid_zhu`, 20k trials, on `gold-standard-20261220-212549.txt`, 2026-12-20). Kill by T4 17%, T5 49%, T6 77%, T7 92%, T8 98%; 0% never in 14 turns. Every kill is infinite, so decap equals table.
 - **Fetching after combat (lab 2026-11-30, `--mode video_levers`):** attacking Dwarves tap for Treasure, so a second fetch in main phase 2 adds about 9 points by T5 on the pre-Zhulodok list. That's a piloting habit, not a card.
 - **Not modelled:** colours (mono-red, so near-free), blockers, and opposing removal. Milling counts as an immediate kill, but in a real game the mill wins when each opponent next draws.
 - **Through interaction:** commander killed once → T6, the kill answered once → T7 (`resilience_lab.py`, 2026-12-06, on the pre-rename hybrid list). Against the measured pod: about 98% (`magda_meta_lab.py --pod`, 2026-12-05). #1 of the roster at every table modelled.
@@ -79,7 +79,7 @@ A board wipe costs Gold Standard less than it costs most decks: Magda and the Dw
 
 ## Interaction Package
 
-**16 pieces total.** Burn / creature removal: 9 — Lightning Bolt, Galvanic Blast, Abrade, Thunderclap, Pyrokinesis, Stoke the Flames, Bottle-Cap Blast, Pyrite Spellbomb, Zoyowa's Justice. Artifact removal: Mogg Salvage (and Abrade's other mode). Any permanent: Wild Magic Surge. Counter / redirect: 4 — Red Elemental Blast, Ricochet Trap, Return the Favor, Flare of Duplication (copies). Static: Pithing Needle. Instant speed: 14 of 16.
+**16 pieces total.** Burn / creature removal: 9 — Lightning Bolt, Galvanic Blast, Abrade, Thunderclap, Pyrokinesis, Stoke the Flames, Bottle-Cap Blast, Pyrite Spellbomb, Zoyowa's Justice. Artifact removal: Mogg Salvage (and Abrade's other mode). Any permanent: Wild Magic Surge. Counter / redirect: 4 — Red Elemental Blast, Ricochet Trap, Return the Favor, Redirect Lightning (moves removal off Magda or Clock of Omens). Static: Pithing Needle. Instant speed: 14 of 16.
 
 -----
 
@@ -175,7 +175,6 @@ A board wipe costs Gold Standard less than it costs most decks: Magda and the Dw
 ### Interaction (16)
 - Abrade
 - Bottle-Cap Blast
-- Flare of Duplication
 - Galvanic Blast
 - Lightning Bolt
 - Mogg Salvage
@@ -183,6 +182,7 @@ A board wipe costs Gold Standard less than it costs most decks: Magda and the Dw
 - Pyrite Spellbomb
 - Pyrokinesis
 - Red Elemental Blast
+- Redirect Lightning
 - Return the Favor
 - Ricochet Trap
 - Stoke the Flames
@@ -214,6 +214,6 @@ A board wipe costs Gold Standard less than it costs most decks: Magda and the Dw
 
 ## Changelog
 
-- **2026-12-20:** Promoted to the active roster as **Gold Standard** (working name "Dwarven Hoard"). The list is `dwarven-hoard-magda-hybrid-zhu-20261205.txt` unchanged, saved as `gold-standard-20261220.txt`. Clock re-run on the new file: T6 / T6, unchanged.
+- **2026-12-20:** Promoted to the active roster as **Gold Standard** (working name "Dwarven Hoard"). The list is `dwarven-hoard-magda-hybrid-zhu-20261205.txt` unchanged, saved as `gold-standard-20261220-212549.txt`. Clock re-run on the new file: T6 / T6, unchanged.
 - **2026-12-05:** The Eldrazi Zhulodok rebuild took Roaming Throne, Inventors' Fair and Blast Zone; replaced by the owned Storm-Kiln Artist, Treasure Vault and a Mountain. Clock T5 → T6 median (52% → 49% by T5).
 - **2026-11-28:** Hybrid list picked: Budget Pub Stomper's $100 Magda shell plus a turbo speed package. See `analysis/Magda_External_Budget_Eval_2026-11-28.md`.

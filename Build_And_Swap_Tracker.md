@@ -35,6 +35,10 @@ standing upgrade swap, with sourcing for each card.*
 > Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. **Still owed:** Magda + Kiki-Jiki (in the post), a 3rd
 > Imperial Recruiter (Collateral Damage, Exile's Return and Replication Crisis each run one), and Springheart Nantuko's
 > pull from Zero-Sum Game for Croak. Pull sheet: `Assembly_Guide_2026-12-18.md` (local, uncommitted).
+> **2026-12-20 — Gold Standard: −Flare of Duplication +Redirect Lightning** → `decks/gold-standard-20261220-212549.txt`.
+> Only one physical Flare (Moxfield lists 2); it stays in Collateral Damage, where ~20 red Goblins make it free and the sacrifice feeds
+> The Great Goblin. Redirect Lightning protects Magda / Clock of Omens instead of copying. Clock held T6/T6 (hob_clock_lab 2026-12-20);
+> P(disrupt pod combo) T6 72% → 74% (delay_lab). **Physical pull owed:** the 3rd Redirect Lightning (two are in Exile's Return and Genome).
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement
 > pool) — the precon arrived; promoted to the active roster (`creative-destruction-20260711.txt`, 100% owned,
 > 16-deck roster). See §1c. *(Was: queued as a proposal 2026-07-05 pending the precon.)*
