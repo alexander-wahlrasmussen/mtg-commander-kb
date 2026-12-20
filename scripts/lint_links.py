@@ -46,7 +46,8 @@ SKIP_DIRS = {"_sync_drop", "node_modules", ".git", "dist",
 
 
 def _skip(p):
-    return any(part in SKIP_DIRS for part in p.parts)
+    # relative to ROOT: a worktree under .claude/worktrees/ must not skip itself
+    return any(part in SKIP_DIRS for part in p.relative_to(ROOT).parts)
 
 
 # tokens that mark a glob/placeholder, not a real path. "…" (U+2026) and "..."

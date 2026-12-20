@@ -59,7 +59,7 @@
           0
         ],
         "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-212549.txt (Treasure loop; promoted 2026-12-20)); not yet split into per-line CDFs"
+        "note": "single harvested pod_gauntlet line (lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-223731.txt (Treasure loop; promoted 2026-12-20)); not yet split into per-line CDFs"
       }
     ]
   },

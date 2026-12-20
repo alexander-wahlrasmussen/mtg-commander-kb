@@ -308,7 +308,7 @@ These arms were run before the tap-engine fix, so they compare mulligan policies
 - `hob_clock_lab.py --mode fetch`: p(K) = P(Magda out with 5 spare Treasures after the goldfish's own spend | game not yet won) ≈ **22–38%** by T5–T8 for every list (the *floor*). `--fetch bank` assumes a pilot who banks Treasures: 60%.
 - Drawn Spine (own-turn, 7 mana) and Flute (static, 2) in the answer suites of the lists that run them.
 - `lock_lab.CATALOG`: Thorn (MANATAX τ 1.0, noncreature only) and Statue (τ 4.0, one-sided double Sphere). `pod_gauntlet.simulate_vs(tax=...)` pushes the pod's combo turn out by τ/1.4 turns (unbiased; rounding the mean zeroed it).
-- New lists, both 100 cards: `dwarven-hoard-magda-hybrid-zhu-20261205.txt` (hybrid with the Zhulodok substitutes) and `dwarven-hoard-magda-hybrid-hate-20261205.txt` (that list −Storm-Kiln Artist −Strike It Rich +Spine +Flute).
+- New lists, both 100 cards: the considering list dwarven-hoard-magda-hybrid-zhu-20261205 (hybrid with the Zhulodok substitutes) and `dwarven-hoard-magda-hybrid-hate-20261205.txt` (that list −Storm-Kiln Artist −Strike It Rich +Spine +Flute).
 
 **Results** (`magda_meta_lab.py [--pod] --cands magda_ext,magda_ext_hate,magda_hybrid_zhu,magda_hybrid_hate --fetch off|floor|bank --tax-scale 0|0.5|1|2`; 40k trials):
 
@@ -333,4 +333,4 @@ Taxes: at the judged τ the external list gains about +1 point vs H&K and nothin
 - Hearse, Miner, Gadrak, Chiss-Goria and the value cards. None answers a combo turn; they matter in long games, which Magda rarely plays.
 - Politics. A T5 deck draws focus; the goldfish and the overlay don't model being targeted.
 
-**Verdict unchanged:** build the hybrid with the free Zhulodok substitutes (`dwarven-hoard-magda-hybrid-zhu-20261205.txt`). If the pod speeds up to T5 or adds an Abolisher-style lock, re-run with `--fetch floor` and consider the Spine + Flute swap.
+**Verdict unchanged:** build the hybrid with the free Zhulodok substitutes (the considering list dwarven-hoard-magda-hybrid-zhu-20261205). If the pod speeds up to T5 or adds an Abolisher-style lock, re-run with `--fetch floor` and consider the Spine + Flute swap.
