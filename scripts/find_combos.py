@@ -32,6 +32,7 @@ aliases reuse deck_sim.load_reskin_aliases(). Network is required at runtime
 
 import argparse
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -158,6 +159,17 @@ def _uses(combo):
 
 def _features(combo):
     return [p["feature"]["name"] for p in combo.get("produces", [])]
+
+
+def is_two_card(combo):
+    """Two pieces in all that go infinite or end the game, which Bracket 3 doesn't allow.
+
+    A piece is a named card (the commander counts) or a template slot such as
+    "Card that Earthbends", so two cards plus a template is a three-piece combo."""
+    if len(combo.get("uses", [])) + len(combo.get("requires", [])) > 2:
+        return False
+    return any(re.search(r"infinite|wins? the game|loses? the game", f, re.I)
+               for f in _features(combo))
 
 
 def _fmt_combo(combo, deck_lower=None, indent="    "):

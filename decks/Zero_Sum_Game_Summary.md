@@ -8,8 +8,8 @@
 | **Colors** | Golgari (BG) |
 | **Archetype** | Spellslinger-drain / lifeloop combo (bracket-4-in-spirit) |
 | **Pitch** | Witherbloom makes your instants and sorceries cost less for each creature you control, so the deck goes wide on cheap tokens, then wins with a lifegain loop such as Exquisite Blood plus Sanguine Bond that drains the whole table. |
-| **Bracket** | 3 by GC count (3/3). Contains a 2-card infinite — **pod-approved** for this build (2026-06-01, extension of the Berta approval). |
-| **Game Changers** | Necropotence, Vampiric Tutor, Demonic Tutor (3 of 3 slots used) |
+| **Bracket** | 4. The lifeloop pairs are two-card combos. No MLD, no extra turns. |
+| **Game Changers** | Necropotence, Vampiric Tutor, Demonic Tutor, Gemstone Caverns (4 of 6; fast mana 1 of 3) |
 | **Conversion Check** | **16/20 (5 / 5 / 4 / 2)** · audited 2026-06-27 from the list (pre-pod; re-audit after first games). Lowest axis = **Interaction** (only 6 dedicated pieces). See the Conversion Check section below. The proposal's 18–19 ceiling was optimistic — the interaction count is the real cap. |
 | **Kill Window** | Clock: **T7 decap = T7 table** **(spell, instant)** (median; 20% T5 / 36% T6 / 50% T7 / 61% T8; lab 2026-12-06, `wb_clock_lab.py`). Decap and table converge by construction — the loop kills the whole table the turn it closes. Every lab kill is the infinite loop; combat only matters as one way to *start* it (one creature connecting is the first life loss). If no attacker can connect, the loop has to start some other way: median T9. Through interaction: unmodeled *(unverified)*. |
 | **Ramp** | 19 sources (4 burst / 14 repeatable) · 54 mana sources, 36 land · over band, 5 payoffs cmc>=6 (`ramp_audit.py` 2026-06-21) |

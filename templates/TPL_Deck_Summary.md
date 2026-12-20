@@ -17,8 +17,8 @@ Conversion Check Assessment|Breakdown) — the lint will flag them. Keep Kill Li
 | **Commander** | [Name] ([cost], [type line]) |
 | **Colors** | [Guild/shard] ([WUBRG]) |
 | **Archetype** | [Aggro / Control / Combo / Aristocrats / Reanimator / Spellslinger / …] |
-| **Bracket** | 3 by GC count (X/3). [house-rule notes] |
-| **Game Changers** | [Card, Card, Card] (X of 3) |
+| **Bracket** | [3 or 4]. [why: GC count, fast mana, two-card combos; house-rule notes] |
+| **Game Changers** | [Card, Card, Card] (X of [3 or 6]; fast mana X of [0 or 3]) |
 | **Conversion Check** | **XX/20 (A/B/C/D)** · audited YYYY-MM-DD |
 | **Kill Window** | Clock: **TX decap / TY table** (lab `*_clock_lab.py`, YYYY-MM-DD) |
 | **Status** | [built / cards on order / proposal] — [ground-truth .txt] |

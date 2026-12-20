@@ -32,7 +32,7 @@ Every claim on the page comes from this collection's own simulations and decklis
 - Deck pages: full 100-card list (by role or by type), mana curve, composition, kill-tree ladder, Don't-Miss Rulings, mulligan drill, card image previews on hover or tap, copy the list.
 - **Collection stays private.** Ownership and collection data never appears on the public site.
 - **Numbers come from labs.** The UI never states a kill turn, win rate or clock the simulations did not produce. Screening-grade figures (Auto-Brewer) are labelled as such.
-- Terminology: decap clock vs table clock, Game Changers (max 3 per deck), bracket, pod.
+- Terminology: decap clock vs table clock, Game Changers (max 3 in a Bracket 3 deck, 6 in a Bracket 4 deck), bracket, pod.
 
 ## Evidence on Hand
 

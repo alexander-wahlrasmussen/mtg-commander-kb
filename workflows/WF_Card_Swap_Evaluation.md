@@ -74,7 +74,7 @@ Axis impact:
   Durability:  [+/0/-] — [reason]
   Interaction: [+/0/-] — [reason]
 
-GC count: [old count] → [new count]
+GC count: [old count] → [new count] of [3 | 6], fast mana [old] → [new] (target: Bracket [3 | 4])
 Ownership: [owned / need to buy €X / available for proxy]
 
 Verdict: [endorse / endorse with caveat / decline]
@@ -88,4 +88,4 @@ Caveat (if any): [what needs to change to make this work]
 - Do not endorse a swap because the incoming card is popular, expensive, or well-reviewed generally.
 - Do not endorse a swap without naming the role it fills.
 - Do not assume card text. The cost of looking it up is 10 seconds; the cost of a wrong recommendation is a rebuild.
-- Do not endorse a swap that pushes GC count above 3 without flagging it explicitly.
+- Do not endorse a swap that breaks the target bracket's limits (GCs, fast mana, or a new two-card combo in a Bracket 3 deck) without flagging it explicitly.

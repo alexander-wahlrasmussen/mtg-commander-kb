@@ -1,6 +1,13 @@
 # Workflow: Game Changer Verification
 
-Confirming a deck's GC count is legal under the Bracket 3 cap of 3.
+Confirming a deck's Game Changers (GCs) fit its target bracket.
+
+| Target | Game Changers | Fast-mana Game Changers |
+|---|---|---|
+| Bracket 3 | max 3 | none |
+| Bracket 4 | max 6 | max 3 |
+
+`python scripts/deck_doctor.py <deck>` does all of this, reskins included. Add `--bracket 3` or `--bracket 4` to check against a different bracket than the deck's target. The manual steps below are the fallback.
 
 ---
 
@@ -25,7 +32,7 @@ A reskin of a GC is still a GC.
 Use `grep -iE` with a pipe-delimited pattern across canonical GC names. Example:
 
 ```bash
-grep -iE "teferi's protection|jeska's will|smothering tithe|enlightened tutor|gamble|mana drain|cyclonic rift|fierce guardianship|rhystic study|mystic remora|drannith magistrate|aang's shelter|wild rose rebellion" decklist.txt
+grep -iE "teferi's protection|jeska's will|smothering tithe|enlightened tutor|gamble|mana drain|entomb|mox opal|mox amber|gemstone caverns|cyclonic rift|fierce guardianship|rhystic study|drannith magistrate|aang's shelter|wild rose rebellion" decklist.txt
 ```
 
 Include every GC candidate you suspect. Grep is cheap; misses are expensive. Iterate once if unsure.
@@ -36,23 +43,26 @@ For reskins that map to GCs, include *both* the reskin name and the original in 
 
 - Each matched card is one GC slot, even if the decklist uses the reskin name.
 - If a card matched twice (once under reskin name, once under original), deduplicate — it's one card.
-- Report count: X/3.
+- Count the Permanent Fast Mana ones separately (their own category in `REF_Game_Changers_List.md`).
+- Report count: X of 3 (Bracket 3) or X of 6 (Bracket 4).
 
 ### 5. Handle overage
 
-If the count is above 3:
+If either count is above the target bracket's limit:
 
 - **Stop.** Do not unilaterally decide which to cut.
 - Report the overage and identify which GCs are load-bearing for the deck's core loop and which are swappable.
 - Propose candidate cuts with replacements in the same role (see `WF_Card_Swap_Evaluation.md`).
-- Ask the player to confirm the cut.
+- If the deck is aimed at Bracket 3, mention that retargeting it to Bracket 4 is the other option.
+- Ask the player to confirm the cut or the new target.
 
 ### 6. Report
 
 Standard format:
 
 ```
-GC slots: X/3
+Target: Bracket 3 | 4
+GC slots: X/[3|6]  (fast mana: X/[0|3])
   1. [Card A]  [(reskin: Reskin Name)]
   2. [Card B]
   3. [Card C]
@@ -71,7 +81,7 @@ Cards that are frequently assumed to be GCs but are not currently on the list:
 
 Cards that are often missed because they've been on the list only recently:
 
-- *(Add as identified.)*
+- **Added December 2026:** Mana Drain, Entomb, Displacer Kitten, Mox Opal, Mox Amber, Gemstone Caverns, Demonic Consultation, Tainted Pact, Griselbrand, Sylvan Primordial.
 
 ---
 
@@ -80,4 +90,4 @@ Cards that are often missed because they've been on the list only recently:
 - Do not verify against memory. The list changes.
 - Do not skip alias resolution — a decklist using reskin names will produce a false zero count.
 - Do not count a card twice when both the reskin name and the original appear in your grep pattern (deduplicate).
-- Do not finalize a deck with GC count above 3. The cap is a hard rule, not a guideline.
+- Do not finalize a deck that is over its target bracket's limits. They are hard rules, not guidelines.

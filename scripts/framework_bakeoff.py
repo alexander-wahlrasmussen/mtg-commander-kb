@@ -47,6 +47,9 @@ ALIASES = ROOT / "reference" / "REF_Reskin_Aliases.md"
 CLOCKS = ROOT / "analysis" / "pod_gauntlet_clocks.json"
 DECK_DIR = ROOT / "decks"
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brackets  # noqa: E402  (WotC bracket limits, pure data)
+
 # Per-deck registry (identity, CC, win lines) — the single source of truth.
 _rspec = importlib.util.spec_from_file_location(
     "deck_registry", Path(__file__).parent / "deck_registry.py")
@@ -422,11 +425,13 @@ def deck_cards(slug, idx, aliases):
 
 def profile(slug, idx, gc, aliases):
     """Aggregate one deck into counts/tags + framework-specific signals."""
+    from validate import load_fast_mana
+    fast_names = load_fast_mana()
     total = lands = nonland = 0
     cmc_sum = 0.0
     tag_counts = {k: 0 for k in TAGS}
     tag_examples = {k: [] for k in TAGS}
-    gc_hits, missing = [], []
+    gc_hits, missing, fast_gc = [], [], 0
     dD = dT = dR = dI = 0                  # Disciple components (commander counts 2 for D, T)
     mld = extra_turns = 0
     for cnt, name, canon, card, is_cmd in deck_cards(slug, idx, aliases):
@@ -435,6 +440,7 @@ def profile(slug, idx, gc, aliases):
             missing.append(name); continue
         if canon in gc:
             gc_hits.append(name)
+            fast_gc += canon in fast_names
         if is_mld(card):
             mld += cnt
         if is_extra_turn(card):
@@ -462,7 +468,7 @@ def profile(slug, idx, gc, aliases):
         "total": total, "lands": lands, "nonland": nonland,
         "avg_cmc": round(avg, 2),
         "tags": tag_counts, "examples": tag_examples,
-        "gc": gc_hits, "missing": missing,
+        "gc": gc_hits, "fast_gc": fast_gc, "missing": missing,
         "disciple": {"A": max(avg, 1.0), "D": dD, "T": dT, "R": dR, "I": dI},
         "mld": mld, "extra_turns": extra_turns,
     }
@@ -489,15 +495,12 @@ def score_disciple(slug, prof):
 
 
 def score_wotc(slug, prof):
-    """Official bracket bucket from GC count + MLD + extra-turn signals.
+    """Official bracket bucket from Game Changer (total + fast mana), MLD and extra-turn signals.
 
-    Cheap 2-card-combo detection (the other B4 trigger) is out of scope for a regex pass,
-    so this LOWER-bounds the bracket; most of our >=1-GC roster lands at 3 (low resolution,
-    which is itself the expected finding for the official framework)."""
-    gc = len(prof["gc"])
-    if prof["mld"] or gc > 3 or prof["extra_turns"] >= 2:
-        return 4
-    return 3 if gc >= 1 else 2
+    Two-card-combo detection (the other B4 trigger) is out of scope for a regex pass, so this
+    LOWER-bounds the bracket. Low resolution is the expected finding for the official framework."""
+    b = brackets.lowest_fit(len(prof["gc"]), prof["fast_gc"], mld=bool(prof["mld"]))
+    return max(b, 4) if prof["extra_turns"] >= 2 else b
 
 
 # BDD math-video targets (operationalized from the 11-to-guarantee-by-T2 / ~38-land guidance).

@@ -23,7 +23,7 @@ TWO ANSWERS:
 
 Reskin aliases are resolved on BOTH the decklist and the CSV (CLAUDE.md: never
 declare a card unowned without the alias check) so a UB-printed name and its
-canonical never miss-match. GC cards are flagged (3-GC-cap contention matters).
+canonical never miss-match. GC cards are flagged (they compete for each deck's limited GC slots).
 
 Heuristic, like everything here: it counts list membership, not whether a copy is
 "free" vs locked in a protected deck (that's `availability_check.py`'s job, which
@@ -104,7 +104,7 @@ def main():
                     help="only show cards wanted by >= this many decks (default 2)")
     ap.add_argument("--no-proxy", action="store_true",
                     help="count only REAL copies (default: proxies count as physical copies — "
-                         "this is a proxy-friendly Bracket-3 collection)")
+                         "this is a proxy-friendly collection)")
     args = ap.parse_args()
 
     aliases = load_reskin_aliases()
@@ -199,7 +199,7 @@ def main():
         print(f"  top build buy: {display(buys[0][3])} — for {buys[0][4]['build'][0]}{tag(buys[0][3])}")
     gc_rows = [r for r in rows if r[4] in gc]
     if gc_rows:
-        print(f"  GC contention (watch the 3-GC cap): "
+        print(f"  GC contention (watch each deck's bracket limit): "
               f"{', '.join(display(r[4]) for r in gc_rows[:6])}")
     print("\n  NOTE: demand = current decklists + considering builds. Pending per-deck "
           "swaps not yet\n        written to a .txt (e.g. the Kiki-Jiki Exile's/Replication "

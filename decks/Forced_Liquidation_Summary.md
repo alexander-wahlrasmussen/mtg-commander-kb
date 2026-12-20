@@ -3,7 +3,7 @@
 **Commander:** Kefka, Court Mage // Kefka, Ruler of Ruin (Grixis / BRU)
 **Archetype:** Spellslinger — forced-draw wheel-burn / punisher static
 **Pitch:** Kefka's deck turns drawing cards into damage: it wheels everyone's hands while static punishers make each card drawn cost life, and because the kill is a wheel on your own turn feeding static triggers, Grand Abolisher can't stop it.  
-**Bracket:** 3 (3 GC; B4-in-spirit per house rules)
+**Bracket:** 4 (4 of 6 Game Changers, 1 of 3 fast mana; Peer into the Abyss is a two-card combo with several punishers)
 **Score:** 16/20 (5 / 4 / 3 / 4) · Clock: T8 decap / T9 table (spell, sorcery) (lab `kfk_clock_lab.py` 2026-06-25). Audited 2026-06-27 from the list (pre-pod; re-audit after first games).
 
 > Build ground truth: `decks/forced-liquidation-20260707.txt` (promoted from `considering/` to the active roster 2026-06-28; interaction swap 2026-07-07 −Blasphemous Act/Deflecting Swat/Drown in the Loch +Abrade/Deadly Tempest/Spell Pierce, `-20260625` archived). Proposal: `archive/proposals/PROP_Kefka_Court_Mage.md` (archived 2026-07-10 — deck built & assembled). Buy list: `analysis/Buy_List_ZeroSum_LightningWar_ForcedLiquidation_2026-06-25.md`.
@@ -89,11 +89,12 @@ Instant speed: ~85% (nearly all removal + every counter). Sorcery speed: Bloodch
 
 ## Game Changer Slots
 
-**3 / 3 used.** *(Deck Doctor verified 2026-06-27: 3/3, no off-list GCs.)*
+**4 of 6 used, 1 of 3 fast mana.** *(Deck Doctor verified 2026-12-14.)*
 
 1. Notion Thief
 2. Demonic Tutor
-3. Mana Vault
+3. Mana Vault (fast mana)
+4. Displacer Kitten (Game Changer since 2026-12-14)
 
 No reskins. *Verified against `REF_Game_Changers_List.md` on 2026-06-27.*
 

@@ -8,8 +8,8 @@
 | **Colors** | Jeskai (URW) |
 | **Archetype** | ETB / Token Combo |
 | **Pitch** | Whenever Satya attacks she makes an attacking copy of another of your creatures, so the deck is full of creatures with strong enter-the-battlefield effects; copying Lightning Runner turns that into infinite combats. |
-| **Bracket** | 3 (3 Game Changers) |
-| **Game Changers** | Fierce Guardianship, Cyclonic Rift, The One Ring (Deflecting Swat remains in deck as a free redirect but no longer counts toward the GC cap as of Oct 2025) |
+| **Bracket** | 4, because of its two-card combos (Satya + Lightning Runner, Sword of Feast and Famine + Aggravated Assault). |
+| **Game Changers** | Fierce Guardianship, Cyclonic Rift, The One Ring (3 of 6; fast mana 0 of 3). Deflecting Swat is in the deck but isn't a Game Changer. |
 | **Conversion Check** | **18/20** (5/4/4/5) — Interaction 4→5 on the 2026-06-22 add of a 2nd, one-sided sweeper (Winds of Abandon) + a premium modal counter (Sublime Epiphany), which retire the two reasons the axis was capped. Was 17/20 (5/4/4/4) rescored 2026-05-13. |
 | **Kill Window** | Clock: **T7 decap / T10–12 table** (board) · strict goldfish, `rc_speed_lab.py` 40k 2026-06-22 (decap T6 ≈ 16–18%). The 2026-06-22 Satya + Lightning Runner add (commander + 1 card; available ~12% by T6, ~18% by T12; converts to a table kill ~5% T6, ~18% T12, vs the old Sword+AA's 1–3%) buys a reliable infinite, **not** speed — **still not a T6–7 racer**, the decap clock is unchanged; bring it as a reliable closer / value engine, not to out-race the combo pod. See `analysis/Replication_Crisis_Speed_Curve_Analysis.md` |
 | **Last swap pass** | 2026-06-22 — **(a)** −Goldspan Dragon / −Ponder / −Preordain (each physically deployed in another deck, so the slots were already empty) → +Lightning Runner (the Satya+LR infinite), +Sleight of Hand, +Opt (cantrips to find it); **(b)** −Expansion // Explosion (needed in Lightning War) → +Sublime Epiphany; −Bident of Thassa → +Winds of Abandon (2nd sweeper). All owned, no purchase. See `The_Replication_Crisis_Swaps_2026-06-22.md` + swap log below. |
@@ -141,16 +141,16 @@ Phelia, Exuberant Shepherd replaced Inspiring Overseer. She's a flicker engine o
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-**Game Changers (3 of 3):**
+**Game Changers (3 of 6, no fast mana):**
 1. Fierce Guardianship — free counterspell with commander in play
 2. Cyclonic Rift — asymmetric board wipe
 3. The One Ring — protection turn + scaling card draw (added 2026-05-04 to fill the slot opened by Deflecting Swat's GC delisting)
 
-*Note:* Deflecting Swat remains in the deck as a free redirect but no longer counts toward the GC cap.
+*Note:* Deflecting Swat remains in the deck as a free redirect but isn't a Game Changer.
 
-**Infinite combos (both produce infinite combat *phases*, not extra turns — pod-OK as of 2026-06-19, see [[infinites_ok_in_pod]]):**
+**Infinite combos (both produce infinite combat *phases*, not extra turns; both are two-card combos, allowed in Bracket 4 but not in Bracket 3):**
 1. **Satya + Lightning Runner** (commander + 1 card) = infinite combats / energy / tokens / double-strike damage. Bootstrap ~6 banked energy. The primary kill — see Line 1.
 2. **Sword of Feast and Famine + Aggravated Assault** (equipped to a connecting Satya) = infinite combat phases (untap all lands → re-cast AA). Backup — see Line 2. Earliest realistic assembly turn ~6.
 

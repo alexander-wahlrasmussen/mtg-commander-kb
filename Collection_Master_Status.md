@@ -2,8 +2,20 @@
 
 Cross-deck collection rollup — what's owned, deployed, and shared across decks (DeckSafe snapshot). Deck *contents* are ground-truthed by each `.txt`; this is the collection-wide view.
 
-Last updated: **2026-12-07 (real DeckSafe run, 17 decks).**
-Source: `collection/moxfield_haves_2026-12-07-1928Z.csv` — DeckSafe run against the 17 active digitized decks.
+Last updated: **2026-12-18 (real DeckSafe run, 17 decks).**
+Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run against the 17 active digitized decks.
+
+> **2026-12-18 — fresh Moxfield export.** +365 copies / +231 unique names (7,286 → 7,651 copies;
+> 3,368 → 3,599 unique). Most new rows are **Reality Fracture (fra, 120 rows)**; the rest are singles. Notable ones:
+> **Dack Fayden, Helping Hand**, **The Great Goblin**, Goblin Matron/Recruiter/Warchief, Grim Tutor, Doomsday,
+> Mutavault, Karn the Great Creator and **Magda, the Hoardmaster** (not Magda, Brazen Outlaw, which is still unowned). The **2nd
+> Imperial Recruiter** is now recorded, so Exile's Return and Replication Crisis no longer share one copy. One name
+> dropped by a copy: **Shiko and Narset, Unified** (no deck uses it). Scryfall oracle data, rulings and Tagger tags
+> refreshed the same day. Rebuilt `collection/deck_safe_collection.xlsx`: **17 decks, 16 at 100%**. Still short:
+> **This Bunny (98%)** (Intruder Alarm, Approach of the Second Sun) and **Mystic Forge + Etherium Sculptor**:
+> Croak and Dagger's 2026-12-14 list and the unchanged Crystal Sickness list both still name them, and you own 1 of
+> each. That is a decklist follow-up, not a buy. Old CSV archived to `archive/`.
+>
 
 > **2026-12-07 — fresh Moxfield export.** +439 copies / +240 unique names (6,851 → 7,286 copies;
 > 3,128 → 3,368 unique), mostly **The Hobbit (hob, 115 names)** and **Reality Fracture (fra, 49 names)**, plus
@@ -67,23 +79,23 @@ Source: `collection/moxfield_haves_2026-12-07-1928Z.csv` — DeckSafe run agains
 
 | Stat | Value |
 |---|---|
-| Unique cards owned | 3,368 |
-| Total copies owned | 7,286 |
+| Unique cards owned | 3,599 |
+| Total copies owned | 7,651 |
 | Digitized decks tracked | 17 |
 | Decks at 100% owned | 16 of 17 (This Bunny Goes to Market 98%) |
-| Cards with insufficient copies | 3 unique / 3 copies |
-| Shared cards (2+ decks) | 240 |
+| Cards with insufficient copies | 4 unique / 4 copies |
+| Shared cards (2+ decks) | 241 |
 
 ---
 
 ## Per-deck completion
 
-Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-07 DeckSafe run.
+Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-18 DeckSafe run.
 
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
 | Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
-| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | The 8 Glarb Inevitable combo buys + 2nd Aetherflux Reservoir recorded in the 2026-12-07 CSV |
+| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps) verified on the 2026-12-18 CSV. Mystic Forge + Etherium Sculptor still also sit in the Crystal Sickness list (own 1 each), so the pool is 1 copy short of each until that list drops them |
 | Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
 | Curse of the Scarab       | The Scarab God              | 100%       | —                                  |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |
@@ -93,11 +105,11 @@ Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physi
 | Mass Production           | Baylen, the Haymaker        | 100%       | Built from free copies 2026-07-11; Akroma swap 07-17 |
 | Radiation Sickness        | The Wise Mothman            | 100%       | —                                  |
 | The Dark Lord's Army      | Sauron, the Dark Lord       | 100%       | —                                  |
-| The Exile's Return        | Fire Lord Zuko              | 100%       | Imperial Recruiter is a zero-surplus share with Replication Crisis (own 1, both want it) |
+| The Exile's Return        | Fire Lord Zuko              | 100%       | 2nd Imperial Recruiter recorded 2026-12-18 (own 2; shared with Replication Crisis) |
 | The Genome Project        | Kuja, Genome Sorcerer       | 100%       | Aetherflux Reservoir: 2nd copy now owned (shared with Croak and Dagger) |
 | The Grand Design          | Atraxa, Grand Unifier       | 100%       | —                                  |
-| The Replication Crisis    | Satya, Aetherflux Genius    | 100%       | −Strionic +Imperial Recruiter (`-20260630.txt`); 2nd Recruiter copy owed (shared with Exile's Return) |
-| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) are still not in the 2026-12-07 CSV |
+| The Replication Crisis    | Satya, Aetherflux Genius    | 100%       | −Strionic +Imperial Recruiter (`-20260630.txt`); 2nd Recruiter now owned (2026-12-18 CSV) |
+| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) are still not in the 2026-12-18 CSV |
 | Zero-Sum Game             | Witherbloom, the Balancer   | 100%       | **Physically assembled 2026-07-08** (10 cards from the DR teardown); `-20261206.txt` (+Tooth and Nail, Ashnod's Altar) DeckSafe-verified on the 2026-12-07 CSV |
 
 ### Retired / dismantled (not tracked by DeckSafe)
@@ -123,13 +135,14 @@ These appear in `Deck_Index.md` but have no `.txt` in `decks/`. Not tracked by D
 
 ## Shopping list
 
-The 3 cards short across the full demand pool (2026-12-07 run, 17 decks). Croak and Dagger's combo package, Aetherflux Reservoir, Purphoros and Willowrush Verge are off the list (bought or freed by decklist changes).
+The 4 cards short across the full demand pool (2026-12-18 run, 17 decks). Imperial Recruiter is off the list (2nd copy recorded). Mystic Forge and Etherium Sculptor are on it only because the Crystal Sickness list still names them after they moved to Croak and Dagger on 2026-12-14.
 
 | Card                    | Need | Have | Decks                                          |
 | ----------------------- | ---- | ---- | ---------------------------------------------- |
 | Intruder Alarm          | 1    | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
 | Approach of the Second Sun | 1 | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
-| Imperial Recruiter      | 2    | 1    | The Exile's Return, The Replication Crisis     |
+| Mystic Forge            | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
+| Etherium Sculptor       | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
 
 See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Google Sheet](https://docs.google.com/spreadsheets/d/1UjtdLELu2PzlvE99_r1vbvzPb22Vmi0qVBpo6nnt6UY).
 
@@ -137,7 +150,7 @@ See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Goo
 
 ## Zero-surplus shared cards (physical swap required to play both decks)
 
-Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **122** cards sit at zero surplus (2026-12-07 run, 17 decks); top instances by deck count:
+Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **108** cards sit at zero surplus (2026-12-18 run, 17 decks); top instances by deck count:
 
 | Card                       | Copies | # Decks |
 | -------------------------- | ------ | ------- |

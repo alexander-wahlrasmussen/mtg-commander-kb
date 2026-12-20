@@ -19,11 +19,12 @@ tooling rather than re-deriving anything:
              (Relentless Rats, Nazgûl 9, Seven Dwarves 7)      [NEW — singleton rule]
   legality   every card legal in Commander                     [banlist scan]
   colour     every card's colour identity ⊆ the commander's    [CI scan]
-  game ch.   ≤ 3 Game Changers, reskin-resolved   [validate.load_game_changers]
+  game ch.   Game Changers (total, and fast mana) within the deck's TARGET bracket,
+             3 or 4; --bracket overrides it   [brackets.py, validate.load_*]
   names      no unresolved card names (oracle typos / missing data)
   build      own N of 100 (real + proxy), the buy list + indicative € to finish it
              [chains unlock_optimizer.load_owned + Scryfall prices]
-  bracket    estimated WotC bracket from GC + MLD + infinite + fast-mana signals,
+  bracket    target bracket vs the lowest one whose card limits the deck meets,
              AND the pod house-rule gate: mass land denial = ERROR, extra-turn
              chains flagged  [NEW — REF_Bracket_3_House_Rules.md]
   --vitals   consistency: keepable opening-hand %% + ramp/draw count-by-turn vs the
@@ -89,7 +90,8 @@ from deck_sim import (  # noqa: E402
 import deck_registry as reg          # noqa: E402
 import clock_check as cc             # noqa: E402  (SUMMARY map + Clock-line parsers)
 import card_lookup                   # noqa: E402  (full oracle records: legality + CI)
-from validate import load_game_changers, MAX_GC, DECK_SIZE  # noqa: E402
+import brackets                                              # noqa: E402
+from validate import load_game_changers, load_fast_mana, DECK_SIZE  # noqa: E402
 from availability_check import norm                          # noqa: E402 (front-face normaliser)
 from unlock_optimizer import load_owned                       # noqa: E402 (ownership, alias-resolved)
 
@@ -99,7 +101,7 @@ def match_game_changers(names, gc_names, aliases=None):
     DFC front faces. A double-faced Game Changer (e.g. "Tergrid, God of Fright //
     Tergrid's Lantern") is on the GC list under its front-face name only, so the
     full printed name never matches without the split — an un-split DFC GC would
-    silently evade the hard 3-GC cap."""
+    silently evade the bracket's Game Changer limit."""
     aliases = aliases or {}
     hits = {}
     for n in names:
@@ -305,7 +307,8 @@ MLD_CARDS = {
     "bend or break", "keldon firebombers", "epicenter", "mana vortex", "tectonic break",
 }
 
-# Fast mana density is a bracket SIGNAL (not a gate). Curated rocks/rituals.
+# Fast mana density is a bracket SIGNAL (not a gate). Curated rocks/rituals. The GATE is
+# the shorter list of fast-mana Game Changers (validate.load_fast_mana).
 FAST_MANA = {
     "sol ring", "mana crypt", "mana vault", "grim monolith", "basalt monolith",
     "chrome mox", "mox diamond", "mox opal", "mox amber", "mox ruby", "mox sapphire",
@@ -550,7 +553,7 @@ class Report:
 def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
            quiet=False, check_build=True, csv_path=None,
            vitals=False, combos=False, trials_sim=SIM_TRIALS, interaction=False,
-           footprint=False, fragility=False):
+           footprint=False, fragility=False, bracket=None):
     path, slug = resolve_target(arg)
     if path is None or not path.exists():
         if not quiet:
@@ -679,16 +682,21 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
             rpt.note("(checked vs the single resolved commander; partners not modelled)")
 
     # --- 5. Game Changers ------------------------------------------------
-    rpt.section("Game Changers")
+    target = bracket or reg.bracket_for(path.stem)
+    limits = brackets.LIMITS[target]
+    rpt.section(f"Game Changers (target: Bracket {target})")
     gc_names = load_game_changers()
     gc_hits = match_game_changers(pool, gc_names, aliases)
-    rpt.facts["gc"] = len(gc_hits)
-    if len(gc_hits) > MAX_GC:
-        rpt.line(ERROR, f"{len(gc_hits)} Game Changers (max {MAX_GC}): "
-                        + ", ".join(sorted(gc_hits.values())))
-    else:
+    fast_gc = [gc_hits[c] for c in gc_hits if c in load_fast_mana()]
+    rpt.facts.update(target=target, gc=len(gc_hits), gc_max=limits.max_gc,
+                     fast_gc=len(fast_gc))
+    problems = brackets.gc_problems(target, gc_hits.values(), fast_gc)
+    for msg in problems:
+        rpt.line(ERROR, msg)
+    if not problems:
         listed = ", ".join(sorted(gc_hits.values())) or "none"
-        rpt.line(OK, f"{len(gc_hits)}/{MAX_GC} Game Changers: {listed}")
+        rpt.line(OK, f"{len(gc_hits)}/{limits.max_gc} Game Changers "
+                     f"({len(fast_gc)}/{limits.max_fast} fast mana): {listed}")
 
     # --- 6. unresolved names --------------------------------------------
     rpt.section("unresolved card names")
@@ -824,7 +832,7 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
                      "(redundancy/bottleneck), it doesn't grade the deck")
 
     # --- 9. combo audit (opt-in: intended kill line + CSB) --------------
-    combo_infinite = None        # None = not checked; bracket reads it if set
+    two_card = None              # two-card combos found; None = not checked
     if combos:
         rpt.section("combos (kill line + accidental infinites)")
         pool_lower = {n.lower() for n in pool}
@@ -853,7 +861,7 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
             et_combos = [c for c in inc if _is_extra_turn_combo(c)]
             inf_combos = [c for c in inc
                           if any("infinite" in f.lower() for f in fc._features(c))]
-            combo_infinite = len(inf_combos)
+            two_card = [c for c in inc if fc.is_two_card(c)]
             if et_combos:
                 rpt.line(ERROR, f"{len(et_combos)} repeatable extra-turn combo(s) "
                                 f"— house-rule banned (REF_Bracket_3_House_Rules)")
@@ -861,7 +869,13 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
                     rpt.note(f"[{c['id']}] {', '.join(fc._features(c))}")
             rpt.line(OK if not inc else INFO,
                      f"{len(inc)} complete combo(s) in deck; "
-                     f"{len(inf_combos)} infinite (pod-accepted since 2026-06-19)")
+                     f"{len(inf_combos)} infinite, {len(two_card)} with only two cards")
+            for c in two_card:
+                rpt.note("two-card: " + " + ".join(
+                    fc._uses(c) + [r["template"]["name"] for r in c.get("requires", [])]))
+            if two_card and not limits.two_card_combos:
+                rpt.line(ERROR, f"{len(two_card)} two-card combo(s) — Bracket {target} "
+                                f"allows none")
             near = [c for c in q["almost"]
                     if sum(1 for n in fc._uses(c) if n.lower() not in q["deck_lower"]) <= 1]
             if near:
@@ -1054,29 +1068,23 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
                            f"no chains; verify with --combos")
         elif et_hits:
             rpt.note(f"1 extra-turn effect ({et_hits[0]}) — within the 0-1 allowance")
-        # estimated WotC bracket
-        gc_n = rpt.facts.get("gc", 0)
-        two_card_inf = (combo_infinite or 0) > 0
-        if gc_n > MAX_GC or mld_hits or two_card_inf:
-            brk, why = 4, []
-            if gc_n > MAX_GC:
-                why.append(f"{gc_n} GC")
-            if mld_hits:
-                why.append("MLD")
-            if two_card_inf:
-                why.append("infinite combo")
-        elif gc_n >= 1:
-            brk, why = 3, [f"{gc_n} GC"]
-        else:
-            brk, why = 2, ["0 GC, no combo/MLD signal"]
-        inf_note = ("" if combo_infinite is not None
-                    else "  (run --combos to detect 2-card infinites)")
+        # lowest WotC bracket whose card limits the deck meets
+        brk = brackets.lowest_fit(len(gc_hits), len(fast_gc), bool(two_card), bool(mld_hits))
+        why = [f"{len(gc_hits)} GC", f"{len(fast_gc)} fast-mana GC"]
+        if two_card:
+            why.append("two-card combo")
+        if mld_hits:
+            why.append("MLD")
         rpt.facts["bracket"] = brk
-        rpt.line(INFO, f"estimated WotC bracket ~{brk} ({', '.join(why)}; "
-                       f"fast-mana {len(fast_hits)}, extra-turns {len(et_hits)})"
-                       f"{inf_note}")
-        rpt.note("pod runs B3-by-GC / B4-in-spirit; infinites OK, "
-                 "MLD + repeatable extra-turns house-banned")
+        rpt.line(INFO, f"target Bracket {target}; card limits met from Bracket {brk} up "
+                       f"({', '.join(why)}; all fast mana {len(fast_hits)}, "
+                       f"extra-turns {len(et_hits)})")
+        if two_card is None:
+            rpt.note("two-card combos not checked — run --combos"
+                     + ("" if limits.two_card_combos
+                        else f" (Bracket {target} allows none, so do this before playing it)"))
+        rpt.note("card limits only: expected speed is the other half of a bracket. "
+                 "MLD + repeatable extra-turns are house-banned in both")
 
     # --- 11. clock (cached medians + Summary drift) ---------------------
     rpt.section("clock")
@@ -1183,7 +1191,7 @@ def _flag(facts, key):
     return "·" if v in (None, 0) else str(v)
 
 
-def batch(include_candidates=False, csv_path=None, vitals=False):
+def batch(include_candidates=False, csv_path=None, vitals=False, bracket=None):
     """Run the quiet doctor over the whole active roster (+ optionally the
     considering/ candidates) and print one PASS/WARN/FAIL row per deck. Same
     checks as the single-deck report — just rendered as a table. With vitals=True
@@ -1198,7 +1206,7 @@ def batch(include_candidates=False, csv_path=None, vitals=False):
           f"{', +vitals' if vitals else ''}) ===\n")
     vcols = f"{'dead':>5} {'hlb%':>5} " if vitals else ""
     hdr = (f"{'verdict':7} {'deck':28} {'size':>4} {'sing':>4} {'ill':>3} "
-           f"{'off':>3} {'MLD':>3} {'GC':>3} {'brk':>3} {'gap':>3} {'fp%':>4} "
+           f"{'off':>3} {'MLD':>3} {'brk':>3} {'GC':>4} {'fast':>4} {'gap':>3} {'fp%':>4} "
            f"{'frg%':>4} {vcols}{'owned':>7} {'buy €':>8}")
     print(hdr)
     print("-" * len(hdr))
@@ -1207,7 +1215,8 @@ def batch(include_candidates=False, csv_path=None, vitals=False):
     rows = []
     for slug, path in targets:
         res = doctor(path if path else slug, quiet=True, csv_path=csv_path,
-                     interaction=True, footprint=True, fragility=True, vitals=vitals)
+                     interaction=True, footprint=True, fragility=True, vitals=vitals,
+                     bracket=bracket)
         f = res["facts"]
         own = (f"{f['owned']}/{f['need']}" if "owned" in f else "—")
         if f.get("buy_n"):
@@ -1234,7 +1243,8 @@ def batch(include_candidates=False, csv_path=None, vitals=False):
         print(f"{res['tag']:7} {res['title'][:28]:28} {size_cell:>4} "
               f"{_flag(f,'singleton'):>4} {_flag(f,'illegal'):>3} "
               f"{_flag(f,'offcolor'):>3} {_flag(f,'mld'):>3} "
-              f"{str(f.get('gc','?')):>3} {str(f.get('bracket','?')):>3} "
+              f"{f.get('target','?'):>3} {f.get('gc','?'):>2}/{f.get('gc_max','?')} "
+              f"{_flag(f,'fast_gc'):>4} "
               f"{_flag(f,'intxn_gaps'):>3} {fp:>4} {frg:>4} {vcells}{own:>7} {buy:>8}")
 
     n_fail = sum(1 for r in rows if r[0]["tag"] == "FAIL")
@@ -1242,12 +1252,17 @@ def batch(include_candidates=False, csv_path=None, vitals=False):
     print(f"\n=== {len(rows)} decks: {n_fail} FAIL, {n_warn} WARN, "
           f"{len(rows) - n_fail - n_warn} PASS ===")
     print("  columns: size(!=100 prefixed !) · sing(leton) · ill(egal) · off(-colour) "
-          "· MLD(house-banned) · GC · brk(et est) · gap(interaction-coverage holes, 0-6) "
+          "· MLD(house-banned) · brk(target bracket) · GC(used/allowed there) · fast(-mana GCs) "
+          "· gap(interaction-coverage holes, 0-6) "
           "· fp%(nonland cards dead without the engine) "
           "· frg%(nonland permanents on wipe-vulnerable planeswalker/creature types) "
           + ("· dead(mean dead turns T1-10) · hlb%(hellbent by T8; lower=smoother) "
              if vitals else "· (--all --vitals adds dead/hlb% smoothness columns) ")
           + "· owned/100 · buy € (indicative; + unpriced)")
+    b3 = [r for r in rows if not brackets.LIMITS[r[1].get("target", brackets.DEFAULT)].two_card_combos]
+    if b3:
+        print(f"  NOT checked here: two-card combos, which Bracket 3 doesn't allow. Confirm each of the "
+              f"{len(b3)} Bracket 3\n  deck(s) with: python scripts/deck_doctor.py <slug> --bracket 3 --combos")
     print("  drill into any deck: python scripts/deck_doctor.py <slug>")
     return 1 if worst else 0
 
@@ -1256,9 +1271,10 @@ def batch(include_candidates=False, csv_path=None, vitals=False):
 # --diff swap inspector
 # ---------------------------------------------------------------------------
 
-def diff(old_arg, new_arg, csv_path=None):
+def diff(old_arg, new_arg, csv_path=None, bracket=None):
     """Compare two decklist versions: cards in/out, plus whether the swap CROSSED a
-    boundary (size off 100, GC over cap, a newly illegal / off-colour / duplicate
+    boundary (size off 100, over the target bracket's Game Changer limits, a newly
+    illegal / off-colour / duplicate
     card). The legality verdicts come from the SAME quiet doctor that grades a single
     deck, so a diff that says 'still PASS' means exactly that. Clock impact is NOT
     inferable from two static lists — flagged for a re-lab, never guessed."""
@@ -1274,8 +1290,11 @@ def diff(old_arg, new_arg, csv_path=None):
     print(f"new: {rel(new_path)}")
 
     # Grade both with the identical checks (build off — ownership isn't a swap concern)
-    old_res = doctor(old_path, quiet=True, check_build=False, csv_path=csv_path)
-    new_res = doctor(new_path, quiet=True, check_build=False, csv_path=csv_path)
+    # against one bracket: the new list's target
+    target = bracket or reg.bracket_for(new_path.stem)
+    limits = brackets.LIMITS[target]
+    old_res = doctor(old_path, quiet=True, check_build=False, csv_path=csv_path, bracket=target)
+    new_res = doctor(new_path, quiet=True, check_build=False, csv_path=csv_path, bracket=target)
     of, nf = old_res["facts"], new_res["facts"]
 
     # Card-level delta — parse both with one shared (cached) index, canon-keyed so a
@@ -1329,7 +1348,7 @@ def diff(old_arg, new_arg, csv_path=None):
         print("  (none)")
 
     # Boundary crossings — read straight off the two facts dicts.
-    print("\n-- boundary checks (old -> new) --")
+    print(f"\n-- boundary checks (old -> new, Bracket {target}) --")
     crossed = []
 
     def show(label, key, is_bad, fmt=str):
@@ -1345,7 +1364,8 @@ def diff(old_arg, new_arg, csv_path=None):
         print(f"  {label:14} {fmt(o)} -> {fmt(n)}{mark}")
 
     show("size", "size", lambda v: v not in (None, DECK_SIZE))
-    show("Game Changers", "gc", lambda v: v is not None and v > MAX_GC)
+    show("Game Changers", "gc", lambda v: v is not None and v > limits.max_gc)
+    show("fast-mana GCs", "fast_gc", lambda v: v is not None and v > limits.max_fast)
     show("singleton", "singleton", lambda v: bool(v))
     show("illegal", "illegal", lambda v: bool(v))
     show("off-colour", "offcolor", lambda v: bool(v))
@@ -1382,6 +1402,10 @@ def main():
                     help="with --all, also include decks/considering/ candidates")
     ap.add_argument("--diff", nargs=2, metavar=("OLD", "NEW"),
                     help="swap inspector: cards in/out + boundary crossings between two versions")
+    ap.add_argument("--bracket", type=int, choices=sorted(brackets.LIMITS),
+                    help="check against this bracket instead of the deck's target "
+                         "(deck_registry.BRACKET_TARGETS; candidates default to "
+                         f"{brackets.DEFAULT})")
     ap.add_argument("--csv", help="Moxfield haves CSV for buildability (default: newest)")
     ap.add_argument("--no-build", action="store_true",
                     help="skip the ownership/buy-cost check (single-deck mode)")
@@ -1411,10 +1435,10 @@ def main():
     args = ap.parse_args()
 
     if args.diff:
-        return diff(args.diff[0], args.diff[1], csv_path=args.csv)
+        return diff(args.diff[0], args.diff[1], csv_path=args.csv, bracket=args.bracket)
     if args.all:
         return batch(include_candidates=args.candidates, csv_path=args.csv,
-                     vitals=args.vitals or args.deep)
+                     vitals=args.vitals or args.deep, bracket=args.bracket)
     if not args.deck:
         ap.error("a deck is required (or pass --all / --diff)")
     return doctor(args.deck, run_lab=args.run_lab, lab_override=args.lab,
@@ -1423,7 +1447,8 @@ def main():
                   combos=args.combos or args.deep,
                   interaction=args.interaction or args.deep,
                   footprint=args.footprint or args.deep,
-                  fragility=args.fragility or args.deep)["code"]
+                  fragility=args.fragility or args.deep,
+                  bracket=args.bracket)["code"]
 
 
 if __name__ == "__main__":

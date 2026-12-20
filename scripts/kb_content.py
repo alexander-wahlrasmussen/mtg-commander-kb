@@ -51,6 +51,7 @@ def _load(name):
 
 # ---------------------------------------------------------------- house modules
 deck_registry = _load("deck_registry")
+brackets = deck_registry.brackets
 DECKS = deck_registry.DECKS
 # kill-tree specs keyed by registry slug (KILL_TREES is keyed by display-slug, carries reg_slug)
 _KILL_TREES_BY_REG = {sp["reg_slug"]: sp for sp in deck_registry.KILL_TREES.values()}
@@ -1059,17 +1060,6 @@ def plain_clock(text):
     return out[:1].upper() + out[1:] if out != text else text
 
 
-def _vitals(clock, gc):
-    """Three derived vital signs (measured, not editorial): both kill turns, GC count."""
-    decap, table = clock.get("decap"), clock.get("table")
-    return [
-        dict(label="Kills the table", value=(table or "—"), accent=True,
-             sub="median turn, simulated"),
-        dict(label="Kills one player", value=(decap or "—"), sub="median turn, simulated"),
-        dict(label="Game Changers", value=f"{len(gc)}/3", sub="bracket 3 allows up to 3"),
-    ]
-
-
 def _plain_page_clocks(payload):
     """One kill-turn wording on the page, applied after OVERRIDES (whose authored
     copy still uses the lab shorthand): kill-line clocks and the vital signs."""
@@ -1222,7 +1212,7 @@ def _apply_override(payload, ov):
 # rulings stay sourced from the registry / Summary / clock labs (the ground truth).
 OVERRIDES = {
     "lightning_war": {
-        "kicker": "In the Grixis corner", "corner": "Bracket 3 · Grixis",
+        "kicker": "In the Grixis corner",
         "tagline": "You set the clock — close on your turn, where Abolisher can’t act",
         "colorLine": "Grixis · UBR",
         "vitals": [
@@ -1238,7 +1228,7 @@ OVERRIDES = {
         "killTree": {"stallLabel": "When nothing’s up"},
     },
     "dark_lords_army": {
-        "kicker": "In the Grixis corner", "corner": "Bracket 3 · Grixis",
+        "kicker": "In the Grixis corner",
         "tagline": "Durability is the point — recover from wipes trivially and let the drain do the work",
         "colorLine": "Grixis · UBR",
         "vitals": [
@@ -1257,7 +1247,7 @@ OVERRIDES = {
     },
     # 2026-08-08 REBUILD: Wanderer (Temur) -> Zhulodok colorless double-cascade.
     "eldrazi_stampede": {
-        "kicker": "In the colorless corner", "corner": "Bracket 3 · Colorless",
+        "kicker": "In the colorless corner",
         "tagline": "Every titan is three spells — Zhulodok double-cascades the whole top end",
         "colorLine": "Colorless · Wastes",
         "vitals": [
@@ -1322,15 +1312,18 @@ def deck(slug):
         maxLands=d.get("max_lands"), mixed=d.get("mixed"),
     )
 
+    bracket = deck_registry.BRACKET_TARGETS[slug]
+
     payload = dict(
         slug=slug, name=d["name"], commander=d["commander"],
         colors=colors, pips=pips,
         archetype=ix.get("archetype", ""), status=ix.get("status", ""),
-        bracket=3, score=score, axes=axes, axesTotal=(f"{score}/20" if score is not None else "—/20"),
+        bracket=bracket, gcMax=brackets.LIMITS[bracket].max_gc,
+        score=score, axes=axes, axesTotal=(f"{score}/20" if score is not None else "—/20"),
         gc=gc_used,
         # ---- redesigned scouting report: hero / brief identity (derived, OVERRIDES refine) ----
         kicker=(f"In the {colors} corner" if colors else (ix.get("archetype", "") or "")),
-        corner=(f"Bracket 3 · {colors}" if colors else "Bracket 3"),
+        corner=(f"Bracket {bracket} · {colors}" if colors else f"Bracket {bracket}"),
         tagline=(d.get("win_line") or {}).get("line", ""),
         colorLine=(f"{colors} · {''.join(pips)}" if colors else "".join(pips)),
         idea=deck_idea(slug),
@@ -1520,7 +1513,8 @@ def home(gauntlet=None, champ=None):
     open_deck = next((r for r in rs if r["gc"] == 0), None)
     if open_deck:
         awards.append(dict(label="Open upgrade path", winner=open_deck["name"],
-                           note="0 Game Changers — room for 3"))
+                           note="0 Game Changers — room for "
+                                f"{brackets.LIMITS[deck_registry.BRACKET_TARGETS[open_deck['slug']]].max_gc}"))
 
     return dict(
         kpis=kpis,

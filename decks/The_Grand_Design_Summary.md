@@ -1,4 +1,4 @@
-# The Grand Design — Atraxa, Grand Unifier (Bracket 3, Final)
+# The Grand Design — Atraxa, Grand Unifier (Bracket 4)
 
 ## Quick Reference
 
@@ -7,8 +7,8 @@
 |**Commander**       |Atraxa, Grand Unifier (WUBG)                     |
 |**Archetype**       |Reanimator / Flicker / Creature Toolbox          |
 | **Pitch** | Atraxa reveals the top ten cards and takes one of each card type when she enters; the deck reanimates and flickers her to refill again and again, then wins with Craterhoof Behemoth's overrun. |
-|**Bracket**         |3 (strict — exactly 3 Game Changers)             |
-|**Game Changers**   |Force of Will, Rhystic Study, Cyclonic Rift      |
+|**Bracket**         |4, because of the fourth Game Changer. No combos, so cutting one Game Changer makes it Bracket 3.|
+|**Game Changers**   |Force of Will, Rhystic Study, Cyclonic Rift, Mana Drain (4 of 6; fast mana 0 of 3)|
 |**Conversion Check**|**18/20** (5/5/5/3) — was 19/20; Interaction 4→3 after the 2026-06-23 ramp swap cut 5 interaction/protection pieces (see breakdown)|
 |**Kill Window**     |Goldfish: decap T8–11 (median T10) / table T12+ **(board)** — lab-verified 2026-06-10 (`scripts/gd_clock_lab.py`). Old "T6–8" was the optimistic front edge (T6 ≈ 1% god-hand; T8 ≈ 20%). Finale X≥10 fires median T11 / ~9% of games, so the deck decaps via **incremental combat (96% of kills)**, not its named finisher. **Upgraded 2026-06-23** (`decks/the-grand-design-20260623.txt`): ramp + a tutorable Craterhoof move the applied build to **decap median T9 / whiff 10%→5%** (`gd_clock_lab.py --mode userpkg`). See `analysis/Grand_Design_Speed_Curve_Analysis.md` |
 
@@ -228,7 +228,7 @@ Atraxa can only be reanimated after dying from the battlefield at least once (sh
 - Force of Will (GC) — free (pitch a blue card, lose 1 life), counters ANY spell on ANY turn. 5 mana hard-cast.
 - Force of Negation — free on **opponents’ turns only** (pitch a blue card), noncreature spells only. On your own turn it costs 1UU.
 - Counterspell — 2 mana, counters ANY spell
-- Mana Drain — 2 mana, counters ANY spell, generates mana
+- Mana Drain (GC) — 2 mana, counters ANY spell, generates mana
 - Swan Song — 1 mana, counters instant/sorcery/enchantment only
 - Glen Elendra Archmage — sacrifice to counter a noncreature spell. Persist returns her with a -1/-1 counter for one more use (2 total per cycle). Flickering removes the counter for 2 more. Not unlimited — 2 per flicker cycle.
 
@@ -247,15 +247,16 @@ Atraxa can only be reanimated after dying from the battlefield at least once (sh
 
 -----
 
-## Bracket 3 Compliance
+## Bracket Compliance
 
-Exactly 3 Game Changers:
+Four Game Changers (of 6 allowed), no fast mana. Bracket 3 allows three, so one has to go before a Bracket 3 game.
 
 1. **Force of Will** — free counter (pitch a blue card, lose 1 life), counters any spell on any turn
 1. **Rhystic Study** — passive card-draw engine; opponents pay 1 or you draw
 1. **Cyclonic Rift** — asymmetric board wipe
+1. **Mana Drain** — counterspell that pays you back in mana (Game Changer since 2026-12-14)
 
-**Notable non-GC power cards:** Razaketh, Finale of Devastation, Craterhoof Behemoth, Defense of the Heart, Birthing Pod, Chord of Calling, Force of Negation, Teferi Time Raveler, Mana Drain, Deadly Rollick, Glen Elendra Archmage, Ranger-Captain of Eos, Elesh Norn Mother of Machines, Karmic Guide, Reveillark, Sidisi Undead Vizier, Panharmonicon, Sun Titan, Phyrexian Tower.
+**Notable non-GC power cards:** Razaketh, Finale of Devastation, Craterhoof Behemoth, Defense of the Heart, Birthing Pod, Chord of Calling, Force of Negation, Teferi Time Raveler, Deadly Rollick, Glen Elendra Archmage, Ranger-Captain of Eos, Elesh Norn Mother of Machines, Karmic Guide, Reveillark, Sidisi Undead Vizier, Panharmonicon, Sun Titan, Phyrexian Tower.
 
 -----
 
@@ -479,5 +480,5 @@ Exactly 3 Game Changers:
 
 - **Interaction is deep** — Force of Will, Counterspell, and Mana Drain all hit creature spells; Force of Will and Deadly Rollick are free with Atraxa. Hold counters up on opponents' turns.
 - **Graveyard hate hurts the reanimation half**, but Birthing Pod and Atraxa's ETB still function — you have a non-yard backup plan, so don't fold.
-- **You can't tutor noncreature answers** (no Demonic/Vampiric Tutor — that would break the 3-GC cap). Find interaction by drawing it.
+- **You can't tutor noncreature answers** (no Demonic/Vampiric Tutor; both are Game Changers, and Bracket 4 leaves room for two more). Find interaction by drawing it.
 - **Protect the kill turn (now thin — see Interaction 3/5):** Ranger-Captain (sac → no opponent noncreature spells), Teferi (sorcery-speed only), Lightning Greaves (shroud the finisher), plus held counters. The 2026-06-23 ramp swap cut Grand Abolisher / Veil of Summer / Flawless Maneuver / Heroic Intervention, so sequence the kill behind a counter or Teferi rather than a dedicated lock.

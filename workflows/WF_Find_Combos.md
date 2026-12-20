@@ -13,7 +13,8 @@ legal in the deck's identity and acceptable under the house rules before acting.
 
 ## Why this matters here
 
-- **Infinite combos are pod-accepted** (`REF_Bracket_3_House_Rules.md`). Combo
+- **Infinite combos are pod-accepted** (`REF_Bracket_3_House_Rules.md`), except
+  two-card ones in a Bracket 3 deck. Combo
   lines are evaluated on merit, so systematically finding them is now in-scope.
 - **Don't cap a deck's combo lines for lack of cards** (same doc). The
   "almost-there" list *is* that check made concrete: it surfaces the single
@@ -76,7 +77,7 @@ For any combo you intend to act on:
 - **Check availability + GC status** for any `need` card before recommending a
   buy: `deck_safe_collection.xlsx` / grep `decks/*.txt`
   (`feedback_card_availability_check`), and `REF_Game_Changers_List.md` (the
-  3-GC cap still binds — a combo piece that is a GC counts).
+  target bracket's limits still bind — a combo piece that is a GC counts).
 - **Price the buy** only if it changes the decision, and flag it unverified
   unless freshly checked (`feedback_verify_prices`).
 

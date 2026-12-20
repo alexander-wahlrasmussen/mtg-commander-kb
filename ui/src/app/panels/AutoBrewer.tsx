@@ -272,7 +272,7 @@ function Row({ r, open, onToggle }: { r: AutobrewRow; open: boolean; onToggle: (
             <Stat label="Ramp / Draw" value={`${r.ramp ?? "—"} / ${r.draw ?? "—"}`} />
             <Stat label="1-away combos" value={`${r.combosOneAway}`} />
             {r.combosGated > 0 && <Stat label="Template-gated" value={`${r.combosGated}`} />}
-            {r.gc.length > 0 && <Stat label="Game Changers" value={`${r.gc.length}/3`} accent />}
+            {r.gc.length > 0 && <Stat label="Game Changers" value={`${r.gc.length}`} accent />}
           </div>
 
           {Object.keys(r.axes).length > 0 && (

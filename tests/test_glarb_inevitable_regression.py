@@ -1,16 +1,12 @@
-"""Regression guards for the Glarb "inevitable" topdeck-combo build.
+"""Regression guards for Croak and Dagger's combo clock (glarb_inevitable_lab.py).
 
-PROMOTED to the active roster 2026-07-01 as Croak and Dagger
-(decks/croak-and-dagger-20260701.txt). This guard was flipped from the
-candidate-state checks (was: "glarb_inevitable in BUILD_CLOCKS, NOT in CLOCKS")
-to the promoted-state checks below — the T9 combo curve now lives in
-CLOCKS["croak_and_dagger"], and the pending BUILD_CLOCKS candidate was retired.
+PROMOTED to the active roster 2026-07-01; rebuilt with eight swaps on 2026-12-14, when the
+lab was rewritten. The curve lives in CLOCKS["croak_and_dagger"], and the old pending
+BUILD_CLOCKS candidate stays retired.
 
-Fast + hermetic: imports pod_gauntlet only (no 176 MB oracle load) and checks the
-harvested clock wiring + the headline claim — that the T9 combo curve scores
-materially better P(beat pod) than the T13 grind it replaced. The assembly-clock
-lab itself (glarb_inevitable_lab.py) needs the oracle, so its output is exercised
-by running the lab, not in this fast guard.
+Fast + hermetic (no oracle load). Two halves: the harvested clock wiring, and the Top-loop
+rules the first lab got wrong, driven through hand-built board states. The lab's full curve
+is pinned by the golden tier (test_clock_golden.py).
 """
 import importlib.util
 import random
@@ -29,10 +25,11 @@ def _load(name, rel):
 pg = _load("pod_gauntlet", "scripts/pod_gauntlet.py")
 
 
-def test_croak_clock_is_now_the_combo_t9():
+def test_croak_clock_is_the_combo_t8():
     e = pg.CLOCKS["croak_and_dagger"]
-    assert e["decap"] == e["table"], "combo: decap == table by construction (loop kills the table)"
-    assert e["med"] == ("T9", "T9")
+    assert e["lab"] == ("glarb_inevitable_lab", "clock")
+    assert all(0 <= d - t <= 2 for d, t in zip(e["decap"], e["table"])), "the loop kills the whole table at once"
+    assert e["med"] == ("T8", "T8")
     assert e["disrupt_class"] == "warn"      # keeps Croak's counter suite
 
 
@@ -69,3 +66,64 @@ def test_pure_race_lifts_above_grind():
     e = pg.merged_clocks()["croak_and_dagger"]
     F_new = pg.build_cdf(e["grid"], e["decap"])
     assert pg.pure_race(F_new, kd) > 0.15     # was ~3% for the T13 grind
+
+
+# ---- the Top loop's rules (what the 2026-07-01 lab got wrong) ------------------------------
+lab = _load("glarb_inevitable_lab", "scripts/glarb_inevitable_lab.py")
+
+
+def _board(*in_play, hand=(), library=("Swan Song",) * 60, avail=0, ftt=0, chip=False):
+    t = lab.Trial.__new__(lab.Trial)
+    t.hand, t.lib, t.lands, t.rng = list(hand), list(library), {"Bayou", "Ba Sing Se"}, random.Random(1)
+    t.ip, t.T, t.avail, t.ftt, t.chip_on = set(in_play), 8, avail, ftt, chip
+    t.left = t.mana = t.nland = t.drops = 0
+    t.glarb, t.bss_t, t.saga_t = 3, 5, None
+    t.bent = t.inf = False
+    t.cit_life = 0
+    t.pend = t.decap = t.table = t.line = t.loop_b = None
+    return t
+
+
+def test_REGRESSION_top_loop_costs_mana_without_a_reducer():
+    """Mystic Forge + Top + Reservoir pays {1} a cast: no kill on an empty mana pool. The old
+    lab called this a win. Geist or Sculptor makes it free; Bolas's Citadel never needed one."""
+    assert not _board(lab.TOP, lab.FORGE, lab.AF).try_top()
+    assert _board(lab.TOP, lab.FORGE, lab.AF, lab.GEIST).try_top()
+    assert _board(lab.TOP, lab.FORGE, lab.AF, lab.SCULPT).try_top()
+    assert _board(lab.TOP, lab.CIT, lab.AF).try_top()
+
+
+def test_REGRESSION_cellarspawn_is_not_a_table_kill():
+    b = _board(lab.TOP, lab.FORGE, lab.GEIST, lab.CEL)               # no Reservoir or Maniac anywhere
+    assert not b.try_top() and b.table is None and b.decap == 8
+
+
+def test_REGRESSION_lab_maniac_needs_top():
+    """Maniac covers losing Reservoir, not losing Top."""
+    assert _board(lab.TOP, lab.FORGE, lab.GEIST, hand=[lab.LAB], avail=3).try_top()
+    assert not _board(lab.FORGE, lab.GEIST, lab.LAB, avail=9).try_top()
+
+
+def test_nantuko_loop_needs_every_piece_and_a_land():
+    ready = dict(hand=[lab.NAN, "Bayou"], avail=6)
+
+    def start(*in_play, **kw):
+        b = _board(*in_play, **{**ready, **kw})
+        b.drops = 1
+        b.try_nantuko()
+        return b.loop_b
+    assert start(lab.BSS, lab.COB) == 8                              # {2}{G} + its tap + bestow = 6
+    assert start(lab.BSS, lab.COB, avail=5) is None
+    assert start(lab.BSS) is None                                    # no Cobra or Nissa
+    assert start(lab.COB) is None                                    # no creature land
+    assert start(lab.BSS, lab.COB, hand=[lab.NAN]) is None           # nothing to trigger landfall
+    assert start(lab.ARB, lab.COB) is None                           # Arbor needs both doublers
+    assert start(lab.ARB, lab.COB, lab.NIS) == 8
+
+
+def test_one_doubler_wins_a_turn_later_not_at_once():
+    b = _board(lab.BSS, lab.COB, hand=[lab.NAN, "Bayou", lab.TOR], avail=6)
+    b.drops = 1
+    assert not b.try_nantuko() and b.table is None                   # the new lands are all tapped
+    b.T, b.inf = 9, True
+    assert b.try_unlimited() and b.table == 9
