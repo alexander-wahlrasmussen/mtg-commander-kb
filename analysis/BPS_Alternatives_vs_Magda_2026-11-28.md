@@ -1,6 +1,6 @@
 # Budget Pub Stomper alternatives vs Magda (2026-11-28)
 
-The user found three more ~$100 lists while the Magda proposal (`../proposals/PROP_Magda_Dwarven_Hoard.md`) was open. The question was whether to buy one of them instead. All three come from **Budget Pub Stomper**, the same creator as the external Magda list. Each has 0 Game Changers and is built for the creator's $100-budget cEDH Discord meta (Simic value piles), not for our pod.
+The user found three more ~$100 lists while the Magda proposal (`../proposals/PROP_Magda_Gold_Standard.md`) was open. The question was whether to buy one of them instead. All three come from **Budget Pub Stomper**, the same creator as the external Magda list. Each has 0 Game Changers and is built for the creator's $100-budget cEDH Discord meta (Simic value piles), not for our pod.
 
 | Deck | Commander | Colours | Video | List |
 |---|---|---|---|---|

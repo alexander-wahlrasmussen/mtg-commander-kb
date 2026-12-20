@@ -63,16 +63,22 @@ Flagged for consideration, not yet built:
 - ~~**Hashaton, Scarab's Fist** (Esper)~~ — **DROPPED 2026-06-27.** Was the sole Thassa's Oracle deck; user is **not building a Thoracle deck** (neither Hashaton nor the old Calamity-hybrid). Thoracle is out of the roster entirely. Proposal kept for record: `proposals/PROP_Hashaton_Scarabs_Fist.md`. The build slot went to **Forced Liquidation (Kefka)** — wheel-burn, no Thoracle, no pod approval — now cards-on-order in the active roster.
 - ~~**Najeela, the Blade-Blossom** (5C)~~ — **DROPPED 2026-06-14** (user done with the Berta/Najeela round). Warrior tribal + infinite-combat combo; `proposals/PROP_Najeela_Blade_Blossom.md`. Not falsified — clock lab 2026-06-13 had it at median T10 (reliable combo, not a T6–7 racer), the stronger of the two candidates, so it's the better starting point if ever revisited. See `analysis/Candidate_Clock_Labs_Berta_Najeela_2026-06-13.md`.
 - ~~**Winota, Joiner of Forces** (RW)~~ — **CLOSED 2026-07-01 — not building.** Go-wide Human-flood racer; genuine clock (decap **T6–7** / table **T9–11**) once the command-zone engine bug was fixed. The 2026-07-01 owned-buildability check (owned-only + no-new-purchase variants) confirmed it's buildable from the collection at only a slight clock cost, but that was never the blocker: it's a **peer, not an upgrade**, of the existing T6–7 racers (Genome/Radiation/Replication), and adding it deepens the race plan when the goal is to diversify *away* from racing. Worked record + closure table: `proposals/PROP_Winota_Joiner_of_Forces.md`; lab `scripts/winota_clock_lab.py`.
-- **Magda, Brazen Outlaw** (R), "Dwarven Hoard". **PIPELINE 2026-11-28, BUY DECIDED (hybrid list).** A mono-R Treasure-loop combo picked from the Hobbit-set bake-off.
+- **Magda, Brazen Outlaw** (R), **"Gold Standard"** (named 2026-12-20; working name "Dwarven Hoard"). **PIPELINE 2026-11-28, BUY DECIDED (hybrid list).** A mono-R Treasure-loop combo picked from the Hobbit-set bake-off.
   - Build list: `decks/considering/dwarven-hoard-magda-hybrid-zhu-20261205.txt` (2026-12-05). It's the hybrid with free substitutes for the three cards the Zhulodok rebuild took; the buy list is unchanged. The external $100 list is kept for comparison.
   - Build list: `Clock: T6 decap / T6 table (lab 2026-12-05)`, 49% by T5, #1 of 18 vs the roster (about 87%), 0 GC, about €93 to buy, no cards pulled from active decks.
   - It is far faster than anything on the roster, so tell the pod before it lands.
-  - Record: `proposals/PROP_Magda_Dwarven_Hoard.md`.
+  - Record: `proposals/PROP_Magda_Gold_Standard.md`.
 - **The Great Goblin** (BR), "Collateral Damage". **PIPELINE 2026-11-28, BUY DECIDED** together with Magda. A Redcap-persist / Goblin-pile combo: Budget Pub Stomper's $100 list with 12 lab-tested swaps.
-  - List: `decks/considering/great-goblin-tuned-20261128.txt`.
-  - `Clock: T7 decap / T7 table (lab 2026-11-28)`, 80% vs the measured pod, 0 GC.
+  - Build list since 2026-12-06: `decks/considering/great-goblin-owned-gc-20261206.txt` (the tuned list plus three owned Game Changers: Mana Vault, Chrome Mox, Grim Monolith).
+  - `Clock: T7 decap / T7 table (lab 2026-12-06)`, 81% vs the measured pod, 3/3 GC. Evidence: `analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`.
+  - The earlier tuned list (`great-goblin-tuned-20261128.txt`, 0 GC, T7/T7, 80%) is kept for comparison.
   - The combined two-deck buy is about €222. See `analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt`.
   - Record: `proposals/PROP_Great_Goblin_Collateral_Damage.md`.
+- **Dack Fayden, Helping Hand** (W), **"Foreign Aid"** (named 2026-12-20). **PIPELINE 2026-12-06, BUY DECIDED** as the third build beside Magda and Goblin. Mono-W: casting Dack hands each opponent a goaded creature, but the enter triggers stay ours, and the blink creatures loop into a win. Casting Dack once is the kill.
+  - List: `decks/considering/dack-fayden-ext-20261206.txt` (Budget Pub Stomper's $100 list).
+  - `Clock: T5 decap / T5 table (lab 2026-12-06)`, #1 of the roster (about 87%), 97% vs the measured pod.
+  - The rules trace is plausible but not exhaustively verified, and it's demanding to pilot in paper.
+  - Record: `analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`. Combined three-deck buy: `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`.
 - Hinata
 - Krark + Sakashima (pairs / partner shell)
 
