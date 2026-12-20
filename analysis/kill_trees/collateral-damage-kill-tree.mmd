@@ -1,0 +1,22 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Rakdos Goblin pile — any counter on a Goblin = 2 damage to an opponent<br/>eleven tutors + three fast-mana Game Changers"]):::root
+    S --> A1{"The Great Goblin + Murderous Redcap<br/>+ Metallic Mimic / Thran Vigil / Gev, Scaled Scorch"}:::ask
+    A1 -- assembled --> K1["<b>Redcap shoots itself, persists back, the counters cancel -> 2 damage per return, forever</b><br/>⏱ table T7"]:::table
+    A1 --> A2{"Goblin Recruiter (or Doomsday) stacks Conspicuous Snoop + Torch Courier + Kiki-Jiki"}:::ask
+    A2 -- assembled --> K2["<b>the commander's death trigger exiles Snoop -> endless hasty Snoop copies</b><br/>⏱ table T7"]:::combo
+    A2 --> A3{"Dualcaster Mage + Twinflame / Electroduplicate / Heat Shimmer<br/>(no commander)"}:::ask
+    A3 -- assembled --> K3["<b>endless hasty Dualcasters</b><br/>⏱ table T7"]:::combo
+    A3 --> A4{"Kiki-Jiki + Zealous Conscripts (no commander)"}:::ask
+    A4 -- assembled --> K4["<b>endless hasty 3/3s</b><br/>⏱ backup"]:::combo
+    A4 -- not yet --> STALL["lead with a line that doesn't need the commander when removal is up;<br/>hold Goblin Recruiter for the winning turn and keep Kiki-Jiki in the library"]:::stall
+    BG[["Goblin tokens + Skullclamp + the commander's death trigger<br/>keep cards flowing while it tutors"]]:::bg
+    BG -. always on .-> KBG["<b>find two or three pieces of one infinite</b><br/>⏱ T6-7"]:::enabler

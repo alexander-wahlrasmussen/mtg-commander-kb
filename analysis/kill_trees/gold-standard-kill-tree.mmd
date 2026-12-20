@@ -1,0 +1,20 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Mono-red Dwarves — every Dwarf that becomes tapped makes a Treasure<br/>five Treasures fetch any artifact (or Dragon) onto the battlefield"]):::root
+    S --> A1{"Magda + Clock of Omens + an artifact Dwarf<br/>(Universal Automaton / Metallic Mimic / a changeling / Liquimetal Coating on Magda)"}:::ask
+    A1 -- assembled --> K1["<b>endless Treasures -> fetch Grinding Station -> mill every library</b><br/>⏱ table T6"]:::table
+    A1 --> A2{"the loop + Maskwood Nexus<br/>-> fetch Xorn and Skarrgan Hellkite as Dragons"}:::ask
+    A2 -- assembled --> K2["<b>Xorn makes the loop produce mana -> Hellkite pings the table</b><br/>⏱ table T6"]:::table
+    A2 --> A3{"Battered Golem + Maskwood Nexus + a Vehicle"}:::ask
+    A3 -- assembled --> K3["<b>Golem crews, the Treasure untaps it -> endless Treasures without Clock</b><br/>⏱ backup"]:::combo
+    A3 -- not yet --> STALL["fetch after combat too (attacking Dwarves pay Treasure); hold the assembled loop for an opponent's end step;<br/>keep five spare Treasures to replace an answered piece"]:::stall
+    BG[["Dwarves tapped by Vehicles / Springleaf Drum / attacks<br/>+ Magda making a Treasure each time"]]:::bg
+    BG -. always on .-> KBG["<b>five Treasures -> Magda fetches the loop</b><br/>⏱ T5-6"]:::enabler

@@ -29,6 +29,16 @@ standing upgrade swap, with sourcing for each card.*
 > Aetherflux; Sensei's Top was owned/free). See `proposals/Glarb_Inevitable_Topdeck_Combo_2026-06-30.md`.
 > **2026-12-14 — Croak and Dagger, eight swaps** → `decks/croak-and-dagger-20261214.txt`, clock T8/T8 (the old list re-measures at T11/T11).
 > See §2. **Physical pull owed:** Mystic Forge + Etherium Sculptor, single copies currently in Crystal Sickness.
+> **2026-12-20 — Gold Standard, Foreign Aid, Collateral Damage PROMOTED** (Magda / Dack Fayden / The Great Goblin) —
+> three NEW seats, no retirement, roster 17 → 20. Lists moved unchanged out of `considering/`: `gold-standard-20261220.txt`,
+> `foreign-aid-20261220.txt`, `collateral-damage-20261220.txt` (clocks re-run on the new files: T6/T6, T5/T5, T7/T7).
+> Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. **Still owed:** Magda + Kiki-Jiki (in the post), a 3rd
+> Imperial Recruiter (Collateral Damage, Exile's Return and Replication Crisis each run one), and Springheart Nantuko's
+> pull from Zero-Sum Game for Croak. Pull sheet: `Assembly_Guide_2026-12-18.md` (local, uncommitted).
+> **2026-12-20 — Gold Standard: −Flare of Duplication +Redirect Lightning** → `decks/gold-standard-20261220-212549.txt`.
+> Only one physical Flare (Moxfield lists 2); it stays in Collateral Damage, where ~20 red Goblins make it free and the sacrifice feeds
+> The Great Goblin. Redirect Lightning protects Magda / Clock of Omens instead of copying. Clock held T6/T6 (hob_clock_lab 2026-12-20);
+> P(disrupt pod combo) T6 72% → 74% (delay_lab). **Physical pull owed:** the 3rd Redirect Lightning (two are in Exile's Return and Genome).
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement
 > pool) — the precon arrived; promoted to the active roster (`creative-destruction-20260711.txt`, 100% owned,
 > 16-deck roster). See §1c. *(Was: queued as a proposal 2026-07-05 pending the precon.)*

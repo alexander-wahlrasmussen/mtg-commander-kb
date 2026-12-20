@@ -1,8 +1,8 @@
 # Proposal: "Collateral Damage": The Great Goblin (BR Redcap-persist / Goblin-pile combo)
 
-*Name confirmed 2026-12-20: **Collateral Damage**. Build list since 2026-12-06: `decks/considering/great-goblin-owned-gc-20261206.txt` (see `../analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`).*
+*Name confirmed 2026-12-20: **Collateral Damage**. Build list since 2026-12-06: `decks/collateral-damage-20261220.txt` (was `considering/great-goblin-owned-gc-20261206.txt`) (see `../analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`).*
 
-*Status: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked Magda hybrid + this tuned Goblin as the next two builds. Nothing is ordered or built yet.*
+*Status: **BUILT, promoted 2026-12-20** as Collateral Damage — list `../decks/collateral-damage-20261220.txt` (the owned-GC list), Summary `../decks/Collateral_Damage_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked Magda hybrid + this tuned Goblin as the next two builds. Nothing is ordered or built yet.*
 
 | List | Role |
 |---|---|

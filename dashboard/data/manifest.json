@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14 20:33",
+  "generated": "2026-12-20 21:59",
   "clocks": true,
   "gauntlet": {
     "pod": [
@@ -101,6 +101,9 @@
       "zero_sum_game",
       "bumbleflower",
       "forced_liquidation",
+      "gold_standard",
+      "foreign_aid",
+      "collateral_damage",
       "genome_project",
       "eldrazi_stampede",
       "creative_destruction",

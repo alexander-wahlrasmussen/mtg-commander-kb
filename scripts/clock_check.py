@@ -67,6 +67,9 @@ SUMMARY = {
     "forced_liquidation": "Forced_Liquidation_Summary.md",  # 17th deck, was missing
     "creative_destruction": "Creative_Destruction_Summary.md",  # promoted 2026-07-11
     "mass_production": "Mass_Production_Summary.md",  # promoted 2026-07-11
+    "gold_standard": "Gold_Standard_Summary.md",  # promoted 2026-12-20
+    "foreign_aid": "Foreign_Aid_Summary.md",  # promoted 2026-12-20
+    "collateral_damage": "Collateral_Damage_Summary.md",  # promoted 2026-12-20
 }
 
 # Guard against the stale-slug drift the 2026-06-29 audit found (calamity_tax pointed at a

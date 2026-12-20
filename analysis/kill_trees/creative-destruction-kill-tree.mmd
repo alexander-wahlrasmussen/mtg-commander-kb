@@ -1,0 +1,24 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Jund land-sac value — sacrifice your OWN lands for draw / ramp / drain, then rebuy them bigger<br/>Hearthhull stationed to 8+ → every land you sacrifice makes each opponent lose 2"]):::root
+    S --> A1{"Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)"}:::ask
+    A1 -- assembled --> K1["<b>infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table</b><br/>⏱ table T9–11"]:::combo
+    A1 --> A2{"stationed Hearthhull + repeated land sacs<br/>+ landfall slugs (Tannuk / Sabotender / Ob Nixilis)"}:::ask
+    A2 -- assembled --> K2["<b>2/opp per land sac + 1/opp per landfall → passive all-table drain</b><br/>⏱ table T11"]:::table
+    A2 --> A3{"Springheart Nantuko + Lotus Cobra / Tireless Provisioner<br/>+ Ashaya / Badgermole (lands are creatures)"}:::ask
+    A3 -- assembled --> K3["<b>infinite landfall → infinite tokens / mana / drain triggers</b><br/>⏱ table (later)"]:::combo
+    A3 --> A4{"Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings) (fallback)"}:::ask
+    A4 -- assembled --> K4["<b>wide land-creature board + death / counter pings → focus one opponent</b><br/>⏱ decap T9–10"]:::combat
+    A4 --> A5{"The Gitrog Monster + Dakmor Salvage<br/>(discard-loop self-mill) (enabler)"}:::ask
+    A5 -- assembled --> K5["<b>bottomless card advantage + yard-fill → fuels Splendid Reclamation mass returns</b><br/>⏱ enabler"]:::enabler
+    A5 -- not yet --> STALL["ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the combo is the fast Abolisher-proof close; the fair drain / combat plan is the floor"]:::stall
+    BG[["stationed Hearthhull (8+) + a land-sac engine<br/>(Splendid Reclamation / Crucible / Ramunap rebuys)"]]:::bg
+    BG -. always on .-> KBG["<b>2 to each opponent per land sacrifice</b><br/>⏱ table ~T11"]:::table

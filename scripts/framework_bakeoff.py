@@ -4,7 +4,7 @@ lab-measured outcome oracle.
 
 The question (2026-06-16, see memory project_framework_bakeoff): does The Conversion
 Check actually predict RESULTS, and would a different framework rank our decks better?
-We score all 17 active decks under several frameworks, then rank-correlate (Spearman)
+We score all 20 active decks under several frameworks, then rank-correlate (Spearman)
 each framework against the outcome oracle. The Conversion Check is one contestant.
 
 Contestants (locked 2026-06-16):
@@ -31,7 +31,7 @@ Usage (Phase 1)
     python scripts/framework_bakeoff.py --decks            # registry + decklist resolution
     python scripts/framework_bakeoff.py --gc               # parsed Game-Changer set + per-deck counts
     python scripts/framework_bakeoff.py --tags genome_project   # tagged breakdown for one deck
-    python scripts/framework_bakeoff.py --tags all              # one-line tag summary for all 17
+    python scripts/framework_bakeoff.py --tags all              # one-line tag summary for all 20
 """
 import argparse
 import importlib.util
@@ -106,6 +106,12 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
     "croak_and_dagger":    (7, 8),
     "creative_destruction": (23, 18),   # harvested 2026-07-11 (promotion): decap T10 racer, leans on disruption/grind
     "mass_production":     (57, 31),   # harvested 2026-07-11 (promotion): T7 swarm races the pod; #5/17 self-meta
+    # harvested 2026-12-20 (promotion, 20-deck pool). CAVEAT: the three fast decks entering the
+    # self-meta pool drop every OLD deck's self_meta WIN% (Genome 72 -> 46 in the same run); the old
+    # rows are NOT re-harvested here (precedent: promotions splice only their own rows).
+    "gold_standard":       (91, 76),   # T6 Treasure loop; #1-2 vs the pod, #2/20 self-meta
+    "foreign_aid":         (91, 81),   # T5 one-card Dack kill; #1/20 self-meta
+    "collateral_damage":   (57, 48),   # T7 six-infinite Goblin pile; #3/20 self-meta
 }
 
 # Backlog #6 — the INTERACTION/durability overlay oracle (interaction_meta_lab.py): self_meta's
@@ -132,6 +138,9 @@ INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE
     "croak_and_dagger":     8,
     "creative_destruction": 21,   # harvested 2026-07-11 (--tax 0.6): interaction lifts it +4 over self-meta
     "mass_production":      29,   # harvested 2026-07-11 (--tax 0.6): near-flat delta -2 — interaction-robust swarm
+    "gold_standard":        76,   # harvested 2026-12-20 (--tax 0.6, 20-deck pool): delta -2
+    "foreign_aid":          80,   # harvested 2026-12-20: delta 0 (45% protect covers the one spell)
+    "collateral_damage":    49,   # harvested 2026-12-20: delta +1
 }
 
 # Recurrence guard (2026-06-29 audit): the SIM oracles are computable for EVERY active deck, so

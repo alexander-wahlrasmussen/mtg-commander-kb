@@ -9,14 +9,16 @@ flowchart TD
     classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
 
     S(["Satya attacking — each attack makes a free token COPY of a nontoken<br/>creature you control + {E}{E} · EVERY line needs Satya to ATTACK (fires on attack, not on connect)"]):::root
-    S --> A1{"Sword of Feast and Famine on Satya<br/>+ Aggravated Assault"}:::ask
-    A1 -- assembled --> K1["<b>combat untaps all lands → infinite combats → infinite tokens + ETBs</b><br/>⏱ decap T6–7"]:::combo
-    A1 --> A2{"Brudiclad + a token pile<br/>+ a fat Satya copy (Inferno Titan)"}:::ask
-    A2 -- assembled --> K2["<b>convert every token into the bomb → lethal alpha (no infinite needed)</b><br/>⏱ decap T7"]:::combat
-    A2 --> A3{"Adeline + Anointed Procession"}:::ask
-    A3 -- assembled --> K3["<b>~6 humans per attack + doubled Satya token → wide alpha swing</b><br/>⏱ decap T7–8"]:::combat
-    A3 --> A4{"Satya copies Zealous Conscripts<br/>(+ Strionic Resonator / Aggravated Assault)"}:::ask
-    A4 -- assembled --> K4["<b>steal the pod's best permanents, one per combat</b><br/>⏱ disrupt → decap"]:::enabler
-    A4 --> A5{"repeated ETB copies (Inferno Titan ping,<br/>Cloudblazer draw, Skyclave exile) (fallback)"}:::ask
-    A5 -- assembled --> K5["<b>grind the pod out over 3–4 combats</b><br/>⏱ table T10+"]:::table
-    A5 -- not yet --> STALL["Satya must survive as a 3/5 through combat — protect her<br/>(Greaves / Boots / Slip Out the Back) and hold for a safe swing"]:::stall
+    S --> A1{"Satya + Lightning Runner<br/>(Imperial Recruiter tutors the 2/2 Runner)"}:::ask
+    A1 -- assembled --> K1["<b>Satya copies Runner each attack; each Runner banks 2 energy and pays 8 for another combat →<br/>at 3 Runners the energy pays for itself → infinite combats, tokens and double strike</b><br/>⏱ Combo assembled by T12 in ~32% of games (lab 2026-06-30)"]:::combo
+    A1 --> A2{"Sword of Feast and Famine on Satya<br/>+ Aggravated Assault"}:::ask
+    A2 -- assembled --> K2["<b>combat untaps all lands → infinite combats → infinite tokens + ETBs</b><br/>⏱ decap T6–7"]:::combo
+    A2 --> A3{"Brudiclad + a token pile<br/>+ a fat Satya copy (Inferno Titan)"}:::ask
+    A3 -- assembled --> K3["<b>convert every token into the bomb → lethal alpha (no infinite needed)</b><br/>⏱ decap T7"]:::combat
+    A3 --> A4{"Adeline + Anointed Procession"}:::ask
+    A4 -- assembled --> K4["<b>~6 humans per attack + doubled Satya token → wide alpha swing</b><br/>⏱ decap T7–8"]:::combat
+    A4 --> A5{"Satya copies Zealous Conscripts<br/>(+ Aggravated Assault for one steal per combat)"}:::ask
+    A5 -- assembled --> K5["<b>steal the pod's best permanents, one per combat</b><br/>⏱ disrupt → decap"]:::enabler
+    A5 --> A6{"repeated ETB copies (Inferno Titan ping,<br/>Cloudblazer draw, Skyclave exile) (fallback)"}:::ask
+    A6 -- assembled --> K6["<b>grind the pod out over 3–4 combats</b><br/>⏱ table T10+"]:::table
+    A6 -- not yet --> STALL["Satya must survive as a 3/5 through combat — protect her<br/>(Greaves / Boots / Slip Out the Back) and hold for a safe swing"]:::stall

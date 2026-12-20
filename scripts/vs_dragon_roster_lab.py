@@ -93,6 +93,12 @@ GRIND_FORTRESS_CDF = ([6, 7, 8, 9, 10, 12, 14], [3, 16, 38, 63, 80, 96, 99])
 # lab clock is the board-RELEVANT kill. race = burn/ping that chases ONE life total (dragon
 # lifegain slows it; swept). note = the verified justification.
 KILL = {
+    "gold_standard":      dict(axis="over", cdf="decap", race=False,
+        note="Clock of Omens Treasure loop -> Grinding Station mill (or Hellkite pings): no combat, goes over any board"),
+    "foreign_aid":        dict(axis="over", cdf="decap", race=False,
+        note="Dack resolves -> blink loop + Radiant Solar venture drain: no combat, goes over any board"),
+    "collateral_damage":  dict(axis="over", cdf="decap", race=False,
+        note="Redcap persist loop / Great Goblin pings / Bombardment outlets: infinite, board-independent"),
     "mass_production":    dict(axis="combat", cdf="decap", race=False,
         note="ground token swarm + Overrun-class pumps; Legion Loyalty myriad copies still blockable, only Angel/Herald fly -> WALLED"),
     "radiation_sickness": dict(axis="over", cdf="decap", race=False,

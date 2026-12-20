@@ -1,0 +1,18 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Mono-white stax + rocks to six mana<br/>Dack gives each opponent a creature, but their enter triggers stay yours"]):::root
+    S --> A1{"Dack resolves -> Felidar Guardian / Restoration Angel blink him again<br/>+ Radiant Solar on your side"}:::ask
+    A1 -- assembled --> K1["<b>Restoration Angel + Felidar Guardian loop forever -> every blink ventures -> the dungeon drains the table</b><br/>⏱ table T5"]:::table
+    A1 --> A2{"Dack resolves with Radiant Solar in hand<br/>+ Abdel Adrian + a blinker"}:::ask
+    A2 -- assembled --> K2["<b>blinked rocks return untapped -> infinite mana -> cast Solar, then loop</b><br/>⏱ table T5"]:::combo
+    A2 -- not yet --> STALL["make the Dack turn safe: Mandate of Peace in combat or Calamity's Wake, then Dack;<br/>hold Mana Tithe / Reprieve / Bilbo's Gambit for the counterspell"]:::stall
+    BG[["lock and tax pieces (Rule of Law, Damping Sphere, Thorn of Amethyst)<br/>+ 17 mana rocks"]]:::bg
+    BG -. always on .-> KBG["<b>ramp to Dack while the table is slowed</b><br/>⏱ T4-5"]:::enabler

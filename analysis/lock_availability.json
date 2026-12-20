@@ -770,5 +770,165 @@
     "tau_total": 0,
     "median_online": "never",
     "package": []
+  },
+  "gold_standard": {
+    "name": "Gold Standard",
+    "grid": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hl_drawn": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hl_tut": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tau": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e": 0.0,
+    "tau_total": 0,
+    "median_online": "never",
+    "package": []
+  },
+  "foreign_aid": {
+    "name": "Foreign Aid",
+    "grid": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hl_drawn": [
+      13.5,
+      22.0,
+      25.2,
+      28.0,
+      30.8,
+      33.4,
+      35.9
+    ],
+    "hl_tut": [
+      13.5,
+      22.0,
+      25.2,
+      28.0,
+      30.8,
+      33.4,
+      35.9
+    ],
+    "tau": [
+      0.19,
+      0.29,
+      0.33,
+      0.37,
+      0.4,
+      0.44,
+      0.47
+    ],
+    "e": 0.55,
+    "tau_total": 3.5,
+    "median_online": "never",
+    "package": [
+      {
+        "name": "Deafening Silence",
+        "kind": "hardlock",
+        "cost": 1,
+        "val": 0.45
+      },
+      {
+        "name": "Cursed Totem",
+        "kind": "hardlock",
+        "cost": 2,
+        "val": 0.5
+      },
+      {
+        "name": "Rule of Law",
+        "kind": "hardlock",
+        "cost": 3,
+        "val": 0.55
+      },
+      {
+        "name": "Damping Sphere",
+        "kind": "manatax",
+        "cost": 2,
+        "val": 2.5
+      },
+      {
+        "name": "Thorn of Amethyst",
+        "kind": "manatax",
+        "cost": 2,
+        "val": 1.0
+      }
+    ]
+  },
+  "collateral_damage": {
+    "name": "Collateral Damage",
+    "grid": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hl_drawn": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hl_tut": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tau": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e": 0.0,
+    "tau_total": 0,
+    "median_online": "never",
+    "package": []
   }
 }

@@ -968,7 +968,7 @@ MODES = {"sanar": _mode("sanar", "SANAR (UR control-storm)"),
 #          Culling Ritual, Selvala's draw, Peat Bog / Twilight Mire extras.
 # =============================================================================
 DECKS.update({
-    "dack": (CONS / "dack-fayden-ext-20261206.txt", "Dack Fayden, Helping Hand"),
+    "dack": (ROOT / "decks" / "foreign-aid-20261220.txt", "Dack Fayden, Helping Hand"),  # promoted 2026-12-20 as Foreign Aid; was considering/dack-fayden-ext-20261206.txt
     "brago": (CONS / "brago-ext-20261206.txt", "Brago, King Eternal"),
     "tbw": (CONS / "tom-bert-william-ext-20261206.txt", "Tom, Bert, and William"),
 })
@@ -1664,7 +1664,7 @@ CLASSES.update({"dack": Dack, "brago": Brago, "tbw": TBW})
 DECKS.update({
     "tbw_owned_gc": (CONS / "tom-bert-william-owned-gc-20261206.txt", "Tom, Bert, and William"),
     "tbw_owned_max": (CONS / "tom-bert-william-owned-max-20261206.txt", "Tom, Bert, and William"),
-    "goblin_owned_gc": (CONS / "great-goblin-owned-gc-20261206.txt", "The Great Goblin"),
+    "goblin_owned_gc": (ROOT / "decks" / "collateral-damage-20261220.txt", "The Great Goblin"),  # promoted 2026-12-20 as Collateral Damage; was considering/great-goblin-owned-gc-20261206.txt
     "goblin_owned_max": (CONS / "great-goblin-owned-max-20261206.txt", "The Great Goblin"),
 })
 CLASSES.update({"tbw_owned_gc": TBW, "tbw_owned_max": TBW,

@@ -190,6 +190,9 @@ ANSWER_DECAY = 0.5     # interaction is finite: each answer they spend halves th
 # Set roster-wide 2026-06-15 from a grep-VERIFIED counter count (Path/Swords are removal=disruption,
 # not protect) + a judgment bump for counter-immune kills. PRIOR; tune freely. answer_eff *= (1-p).
 PROTECT = {
+    "gold_standard":       0.30,  # REB + Return the Favor + Ricochet Trap + Redirect Lightning; activated-ability loop, but Magda is a naked 2/1 (magda_meta_lab prior)
+    "foreign_aid":         0.45,  # Mana Tithe + Reprieve + Bilbo's Gambit + Calamity's Wake/Mandate cast first; one counterable 6-drop (magda_meta_lab prior)
+    "collateral_damage":   0.40,  # Pyroblast + Tibalt's + Ricochet + Malfunction + Imp's Mischief + Undying Evil; trigger/ability kills (magda_meta_lab prior)
     "mass_production":     0.15,  # combat kill + Heroic Intervention/Flawless Maneuver board protection; no counters
     "lightning_war":       0.65,  # 8 counters (3 free) + Banefire X>=5 UNCOUNTERABLE finisher
     "radiation_sickness":  0.55,  # 5 counters + kill is a go-wide +1/+1 COMBAT board (re-audit 06-23: ~76% of closes) = counter-immune (NOT blocker-immune)
@@ -262,6 +265,27 @@ BUCKET = {"warn": (0.50, 0.14), "none": (0.20, 0.02)}
 # --- clock data: cum P(decap <= turn T) and P(table <= T) over each lab's grid.
 # Harvested 2026-06-14. grid/decap/table are %; medians/never echo the lab.
 CLOCKS = {
+    "gold_standard": dict(
+        name="Gold Standard", score="16", disrupt_class="warn",
+        lab=("hob_clock_lab", "magda_hybrid_zhu"), sel=("decap (one opponent", "table (all three)"),
+        grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[17, 49, 77, 92, 98, 99, 100, 100, 100], table=[17, 49, 77, 92, 98, 99, 100, 100, 100],
+        med=("T6", "T6"), never=(0, 0),
+        src="lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-212549.txt (Treasure loop; promoted 2026-12-20)"),
+    "foreign_aid": dict(
+        name="Foreign Aid", score="16", disrupt_class="warn",
+        lab=("bps_clock_lab", "dack"), sel=("decap (one opponent", "table (all three)"),
+        grid=[3, 4, 5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[6, 38, 66, 79, 87, 91, 95, 97, 99, 100], table=[6, 38, 66, 79, 87, 91, 95, 97, 99, 100],
+        med=("T5", "T5"), never=(0, 0),
+        src="lab bps_clock_lab --mode dack @20k on foreign-aid-20261220.txt (Dack resolves = kill; promoted 2026-12-20)"),
+    "collateral_damage": dict(
+        name="Collateral Damage", score="16", disrupt_class="warn",
+        lab=("bps_clock_lab", "goblin_owned_gc"), sel=("decap (one opponent", "table (all three)"),
+        grid=[3, 4, 5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[1, 5, 19, 38, 55, 68, 78, 85, 93, 97], table=[1, 5, 19, 38, 55, 68, 78, 85, 93, 97],
+        med=("T7", "T7"), never=(3, 3),
+        src="lab bps_clock_lab --mode goblin_owned_gc @20k on collateral-damage-20261220.txt (six infinites; promoted 2026-12-20)"),
     "mass_production": dict(
         name="Mass Production", score="15", disrupt_class="none",
         lab=("mp_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
