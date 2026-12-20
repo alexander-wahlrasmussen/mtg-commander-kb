@@ -483,7 +483,7 @@ class Base:
         for e in self.ENGINES:
             if self.g.has(e) and e not in self.bf and self.g.avail + self.tre >= self.cmc(e):
                 self.cast_perm(e)
-        for n in sorted(set(self.hand()), key=self.cmc):
+        for n in sorted(set(self.hand()), key=lambda n: (self.cmc(n), n)):  # name breaks ties: set order is hash-seeded
             if n in self.HOLD or n in RITUALS or n in ROCKS or n in self.TUT or n in self.bf:
                 continue
             r = self.rec.get(n)
