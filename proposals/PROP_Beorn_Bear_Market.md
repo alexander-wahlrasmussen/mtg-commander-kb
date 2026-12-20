@@ -4,8 +4,9 @@
 
 | List | Role |
 |---|---|
-| `decks/considering/bear-market-free-20261207.txt` | **Free build.** Every card is owned and in no active deck (`free_pool.py --check`: ALL FREE). |
-| `decks/considering/bear-market-upgraded-20261207.txt` | **Free build + 8 buys** (≈ €18.50). |
+| `decks/considering/bear-market-free-v2-20261207.txt` | **Current free build.** Every card is owned and in no active deck (`free_pool.py --check`: ALL FREE). The original list −Barkform Harvester, −Hunter's Insight, +Unnatural Growth, +Delighted Halfling. |
+| `decks/considering/bear-market-upgraded-v2-20261207.txt` | **Current upgraded build**, 8 buys (≈ €18.50). The original list −Harmonize, −Rampaging Baloths, +Unnatural Growth, +Delighted Halfling. |
+| `decks/considering/bear-market-free-20261207.txt`, `decks/considering/bear-market-upgraded-20261207.txt` | The originals, superseded by v2. Kept because the lab pins them and the buy ranking below is measured on them. |
 
 Lab: `../scripts/bm_clock_lab.py` (`--mode clock` by default; `stress`, `buys` and `trace` also exist).
 
@@ -13,7 +14,7 @@ Lab: `../scripts/bm_clock_lab.py` (`--mode clock` by default; `stress`, `buys` a
 > - Nine lab bugs were fixed; the figures below are the corrected ones. Notably, the prepared spells never fired, and Earthcraft and the haste equipment were each double-counting.
 > - **T7 decap / T9 table holds.**
 > - Against blockers, upgraded decap-by-T7 falls from 71% to 40% and the pure race from 56% to 34%. One answer to Beorn takes decap-by-T7 to 42%. Ur-Dragon: 56%.
-> - Two owned, free cards were missing, **Unnatural Growth** and **Delighted Halfling**. They are added in `bear-market-free-v2-20261207.txt` and `bear-market-upgraded-v2-20261207.txt`, worth +3 to +4 points for €0.
+> - Two owned, free cards were missing, **Unnatural Growth** and **Delighted Halfling**. They are added in the v2 lists, worth +3 to +4 points for €0.
 
 ## The commander (card text read 2026-12-07)
 
@@ -57,24 +58,24 @@ How to read these:
 
 ## The buys: what moved the clock (leave-one-out, 15k trials)
 
-Each buy was measured against a free filler, per the lab-before-proposing rule:
+Each buy was measured against a free filler, per the lab-before-proposing rule. The effect is the change in decap-by-T6 when that card is removed from the upgraded list:
 
 | Buy | Price | Effect |
 |---|---|---|
-| **Triumph of the Hordes** (second copy; yours is in Radiation Sickness) | €11.15 | Biggest single lever: −4 points decap-by-T6 when removed. Infect turns a 40-life race into a 10-poison race. |
-| **Elvish Mystic** (second copy) | €0.48 | −2 to −3 points. A T1 dork puts Beorn on T3–4. |
-| **Llanowar Elves** (second copy) | €0.15 | −2 to −3 points, same reason. |
-| **Ayula, Queen Among Bears** | €1.99 | −2 to −3 points. Every Bear ETB gives two +1/+1 counters, or fights (Abolisher-proof removal). |
-| **Werebear** | €0.06 | −1 point. A 2-drop dork that is also a Bear. |
-| **Fyndhorn Elves** (second copy) | €2.81 | +1 point on top of the five above. |
-| **Arbor Elf** (second copy) | €0.59 | +1 point. Untaps a Forest, and the Utopia Sprawl Forest makes it 2 mana. |
-| **Overwhelming Stampede** | €1.27 | +1 point. +X/+X where X is the greatest power, a better Overrun. |
+| **Triumph of the Hordes** (second copy; yours is in Radiation Sickness) | €11.15 | Biggest single lever: −5 points decap-by-T6 when removed. Infect turns a 40-life race into a 10-poison race. |
+| **Elvish Mystic** (second copy) | €0.48 | −2 points. A T1 dork puts Beorn on T3–4. |
+| **Llanowar Elves** (second copy) | €0.15 | −2 points, same reason. |
+| **Ayula, Queen Among Bears** | €1.99 | −2 points. Every Bear ETB gives two +1/+1 counters, or fights (Abolisher-proof removal). |
+| **Werebear** | €0.06 | −0.6 points, about noise. A 2-drop dork that is also a Bear. |
+| **Fyndhorn Elves** (second copy) | €2.81 | −2 points, as good as the other elves. |
+| **Arbor Elf** (second copy) | €0.59 | −2 points. Untaps a Forest, and the Utopia Sprawl Forest makes it 2 mana. |
+| **Overwhelming Stampede** | €1.27 | −2 points. +X/+X where X is the greatest power, a better Overrun. |
 
-The first five alone give decap 35/72% by T6/T7. All eight give 36–39% / 72–75% (Goblin-safe GCs vs Vault/Monolith).
+The first five alone give decap 29/67% by T6/T7. All eight give 34/71%, or 36/73% with Mana Vault + Grim Monolith in place of The One Ring + Thran Dynamo (20k trials, lab 2026-12-13). So the last three buys (€4.67) are worth about 4–5 points together.
 
-**Tested and flat**, so not recommended for speed: Surrak and Goreclaw, Finale of Devastation, Green Sun's Zenith, Owlbear, Beorn's Hospitality, Wilson, Overrun, Circle of Dreams Druid. Finale and GSZ are better than the goldfish credits (tutor flexibility after a wipe). That is a resilience case, not a speed case. **Concordant Crossroads is no longer flat** after the haste-equipment fix (+1.7 points decap-by-T7). It is still left out, because it also gives the pod's creature combos haste. Werebear now measures as noise (−0.6).
+**Tested and flat**, so not recommended for speed: Surrak and Goreclaw, Finale of Devastation, Green Sun's Zenith, Owlbear, Beorn's Hospitality, Wilson, Overrun, Circle of Dreams Druid. Finale and GSZ are better than the goldfish credits (tutor flexibility after a wipe). That is a resilience case, not a speed case. **Concordant Crossroads is no longer flat** after the haste-equipment fix (+1.7 points decap-by-T7). It is still left out, because it also gives the pod's creature combos haste.
 
-**Swaps from free to upgraded (8 for 8):** −Augur of Autumn, −Barkform Harvester, −Ghalta, −Harrow, −Horrific Assault, −Hunter's Insight, −Predatory Rampage, −Tranquil Thicket; **+** the 8 buys above. The upgraded list runs 34 lands (25 Forests), down from 35, because it gains four 1-mana dorks.
+**Swaps from free to upgraded (8 for 8, original lists):** −Augur of Autumn, −Barkform Harvester, −Ghalta, −Harrow, −Horrific Assault, −Hunter's Insight, −Predatory Rampage, −Tranquil Thicket; **+** the 8 buys above. The upgraded list runs 34 lands (25 Forests), down from 35, because it gains four 1-mana dorks.
 
 ## Pilot notes (judgment, from lab traces and card text)
 
