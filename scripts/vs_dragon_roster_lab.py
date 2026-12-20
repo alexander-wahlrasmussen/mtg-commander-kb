@@ -174,7 +174,9 @@ TAX_RE = re.compile(
 TAX_INCLUDE = {"propaganda", "ghostly prison", "sphere of safety", "norn's annex",
                "windborn muse", "archangel of tithes", "baird, steward of argive"}
 SPOT_RE = re.compile(
-    r"(destroy|exile) target creature|"
+    # "(?! you control)": blink text ("exile target creature you control, then return it",
+    # Ephemerate) is protection, not removal (caught 2026-12-20).
+    r"(destroy|exile) target creature(?! you control)|"
     r"destroy target (creature or planeswalker|nonland permanent|permanent|artifact or creature)|"
     r"exile target (creature or planeswalker|nonland permanent|permanent)|"
     r"target creature you don't control|deals? \d+ damage to (any target|target creature)")
