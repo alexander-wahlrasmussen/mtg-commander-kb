@@ -89,4 +89,4 @@ The first five alone give decap 29/67% by T6/T7. All eight give 34/71%, or 36/73
 - [ ] User decision: free build, upgraded, or neither. Beorn would need a roster seat.
 - [ ] Buy or source the 8 cards. Five are second copies of cards already sleeved elsewhere (Triumph in Radiation Sickness; Mystic/Llanowar/Fyndhorn/Arbor in Zero-Sum and Mass Production). Pulling them instead would weaken those decks.
 - [ ] Physical pull before trusting "free". The CSV has overcounted before (Mass Production, 2026-07-17).
-- [ ] If promoted: a Summary from `TPL_Deck_Summary.md` (Pitch, KILL_TREE_POD, HOW_TO_BEAT for the bake gate), registry promotion, a `pod_gauntlet` clock harvest, and `delay_lab` / `vs_dragon_lab` for the opponent-facing numbers.
+- [ ] If promoted: a Summary from `TPL_Deck_Summary.md` (Pitch, KILL_TREE_POD, HOW_TO_BEAT for the bake gate), registry promotion, a `pod_gauntlet` clock harvest, and `delay_lab` / `vs_dragon_roster_lab` for the opponent-facing numbers.

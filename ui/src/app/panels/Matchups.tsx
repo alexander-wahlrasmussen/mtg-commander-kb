@@ -77,7 +77,7 @@ export function Matchups() {
             stomp deck: pick your deck for the opponent he actually brings, and mind the H&K column.
             Opponent clocks are PROXY reconstructions (never citation-grade); the Ur-Dragon column is
             his <em>unblocked</em> goldfish ceiling — the defended, fair-game matchup inverts toward
-            grind/wrath decks (vs_dragon_lab owns that axis). Acererak's curve is a floor.
+            grind/wrath decks (vs_dragon_roster_lab owns that axis). Acererak's curve is a floor.
           </p>
         </>
       )}

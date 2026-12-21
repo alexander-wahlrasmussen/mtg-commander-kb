@@ -75,16 +75,6 @@ The per-deck tables below give the full mapping.
 | Script | Does |
 |---|---|
 | `vs_dragon_roster_lab.py` | Per-deck P(win) vs the Ur-Dragon fair-board deck, all 16 decks. |
-| `vs_dragon_lab.py` | Whether the Glarb (Calamity Tax) anti-dragon package actually works. |
-
-## Glarb / Calamity-Tax rebuild labs
-
-| Script | Does |
-|---|---|
-| `glarb_compare_lab.py` | Compare four external Glarb (Calamity's Augur) lists. |
-| `glarb_hybrid_clock_lab.py` | Kill-turn clock for the Hybrid Glarb direction. |
-| `glarb_iso_clock_lab.py` | Kill-turn clock for the Glarb grind + Isochron-combo build. |
-| `ext_glarb_vs_calamity_lab.py` | Rank the external "Yd Freehold" Glarb list vs our Calamity Tax. |
 
 ## Per-deck kill-turn labs — active roster
 
@@ -92,32 +82,45 @@ The per-deck tables below give the full mapping.
 |---|---|
 | The Genome Project (Kuja) | `gp_clock_lab.py` |
 | Radiation Sickness (The Wise Mothman) | `rs_clock_lab.py` |
-| Diminishing Returns (Teysa Karlov) | `dr_clock_lab.py`, `sephiroth_clock_lab.py` |
-| Eldrazi Stampede Chaos (Maelstrom Wanderer) | `esc_clock_lab.py` |
+| Eldrazi Stampede Chaos (Zhulodok) | `zhu_clock_lab.py` |
 | The Exile's Return (Fire Lord Zuko) | `er_speed_lab.py` |
 | The Replication Crisis (Satya) | `rc_speed_lab.py` |
 | Lightning War (Fire Lord Azula) | `lw_clock_lab.py`, `lw_speed_lab.py`, `lw_combo_lab.py` |
-| The Calamity Tax (Glarb) | `ct_speed_lab.py` |
+| Croak and Dagger (Glarb) | `glarb_inevitable_lab.py` |
 | Crystal Sickness (Golbez) | `cs_clock_lab.py` |
 | Curse of the Scarab (The Scarab God) | `cos_clock_lab.py` |
 | Ms. Bumbleflower | `bmf_clock_lab.py` |
 | Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py`, `wb_raid_lab.py`, `wb_rebuild_vs_dragon.py` |
 | The Grand Design (Atraxa) | `gd_clock_lab.py`, `gd_speed_lab.py` |
 | The Dark Lord's Army (Sauron) | `dla_clock_lab.py` |
-| Earthbend the Meta (Toph) | `ebm_clock_lab.py` |
 | Lorehold Spirits (Quintorius) | `lor_clock_lab.py` |
 
 ## Per-deck kill-turn labs — candidates / proposals (not built)
 
 | Candidate (commander) | Script |
 |---|---|
-| Hashaton, Scarab's Fist (Esper Thoracle) | `hsh_clock_lab.py` |
 | Insider Trading (Yuriko) | `yrk_clock_lab.py` |
 | Forced Liquidation (Kefka — internal burn) | `kfk_clock_lab.py` |
-| Berta, Wise Extrapolator | `berta_clock_lab.py` |
-| Najeela, the Blade-Blossom | `naj_clock_lab.py` |
 | Winota, Joiner of Forces | `winota_clock_lab.py` |
-| Yawgmoth (aristocrats) | `yawgmoth_clock_lab.py` |
+
+## Removed labs (still in git history)
+
+Removed 2026-12-21 because the deck was retired, dropped or rebuilt. Docs that cite
+them keep their numbers. To get one back, find the commit that deleted it and check
+out the version before it:
+
+    git log --diff-filter=D --oneline -- scripts/dr_clock_lab.py
+    git checkout <commit>~1 -- scripts/dr_clock_lab.py
+
+| Deck | Lab |
+|---|---|
+| Calamity Tax and the Glarb rebuild options | `ct_speed_lab`, `glarb_compare_lab`, `glarb_hybrid_clock_lab`, `glarb_iso_clock_lab`, `ext_glarb_vs_calamity_lab`, `vs_dragon_lab` |
+| Eldrazi Stampede, Maelstrom Wanderer version | `esc_clock_lab` |
+| Diminishing Returns | `dr_clock_lab` |
+| Earthbend the Meta | `ebm_clock_lab` |
+| Berta, Najeela, Sephiroth, Yawgmoth, Hashaton candidates | `berta_clock_lab`, `naj_clock_lab`, `sephiroth_clock_lab`, `yawgmoth_clock_lab`, `hsh_clock_lab` |
+
+When a lab is removed, add it here and to `REMOVED_LABS` in `lint_links.py`.
 
 ## Dashboard back-end (React front-end lives in `../ui/`)
 

@@ -732,7 +732,7 @@ BUILD_CLOCKS = {
         grid=[3, 4, 5, 6, 7, 8, 9, 10, 12],
         decap=[5, 21, 44, 61, 72, 77, 82, 86, 91],
         table=[5, 21, 44, 61, 72, 77, 82, 86, 91],   # Thoracle: decap = table by construction
-        med=("T6", "T6"), never=(9, 9), src="lab hsh_clock_lab @8k 2026-06-18"),
+        med=("T6", "T6"), never=(9, 9), src="lab hsh_clock_lab @8k 2026-06-18 (lab since removed; git history)"),
     # Glarb "inevitable" topdeck-combo rebuild PROMOTED to the roster 2026-07-01 as
     # Croak and Dagger — its T9 combo curve now lives in CLOCKS["croak_and_dagger"] (a
     # candidate becoming the deck, like the grand_design/radiation swaps that were applied

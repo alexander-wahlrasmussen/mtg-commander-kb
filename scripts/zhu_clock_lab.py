@@ -3,7 +3,7 @@
 
 The 2026-08-08 rebuild: Maelstrom Wanderer (Temur cascade-adjacent ramp) became a
 100% colorless Eldrazi deck around Zhulodok. This lab replaces esc_clock_lab.py
-(kept as a historical artifact pinned to the archived Wanderer list).
+(removed 2026-12-21; in git history).
 
 KILL SHAPE (find_combos 2026-08-08 + commander text): combat overwhelm. The deck
 has ONE incidental 2-card infinite (Basalt Monolith + Forsaken Monument = infinite
