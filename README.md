@@ -115,10 +115,9 @@ mtg-commander-kb/
 ├── scripts/                                 # sync_to_project.py, deck_sim.py, *_clock_lab.py, build-collection.ps1, ... (see scripts/README.md)
 │
 │   # ── Pod Gauntlet web front-end (NOT synced to the Claude Project — web/dev artifacts) ──
-├── dashboard/                               # static, deployable browser UI for the gauntlet/lab/championship stack
-│   ├── index.html  style.css  app.js        #   hand-rolled HTML/CSS/JS (no framework); served by scripts/dashboard_server.py
-│   └── data/*.json                          #   baked scenarios for static-mode hosting (scripts/dashboard_export.py); see dashboard/README.md
-├── ui/                                      # React + Vite + Storybook rebuild of the dashboard = the design-system source
+├── dashboard/README.md                      # how to run and re-bake the dashboard (the app itself is ui/)
+├── ui/                                      # the dashboard app (React + Vite + Storybook), also the design-system source
+│   ├── public/data/*.json                #   baked scenarios for the static site (scripts/dashboard_export.py)
 │   ├── src/  public/  .storybook/           #   component library (build:lib) — local dev only
 ├── .design-sync/                            # config + notes for syncing the ui/ Storybook components to Claude Design
 ├── .github/workflows/dashboard-pages.yml    # GitHub Pages deploy for the static dashboard/

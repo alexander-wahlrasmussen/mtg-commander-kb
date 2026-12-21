@@ -125,6 +125,8 @@ out the version before it:
 | The Grand Design: before/after, ramp and proposed-combo questions | `gd_speed_lab`, `gd_ramp_lab`, `gd_combo_lab` |
 | Lightning War: one-cast burn wipe (replaced by `lw_clock_lab`) | `lw_speed_lab` |
 | Gold Standard: external vs hybrid list | `magda_play_lab` |
+| Whole roster: mulligan vs card draw (use `deck_sim.py --flow` per deck) | `smoothness_sweep` |
+| 2026-06-25 buy list (replaced by `buy_list.py`) | `assemble_buy_list` |
 
 When a lab is removed, add it here and to `REMOVED_LABS` in `lint_links.py`.
 

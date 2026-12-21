@@ -55,5 +55,3 @@ opponents/raw/
 # Ownership data must never be committed into a published data dir (public Pages site)
 ui/public/data/collection.json
 ui/public/data/wishlist.json
-dashboard/data/collection.json
-dashboard/data/wishlist.json
