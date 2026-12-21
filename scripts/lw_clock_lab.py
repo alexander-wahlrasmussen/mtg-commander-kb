@@ -2,7 +2,7 @@
 """lw_clock_lab.py — Lightning War (Fire Lord Azula) KILL-TURN goldfish.
 
 Kill-Window Lab Sweep, deck 3 of 10 (proposals/Kill_Window_Lab_Sweep_2026-06-13.md).
-lw_speed_lab.py measured the ONE-CAST table wipe from 40 (20% by T12 / 70% never)
+The removed lw_speed_lab.py measured the ONE-CAST table wipe from 40 (20% by T12 / 70% never)
 and the same wipe against pre-chipped opponents (@20: 22% by T7), but never an
 unconditional kill-turn goldfish. This is that goldfish. Built on speed_lab_core.py.
 
@@ -284,7 +284,7 @@ def mode_clock(index, aliases, trials):
 
     slc.report_clock(res, SHOW, TURNS, trials)
     print("\n  Claimed in Summary: Goldfish T6-7. Front-edge odds above are the test.")
-    print("  (cf. lw_speed_lab one-cast-from-40 table wipe: 20% by T12 / 70% never — no chip/board.)")
+    print("  (cf. the older one-cast-from-40 table wipe: 20% by T12 / 70% never — no chip/board.)")
 
 
 def _run(library, commander, powmap, trials, **kw):

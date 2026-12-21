@@ -68,7 +68,7 @@ IGNORE_DATA = {"oracle-cards.json", "oracle-tags.json", "rulings.json"}
 # because game_log.py has logged zero real games yet. Flagged "unbuilt" in
 # REF_Simulation_Fidelity.md; not a missing file. Drop from this set once built.
 IGNORE_PLANNED = {"calibrate.py", "game_results.jsonl"}
-# labs deleted with their retired deck (scripts/README.md "Removed labs"). Old
+# labs deleted with their retired deck or answered question (scripts/README.md "Removed labs"). Old
 # analysis docs still cite them as the source of their numbers; the files are in
 # git history, so those citations are not broken links.
 REMOVED_LABS = {
@@ -77,7 +77,13 @@ REMOVED_LABS = {
     "esc_clock_lab.py", "dr_clock_lab.py", "ebm_clock_lab.py", "berta_clock_lab.py",
     "naj_clock_lab.py", "sephiroth_clock_lab.py", "yawgmoth_clock_lab.py",
     "hsh_clock_lab.py",
+    "wb_rebuild_vs_dragon.py", "wb_mana_engine_lab.py", "ws_combo_lab.py",
+    "ws_place.py", "gd_speed_lab.py", "gd_ramp_lab.py", "gd_combo_lab.py",
+    "lw_speed_lab.py", "magda_play_lab.py",
 }
+# dated Moxfield exports: only the latest is kept in collection/. Older docs cite the
+# export they were computed against; git history has every one.
+IGNORE_EXPORT = re.compile(r"^moxfield_haves_\d{4}-\d{2}-\d{2}-\d{4}Z\.csv$")
 IGNORE_NAMES = IGNORE_DATA | IGNORE_PLANNED | REMOVED_LABS
 
 for _s in (sys.stdout, sys.stderr):
@@ -91,6 +97,10 @@ MDLINK = re.compile(r"\]\(([^)]+)\)")
 TICK = re.compile(r"`([^`]+)`")
 
 
+def _ignored(name):
+    return name in IGNORE_NAMES or IGNORE_EXPORT.match(name)
+
+
 def clean_token(s):
     parts = s.strip().strip("`").split()        # first whitespace token (drop command args)
     return parts[0].rstrip(").,;:'\"") if parts else ""
@@ -100,7 +110,7 @@ def as_path(s):                                 # slash-bearing real path ref
     s = clean_token(s)
     if not s or s.startswith(("http", "#", "mailto:")):
         return None
-    if any(b in s for b in BAD) or os.path.basename(s) in IGNORE_NAMES:
+    if any(b in s for b in BAD) or _ignored(os.path.basename(s)):
         return None
     return s if ("/" in s and s.endswith(EXT)) else None
 
@@ -111,7 +121,7 @@ def as_bare(s):                                 # bare filename (no slash), base
         return None
     if s.startswith((".", "_")):                # pure type/suffix fragment ('.txt', '_Summary.md')
         return None
-    if any(b in s for b in BAD) or IGNORE_BARE.match(s) or s in IGNORE_NAMES:
+    if any(b in s for b in BAD) or IGNORE_BARE.match(s) or _ignored(s):
         return None
     return s
 

@@ -82,7 +82,7 @@ The spreadsheet contains these tabs (Summary, Shopping List, Shared Cards, Full 
 
 ### Inputs (live in this repo)
 
-- **Collection CSV:** `collection/moxfield_haves_YYYYMMDDHHMMZ.csv` — exported from Moxfield. Replace on each regeneration; archive the old one if you want history.
+- **Collection CSV:** `collection/moxfield_haves_YYYYMMDDHHMMZ.csv` — exported from Moxfield. Replace on each regeneration; git history keeps the old ones.
 - **Decklists:** `decks/*.txt` — one `.txt` per deck, flat. Format is `1 Card Name` per line, with an optional `SIDEBOARD:` section followed by a blank line, then the commander as the last entry.
 - **Considering decks:** `decks/considering/*.txt` — candidate decks the tool will analyze for completability against surplus cards.
 
@@ -95,7 +95,7 @@ The spreadsheet contains these tabs (Summary, Shopping List, Shared Cards, Full 
 
 - **After any decklist change:** re-run the tool so the spreadsheet doesn't drift from reality.
 - **After a Moxfield export refresh:** re-run. Moxfield CSVs should be refreshed monthly or after any significant acquisition.
-- **Archive the old Moxfield CSV** to `archive/` rather than deleting — useful for diffing acquisitions over time.
+- **Delete the old Moxfield CSV** when a new one lands. Git history keeps it: list old exports with `git log --no-renames --diff-filter=A --name-only --format=%h -- 'collection/moxfield_haves_*'` and diff against `git show <commit>:<path>`.
 
 ---
 

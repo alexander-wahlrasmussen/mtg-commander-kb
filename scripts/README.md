@@ -85,13 +85,13 @@ The per-deck tables below give the full mapping.
 | Eldrazi Stampede Chaos (Zhulodok) | `zhu_clock_lab.py` |
 | The Exile's Return (Fire Lord Zuko) | `er_speed_lab.py` |
 | The Replication Crisis (Satya) | `rc_speed_lab.py` |
-| Lightning War (Fire Lord Azula) | `lw_clock_lab.py`, `lw_speed_lab.py`, `lw_combo_lab.py` |
+| Lightning War (Fire Lord Azula) | `lw_clock_lab.py`, `lw_combo_lab.py` |
 | Croak and Dagger (Glarb) | `glarb_inevitable_lab.py` |
 | Crystal Sickness (Golbez) | `cs_clock_lab.py` |
 | Curse of the Scarab (The Scarab God) | `cos_clock_lab.py` |
 | Ms. Bumbleflower | `bmf_clock_lab.py` |
-| Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py`, `wb_raid_lab.py`, `wb_rebuild_vs_dragon.py` |
-| The Grand Design (Atraxa) | `gd_clock_lab.py`, `gd_speed_lab.py` |
+| Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py`, `wb_raid_lab.py` |
+| The Grand Design (Atraxa) | `gd_clock_lab.py` |
 | The Dark Lord's Army (Sauron) | `dla_clock_lab.py` |
 | Lorehold Spirits (Quintorius) | `lor_clock_lab.py` |
 
@@ -105,7 +105,8 @@ The per-deck tables below give the full mapping.
 
 ## Removed labs (still in git history)
 
-Removed 2026-12-21 because the deck was retired, dropped or rebuilt. Docs that cite
+Removed 2026-12-21, because the deck was retired, dropped or rebuilt, or because a
+one-off question about a current deck had been answered. Docs that cite
 them keep their numbers. To get one back, find the commit that deleted it and check
 out the version before it:
 
@@ -119,6 +120,11 @@ out the version before it:
 | Diminishing Returns | `dr_clock_lab` |
 | Earthbend the Meta | `ebm_clock_lab` |
 | Berta, Najeela, Sephiroth, Yawgmoth, Hashaton candidates | `berta_clock_lab`, `naj_clock_lab`, `sephiroth_clock_lab`, `yawgmoth_clock_lab`, `hsh_clock_lab` |
+| Zero-Sum Game: token rebuild and mana engine questions | `wb_rebuild_vs_dragon`, `wb_mana_engine_lab` |
+| Creative Destruction: choosing between the candidate lists | `ws_combo_lab`, `ws_place` |
+| The Grand Design: before/after, ramp and proposed-combo questions | `gd_speed_lab`, `gd_ramp_lab`, `gd_combo_lab` |
+| Lightning War: one-cast burn wipe (replaced by `lw_clock_lab`) | `lw_speed_lab` |
+| Gold Standard: external vs hybrid list | `magda_play_lab` |
 
 When a lab is removed, add it here and to `REMOVED_LABS` in `lint_links.py`.
 

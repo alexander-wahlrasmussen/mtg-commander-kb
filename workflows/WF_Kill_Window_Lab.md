@@ -113,6 +113,6 @@ combo clocks.
 - Do not model a card from its name/art/memory — `card_lookup.py` first, every kill card.
 - Do not report one number — decap and table are different clocks; state both.
 - Do not trust a low front edge without the lab; it has an unbroken optimistic record.
-- Do not retrofit lw/rc/er/gd_speed_lab.py — they're frozen evidence; build new on the core.
+- Do not retrofit rc/er_speed_lab.py — they're frozen evidence; build new on the core.
 - Do not let a card-text error into a kill branch; a wrong branch makes a rigorous-looking false clock.
 - Do not model a body/damage-race deck without inventorying its producers/amplifiers first (Stage 1) — an omitted producer silently biases the clock slow and under-rates the pod race.

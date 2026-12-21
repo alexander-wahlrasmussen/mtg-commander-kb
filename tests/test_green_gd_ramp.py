@@ -1,32 +1,17 @@
-"""Regression tests for the gd-family land-ramp mana-refund bug.
+"""Regression tests for the land-ramp mana-refund bug (2026-06-29 codebase audit).
 
-CODEBASE BUG AUDIT 2026-06-29 (🟢 lower-impact / latent):
-  gd_ramp_lab.py:79 and gd_combo_lab.py:120 cast a one-shot land-ramp spell, then
-  reset `g.avail = g.lands + g.rock_out`. Because Goldfish.cast() ALREADY pays the
-  cost (`self.avail -= c`), that reset line REFUNDED the spell's cost (and, since
-  g.lands was just bumped, also counted the freshly-fetched TAPPED land this turn)
-  — so every land-ramp spell chained for free in one turn.
+Two since-removed Grand Design labs cast a land-ramp spell, then reset
+`g.avail = g.lands + g.rock_out`. Goldfish.cast() already pays the cost, so the reset
+refunded it and every ramp spell chained for free. These tests pin the shared engine
+behaviour that any lab with land ramp relies on: a Cultivate costs 3 mana THIS turn,
+and its land enters tapped, so it adds mana only NEXT turn.
 
-  Card text (card_lookup 2026-06-24 / Cultivate verified 2026-06-29): a {2}{G}
-  Cultivate-style ramp costs 3 and puts the fetched basic onto the battlefield
-  TAPPED — it must cost mana THIS turn and only add a land NEXT turn.
-
-The fix dropped the reset line in both Goldfish-based labs. gd_speed_lab.py never
-used Goldfish/land-ramp (the audit's gd_speed_lab.py:204 reference was inaccurate),
-so it has nothing to fix — guarded below anyway so the copy-paste can't reappear.
-
-Hermetic: synthetic Goldfish + a toy library (no 168 MB Scryfall bulk).
+Hermetic: synthetic Goldfish + a toy library (no Scryfall bulk).
 """
-from pathlib import Path
-
-import gd_ramp_lab
-import gd_combo_lab
+import speed_lab_core
 from helpers import rec, toy_library
 
-# The labs share the same Goldfish via speed_lab_core; use the exact class & config
-# the lab runs so this test pins the real code path, not a copy.
-Goldfish = gd_ramp_lab.core.Goldfish
-SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+Goldfish = speed_lab_core.Goldfish
 
 CULTIVATE = ("Cultivate", rec(cmc=3.0, type_line="Sorcery", color_identity=("G",)))
 
@@ -44,9 +29,9 @@ def _fresh_goldfish():
 
 
 def _run_landramp_step(g, land_ramp):
-    """The labs' one-shot land-ramp loop body (post-fix): cast cheapest-first,
+    """A one-shot land-ramp loop body: cast cheapest-first,
     each fetched land enters TAPPED (lands += 1), cast() pays the cost. No
-    avail reset. Mirrors gd_ramp_lab.reach_turns / gd_combo_lab.assemble_turn."""
+    avail reset."""
     moved = True
     while moved:
         moved = False
@@ -103,21 +88,3 @@ def test_old_refund_line_would_overcount():
     buggy_avail = g.lands + g.rock_out     # what the deleted line recomputed
     assert buggy_avail == 4                # vs the correct 0
     assert buggy_avail != g.avail          # the fix (g.avail) stays at 0
-
-
-# --------------------------------------------------------------------------- #
-# copy-paste guard: the refund line must not reappear in ANY gd-family lab
-# --------------------------------------------------------------------------- #
-def test_no_landramp_refund_in_gd_labs():
-    refund = "g.avail = g.lands + g.rock_out"
-    for fn in ("gd_ramp_lab.py", "gd_combo_lab.py", "gd_speed_lab.py"):
-        src = (SCRIPTS / fn).read_text(encoding="utf-8")
-        assert refund not in src, f"{fn} reintroduced the land-ramp mana refund"
-
-
-def test_lab_landramp_costs_are_real():
-    # Tie the test to the lab's actual config: every modelled land-ramp costs >=2
-    # (Cultivate-class), so casting one always reduces a <=that-turn mana pool.
-    for land_ramp in (gd_ramp_lab.LAND_RAMP, gd_combo_lab.LAND_RAMP):
-        assert land_ramp, "land-ramp set should be non-empty"
-        assert all(cost >= 2 for cost in land_ramp.values())
