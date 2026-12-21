@@ -39,16 +39,17 @@ def load_list(path):
 
 def type_index():
     cards = json.loads(ORACLE.read_text(encoding="utf-8"))
-    idx = {}
+    idx, faces = {}, {}
     for card in cards:
         if card.get("layout") in ("art_series", "token", "double_faced_token", "emblem"):
             continue
         tl = card.get("type_line") or card.get("card_faces", [{}])[0].get("type_line", "")
         front = tl.split("//")[0]
-        names = [card["name"]] + [f["name"] for f in card.get("card_faces", [])]
-        for n in names:
-            idx.setdefault(n.lower(), front)
-    return idx
+        idx.setdefault(card["name"].lower(), front)
+        for f in card.get("card_faces", []):
+            faces.setdefault(f["name"].lower(), front)
+    # a card's own name beats another card's face ("Grave Researcher // Reanimate")
+    return {**faces, **idx}
 
 
 def add_aliases(idx):
