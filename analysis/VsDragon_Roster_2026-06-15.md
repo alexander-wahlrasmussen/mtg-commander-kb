@@ -120,6 +120,13 @@ he's on Ur-Dragon; they're the *worst* read if he sits down with a combo deck.
   between Zero-Sum and Crystal Sickness**, vs 33% for the Earthbend seat it retires;
   the gap holds across the full sweep. See PROP_World_Shapers_Hearthhull.md.
 
+## Addendum 2026-12-21 — Croak and Dagger on its own clock
+
+Croak was still scored on the retired grind list's kill curve (Torment / Gray Merchant /
+Kokusho). It now uses its harvested combo clock (free Sensei's Top loop -> Aetherflux
+Reservoir, `glarb_inevitable_lab.py`), like every other deck: **91% -> 94%**. It stays 5th of
+the 19 decks modelled (Forced Liquidation isn't in this lab), and no other row moved. `analysis/vs_dragon_roster.json` re-baked @40k.
+
 ## Audit caveats (load-bearing)
 
 - Toolkit counts are oracle-classified and **printed by the lab** — verify the matches.

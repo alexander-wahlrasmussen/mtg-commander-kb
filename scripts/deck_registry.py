@@ -105,8 +105,8 @@ DECKS = {
     # card pool redistributed (Lorehold +4, Exile's Return +2) with the lands-matter core
     # reserved for the queued Creative Destruction (Hearthhull) seat. Moved to EXTRA_COMMANDERS
     # below (Loam/Peace/DR precedent). Was: cc 17 (5/4/4/4), MANA (+BOARD), lab ebm_clock_lab.
-    # Its KILL_TREES entry was removed (kill_tree renders active decks only); ebm_clock_lab.py is
-    # kept as a historical artifact (now points at the archived list).
+    # Its KILL_TREES entry was removed (kill_tree renders active decks only); the lab
+    # was removed 2026-12-21 (git history; see scripts/README.md).
     "exiles_return": {
         "name": "The Exile's Return", "stem": "the-exiles-return",
         "commander": "Fire Lord Zuko", "lab": ("er_speed_lab", "clock"),
@@ -145,8 +145,8 @@ DECKS = {
         "bottleneck": "BOARD", "min_lands": 2, "max_lands": 4, "hi_curve": False, "mixed": None,
     },
     # 2026-08-08 REBUILD: Maelstrom Wanderer (Temur) -> Zhulodok, Void Gorger
-    # (100% colorless Eldrazi double-cascade). esc_clock_lab is the historical
-    # Wanderer lab (pinned to the archived list); zhu_clock_lab is current.
+    # (100% colorless Eldrazi double-cascade). zhu_clock_lab is current; the
+    # Wanderer lab esc_clock_lab was removed 2026-12-21 (git history).
     # Pod-overlay oracles (pod_gauntlet/bakeoff/self_meta/vs_dragon/delay/lock)
     # still hold WANDERER-era harvests — re-harvest pending (Mass Production
     # precedent: noted, not silently reused).
@@ -170,7 +170,7 @@ DECKS = {
     # source Zero-Sum Game + Forced Liquidation; decklist archived. Moved to
     # EXTRA_COMMANDERS below (Loam/Peace precedent). Was: cc 17 (5/4/4/4), FINDING,
     # lab dr_clock_lab. Its KILL_TREES entry was removed (kill_tree renders active decks
-    # only); dr_clock_lab.py is kept as a historical artifact (now points at the archived list).
+    # only); dr_clock_lab.py was removed 2026-12-21 (git history).
     "lightning_war": {
         "name": "Lightning War", "stem": "lightning-war",
         "commander": "Fire Lord Azula", "lab": ("lw_clock_lab", "bestline"),

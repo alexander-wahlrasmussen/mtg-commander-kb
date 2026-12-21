@@ -2,7 +2,7 @@
 """vs_dragon_roster_lab.py — per-deck P(win vs the archenemy's Ur-Dragon fair-board
 deck), COMPUTED for all 16 active decks (not archetype-judged).
 
-WHY THIS EXISTS. `vs_dragon_lab.py` answered one question — does Glarb's anti-dragon
+WHY THIS EXISTS. `vs_dragon_lab.py` (removed 2026-12-21; git history) answered one question — does Glarb's anti-dragon
 PACKAGE help (A/B, ~87% archetype, +2-3pp pkg). The Pod_Matchup_Matrix then carried an
 *archetype-tiered* read of the rest of the roster ("grind = bring, race = walled"). That
 tier table was JUDGMENT, and the repo's #1 lesson is that un-modelled judgments drift from
@@ -73,20 +73,13 @@ START_LIFE = 40
 CLOCKS_JSON = ROOT / "analysis" / "pod_gauntlet_clocks.json"
 OUT_JSON = ROOT / "analysis" / "vs_dragon_roster.json"
 
-# Ur-Dragon go-live + damage priors (= vs_dragon_lab defaults, the single-deck model they
-# were tuned in). All swept below.
+# Ur-Dragon go-live + damage priors (tuned in the retired single-deck vs_dragon_lab). All swept below.
 G_DIST = {6: 0.20, 7: 0.35, 8: 0.30, 9: 0.15}
 
-# current decklists = lock_lab's map (croak_and_dagger already points at the deployed
-# grind/lands list since the Calamity->Croak rebuild); kefka dropped — off-roster.
+# current decklists = lock_lab's map (each deck's current .txt); kefka dropped — off-roster.
 DECKS = dict(LL.DECKS)
 DECKS.pop("kefka", None)
 NAMES = {s: LL.NAMES[s] for s in DECKS}
-
-# Croak (the grind-fortress rebuild of Calamity) uses the grind-fortress decap curve
-# (the deployed anti-fair list; same curve vs_dragon_lab.py races), not the clocks-JSON
-# base. (grid, decap).
-GRIND_FORTRESS_CDF = ([6, 7, 8, 9, 10, 12, 14], [3, 16, 38, 63, 80, 96, 99])
 
 # --- KILL AXIS + which clock, verified per deck from the kill lines (Summaries, this
 # session). axis: over = goes over a flying board; combat = walled by blockers. cdf: which
@@ -103,8 +96,8 @@ KILL = {
         note="ground token swarm + Overrun-class pumps; Legion Loyalty myriad copies still blockable, only Angel/Herald fly -> WALLED"),
     "radiation_sickness": dict(axis="over", cdf="decap", race=False,
         note="Exsanguinate / Jarad+Lord drain / Mindcrank mill / Toxrill / Simic Asc — multiple board-independent lines"),
-    "croak_and_dagger":   dict(axis="over", cdf="grind", race=False,
-        note="grind/lands rebuild of Calamity; X-drain (Torment of Hailfire, 1-card, no board) + Gray Merchant/Kokusho — deployed grind-fortress curve"),
+    "croak_and_dagger":   dict(axis="over", cdf="decap", race=False,
+        note="free Sensei's Top loop -> Aetherflux Reservoir, 50 damage per activation: no combat, goes over any board"),
     "genome_project":     dict(axis="over", cdf="decap", race=True,
         note="Wizard-token PINGS = direct damage to a player; Exsanguinate table line — board-independent but a RACE on one total"),
     "lightning_war":      dict(axis="over", cdf="decap", race=True,
@@ -262,11 +255,8 @@ def build_cdf(grid, cum):
 
 
 def kill_cdf(slug, clocks):
-    which = KILL[slug]["cdf"]
-    if which == "grind":
-        return build_cdf(*GRIND_FORTRESS_CDF)
     c = clocks[slug]
-    return build_cdf(c["grid"], c[which])
+    return build_cdf(c["grid"], c[KILL[slug]["cdf"]])
 
 
 def sample_kill(F, rng):

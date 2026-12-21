@@ -102,7 +102,7 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
     "grand_design":        (31, 2),
     "crystal_sickness":    (9, 6),
     "forced_liquidation":  (38, 19),  # 07-02 Kefka sickness fix (T8/T9->T9/T10) postdated the 06-29 harvest: pod 49->38
-    "croak_and_dagger":    (42, 36),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36
+    "croak_and_dagger":    (41, 35),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
     "creative_destruction": (24, 10),
     "mass_production":     (57, 18),
     "gold_standard":       (91, 76),  # T6 Treasure loop; #1-2 vs the pod, #2/20 self-meta

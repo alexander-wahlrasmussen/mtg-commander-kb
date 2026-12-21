@@ -7,11 +7,11 @@ Reuses dashboard_server's compute_* functions — the SAME engine the live API
 serves — so static and live are identical, just precomputed vs on-demand.
 
 Writes:
-    dashboard/data/clocks.json         (the harvested CDFs — already static)
-    dashboard/data/gauntlet.json       keyed "pod|strict|a"
-    dashboard/data/locks.json          keyed "pod|strict|a|r"
-    dashboard/data/championship.json   keyed "tgrind|swapped"
-    dashboard/data/manifest.json       the baked axis values (front-end snaps to these)
+    ui/public/data/clocks.json         (the harvested CDFs — already static)
+    ui/public/data/gauntlet.json       keyed "pod|strict|a"
+    ui/public/data/locks.json          keyed "pod|strict|a|r"
+    ui/public/data/championship.json   keyed "tgrind|swapped"
+    ui/public/data/manifest.json       the baked axis values (front-end snaps to these)
 
 The front-end auto-detects data/manifest.json and switches to static mode; sliders
 snap to the baked axes and precision/unbaked controls lock. Re-bake after any deck
@@ -24,18 +24,16 @@ Usage:
 import argparse
 import importlib.util
 import json
-import shutil
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "dashboard" / "data"
-UI_OUT = ROOT / "ui" / "public" / "data"   # the React build reads its baked JSON here too
+OUT = ROOT / "ui" / "public" / "data"   # the React build ships whatever is here
 ORACLE_CARDS = ROOT / "collection" / "oracle-cards.json"   # heavy Scryfall dump (locks step only)
 # Ownership data (what the owner has / wants to buy). Live-server only: the baked
 # bundle is published as a PUBLIC GitHub Pages site, so these are never written to
-# OUT / UI_OUT and are deleted from them if found.
+# OUT and are deleted from it if found.
 PRIVATE_BUNDLES = ("collection.json", "wishlist.json")
 
 for _s in (sys.stdout, sys.stderr):
@@ -213,8 +211,8 @@ def main():
         (OUT / "roster.json").write_text(json.dumps(roster), encoding="utf-8")
         # Collection + wishlist are ownership data: NEVER baked. The baked bundle is
         # published by the public Pages build, so these two pages are live-server only
-        # (/api/collection, /api/wishlist). PRIVATE_BUNDLES are also swept from both
-        # data dirs below so an old copy can't ride along.
+        # (/api/collection, /api/wishlist). PRIVATE_BUNDLES are also swept from the
+        # data dir below so an old copy can't ride along.
         (OUT / "home.json").write_text(json.dumps(ds.compute_home(GSEED)), encoding="utf-8")
         (OUT / "tierlist.json").write_text(json.dumps(ds.compute_tierlist(
             trials=40000, t_grind=ds.sm.T_GRIND, tax=ds.tl.im.TAX, seed=ds.sm.SEED, legacy=False)),
@@ -276,23 +274,13 @@ def main():
                                    decks=slugs)
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    # privacy sweep: ownership bundles must never sit in a published data dir
-    for d in (OUT, UI_OUT):
-        for name in PRIVATE_BUNDLES:
-            (d / name).unlink(missing_ok=True)
-
-    # mirror the whole bake into the React app's public/data (its static fallback)
-    UI_OUT.mkdir(parents=True, exist_ok=True)
-    (UI_OUT / "decks").mkdir(exist_ok=True)
-    for p in OUT.glob("*.json"):
-        shutil.copy2(p, UI_OUT / p.name)
-    if decks_dir.is_dir():
-        for p in decks_dir.glob("*.json"):
-            shutil.copy2(p, UI_OUT / "decks" / p.name)
+    # privacy sweep: ownership bundles must never sit in the published data dir
+    for name in PRIVATE_BUNDLES:
+        (OUT / name).unlink(missing_ok=True)
 
     sizes = {p.name: p.stat().st_size for p in sorted(OUT.glob("*.json"))}
     print(f"\nwrote {len(sizes)} files (+{len(slugs)} deck pages) to "
-          f"{OUT.relative_to(ROOT)} (mirrored to {UI_OUT.relative_to(ROOT)}) in {time.time()-t0:.0f}s")
+          f"{OUT.relative_to(ROOT)} in {time.time()-t0:.0f}s")
     for name, sz in sizes.items():
         print(f"  {name:22} {sz/1024:6.1f} KB")
 

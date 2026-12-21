@@ -11,7 +11,7 @@
 | **Bracket** | 4, because of the fourth Game Changer and one two-card infinite (Sensei's Divining Top + Fortune Teller's Talent at level 3). No MLD, no extra turns. |
 | **Game Changers** | Bolas's Citadel, Fierce Guardianship, Mana Drain, Seedborn Muse (4 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/5/4/4)** · audited 2026-07-01, axes re-checked after the 2026-12-14 swaps |
-| **Kill Window** | Clock: **T8 decap / T8 table** (lab `glarb_inevitable_lab.py`, 2026-12-14) — the loop kills the whole table at once. Counter-immune Aetherflux payoff; a protection piece is drawn by T7 in ~80% of games. With Top exiled all game: table ~T13. |
+| **Kill Window** | Clock: **T8 decap / T8 table** (lab `glarb_inevitable_lab.py`, 2026-12-21) — the loop kills the whole table at once. Counter-immune Aetherflux payoff; a protection piece is drawn by T7 in ~80% of games. With Top exiled all game: table ~T13; exiled just as you go off, a median of 7–9 more turns. |
 | **Status** | Built — eight-swap rebuild 2026-12-14 on the 2026-07-01 combo shell. Ground truth: `decks/croak-and-dagger-20261214.txt`. **To sleeve:** Mystic Forge and Etherium Sculptor are single copies that come out of Crystal Sickness. |
 
 -----
@@ -55,12 +55,14 @@ Behind it is a **second combo that doesn't touch Top**: Springheart Nantuko on a
 
 ## Kill Window
 
-- **Goldfish:** Clock **T8 decap / T8 table** (lab `scripts/glarb_inevitable_lab.py --mode clock`, 40k trials, on `croak-and-dagger-20261214.txt`, 2026-12-14). Table kill by T6 12%, T7 36%, T8 61%, T9 78%, T10 87%; 2% never in 14 turns.
+- **Goldfish:** Clock **T8 decap / T8 table** (lab `scripts/glarb_inevitable_lab.py --mode clock`, 40k trials, on `croak-and-dagger-20261214.txt`, 2026-12-21). Table kill by T6 12%, T7 35%, T8 60%, T9 77%, T10 87%; 2% never in 14 turns.
 - **The old list was slower than this page used to say.** The 2026-07-01 lab scored the Top loop as free with any top-caster and put surveilled cards into hand. Under the corrected rules that list is **T11 / T11** (22% by T8), not T9 / T9 (`--mode compare`).
-- **If Top is exiled:** the Nantuko combo is the plan. With Top gone from turn one, the table dies by T8 in 7% of games, T10 27%, T12 49%, T14 67% (median T13, `--mode exiled`). The old list had no combo left. Nantuko costs the main clock nothing: 61% by T8 with or without it.
+- **If Top is exiled:** the Nantuko combo is the plan. With Top gone from turn one, the table dies by T8 in 7% of games, T10 27%, T12 49%, T14 67% (median T13, `--mode exiled`). The old list had no combo left. Nantuko costs the main clock nothing: 60% by T8 with or without it.
+- **If Top is exiled as you go off,** it hurts more, because your tutors are already spent. The next combo takes a median of **9 more turns**, and 32% of games find none by T20. Keeping the Nantuko pieces when you surveil cuts that to **7 turns** and 13%, for about 2 points of speed by T8 (`--mode midgame`). These count combos only; recursion and a plain big Torment make the real wait somewhat shorter.
 - **If Reservoir is exiled:** Laboratory Maniac keeps the median at T8 (52% by T8).
-- **Not modelled:** colours and opposing interaction (which flatter it); Cabal Coffers, Seedborn Muse's extra surveils and graveyard recursion (which sell it short).
-- **Through interaction:** at least one protection piece is drawn by T7 in ≈ **80%** of games (87% by T10): Fierce Guardianship / Force of Negation / Pact / Swan Song / Mana Drain / Muddle the Mixture / Veil / Tidal Barracuda and the free removal. Pod standing: `pod_gauntlet.py` P(beat the T6–7 combo pod) ≈ **42%** (pure race 31%).
+- **Two rules the headline skips, like the other roster labs:** needing the right colours (51% by T8 instead of 60%) and the turn-1 draw multiplayer games have (68%). With both on it is back to 60%, so T8 stands (`--mode realism`).
+- **Not modelled:** opposing interaction (which flatters it); Cabal Coffers, Seedborn Muse's extra surveils and graveyard recursion (which sell it short).
+- **Through interaction:** at least one protection piece is drawn by T7 in ≈ **80%** of games (87% by T10): Fierce Guardianship / Force of Negation / Pact / Swan Song / Mana Drain / Muddle the Mixture / Veil / Tidal Barracuda and the free removal. Pod standing: `pod_gauntlet.py` P(beat the T6–7 combo pod) ≈ **41%** (pure race 30%).
 
 -----
 
@@ -72,7 +74,7 @@ Scored from the list per `reference/REF_The_Conversion_Check.md`. Four judged ax
 |---|---|---|
 | **Core Loop** | **5/5** | Glarb top-casting + Sensei's Top + four interchangeable top-casters and three cost-reducers, with Seedborn Muse / Valley Floodcaller untapping Glarb for more surveils. Losing any one of them leaves a working version, **except Top itself**, which the loop can't do without. |
 | **Kill Reliability** | **5/5** | Median T8 with 98% of games closing inside 14 turns. The payoff is **counter-immune** (Aetherflux's activated ability) with Laboratory Maniac as its spare, a second combo avoids Top entirely, and Torment of Hailfire is the board-independent floor. |
-| **Durability** | **4/5** | 38 lands survive every wipe, Glarb recasts for 3, and Muldrotha / Noxious Revival / Savvy Trader / Timeless Witness rebuild the engine. Docked from 5: the combo pieces are removable permanents, the cheapest reducers are 1/2 creatures that die to any sweeper, and exiling Top costs about five turns. |
+| **Durability** | **4/5** | 38 lands survive every wipe, Glarb recasts for 3, and Muldrotha / Noxious Revival / Savvy Trader / Timeless Witness rebuild the engine. Docked from 5: the combo pieces are removable permanents, the cheapest reducers are 1/2 creatures that die to any sweeper, and exiling Top mid-game costs a median of 7–9 turns. |
 | **Interaction** | **4/5** | 6 counterspells (3 free) + Tidal Barracuda soft-lock + removal (Beast Within, Deadly Rollick, Force of Vigor, Meathook, Toxic Deluge, Venser) + Veil. The swaps traded two sweepers for a counter that doubles as a tutor, so it leans a little further toward protecting its own combo than policing the table. |
 
 **Reading:** Structurally excellent (18/20). The limiting axes are Durability and Interaction: the combo is fragile to targeted removal, softened by redundancy, the Nantuko backup and the Torment floor.
@@ -95,7 +97,7 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 
 ## Known Weaknesses
 
-- **Exiling Sensei's Top.** About 99% of goldfish kills run through it. The Nantuko backup is real but roughly five turns slower (table ~T13). Guard Top first.
+- **Exiling Sensei's Top.** About 99% of goldfish kills run through it. The Nantuko backup is real but slow: a median of 7–9 turns after losing Top mid-game. Guard Top first.
 - **Removal in response to the Top activation.** Tapping Top is how you dodge removal, so the dangerous window is when Top is *already* tapped with its draw on the stack. Combo behind Tidal Barracuda or a counter.
 - **The cost-reducers are small creatures.** Geist and Etherium Sculptor die to any sweeper or ping, and without one, only Bolas's Citadel loops for free.
 - **The Nantuko combo gives the table a turn.** With one of Cobra or Nissa the lands enter and stay tapped until your next untap. Removal on the enchanted land, Cobra or Nissa in the middle of it stops the loop.
@@ -280,6 +282,7 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 - **Combo on your own turn** behind Tidal Barracuda (opponents locked out) + a held counter. The kill (Aetherflux's ability) can't be countered, but the *enabler/payoff* can be removed in response, so protect the setup.
 - **Find Top first, then a cost-reducer, then a top-caster.** With those three you don't need Reservoir in hand: the loop draws it.
 - **Don't split your tutors.** Chase the Top combo unless Top is gone or you already hold most of the Nantuko pieces. Splitting them cost about 7 points by turn 8 in testing.
+- **Keep Nantuko pieces when you surveil** (Springheart Nantuko, Ba Sing Se, Lotus Cobra, Nissa, Torment of Hailfire) if the table is likely to exile Top. It costs almost no speed and makes the backup about two turns faster.
 - **Top got exiled?** Go for Ba Sing Se (any land tutor), Springheart Nantuko (Muddle the Mixture), and Lotus Cobra or Nissa (Green Sun's Zenith, Chord, Finale). Hold a land drop to start it.
 - **Don't dig yourself to death** with Bolas's Citadel — get Reservoir online first if you can.
 - **Protect Top above everything else**, and answer graveyard hate with Force of Vigor / Beast Within / Boseiju when you need the recursion.
@@ -290,6 +293,7 @@ Board wipe on turn 7? The 38-land base and Cabal Coffers survive it and Glarb re
 
 ## Changelog
 
+- **2026-12-21:** **Lab audit; no card changes.** The clock holds at T8/T8 (one point lower by T8: Fortune Teller's Talent now needs a spell cast that turn first). Corrected the cost of losing Top: "about five turns" assumed it was gone from turn one; exiled as you go off, it is a median of 7–9. Against the Ur-Dragon the deck is now scored on its own clock instead of the retired grind list's (91% → 94%, `vs_dragon_roster_lab.py`).
 - **2026-12-14:** **Now Bracket 4** after WotC's bracket update. Mana Drain became a Game Changer, so the deck runs 4 of 6. No card changes.
 - **2026-12-14:** **Eight swaps to make the Top loop actually free and to survive losing Top** (`croak-and-dagger-20261214.txt`; the 2026-07-01 list is archived). −Tatyova, Benthic Druid +Geist of Saint Thalia · −Three Tree City +Urza's Saga · −Massacre Wurm +Mystic Forge · −Planar Genesis +Etherium Sculptor · −Culling Ritual +Laboratory Maniac · −Archon of Cruelty +Trinket Mage · −Reanimate +Muddle the Mixture · −One with the Multiverse +Springheart Nantuko. GCs unchanged (3/3). Lab rewritten: the old one scored the loop as free when it wasn't, so the old list's T9/T9 was really T11/T11; the new list is **T8/T8**. With Top exiled the deck goes from no combo to table ~T13. Also corrected here: Cellarspawn doesn't kill the table, Green Sun's Zenith can't find Cellarspawn or The Reality Chip, and Emergent Ultimatum can't find colorless cards. Mystic Forge and Etherium Sculptor come out of Crystal Sickness (one copy of each).
 - **2026-07-01:** **Promoted the "Glarb Inevitable" topdeck-combo rebuild to the roster** (`croak-and-dagger-20260701.txt`), replacing the grind-fortress lands build (`…20260623-215731`, archived). −13 (Demonic Tutor, Gray Merchant, Kokusho, Rite of Replication, Submerge, V.A.T.S., Crucible of Worlds, Life from the Loam, Splendid Reclamation, Ramunap Excavator, Titania's Command, Spore Frog, Blossoming Tortoise) / +13 (Bolas's Citadel, Sensei's Divining Top, Aetherflux Reservoir, Ancient Cellarspawn, One with the Multiverse, Fortune Teller's Talent, The Reality Chip, Savvy Trader, Emergent Ultimatum, Insidious Dreams, Tidal Barracuda, Tatyova, Scheming Symmetry). Only GC change: Demonic Tutor → Bolas's Citadel (still 3/3). Clock T13→T9 (lab `glarb_inevitable_lab.py`); CC 18 re-scored (5/4/4/5 → 5/5/4/4); P(beat pod) ~7–8% → ~27–31%. Trade-off: vs Ur-Dragon ~88% → ~78% (the retained Torment grind covers the ~10% brick, so likely ~83–85%). Reconciled the candidate to a legal 100 by restoring Tempt with Discovery (the proposal's Out list was 13; the candidate had over-cut it, leaving 99).

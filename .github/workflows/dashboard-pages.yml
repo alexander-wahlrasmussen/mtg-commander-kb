@@ -1,7 +1,7 @@
 # Publish the React "Pod Gauntlet" dashboard (ui/) to GitHub Pages.
 #
 # Builds the Vite app (ui/) and deploys ui/dist as a static site. The app
-# auto-detects the baked data/*.json (committed under ui/public/data, mirrored
+# auto-detects the baked data/*.json (committed under ui/public/data, written
 # there by scripts/dashboard_export.py) and runs in STATIC mode with no Python
 # backend. vite base is "./" so it works under the project Pages subpath
 # (https://<user>.github.io/<repo>/).
@@ -16,7 +16,7 @@
 # Use Netlify with access control if you need it private (see dashboard/README.md).
 #
 # To refresh the data without a code change, re-run `python scripts/dashboard_export.py`
-# (mirrors into ui/public/data) and commit — that touches ui/** and re-triggers this job.
+# (writes ui/public/data) and commit — that touches ui/** and re-triggers this job.
 name: Deploy Pod Gauntlet UI to Pages
 
 on:

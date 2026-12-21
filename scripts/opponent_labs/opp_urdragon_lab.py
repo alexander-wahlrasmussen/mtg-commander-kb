@@ -29,7 +29,7 @@ a real ETB-BURN sub-axis and one alternate WINCON — not a combo deck, but far 
   DRAW: Elemental Bond / Garruk's Uprising / Temur Ascendancy / Guardian Project / Great
     Henge (+1 per qualifying dragon ETB); UD attack trigger draws #attacking dragons.
 
-OPTIMISTIC (ceiling): unblocked combat (the pod DOES block dragons; vs_dragon_lab models
+OPTIMISTIC (ceiling): unblocked combat (the pod DOES block dragons; vs_dragon_roster_lab models
 the defended matchup — this is the K-attempt clock, not P(win)); Mox Jasper counted from
 T1 (dragon gate ignored); colour-blind mana. CONSERVATIVE / OMITTED: Goldspan/Old Gnawbone
 treasures, Hellkite Charger extra combats, Dragonhawk exile-burn, Betor thresholds, Zurgo
@@ -323,7 +323,7 @@ def mode_clock(index, aliases, trials, deck=None):
     res = slc.run_goldfish(lambda: Trial(library, rng, powers), trials, TURNS)
     slc.report_clock(res, SHOW, TURNS, trials)
     print("\n  Read: UNBLOCKED ceiling — the pod blocks dragons, so real pressure lands")
-    print("  later (vs_dragon_lab owns the defended matchup). This curve is the K-attempt")
+    print("  later (vs_dragon_roster_lab owns the defended matchup). This curve is the K-attempt")
     print("  schedule + the burn sub-axis, which ignores blockers for real.")
 
 

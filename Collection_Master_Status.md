@@ -193,5 +193,5 @@ Full zero-surplus list is in the Shared Cards tab of the spreadsheet.
 ## Maintenance
 
 - Re-run DeckSafe after any decklist change or new Moxfield export (see `WF_Deck_Safe_Collection.md`).
-- Archive the old Moxfield CSV to `archive/` rather than deleting.
+- Delete the old Moxfield CSV when a new one lands; git history keeps it.
 - Update this file after each DeckSafe run — the spreadsheet is the source of truth, this file is the human-readable summary.

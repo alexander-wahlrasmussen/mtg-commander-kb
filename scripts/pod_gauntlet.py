@@ -397,10 +397,11 @@ CLOCKS = {
         # Top loop as free when it wasn't; that list reads T11/T11 under these rules). The loop
         # kills the table at once, so decap leads by a point at most.
         grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[0, 2, 13, 37, 62, 79, 88, 96, 99],
-        table=[0, 2, 12, 36, 61, 78, 87, 96, 98],
+        # 2026-12-21 audit: Fortune Teller's Talent needs a spell cast that turn (-1 point).
+        decap=[0, 2, 12, 36, 61, 79, 88, 96, 99],
+        table=[0, 2, 12, 35, 60, 77, 87, 96, 98],
         med=("T8", "T8"), never=(1, 2),
-        src="lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-14 rebuild)"),
+        src="lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-21 audit)"),
     "forced_liquidation": dict(
         name="Forced Liquidation", score="16", disrupt_class="warn",
         lab=("kfk_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
@@ -731,7 +732,7 @@ BUILD_CLOCKS = {
         grid=[3, 4, 5, 6, 7, 8, 9, 10, 12],
         decap=[5, 21, 44, 61, 72, 77, 82, 86, 91],
         table=[5, 21, 44, 61, 72, 77, 82, 86, 91],   # Thoracle: decap = table by construction
-        med=("T6", "T6"), never=(9, 9), src="lab hsh_clock_lab @8k 2026-06-18"),
+        med=("T6", "T6"), never=(9, 9), src="lab hsh_clock_lab @8k 2026-06-18 (lab since removed; git history)"),
     # Glarb "inevitable" topdeck-combo rebuild PROMOTED to the roster 2026-07-01 as
     # Croak and Dagger — its T9 combo curve now lives in CLOCKS["croak_and_dagger"] (a
     # candidate becoming the deck, like the grand_design/radiation swaps that were applied

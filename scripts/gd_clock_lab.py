@@ -2,7 +2,7 @@
 """gd_clock_lab.py — The Grand Design (Atraxa) KILL-TURN goldfish.
 
 Closes the gap flagged in proposals/Framework_Clock_Gap_2026-06-09.md §5: the
-Summary's "Goldfish T6-8" was never goldfished. gd_speed_lab.py measured kill-piece
+Summary's "Goldfish T6-8" was never goldfished. The removed gd_speed_lab.py measured kill-piece
 *availability* (P(Finale drawn by T)), the Speed-Curve analysis measured the mana
 curve — neither measured *what turn the deck actually kills*. This does, the same
 way rc/er_speed_lab did for their combat decks: a per-trial goldfish that develops

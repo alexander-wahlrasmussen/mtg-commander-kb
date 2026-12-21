@@ -4,9 +4,9 @@ A visual, interactive front-end for the gauntlet / lab / championship stack. Run
 gauntlet, overlay the clock labs, and crown a champion from a browser with sliders instead
 of CLI flags.
 
-The front-end is the **React app in `../ui/`** (newsprint design system). This `dashboard/`
-folder now only holds the **baked JSON** (`data/`, written by `scripts/dashboard_export.py`
-and mirrored into `../ui/public/data`). The old hand-rolled vanilla front-end has been retired.
+The front-end is the **React app in `../ui/`** (newsprint design system). The **baked JSON**
+lives in `../ui/public/data`, written by `scripts/dashboard_export.py`; this `dashboard/`
+folder now only holds this README. The old hand-rolled vanilla front-end has been retired.
 
 There are two ways to run it — both use the same React UI:
 
@@ -48,7 +48,7 @@ No auth — anyone on the LAN can reach it; remove the rule with
 Bake a grid of scenarios to JSON, then host the static React build anywhere — no Python.
 
 ```bash
-python scripts/dashboard_export.py    # writes dashboard/data/*.json, mirrored to ui/public/data
+python scripts/dashboard_export.py    # writes ui/public/data/*.json
 cd ui && npm run build && npm run preview   # or deploy ui/dist to any static host
 ```
 
