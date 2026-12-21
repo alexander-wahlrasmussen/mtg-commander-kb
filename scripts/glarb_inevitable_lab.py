@@ -27,12 +27,18 @@ LINE B — SPRINGHEART NANTUKO (no Top needed)
   One doubler = any number of TAPPED lands -> unlimited mana next turn. Finishers: Torment of
   Hailfire, Finale of Devastation (X>=10), or Aesi (each land draws -> Laboratory Maniac).
 
-NOT MODELLED. Flatters us: colours, opposing interaction. Sells us short: Cabal Coffers with
-Urborg, Seedborn Muse's extra surveils, Muldrotha / Timeless Witness / Noxious Revival
-recursion, Torment as a plain haymaker. Heuristic goldfish: trust shapes and deltas, not the
-second decimal.
+AUDITED 2026-12-21. Fortune Teller's Talent now needs a spell cast that turn before it opens the
+library (level 2's own condition; -1 point by T8). Two other gaps stay OPT-IN because the roster
+labs share them, so fixing them here alone would skew every cross-deck comparison: coloured mana
+(ignored: flatters us) and the turn-1 draw (skipped, though multiplayer games have one: sells us
+short). `--mode realism` prices both; together they roughly cancel.
+
+NOT MODELLED. Flatters us: opposing interaction. Sells us short: Cabal Coffers with Urborg,
+Seedborn Muse's extra surveils, Muldrotha / Timeless Witness / Noxious Revival recursion,
+Torment as a plain haymaker. Heuristic goldfish: trust shapes and deltas, not the second decimal.
 
 Modes: clock (headline), lines (which combo won), exiled (a key piece gone from turn one),
+       midgame (Top exiled on the turn it would have won), realism (the opt-in rules above),
        compare (old list vs new, same rules), digsweep (extra surveil looks).
 Data: collection/oracle-cards.json
 """
@@ -94,10 +100,23 @@ TAPPED = {BSS, ARB, "Bojuka Bog", "Undercity Sewers", "Golgari Rot Farm", "Under
           "Hedge Maze", "Vesuva"}                # Arbor: summoning sick, so no mana this turn
 NO_MANA = {"Maze of Ith", "Cabal Coffers"}      # Coffers: nothing without Swamps, so count it as 0
 BLANK = "(exiled)"
+# Cheap cards outside the model that can be cast with no real target, just to switch the Talent on.
+STARTERS = {"Noxious Revival": 0, "Veil of Summer": 1, "The Meathook Massacre": 2, "Toxic Deluge": 3,
+            "Beast Within": 3, "Valley Floodcaller": 3, "Tidal Barracuda": 4}
+BACKUP = (NAN, BSS, COB, NIS, TOR)              # what keep_backup saves from the surveil bin
+# coloured pips, for the opt-in colour check (anything absent is colourless)
+PIPS = {CIT: "BBB", CHIP: "U", FTT: "U", OWM: "UU", GEIST: "U", SCULPT: "U", SAVVY: "G", CEL: "BB",
+        COB: "G", NIS: "G", AESI: "GU", DRM: "B", SYL: "G", "Birds of Paradise": "G", "Exploration": "G",
+        "Azusa, Lost but Seeking": "G", ORACLE: "G", "Icetill Explorer": "GG", "Glarb": "BGU",
+        TRI: "U", MUD: "UU", SYM: "B", GSZ: "G", FIN: "GG", CHORD: "GGG", ULT: "BBGGGUU",
+        "Nature's Lore": "G", "Three Visits": "G", "Farseek": "G", "Skyshroud Claim": "G", "Open the Way": "GG",
+        "Tempt with Discovery": "G", "Sowing Mycospawn": "G", "Pir's Whim": "G", "Hour of Promise": "G"}
+COLOUR_SETS = [set(x) for x in ("B", "G", "U", "BG", "BU", "GU", "BGU")]
 
 
 class Trial:
-    def __init__(self, deck, lands, rng, exiled=(), dig_bonus=0, cit_life=CITADEL_LIFE):
+    def __init__(self, deck, lands, rng, exiled=(), dig_bonus=0, cit_life=CITADEL_LIFE,
+                 colours=None, t1_draw=False, keep_backup=False):
         deck = deck[:]
         hand, _ = ds.opening_hand(deck, rng)
         blank = lambda n: BLANK if n in exiled else n
@@ -110,6 +129,10 @@ class Trial:
         self.chip_on = self.bent = self.inf = False
         self.dig_bonus, self.cit_life = dig_bonus, cit_life
         self.pend = self.decap = self.table = self.line = self.loop_b = None
+        self.colours, self.sources = colours, []                   # land -> colours, or None = ignore
+        self.t1_draw, self.keep_backup = t1_draw, keep_backup
+        self.spelled = False                                       # cast a spell this turn?
+        self.top_exiled = None
 
     # ---- helpers -------------------------------------------------------------
     def cost(self, n):
@@ -130,9 +153,20 @@ class Trial:
     def can(self, c):
         return self.inf or self.avail >= c
 
-    def pay(self, c):
+    def pay(self, c, spell=True):
+        """spell=False for abilities, which don't switch Fortune Teller's Talent on."""
+        self.spelled = self.spelled or spell
         if not self.inf:
             self.avail -= c
+
+    def coloured(self, n):
+        """Opt-in: do the sources in play cover n's pips? (Hall's condition over B/G/U. It ignores
+        what was already tapped this turn, so it is still a little generous.)"""
+        if self.colours is None or self.inf:
+            return True
+        pips = PIPS.get(n, "")
+        return all(sum(p in cs for p in pips) <= sum(bool(cs & src) for src in self.sources)
+                   for cs in COLOUR_SETS)
 
     def pull(self, n):
         """Search n out of the library, then shuffle."""
@@ -141,6 +175,8 @@ class Trial:
 
     def land_enters(self, n, untapped):
         self.nland += 1
+        if self.colours is not None:
+            self.sources.append(self.colours.get(n, set("BGU") if n == "a land" else set()))
         self.mana += n not in NO_MANA
         self.avail += untapped and n not in TAPPED and n not in NO_MANA
         self.avail += len(self.ip & set(DOUBLERS)) * (2 if n in FETCHES else 1)
@@ -216,7 +252,10 @@ class Trial:
         if c in w:
             return 3
         if c in self.lands:
-            return 2 if self.nland < 5 and not any(h in self.lands for h in self.hand) else 0
+            need = self.nland < 5 and not any(h in self.lands for h in self.hand)
+            return 2 if need or (self.keep_backup and c in BACKUP) else 0
+        if self.keep_backup and c in BACKUP:
+            return 2
         return int(c in RAMP and self.nland < 5)
 
     def surveil(self, k):
@@ -241,11 +280,28 @@ class Trial:
         self.decap = self.decap or self.T
         return True
 
+    def start_talent(self):
+        """Cast the cheapest thing in hand to switch the Talent on, if the loop would then matter."""
+        if not (self.ip & set(REDUCERS) or self.ftt >= 3 or AF in self.ip):
+            return False
+        cost = {n: self.cost(n) for n in self.hand if n in CARD and n != NAN and n not in self.ip and self.coloured(n)}
+        cost.update((n, c) for n, c in STARTERS.items() if n in self.hand)
+        cost.update((n, self.spell(RAMP[n][0])) for n in self.hand if n in RAMP and self.coloured(n))
+        n = min(cost, key=lambda k: (cost[k], k), default=None)
+        if n is None or not self.can(cost[n]):
+            return False
+        self.pay(cost[n]); self.hand.remove(n)
+        if n in CARD:
+            self.ip.add(n)
+        return True
+
     def try_top(self):
         if TOP not in self.ip:
             return False
         casters = self.working_casters()
         paid = casters - {CIT}
+        if paid == {FTT} and not self.spelled and not self.start_talent():
+            paid = set()                         # level 2 needs a spell cast this turn first
         if paid and (self.ip & set(REDUCERS) or self.ftt >= 3):     # free loop: draws the library
             if AF in self.ip:
                 return self.win("top")
@@ -354,7 +410,7 @@ class Trial:
             """First missing role this tutor can fill -> the card."""
             return next((c for role in roles for c in role if c in legal and c in self.lib), None)
 
-        for card in (t for t in TUTORS if t in self.hand) if roles else ():
+        for card in (t for t in TUTORS if t in self.hand and self.coloured(t)) if roles else ():
             if card == TRI and (TOP,) in roles and TOP in self.lib and self.can(3):
                 self.pay(3); self.hand.remove(TRI)
                 self.pull(TOP); self.hand.append(TOP)
@@ -362,7 +418,7 @@ class Trial:
             if card == MUD and self.can(3):      # transmute: same mana value, 2
                 n = pick((NAN, COB, GEIST, SCULPT, CHIP))
                 if n:
-                    self.pay(3); self.hand.remove(MUD); self.pull(n); self.hand.append(n)
+                    self.pay(3, spell=False); self.hand.remove(MUD); self.pull(n); self.hand.append(n)
                     return True
             if card == SYM and self.can(1):      # to the top of the library
                 n = pick(self.lib)
@@ -411,12 +467,12 @@ class Trial:
                 if when and n in self.lib]
         for n, (c, k, untapped, noncreature) in LAND_TUTOR.items():
             c = self.spell(c) if noncreature else c
-            if n in self.hand and self.can(c) and (want or self.nland < LAND_CAP):
+            if n in self.hand and self.can(c) and self.coloured(n) and (want or self.nland < LAND_CAP):
                 self.pay(c); self.hand.remove(n)
                 self.ramp(k, untapped, want[:k])
                 return True
         if CAVE in self.ip and want and self.can(4):                # {3} and its own tap
-            self.pay(4); self.ip.discard(CAVE); self.nland -= 1; self.mana -= 1
+            self.pay(4, spell=False); self.ip.discard(CAVE); self.nland -= 1; self.mana -= 1
             self.ramp(1, False, want[:1])
             return True
         return False
@@ -433,7 +489,8 @@ class Trial:
     def cast(self, n):
         """Cast a permanent from hand, or off the top with Glarb (mana value 4+)."""
         on_top = self.glarb and self.lib and self.lib[-1] == n and n in GLARB_TOP
-        if n in self.ip or not (n in self.hand or on_top) or not self.can(self.cost(n)):
+        if n in self.ip or not (n in self.hand or on_top) or not self.can(self.cost(n)) \
+                or not self.coloured(n):
             return False
         self.pay(self.cost(n))
         if n in self.hand:
@@ -458,27 +515,29 @@ class Trial:
             return True
         if T <= 4 and self.cast("Birds of Paradise"):
             self.mana += 1
+            self.sources.append(set("BGU"))
             return True
         if (T <= 5 and self.cast("Exploration")) or self.cast(COB):
             return True
         for n, (c, k, untapped) in RAMP.items():
-            if n in self.hand and self.can(self.spell(c)) and (c == 2 or self.glarb) and self.nland < LAND_CAP:
+            if n in self.hand and self.can(self.spell(c)) and (c == 2 or self.glarb) and self.nland < LAND_CAP \
+                    and self.coloured(n):
                 self.pay(self.spell(c)); self.hand.remove(n)
                 self.ramp(k, untapped)
                 return True
-        if self.glarb is None and self.can(3):
+        if self.glarb is None and self.can(3) and self.coloured("Glarb"):
             self.pay(3); self.glarb = T
             return True
         if (T <= 6 and self.cast(SYL)) or self.cast(TOP):
             return True
         if CHIP in self.ip and not self.chip_on and self.glarb and self.can(CHIP_ATTACH):
-            self.pay(CHIP_ATTACH); self.chip_on = True
+            self.pay(CHIP_ATTACH, spell=False); self.chip_on = True
             return True
         if FTT in self.ip and self.ftt < 2 and self.can(FTT_L2) and not self.working_casters() - {CIT}:
-            self.pay(FTT_L2); self.ftt = 2
+            self.pay(FTT_L2, spell=False); self.ftt = 2
             return True
         if self.ftt == 2 and TOP in self.ip and not self.ip & set(REDUCERS) and self.can(FTT_L3):
-            self.pay(FTT_L3); self.ftt = 3
+            self.pay(FTT_L3, spell=False); self.ftt = 3
             return True
         if not self.ip & set(REDUCERS) and any(self.cast(r) for r in REDUCERS):
             return True
@@ -493,13 +552,13 @@ class Trial:
         if self.nland < LAND_CAP and any(self.cast(n) for n in ("Azusa, Lost but Seeking", ORACLE, "Icetill Explorer")):
             return True
         if NAN in self.hand and BSS in self.ip and self.bss_t < T and not self.bent and self.can(4):
-            self.pay(4); self.bent = True        # earthbend a turn early; it lasts
+            self.pay(4, spell=False); self.bent = True        # earthbend a turn early; it lasts
             return True
         return self.cast(CEL) or self.cast(AESI)
 
     def turn(self, T):
         """Play turn T. True when the table is dead."""
-        self.T = T
+        self.T, self.spelled = T, False
         if self.pend:
             return self.win(self.pend)
         if self.glarb and self.glarb < T:        # on an opponent's turn, so it precedes the draw
@@ -510,7 +569,7 @@ class Trial:
             w = self.wanted()
             self.lib += sorted((self.lib.pop() for _ in range(min(3, len(self.lib)))),
                                key=lambda c: self.rank(c, w))
-        if T > 1:
+        if T > 1 or self.t1_draw:
             self.draw_step()
         self.avail = self.mana
         self.inf = self.loop_b is not None
@@ -531,21 +590,46 @@ class Trial:
         return False
 
 
+class TopExiled(Trial):
+    """An opponent exiles Sensei's Top on the turn the loop would first have won."""
+    def try_top(self):
+        if self.top_exiled:
+            return False
+        before = (self.table, self.decap, self.line, self.pend, self.cit_life, list(self.lib), list(self.hand))
+        won = super().try_top()
+        if won or (self.pend and not before[3]):
+            (self.table, self.decap, self.line, self.pend, self.cit_life, self.lib, self.hand) = before
+            self.ip.discard(TOP)
+            self.top_exiled = self.T
+            return False
+        return won
+
+
+def colour_map(lib):
+    """land -> colours it makes, from deck_sim's fetch-aware map plus the cases it can't see."""
+    cmap = ds.land_color_map(lib)
+    out = {n: set(cmap[n.lower()]) & set("BGU") for n, r in lib if ds.is_land(r)}
+    out.update({"Urborg, Tomb of Yawgmoth": {"B"}, "Yavimaya, Cradle of Growth": {"G"},
+                "Alchemist's Refuge": set(), "Talon Gates of Madara": set()})     # colours cost extra mana
+    out.update((n, set()) for n in NO_MANA)
+    return out
+
+
 def prep(deck, index, aliases):
     lib, _ = core.load_parsed(deck, index, aliases)
     assert len(lib) == 99, f"{deck}: {len(lib)} cards beside the commander"
     return lib, {n for n, r in lib if ds.is_land(r)}
 
 
-def run(lib, lands, trials, seed=SEED, **kw):
-    """[(decap turn, table turn, winning line, turn the Nantuko loop started)]"""
+def run(lib, lands, trials, seed=SEED, cls=Trial, turns=TURNS, **kw):
+    """[(decap turn, table turn, winning line, turn the Nantuko loop started, turn Top was exiled)]"""
     out = []
     for i in range(trials):
-        t = Trial(lib, lands, random.Random(seed * 1000003 + i), **kw)
-        for T in range(1, TURNS + 1):
+        t = cls(lib, lands, random.Random(seed * 1000003 + i), **kw)
+        for T in range(1, turns + 1):
             if t.turn(T):
                 break
-        out.append((t.decap, t.table, t.line, t.loop_b))
+        out.append((t.decap, t.table, t.line, t.loop_b, t.top_exiled))
     return out
 
 
@@ -604,6 +688,35 @@ def mode_exiled(index, aliases, trials, deck=None):
             show(f"old: {label}", run(*old, trials, exiled=gone))
 
 
+def mode_midgame(index, aliases, trials, deck=None, horizon=20):
+    """`exiled` assumes you know from turn one. This is the case you actually meet: tutors spent on
+    the Top loop, then Top exiled on the winning turn. Combos only (no recursion, no plain Torment),
+    so the real delay is somewhat shorter."""
+    cards = prep(deck or DECK, index, aliases)
+    print(f"\n### TOP EXILED ON THE TURN IT WOULD HAVE WON   trials={trials} horizon=T{horizon}\n")
+    print("  pilot".ljust(48) + "median extra turns   within 5   no combo by horizon")
+    for label, keep in (("bins Nantuko pieces when surveilling", False), ("keeps Nantuko pieces", True)):
+        res = [r for r in run(*cards, trials, cls=TopExiled, turns=horizon, keep_backup=keep) if r[4]]
+        extra = sorted(r[1] - r[4] if r[1] else 99 for r in res)
+        n = len(extra)
+        print("  " + label.ljust(46) + f"{extra[(n - 1) // 2]:>18}   {100 * sum(x <= 5 for x in extra) / n:7.0f}%"
+              f"   {100 * sum(x == 99 for x in extra) / n:18.0f}%")
+    print("\n  what keeping them costs when nobody exiles anything (table kill):")
+    header()
+    show("bins them (headline)", run(*cards, trials))
+    show("keeps them", run(*cards, trials, keep_backup=True))
+
+
+def mode_realism(index, aliases, trials, deck=None):
+    cards = prep(deck or DECK, index, aliases)
+    cmap = colour_map(cards[0])
+    print(f"\n### OPT-IN RULES THE ROSTER LABS SKIP — table kill   trials={trials}\n")
+    header()
+    for label, kw in (("headline (colour-blind, no turn-1 draw)", {}), ("+ coloured mana", {"colours": cmap}),
+                      ("+ turn-1 draw", {"t1_draw": True}), ("+ both", {"colours": cmap, "t1_draw": True})):
+        show(label, run(*cards, trials, **kw))
+
+
 def mode_compare(index, aliases, trials):
     print(f"\n### OLD LIST vs NEW LIST, same rules   trials={trials}\n")
     header()
@@ -625,4 +738,5 @@ def mode_digsweep(index, aliases, trials, deck=None):
 
 if __name__ == "__main__":
     core.run_cli(__doc__, {"clock": mode_clock, "lines": mode_lines, "exiled": mode_exiled,
+                           "midgame": mode_midgame, "realism": mode_realism,
                            "compare": mode_compare, "digsweep": mode_digsweep}, default_trials=20000)

@@ -89,10 +89,10 @@ ROOT = Path(__file__).parent.parent
 # The DEPLOYED list's clock (grind-fortress + anti-dragon pkg) is harvested separately into
 # analysis/pod_gauntlet_clocks.json — see analysis/Calamity_Tax_vs_Ur_Dragon_2026-06-15.md.
 DECK = ROOT / "archive" / "old_decklists" / "calamity-tax-20260405-061741.txt"
-# The DEPLOYED list (renamed Croak and Dagger 2026-06-23, -Lier +Aesi committed).
-# mode_gary A/Bs Gray Merchant against THIS committed list. mode_croak reproduces the
+# The grind list as deployed 2026-06-23 (-Lier +Aesi), archived since the 2026-07-01 combo rebuild;
+# the current list's clock is glarb_inevitable_lab.py. mode_gary / frontload / landramp A/B THIS list. mode_croak reproduces the
 # Lier loan-out A/B against the pre-swap baseline (Lier still in, now archived).
-CROAK_DECK = ROOT / "decks" / "croak-and-dagger-20260623-215731.txt"
+CROAK_DECK = ROOT / "archive" / "old_decklists" / "croak-and-dagger-20260623-215731.txt"
 CROAK_BASE_LIER = ROOT / "archive" / "old_decklists" / "croak-and-dagger-20260623.txt"
 SEED = 12345
 TURNS = 14

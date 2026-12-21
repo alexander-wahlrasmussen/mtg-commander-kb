@@ -81,6 +81,8 @@ def _board(*in_play, hand=(), library=("Swan Song",) * 60, avail=0, ftt=0, chip=
     t.bent = t.inf = False
     t.cit_life = 0
     t.pend = t.decap = t.table = t.line = t.loop_b = None
+    t.colours, t.sources, t.keep_backup, t.top_exiled = None, [], False, None
+    t.spelled = True
     return t
 
 
@@ -127,3 +129,44 @@ def test_one_doubler_wins_a_turn_later_not_at_once():
     assert not b.try_nantuko() and b.table is None                   # the new lands are all tapped
     b.T, b.inf = 9, True
     assert b.try_unlimited() and b.table == 9
+
+
+def test_REGRESSION_talent_needs_a_spell_cast_this_turn():
+    """Fortune Teller's Talent level 2 works only "as long as you've cast a spell this turn"
+    (2026-12-21 audit: the lab looped a Top already in play without casting anything first)."""
+    def talent(spelled, *in_play, **kw):
+        b = _board(lab.TOP, lab.FTT, lab.AF, lab.GEIST, *in_play, ftt=2, **kw)
+        b.spelled = spelled
+        return b.try_top()
+    assert talent(True)
+    assert not talent(False)
+    assert talent(False, hand=["Veil of Summer"], avail=1)           # any castable spell switches it on
+    assert not talent(False, hand=["Veil of Summer"], avail=0)
+    assert talent(False, lab.FORGE)                                  # another caster has no such condition
+
+
+def test_abilities_do_not_count_as_spells():
+    b = _board(avail=9)
+    b.spelled = False
+    b.pay(4, spell=False)
+    assert not b.spelled
+    b.pay(1)
+    assert b.spelled and b.avail == 4
+
+
+def test_colour_check_is_opt_in_and_needs_enough_sources():
+    b = _board()
+    assert b.coloured(lab.CIT)                                       # off by default, like the roster labs
+    b.colours, b.sources = {}, [{"B", "G"}, {"B", "U"}]
+    assert not b.coloured(lab.CIT) and b.coloured(lab.GEIST) and not b.coloured("Glarb")
+    b.sources.append({"B"})
+    assert b.coloured(lab.CIT) and b.coloured("Glarb")
+    b.sources = [{"B", "G"}, {"B", "G"}, {"B", "G"}]
+    assert not b.coloured("Glarb")                                   # three sources, none of them blue
+
+
+def test_top_exiled_pilot_loses_the_loop_not_the_game():
+    b = _board(lab.TOP, lab.FORGE, lab.GEIST, lab.AF)
+    b.__class__ = lab.TopExiled
+    assert not b.try_top()
+    assert b.top_exiled == 8 and b.table is None and lab.TOP not in b.ip and lab.FORGE in b.ip

@@ -397,10 +397,11 @@ CLOCKS = {
         # Top loop as free when it wasn't; that list reads T11/T11 under these rules). The loop
         # kills the table at once, so decap leads by a point at most.
         grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[0, 2, 13, 37, 62, 79, 88, 96, 99],
-        table=[0, 2, 12, 36, 61, 78, 87, 96, 98],
+        # 2026-12-21 audit: Fortune Teller's Talent needs a spell cast that turn (-1 point).
+        decap=[0, 2, 12, 36, 61, 79, 88, 96, 99],
+        table=[0, 2, 12, 35, 60, 77, 87, 96, 98],
         med=("T8", "T8"), never=(1, 2),
-        src="lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-14 rebuild)"),
+        src="lab glarb_inevitable_lab @40k on croak-and-dagger-20261214.txt (dig=selection, card by card; 2026-12-21 audit)"),
     "forced_liquidation": dict(
         name="Forced Liquidation", score="16", disrupt_class="warn",
         lab=("kfk_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),

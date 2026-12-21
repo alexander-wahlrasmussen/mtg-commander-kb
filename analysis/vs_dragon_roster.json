@@ -34,7 +34,7 @@
   "foreign_aid": {
     "name": "Foreign Aid",
     "axis": "over",
-    "p_win": 0.9832,
+    "p_win": 0.9831,
     "wraths": [
       "Day of Judgment",
       "Vanquish the Horde"
@@ -71,7 +71,7 @@
   "croak_and_dagger": {
     "name": "Croak and Dagger",
     "axis": "over",
-    "p_win": 0.9055,
+    "p_win": 0.9404,
     "wraths": [
       "The Meathook Massacre",
       "Toxic Deluge"
@@ -87,12 +87,12 @@
     "lifegain": 2,
     "protect": 0.5,
     "race": false,
-    "note": "grind/lands rebuild of Calamity; X-drain (Torment of Hailfire, 1-card, no board) + Gray Merchant/Kokusho \u2014 deployed grind-fortress curve"
+    "note": "free Sensei's Top loop -> Aetherflux Reservoir, 50 damage per activation: no combat, goes over any board"
   },
   "dark_lords_army": {
     "name": "The Dark Lord's Army",
     "axis": "over",
-    "p_win": 0.8549,
+    "p_win": 0.8548,
     "wraths": [
       "Blasphemous Act",
       "Cyclonic Rift",
@@ -112,7 +112,7 @@
   "zero_sum_game": {
     "name": "Zero-Sum Game",
     "axis": "over",
-    "p_win": 0.8055,
+    "p_win": 0.8054,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -142,7 +142,7 @@
   "lightning_war": {
     "name": "Lightning War",
     "axis": "over",
-    "p_win": 0.7411,
+    "p_win": 0.7412,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -173,7 +173,7 @@
   "crystal_sickness": {
     "name": "Crystal Sickness",
     "axis": "over",
-    "p_win": 0.5733,
+    "p_win": 0.5732,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -205,7 +205,7 @@
   "replication_crisis": {
     "name": "The Replication Crisis",
     "axis": "combat",
-    "p_win": 0.4864,
+    "p_win": 0.4862,
     "wraths": [
       "Cyclonic Rift"
     ],
@@ -221,7 +221,7 @@
   "exiles_return": {
     "name": "The Exile's Return",
     "axis": "combat",
-    "p_win": 0.4209,
+    "p_win": 0.4207,
     "wraths": [
       "Blasphemous Act",
       "Toxic Deluge"
@@ -238,7 +238,7 @@
   "lorehold_spirits": {
     "name": "Lorehold Spirits",
     "axis": "combat",
-    "p_win": 0.3786,
+    "p_win": 0.3784,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -252,7 +252,7 @@
   "bumbleflower": {
     "name": "Ms. Bumbleflower",
     "axis": "combat",
-    "p_win": 0.3702,
+    "p_win": 0.3704,
     "wraths": [],
     "fogs": [
       "Comeuppance",
@@ -270,7 +270,7 @@
   "curse_of_the_scarab": {
     "name": "Curse of the Scarab",
     "axis": "combat",
-    "p_win": 0.3252,
+    "p_win": 0.3254,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"
@@ -287,7 +287,7 @@
   "eldrazi_stampede": {
     "name": "Eldrazi Stampede Chaos",
     "axis": "combat",
-    "p_win": 0.2462,
+    "p_win": 0.2461,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -301,7 +301,7 @@
   "grand_design": {
     "name": "The Grand Design",
     "axis": "combat",
-    "p_win": 0.1982,
+    "p_win": 0.1981,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"
