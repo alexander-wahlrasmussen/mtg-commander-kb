@@ -1229,20 +1229,19 @@ OVERRIDES = {
     },
     "dark_lords_army": {
         "kicker": "In the Grixis corner",
-        "tagline": "Durability is the point — recover from wipes trivially and let the drain do the work",
+        "tagline": "Every spell your opponents cast grows the Army, and every time it connects Sauron draws a new hand",
         "colorLine": "Grixis · UBR",
         "vitals": [
-            {"label": "Clock", "value": "T9–12", "accent": True, "sub": "opponent-driven · faster vs active pods"},
-            {"label": "Win by", "value": "Attrition", "sub": "drain on their draws"},
-            {"label": "Watch", "value": "Ganged up", "sub": "slowest clock · yard hate"},
+            {"label": "Clock", "value": "T8–10", "accent": True, "sub": "against blockers · T7–9 without"},
+            {"label": "Win by", "value": "Combat", "sub": "an Army nobody can block"},
+            {"label": "Watch", "value": "Counters", "sub": "a countered Sauron costs a turn"},
         ],
-        "briefKillsCaption": "two ways life totals hit zero",
-        # mull: sourced from the Summary's Piloting Notes (mulligan audit 2026-07-03)
+        "briefKillsCaption": "the Army, the Wraiths and the counters",
+        # mull: sourced from the Summary's Piloting Notes (rebuild 2026-12-21)
         "clock": {"sub": "opponent-driven clock", "noteLabel": "opp-driven",
-                  "note": "The engine is opponent-driven — it kills FASTER against active pods, because "
-                          "amass and drain feed on opponents’ spells and draws.",
-                  "caption": "No single explosive finish — drain accumulates over 2–4 turns, the slowest "
-                             "clock in the sweep. Manage threat perception so you aren’t ganged up before it matters."},
+                  "note": "The Army grows on opponents’ spells, so a busy table makes this deck faster.",
+                  "caption": "Measured without blockers, like every deck here. Against normal blockers the first "
+                             "player falls around turn 8 and the table around turn 10."},
         "killTree": {"stallLabel": "The long game"},
     },
     # 2026-08-08 REBUILD: Wanderer (Temur) -> Zhulodok colorless double-cascade.

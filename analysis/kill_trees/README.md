@@ -358,7 +358,7 @@ flowchart TD
 
 ## The Dark Lord's Army — Sauron, the Dark Lord
 
-Opponent-driven: an always-on draw-punisher drain (table T12) plus an evasive Orc Army decap and an aristocrats / reanimation grind.
+An evasive Orc Army and nine Nazgûl: every connection tempts, draws four and grows the Wraiths. All Will Be One finishes without attacking.
 
 ```mermaid
 flowchart TD
@@ -371,18 +371,18 @@ flowchart TD
     classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
     classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
 
-    S(["Sauron resolved — engine is OPPONENT-DRIVEN<br/>every opponent spell amasses Orcs; the draw-punishers drain on every opponent draw"]):::root
-    S --> A1{"Army amassed by opponent spells<br/>+ evasion (Cover of Darkness / Rogue's Passage)"}:::ask
-    A1 -- assembled --> K1["<b>10+ power unblockable Orc Army → focus one opponent in 2–3 swings</b><br/>⏱ decap T9"]:::combat
-    A1 --> A2{"Gray Merchant of Asphodel ETB<br/>(high black devotion from the engine)"}:::ask
-    A2 -- assembled --> K2["<b>each opponent loses your black devotion on ETB → burst close</b><br/>⏱ table (burst)"]:::table
-    A2 --> A3{"Dictate of Erebos + Goblin Bombardment + Pitiless Plunderer<br/>(sac the Army, it reforms free)"}:::ask
-    A3 -- assembled --> K3["<b>forced opponent sacs + Treasure → relentless grind</b><br/>⏱ grind (relentless)"]:::enabler
-    A3 --> A4{"Living Death / Reanimate / Agadeem's Awakening<br/>(Ring discards stock the yard)"}:::ask
-    A4 -- assembled --> K4["<b>reanimate Sheoldred / Gray Merchant / Yawgmoth → re-fire the drain</b><br/>⏱ reset → table"]:::enabler
-    A4 -- not yet --> STALL["let the pod play the game — amass + drain feed on THEIR spells and draws;<br/>deploy engine pieces and hold up interaction (faster vs active pods)"]:::stall
-    BG[["Sheoldred + Underworld Dreams + Bowmasters<br/>(Wound Reflection doubles the end-step loss)"]]:::bg
-    BG -. always on .-> KBG["<b>all-opponent drain on every opponent draw</b><br/>⏱ table T12 (typical pod)"]:::table
+    S(["Sauron, the Dark Lord on the battlefield — every opponent spell grows the Orc Army,<br/>and every time the Ring tempts you, you may discard your hand and draw four"]):::root
+    S --> A1{"An Army plus evasion:<br/>Brotherhood Regalia, Minas Morgul, Rogue's Passage or The Black Gate"}:::ask
+    A1 -- assembled --> K1["<b>the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next</b><br/>⏱ decap T7 / table T9 without blockers, T8 / T10 with them"]:::combat
+    A1 --> A2{"Two or more Nazgûl and a few tempts<br/>(Wonder in the graveyard gives everyone flying)"}:::ask
+    A2 -- assembled --> K2["<b>every tempt grows every Wraith; the swarm attacks beside the Army, with or without Sauron</b><br/>⏱ same clock; the backup when Sauron is countered"]:::combat
+    A2 --> A3{"All Will Be One with Nazgûl or an Army<br/>(each counter placement is damage)"}:::ask
+    A3 -- assembled --> K3["<b>a tempt with four Nazgûl is sixteen counters and sixteen damage, with no attack needed</b><br/>⏱ finishes players combat can't reach"]:::table
+    A3 --> A4{"Monument to Endurance or the Ring's fourth ability"}:::ask
+    A4 -- assembled --> K4["<b>each discarded hand or Ring-bearer hit costs every opponent 3 life</b><br/>⏱ adds to every line"]:::enabler
+    A4 -- not yet --> STALL["deploy mana and Ring cards, keep a counterspell up, and let opponents' spells grow the Army"]:::stall
+    BG[["Call of the Ring, a new Nazgûl or an Army connection<br/>(anything that makes the Ring tempt you)"]]:::bg
+    BG -. always on .-> KBG["<b>a fresh hand of four, and a +1/+1 counter on every Wraith</b><br/>⏱ every turn once Sauron is out"]:::enabler
 ```
 
 ## Lightning War — Fire Lord Azula

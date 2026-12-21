@@ -127,6 +127,13 @@ Kokusho). It now uses its harvested combo clock (free Sensei's Top loop -> Aethe
 Reservoir, `glarb_inevitable_lab.py`), like every other deck: **91% -> 94%**. It stays 5th of
 the 19 decks modelled (Forced Liquidation isn't in this lab), and no other row moved. `analysis/vs_dragon_roster.json` re-baked @40k.
 
+## Addendum 2026-12-21 (later) — The Dark Lord's Army rebuilt
+
+The drain package that put this deck on the "over" axis is gone, and Propaganda with it. The new kill is combat, but it only needs one
+attacker the dragons can't block (Brotherhood Regalia, Minas Morgul, Rogue's Passage, The Black Gate). Measured rather than assumed:
+against 80% flying blockers the decap median slips from T7 to T8 (`dla_ring_lab.py --block 0.8 --fly 1`), so the lab keeps it on "over"
+with its kill one turn late (`late=1`). **85% -> 97%**, #5 of the 19 decks modelled. Other rows moved by less than a point.
+
 ## Audit caveats (load-bearing)
 
 - Toolkit counts are oracle-classified and **printed by the lab** — verify the matches.

@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""dla_ring_lab.py — Dark Lord's Army DIRECTION lab: compare Sauron builds on one model.
+"""dla_ring_lab.py — The Dark Lord's Army (Sauron) KILL-TURN lab: the deck's clock, and a comparison of builds.
 
-dla_clock_lab.py (the sweep lab) models drains + an always-unblocked Army. It leaves out what
+--mode clock gives the deck's own clock on its pinned list, twice: without blockers (what every other deck's
+lab measures, so this is the row pod_gauntlet harvests) and against normal blockers (the realistic one).
+Without --mode it compares the lists given with --deck / --swap.
+
+It replaced dla_clock_lab.py (removed 2026-12-21, when the drain build was retired). That lab modelled drains + an always-unblocked Army. It leaves out what
 Sauron's own text is built around: Army connects -> the Ring tempts you -> discard your hand,
 draw four. So it cannot tell a drain build from an Army/Ring build. This lab can. It adds:
   * The Ring: tempt count, level 2 loot, level 4 (each opponent loses 3 when the bearer connects).
@@ -15,7 +19,7 @@ draw four. So it cannot tell a drain build from an Army/Ring build. This lab can
   * --counter: the first Sauron is countered.
   * --wipe T: a board wipe during the opponents' cycle after turn T (Sauron recast at +2).
 
-Opponent activity is an ASSUMPTION, as in dla_clock_lab: --spells per cycle (default 6, the MID pod)
+Opponent activity is an ASSUMPTION, as in the old lab: --spells per cycle (default 6, the MID pod)
 and --draws per cycle (default 4), scaled down as players die.
 
 Card texts verified against collection/oracle-cards.json 2026-12-21.
@@ -49,6 +53,7 @@ spot removal (see dla_resilience_lab), artifact/land tutors, Skullclamp.
 Relative differences between lists are the output; treat absolute turns as roughly +/-1.
 
 Usage:
+  python scripts/dla_ring_lab.py --mode clock
   python scripts/dla_ring_lab.py --deck the-dark-lords-army
   python scripts/dla_ring_lab.py --deck A --deck B --block 0 0.4 0.6 --wipe 0 6
   python scripts/dla_ring_lab.py --deck A --swap "Gray Merchant of Asphodel>All Will Be One"
@@ -70,6 +75,8 @@ ds = slc.ds
 
 SEED, TURNS, SHOW = 20261221, 14, [5, 6, 7, 8, 9, 10, 12]
 CMDR = "Sauron, the Dark Lord"
+DECK = ROOT / "decks" / "the-dark-lords-army-20261221.txt"
+GRID, CHUNKS = [5, 6, 7, 8, 9, 10, 12, 14], 8
 
 ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Talisman of Dominance": (2, 1),
          "Talisman of Creativity": (2, 1), "Talisman of Indulgence": (2, 1), "Fellwar Stone": (2, 1),
@@ -870,7 +877,7 @@ class Game:
 
 def run(job):
     label, lib, power, cfg, trials = job
-    rng = random.Random(SEED)
+    rng = random.Random(cfg.get("seed", SEED))
     res, src, seen8, t8 = [], Counter(), 0, 0
     cfg = dict(cfg, recs=dict(lib))
     for _ in range(trials):
@@ -884,9 +891,43 @@ def run(job):
     return label, cfg["block"], cfg["wipe"], res, src, seen8 / trials, t8 / trials
 
 
+def load(paths):
+    """[(stem, library)] with aliases resolved, split cards by front face, and mana annotated."""
+    index, aliases, libs = ds.load_oracle_index(), ds.load_reskin_aliases(), []
+    for d in paths:
+        lib, _ = slc.load_parsed(d, index, aliases)
+        libs.append((Path(d).stem, [(aliases.get(n.lower(), n).split(" // ")[0], r) for n, r in lib]))
+    return index, libs
+
+
+def powers(libs):
+    names = {n for _, l in libs for n, r in l if "Creature" in r["type_line"]}
+    power = slc.load_powers(names)
+    return {n: power.get(n.lower()) or 0 for n in names}
+
+
+def mode_clock(trials, deck=None):
+    """The deck's own clock. Fixed chunks and seeds, so the result does not depend on the machine."""
+    _, libs = load([deck or DECK])
+    libs = annotate(libs); power = powers(libs)
+    print(f"\n### CLOCK — The Dark Lord's Army ({libs[0][0]})   trials={trials} seed={SEED}")
+    print("    Opponents cast 6 spells and draw 4 cards per cycle (assumption). decap = first opponent dead.\n")
+    print(slc.row("", {t: t for t in GRID}, GRID) + "   median")
+    with ProcessPoolExecutor(max_workers=min(CHUNKS, os.cpu_count() or 1)) as ex:
+        for tag, b in (("no blockers", 0.0), ("normal blockers", 0.4)):
+            jobs = [("", libs[0][1], power, dict(block=b, wipe=0, spells=6, draws=4, sac=3, counter=False, seed=SEED + i),
+                     trials // CHUNKS) for i in range(CHUNKS)]
+            res = [x for out in ex.map(run, jobs) for x in out[3]]
+            for i, nm in ((0, "decap"), (1, "table")):
+                never = 100 * sum(1 for x in res if x[i] is None) / len(res)
+                print(slc.row(f"{tag}: {nm}", slc.cum(res, i, GRID), GRID) + f"   {slc.median(res, i)}")
+                print(f"      never by T{TURNS} = {never:.0f}%")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--deck", action="append", required=True)
+    ap.add_argument("--mode", choices=["clock"], help="clock: the deck's own clock (what pod_gauntlet harvests)")
+    ap.add_argument("--deck", action="append", default=[])
     ap.add_argument("--swap", action="append", default=[], help='"out1;out2>in1;in2", applied to the FIRST --deck')
     ap.add_argument("--block", type=float, nargs="+", default=[0.4])
     ap.add_argument("--wipe", type=int, nargs="+", default=[0])
@@ -901,20 +942,15 @@ def main():
     ap.add_argument("--screen", action="store_true",
                     help="one line per list: change in mean decap/table turn vs the first --deck (negative = faster)")
     a = ap.parse_args()
-    index, aliases = ds.load_oracle_index(), ds.load_reskin_aliases()
-    libs = []
-    for d in a.deck:
-        p = slc.resolve_deck_arg(d)
-        lib, com = slc.load_parsed(p, index, aliases)
-        lib = [(aliases.get(n.lower(), n).split(" // ")[0], r) for n, r in lib]
-        libs.append((p.stem, lib))
+    if a.mode == "clock":
+        return mode_clock(a.trials, slc.resolve_deck_arg(a.deck[0]) if a.deck else None)
+    if not a.deck: ap.error("give --deck (or --mode clock)")
+    index, libs = load([slc.resolve_deck_arg(d) for d in a.deck])
     for s in a.swap:
         o, i = s.split(">")
         libs.append((s[:60], slc.build_lib(libs[0][1], index, [x for x in o.split(";") if x], [x for x in i.split(";") if x])))
     libs = annotate(libs)
-    names = {n for _, l in libs for n, r in l if "Creature" in r["type_line"]}
-    power = slc.load_powers(names)
-    power = {n: (power.get(n.lower()) if power.get(n.lower()) is not None else 0) for n in names}
+    power = powers(libs)
     jobs = [(nm, l, power, dict(block=b, wipe=w, spells=a.spells, draws=a.draws, sac=a.sac, counter=a.counter,
                                   hold=a.hold, home=a.home, fly=a.fly), a.trials)
             for b in a.block for w in a.wipe for nm, l in libs]

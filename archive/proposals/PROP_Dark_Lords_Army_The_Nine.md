@@ -1,18 +1,18 @@
 # Proposal: The Dark Lord's Army, "The Nine" direction (Sauron, the Dark Lord)
 
-*Status: **PROPOSED 2026-12-21**, not applied. The user asked for a direction that plays to Sauron's strengths the way The Genome Project plays to Kuja's, not another combo deck, using owned cards.*
+*Status: **APPLIED 2026-12-21**: the tuned list below is the active deck, `decks/the-dark-lords-army-20261221.txt`. The user asked for a direction that plays to Sauron's strengths the way The Genome Project plays to Kuja's, not another combo deck, using owned cards.*
 
 *Numbers corrected 2026-12-21 (evening) after an audit found errors in the lab. The direction holds; the first version's clocks were about half a turn to a turn too fast. See "What the audit changed".*
 
-- **Recommended list: `decks/considering/the-dark-lords-army-nine-tuned-20261221.txt`** (32 cards out, 32 in, **€0**; every card coming in is owned and in no active deck)
-- Before the tuning pass: `decks/considering/the-dark-lords-army-nine-20261221.txt` (25 out, 25 in)
-- Variant with a drain package: `decks/considering/the-dark-lords-army-nine-drain-20261221.txt` (also €0, see "The two lists the user sent")
-- Lab: `../scripts/dla_ring_lab.py`
-- Current list: `decks/the-dark-lords-army-20260630.txt`
+- **Recommended list: `decks/the-dark-lords-army-20261221.txt`** (32 cards out, 32 in, **€0**; every card coming in is owned and in no active deck)
+- Before the tuning pass: `archive/old_decklists/the-dark-lords-army-nine-20261221.txt` (25 out, 25 in)
+- Variant with a drain package: `archive/old_decklists/the-dark-lords-army-nine-drain-20261221.txt` (also €0, see "The two lists the user sent")
+- Lab: `../../scripts/dla_ring_lab.py`
+- List it replaced ("Current" in the tables): `archive/old_decklists/the-dark-lords-army-20260630.txt`
 
 ## Tuning pass (2026-12-21, late)
 
-**The recommended list is now `the-dark-lords-army-nine-tuned-20261221.txt`.** Eight more swaps, still €0. The sections after this one describe The Nine *before* these swaps, unless they say "tuned".
+**The recommended list became `the-dark-lords-army-20261221.txt`.** Eight more swaps, still €0. The sections after this one describe The Nine *before* these swaps, unless they say "tuned".
 
 | Out | In | Why |
 |---|---|---|
@@ -39,7 +39,7 @@ Each new card is owned and in no active deck. Same six Game Changers, 0 combos, 
 
 Clock: T8 decap / T10 table (lab 2026-12-21). The medians did not move; the odds of hitting them did.
 
-- **Method:** `../scripts/dla_tune_lab.py` replaces a card in place and replays the same shuffles. 33 free cards were screened, the weakest slot was swapped round by round, and the final list was checked on fresh games. Scored on normal, countered and mixed games together, not speed alone.
+- **Method:** `../../scripts/dla_tune_lab.py` replaces a card in place and replays the same shuffles. 33 free cards were screened, the weakest slot was swapped round by round, and the final list was checked on fresh games. Scored on normal, countered and mixed games together, not speed alone.
 - **Where it comes from:** the first four swaps give most of the gain (about 0.4 turns) on the average table clock. Past them, single swaps are worth 0.03–0.05 turns, so more tuning with free cards is not worth much.
 - **Hexing Squelcher was in the first tuned version and came out** (the user: it belongs in a combo or storm deck). Worn Powerstone is 0.07–0.08 turns faster in normal and mixed games and only 0.02 slower when Sauron is countered.
 - **The cost of a third colourless rock:** T3s that only make mana rise from 10% to 16%, so "working" T3s fall from 71% to 68%. T4 on is level or better.
@@ -66,7 +66,7 @@ Finite damage only: Commander Spellbook finds **0 combos** in the list.
 
 ## How it plays
 
-Always having an on-plan play is a requirement, so it was measured (`../scripts/dla_play_lab.py`, 6,000 games). "Working" = a play or attack that does something right now, not a mana rock or a card waiting for another piece.
+Always having an on-plan play is a requirement, so it was measured (`../../scripts/dla_play_lab.py`, 6,000 games). "Working" = a play or attack that does something right now, not a mana rock or a card waiting for another piece.
 
 | Turns that are "working" | T2 | T3 | T4 | T5 | T6 | T7 | Sauron out by T5 | Sauron out, per turn |
 |---|---|---|---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Jurassic Magic (reanimator) and SurfCity (Army as sacrifice fodder). The lab was
 - **SurfCity's idea is good.** Every opponent spell makes an Army; sacrifice it and the next spell makes another. It ran only 1.1 tempts by turn 7, though, so it uses half of Sauron.
 - **The Nine + drain** adds that half: Mirkwood Bats and Nadier's Nightblade, and keeps Goblin Bombardment and Yawgmoth. Against The Nine it gives up Monument to Endurance, Saruman the White Hand, Uruk-hai Berserker and Witch-king of Angmar. It is 2–3 points behind on the T8 decap and T9 table marks. It is not the resilient choice either: a sacrifice outlet and a drain payoff are both in play by T8 in only 18% of games.
 
-**Is drain more resilient?** Only when the deck commits to it (`../scripts/dla_resilience_lab.py`, 5,000 games). Table dead by T10 / T12:
+**Is drain more resilient?** Only when the deck commits to it (`../../scripts/dla_resilience_lab.py`, 5,000 games). Table dead by T10 / T12:
 
 | Pressure | The Nine | The Nine + drain | Committed drain (the 4-cards-not-free build above) |
 |---|---|---|---|
@@ -193,7 +193,7 @@ Yes, as a T8/T10 combat deck that uses its counterspells to survive the fast dec
 
 - It ignores opponents attacking or racing us, life paid, and creatures dying in combat. Spot removal is only in the resilience lab. Trust the gap between lists more than the turn numbers.
 - Skullclamp, Snapcaster Mage and artifact/land tutors are blanks, which slightly under-rates the current list and SurfCity.
-- `dla_clock_lab.py` (decap T9 / table T12) is a different model, so the two clocks are not comparable.
+- The old clock lab (decap T9 / table T12, removed with this rebuild) was a different model, so the two clocks are not comparable.
 
 ## The swap
 
@@ -217,7 +217,7 @@ This is the first step, from the current list to The Nine. For the tuned list, a
 - **Less passive drain.** Hiding behind Propaganda and Underworld Dreams is no longer the plan; the deck must attack.
 - **Our own Blasphemous Act and Toxic Deluge** now hurt us too. Pilot's call whether both stay.
 
-## If approved
+## If approved (done 2026-12-21)
 
 1. Regenerate the assembly guide: `Assembly_Guide_2026-12-21.md` still describes the list before tuning.
 2. Replace the active `.txt` under a new date and archive the old one.

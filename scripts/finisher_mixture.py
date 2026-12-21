@@ -91,7 +91,7 @@ UNSPLIT_KIND = {
     "genome_project": "storm", "radiation_sickness": "combat", "replication_crisis": "combo",
     "lorehold_spirits": "combat", "exiles_return": "finisher",
     "zero_sum_game": "combo", "curse_of_the_scarab": "combat", "bumbleflower": "finisher",
-    "eldrazi_stampede": "combat", "dark_lords_army": "chip",
+    "eldrazi_stampede": "combat", "dark_lords_army": "combat",
     "grand_design": "finisher", "crystal_sickness": "chip", "croak_and_dagger": "finisher",
     "forced_liquidation": "finisher", "creative_destruction": "chip",   # land-sac drain plurality
     "mass_production": "combat",   # 99% combat first-kills (mp_clock_lab 2026-07-11)

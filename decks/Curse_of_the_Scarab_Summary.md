@@ -289,11 +289,11 @@ Both decks drain opponents through creature deaths, but Teysa actively feeds the
 | Engine | Zombie horde (many creatures) | Single amass Army token |
 | Token strategy | Go wide with 2/2 tokens | Go tall with one growing token |
 | Commander resilience | Returns to hand on death | Ward (sacrifice legendary) |
-| Drain source | Zombie count + Gray Merchant ETB | Ring temptation + Sheoldred |
+| Damage source | Zombie count + Gray Merchant ETB | Evasive Army and Nazgûl combat, All Will Be One |
 | Colors | UB | UBR (red adds Jeska's Will, removal) |
 | Board wipe recovery | Mass reanimation (Living Death) | Army reforms for free on any spell cast |
 
-Both are "dark" Dimir-adjacent decks with drain elements, but the board strategies are opposite: Scarab God goes wide with many small creatures, Sauron goes tall with one large Army token. No engine overlap.
+Both are "dark" Dimir-adjacent decks with drain elements, but the board strategies are opposite: Scarab God goes wide with many small creatures, Sauron goes tall with one large Army token and a pack of Nazgûl. No engine overlap.
 
 -----
 

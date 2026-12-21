@@ -97,7 +97,7 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
     "curse_of_the_scarab": (36, 10),
     "bumbleflower":        (47, 7),
     "eldrazi_stampede":    (21, 5),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
-    "dark_lords_army":     (24, 8),
+    "dark_lords_army":     (64, 24),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24 (others moved <=2, not re-spliced)
     "lightning_war":       (52, 32),
     "grand_design":        (31, 2),
     "crystal_sickness":    (9, 6),
@@ -127,7 +127,7 @@ INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE
     "curse_of_the_scarab":  10,
     "bumbleflower":          6,
     "eldrazi_stampede":      4,
-    "dark_lords_army":      11,       # lab delta +3
+    "dark_lords_army":      26,       # lab delta +2 (12-21 rebuild; was 11)
     "lightning_war":        35,       # lab delta +2
     "grand_design":          2,
     "crystal_sickness":      5,

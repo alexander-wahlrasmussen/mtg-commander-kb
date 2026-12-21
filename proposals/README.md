@@ -22,7 +22,6 @@ build scratch in `../archive/build_scratch/`.
 
 | File | Status | Note |
 |---|---|---|
-| `PROP_Dark_Lords_Army_The_Nine.md` | LIVE | **Direction for an active deck (2026-12-21), awaiting a decision.** Rebuilds Sauron around the Ring loop (nine Nazgûl, evasion, discard payoffs) from free cards: €0, no combos. **Tuned the same day** (32-card swap in all): table dead by T9 in 49% of games, from 38% before tuning and 7% today. Median decap T10 → T8 and table T12 → T10 against blockers (lab corrected 2026-12-21). Faster than two public lists the user supplied; a light drain variant is about level but not more resilient (committed drain is). Turn quality (no wasted turns) in `../scripts/dla_play_lab.py`. Lab `../scripts/dla_ring_lab.py`. |
 | `PROP_Beorn_Bear_Market.md` | PIPELINE | **Candidate (2026-12-07), undecided.** Mono-G Beorn the Fierce Bear stompy, from the free pool. Current lists are the **v2** pair: free T7/T9 (60% decap by T7), 47% pure race; +8 buys (≈ €18.50) T7/T9 (74% by T7), 58% pure race. Goldfish only: against blockers the race falls to 24% / 36%, and one answer to Beorn costs the upgraded deck about 30 points of decap-by-T7. 2/3 GC (The One Ring + Worldly Tutor) so it doesn't contend with the Goblin build. Lab `../scripts/bm_clock_lab.py`; evidence: `../analysis/Bear_Market_Stress_Test_2026-12-07.md`. |
 | `PROP_Krrik_Margin_Call.md` | PIPELINE | **For fun (2026-11-30).** Mono-B K'rrik life-as-mana storm, from the Nitpicking Nerds video. T8/T8 (lab `krk_storm_lab.py`), 3/3 GC, 9 CSB combos. But 94% of kills are Bond/Blood drain pairs, which is Zero-Sum Game's engine. The realistic path is proxies (€112 unowned + €412 contended). |
 | `PROP_World_Shapers_Hearthhull.md` | PIPELINE | **Active candidate** — Creative Destruction (Hearthhull) lands/graveyard; queued awaiting the precon. Tuned list = Tier C #12 + 69% vs Ur-Dragon; see `../Build_And_Swap_Tracker.md`. |
@@ -65,6 +64,8 @@ delay lab). Methodology: `../workflows/WF_Candidate_Bakeoff.md`.
 | `Zero_Sum_Game_Tutor_Package_2026-12-06.md` | `decks/Zero_Sum_Game_Summary.md` — **LIVE, not bought (user 2026-12-06).** Three cheap tutor buys from the creator's cEDH/budget Witherbloom lists (+Diabolic Tutor +Final Parting +Behold the Beyond); the free fourth card, Tooth and Nail, was already applied (T8→T7). Candidate list `decks/considering/zero-sum-game-tutor-pkg-20261206.txt`; lab `wb_clock_lab.py --mode ext`. |
 | `Radiation_Sickness_Upgrade_2026-06-13.md` | `decks/Radiation_Sickness_Summary.md` — GC-fix (resolves the 4-GC violation) + Loam synergy adds (Sylvan/Hedron Crab/Sidisi); lab: reliability not speed (decap T7 / table T9; front edge +5pp). |
 | `Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md` | `decks/Croak_And_Dagger_Summary.md` — Calamity Tax was rebuilt into Croak and Dagger as a grind/lands deck. The Thoracle-hybrid direction this doc evaluated was **abandoned** (Thoracle dropped from the roster 2026-06-27); kept for record only. |
+
+(`PROP_Dark_Lords_Army_The_Nine.md` archived to `../archive/proposals/` 2026-12-21 — **BUILT**, the tuned list is now The Dark Lord's Army, `the-dark-lords-army-20261221.txt`.)
 
 (`Diminishing_Returns_B4_Pivot_2026-06-10.md` archived to `../archive/proposals/` 2026-07-10 — Diminishing Returns dismantled 2026-07-08.)
 

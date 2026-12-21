@@ -161,7 +161,7 @@ DECKS = {
     "curse_of_the_scarab": "decks/curse-of-the-scarab-20260510-215526.txt",
     "bumbleflower":       "decks/this-bunny-goes-to-market-20260703.txt",
     "eldrazi_stampede":   "decks/eldrazi-stampede-chaos-20261205.txt",
-    "dark_lords_army":    "decks/the-dark-lords-army-20260630.txt",
+    "dark_lords_army":    "decks/the-dark-lords-army-20261221.txt",
     "lightning_war":      "decks/lightning-war-20260706.txt",
     "grand_design":       "decks/the-grand-design-20260623.txt",
     "crystal_sickness":   "decks/crystal-sickness-20260322-152311.txt",

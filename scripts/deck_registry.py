@@ -160,10 +160,10 @@ DECKS = {
     },
     "dark_lords_army": {
         "name": "The Dark Lord's Army", "stem": "the-dark-lords-army",
-        "commander": "Sauron, the Dark Lord", "lab": ("dla_clock_lab", "pod"),
-        "cc": 19, "cc_axes": (5, 4, 5, 5),
-        "win_line": {"pieces": ["Gray Merchant of Asphodel"], "fuzzy": True,
-                     "line": "Sheoldred/Underworld Dreams/Wound Reflection drain + Gary close"},
+        "commander": "Sauron, the Dark Lord", "lab": ("dla_ring_lab", "clock"),
+        "cc": 18, "cc_axes": (5, 4, 4, 5),   # 2026-12-21 rebuild: Durability 5->4 (reanimation cut)
+        "win_line": {"pieces": ["Brotherhood Regalia"], "fuzzy": True,
+                     "line": "evasive Orc Army + Nazgul swarm; every connection tempts, draws four and grows the Wraiths"},
         "bottleneck": "BOARD", "min_lands": 2, "max_lands": 5, "hi_curve": False, "mixed": None,
     },
     # Diminishing Returns (Teysa Karlov) DISMANTLED 2026-07-08 — retired to physically
@@ -590,21 +590,21 @@ KILL_TREES = {
     "dark-lords-army": {
         "reg_slug": "dark_lords_army",
         "title": "The Dark Lord's Army — Sauron, the Dark Lord",
-        "root": "Sauron resolved — engine is OPPONENT-DRIVEN<br/>every opponent spell amasses Orcs; the draw-punishers drain on every opponent draw",
-        "background": ("Sheoldred + Underworld Dreams + Bowmasters<br/>(Wound Reflection doubles the end-step loss)",
-                       "all-opponent drain on every opponent draw", "table T12 (typical pod)", "table"),
+        "root": "Sauron, the Dark Lord on the battlefield — every opponent spell grows the Orc Army,<br/>and every time the Ring tempts you, you may discard your hand and draw four",
+        "background": ("Call of the Ring, a new Nazgûl or an Army connection<br/>(anything that makes the Ring tempt you)",
+                       "a fresh hand of four, and a +1/+1 counter on every Wraith", "every turn once Sauron is out", "enabler"),
         "lines": [
-            ("army", "Army amassed by opponent spells<br/>+ evasion (Cover of Darkness / Rogue's Passage)",
-             "10+ power unblockable Orc Army → focus one opponent in 2–3 swings", "decap T9", "combat"),
-            ("gary", "Gray Merchant of Asphodel ETB<br/>(high black devotion from the engine)",
-             "each opponent loses your black devotion on ETB → burst close", "table (burst)", "table"),
-            ("aristocrats", "Dictate of Erebos + Goblin Bombardment + Pitiless Plunderer<br/>(sac the Army, it reforms free)",
-             "forced opponent sacs + Treasure → relentless grind", "grind (relentless)", "enabler"),
-            ("reset", "Living Death / Reanimate / Agadeem's Awakening<br/>(Ring discards stock the yard)",
-             "reanimate Sheoldred / Gray Merchant / Yawgmoth → re-fire the drain", "reset → table", "enabler"),
+            ("army", "An Army plus evasion:<br/>Brotherhood Regalia, Minas Morgul, Rogue's Passage or The Black Gate",
+             "the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next", "decap T7 / table T9 without blockers, T8 / T10 with them", "combat"),
+            ("wraiths", "Two or more Nazgûl and a few tempts<br/>(Wonder in the graveyard gives everyone flying)",
+             "every tempt grows every Wraith; the swarm attacks beside the Army, with or without Sauron", "same clock; the backup when Sauron is countered", "combat"),
+            ("burn", "All Will Be One with Nazgûl or an Army<br/>(each counter placement is damage)",
+             "a tempt with four Nazgûl is sixteen counters and sixteen damage, with no attack needed", "finishes players combat can't reach", "table"),
+            ("drain", "Monument to Endurance or the Ring's fourth ability",
+             "each discarded hand or Ring-bearer hit costs every opponent 3 life", "adds to every line", "enabler"),
         ],
-        "stall": "let the pod play the game — amass + drain feed on THEIR spells and draws;<br/>deploy engine pieces and hold up interaction (faster vs active pods)",
-        "src": "dla_clock_lab.py + The_Dark_Lord_s_Army_Summary.md",
+        "stall": "deploy mana and Ring cards, keep a counterspell up, and let opponents' spells grow the Army",
+        "src": "dla_ring_lab.py + The_Dark_Lord_s_Army_Summary.md",
     },
     "lightning-war": {
         "reg_slug": "lightning_war",
@@ -841,11 +841,13 @@ KILL_TREE_POD = {
     },
     "dark_lords_army": {
         "lines": [
-            "Make the Orc Army unblockable with Cover of Darkness or Rogue's Passage; at 10 or more power it kills one opponent in two or three attacks.",
-            "Gray Merchant of Asphodel makes each opponent lose life equal to your devotion to black when it enters: a burst that finishes the table.",
+            "Give the Orc Army evasion with Brotherhood Regalia, Minas Morgul or Rogue's Passage and attack. Each time it connects, Sauron turns the leftover hand into four new cards.",
+            "Every time the Ring tempts, every Nazgûl grows. Two or three of them become a second army that doesn't need Sauron.",
+            "All Will Be One turns every counter into damage: one tempt with four Nazgûl deals 16.",
         ],
-        "titles": ["An unblockable Orc Army", "Gray Merchant of Asphodel"],
-        "clocks": [None, "kills the table in one big drain"],
+        "titles": ["An Orc Army nobody can block", "The nine Nazgûl", "All Will Be One"],
+        "clocks": ["kills one player around T8 and the table around T10, through normal blockers",
+                   "kills one player at a time, about a turn later without Sauron", "kills the table without attacking"],
     },
     "eldrazi_stampede": {
         "lines": [
@@ -987,9 +989,10 @@ HOW_TO_BEAT = {
         "It holds two free counterspells (Fierce Guardianship, Force of Negation). Make it use them first.",
     ],
     "dark_lords_army": [
-        "Board wipes barely slow it: the Orc Army comes back the next time any opponent casts a spell.",
-        "Its damage comes from opponents drawing cards. Kill Sheoldred, the Apocalypse and Underworld Dreams before you draw extra.",
-        "It has no one-turn finish and is the slowest deck here. Race it, or work together on it early.",
+        "Counter Sauron, the Dark Lord. Losing the first one costs the deck about a turn, a little more than a board wipe does.",
+        "Kill the Army or the creature wearing Brotherhood Regalia in response to the equip. It has to connect to draw cards.",
+        "Hold a board wipe for turn 6 or later, when the Nazgûl have counters on them. The deck has almost no way to bring creatures back.",
+        "Every spell you cast feeds the Army, so make each one count once Sauron is out.",
     ],
     "eldrazi_stampede": [
         "Race it. It is a big-mana deck and kills its first player around turn 9 (lab 2026-12-05), later than the fast combo decks.",

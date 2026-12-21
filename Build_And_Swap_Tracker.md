@@ -43,6 +43,11 @@ standing upgrade swap, with sourcing for each card.*
 > +Ancient Copper Dragon** → `decks/gold-standard-20261220-223731.txt`. Neither missing card could be found (Moxfield overcount, like Flare).
 > Clock held T6/T6 (hob_clock_lab 2026-12-20, 50% by T5); the lab can't see Storm-Kiln's magecraft or Face-Breaker's card flow, so swap back
 > if they turn up. Óin, Dori and the Dragon are all spares; nothing to pull from another deck.
+> **2026-12-21 — The Dark Lord's Army REBUILT as "The Nine"** → `decks/the-dark-lords-army-20261221.txt`. 32 cards out, 32 in, €0: the drain,
+> sacrifice and reanimation packages leave; five more Nazgûl, evasion, discard payoffs and more mana come in. Clock T9/T12 → T7 decap / T9 table
+> (`dla_ring_lab.py --mode clock` 2026-12-21, no blockers; T8/T10 with them). P(win) vs the combo pod 24% → 64%. **Physical swap owed:**
+> `Assembly_Guide_2026-12-21.md`. It takes the last free Worn Powerstone. Freed: Underworld Dreams, Dauthi Voidwalker, Yawgmoth, Reanimate, Diabolic Intent
+> and the rest of the old engine.
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement
 > pool) — the precon arrived; promoted to the active roster (`creative-destruction-20260711.txt`, 100% owned,
 > 16-deck roster). See §1c. *(Was: queued as a proposal 2026-07-05 pending the precon.)*
