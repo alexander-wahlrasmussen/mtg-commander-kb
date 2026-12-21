@@ -106,7 +106,7 @@ Modes:
                     (permanents), and the tutors are already 1-2 mana.
                     Policy variants (her before tutors; tutoring Sprout
                     Swarm once she's down) were flat within 1pp.
-              dign  body-death ignition (found by wb_raid_lab's base+ row).
+              dign  body-death ignition (found by the removed wb_raid_lab's base+ row).
                     A death payoff (Zulaport / Blood Artist / Marionette) +
                     sac outlet ignites off ANY spare body, not only a token,
                     and the model now actually casts an outlet (Seer /

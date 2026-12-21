@@ -395,3 +395,5 @@ the open-board rows, so nothing downstream changes. Only the Summary's blocked-b
 moves. The same fix landed in the canonical `wb_clock_lab.py` on 2026-12-07 (`dign` in `FIXES`).
 
 Lab: `python scripts/wb_raid_lab.py --mode {levers,disrupt,legacy,parity,lines}` (40k default).
+The lab was removed on 2026-12-21, with this question settled. `scripts/README.md` says how to
+restore it from git.

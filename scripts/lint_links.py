@@ -77,7 +77,7 @@ REMOVED_LABS = {
     "esc_clock_lab.py", "dr_clock_lab.py", "ebm_clock_lab.py", "berta_clock_lab.py",
     "naj_clock_lab.py", "sephiroth_clock_lab.py", "yawgmoth_clock_lab.py",
     "hsh_clock_lab.py",
-    "wb_rebuild_vs_dragon.py", "wb_mana_engine_lab.py", "ws_combo_lab.py",
+    "wb_raid_lab.py", "wb_rebuild_vs_dragon.py", "wb_mana_engine_lab.py", "ws_combo_lab.py",
     "ws_place.py", "gd_speed_lab.py", "gd_ramp_lab.py", "gd_combo_lab.py",
     "lw_speed_lab.py", "magda_play_lab.py",
     "smoothness_sweep.py", "assemble_buy_list.py",

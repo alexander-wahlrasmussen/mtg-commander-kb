@@ -90,7 +90,7 @@ The per-deck tables below give the full mapping.
 | Crystal Sickness (Golbez) | `cs_clock_lab.py` |
 | Curse of the Scarab (The Scarab God) | `cos_clock_lab.py` |
 | Ms. Bumbleflower | `bmf_clock_lab.py` |
-| Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py`, `wb_raid_lab.py` |
+| Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py` |
 | The Grand Design (Atraxa) | `gd_clock_lab.py` |
 | The Dark Lord's Army (Sauron) | `dla_clock_lab.py` |
 | Lorehold Spirits (Quintorius) | `lor_clock_lab.py` |
@@ -120,7 +120,7 @@ out the version before it:
 | Diminishing Returns | `dr_clock_lab` |
 | Earthbend the Meta | `ebm_clock_lab` |
 | Berta, Najeela, Sephiroth, Yawgmoth, Hashaton candidates | `berta_clock_lab`, `naj_clock_lab`, `sephiroth_clock_lab`, `yawgmoth_clock_lab`, `hsh_clock_lab` |
-| Zero-Sum Game: token rebuild and mana engine questions | `wb_rebuild_vs_dragon`, `wb_mana_engine_lab` |
+| Zero-Sum Game: Diminishing Returns raid, token rebuild and mana engine questions | `wb_raid_lab`, `wb_rebuild_vs_dragon`, `wb_mana_engine_lab` |
 | Creative Destruction: choosing between the candidate lists | `ws_combo_lab`, `ws_place` |
 | The Grand Design: before/after, ramp and proposed-combo questions | `gd_speed_lab`, `gd_ramp_lab`, `gd_combo_lab` |
 | Lightning War: one-cast burn wipe (replaced by `lw_clock_lab`) | `lw_speed_lab` |
