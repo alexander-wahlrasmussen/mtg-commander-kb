@@ -564,7 +564,7 @@ KILL_TREES = {
             ("counters", "pile +1/+1 counters & flying on one carrier each cast (fallback)",
              "a single evasive counter-grown threat flies over", "decap T8+ (slowest)", "combat"),
         ],
-        "stall": "out-value the table — chain cantrips for the 2nd-cast draw-two, deploy draw payoffs,<br/>hold up the deep counter/removal suite; close from dominance via whichever quiet exit assembles<br/>(mixture 60% combat / 32% Approach / 8% Alarm — lab 2026-07-03)",
+        "stall": "out-value the table — chain cantrips for the 2nd-cast draw-two, deploy draw payoffs,<br/>hold up the deep counter/removal suite; close from dominance via whichever quiet exit assembles<br/>(mixture 58% combat / 33% Approach / 8% Alarm — lab 2026-12-21)",
         "src": "bmf_clock_lab.py + Ms_Bumbleflower_Summary.md",
     },
     "eldrazi-stampede-chaos": {
@@ -595,7 +595,7 @@ KILL_TREES = {
                        "a fresh hand of four, and a +1/+1 counter on every Wraith", "every turn once Sauron is out", "enabler"),
         "lines": [
             ("army", "An Army plus evasion:<br/>Brotherhood Regalia, Minas Morgul, Rogue's Passage or The Black Gate",
-             "the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next", "decap T7 / table T9 without blockers, T8 / T10 with them", "combat"),
+             "the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next", "decap T7 / table T9 without blockers, T8 / T9 with them", "combat"),
             ("wraiths", "Two or more Nazgûl and a few tempts<br/>(Wonder in the graveyard gives everyone flying)",
              "every tempt grows every Wraith; the swarm attacks beside the Army, with or without Sauron", "same clock; the backup when Sauron is countered", "combat"),
             ("burn", "All Will Be One with Nazgûl or an Army<br/>(each counter placement is damage)",
@@ -748,7 +748,7 @@ KILL_TREES = {
                        "five Treasures -> Magda fetches the loop", "T5-6", "enabler"),
         "lines": [
             ("clock", "Magda + Clock of Omens + an artifact Dwarf<br/>(Universal Automaton / Metallic Mimic / a changeling / Liquimetal Coating on Magda)",
-             "endless Treasures -> fetch Grinding Station -> mill every library", "table T6", "table"),
+             "endless Treasures -> fetch Grinding Station -> mill every library", "table T5", "table"),
             ("hellkite", "the loop + Maskwood Nexus<br/>-> fetch Xorn and Skarrgan Hellkite as Dragons",
              "Xorn makes the loop produce mana -> Hellkite pings the table", "table T6", "table"),
             ("golem", "Battered Golem + Maskwood Nexus + a Vehicle",
@@ -846,7 +846,7 @@ KILL_TREE_POD = {
             "All Will Be One turns every counter into damage: one tempt with four Nazgûl deals 16.",
         ],
         "titles": ["An Orc Army nobody can block", "The nine Nazgûl", "All Will Be One"],
-        "clocks": ["kills one player around T8 and the table around T10, through normal blockers",
+        "clocks": ["kills one player around T8 and the table around T9 or T10, through normal blockers",
                    "kills one player at a time, about a turn later without Sauron", "kills the table without attacking"],
     },
     "eldrazi_stampede": {
@@ -1113,7 +1113,7 @@ BRACKET_TARGETS = {
     "forced_liquidation": 4,
     "creative_destruction": 4,
     "mass_production": 3,
-    "gold_standard": 4,           # fits Bracket 3's card limits (0 GC, no two-card combo), but too fast (T6) for that table
+    "gold_standard": 4,           # fits Bracket 3's card limits (0 GC, no two-card combo), but too fast (T5) for that table
     "foreign_aid": 4,             # Restoration Angel + Felidar Guardian two-card infinite
     "collateral_damage": 4,       # 3 fast-mana GCs + several two-card infinites
 }

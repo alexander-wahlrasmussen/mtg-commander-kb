@@ -71,7 +71,7 @@
   "dark_lords_army": {
     "name": "The Dark Lord's Army",
     "axis": "over",
-    "p_win": 0.9651,
+    "p_win": 0.9643,
     "wraths": [
       "Blasphemous Act",
       "Cyclonic Rift",
@@ -89,7 +89,7 @@
   "croak_and_dagger": {
     "name": "Croak and Dagger",
     "axis": "over",
-    "p_win": 0.9396,
+    "p_win": 0.9395,
     "wraths": [
       "The Meathook Massacre",
       "Toxic Deluge"
@@ -110,7 +110,7 @@
   "zero_sum_game": {
     "name": "Zero-Sum Game",
     "axis": "over",
-    "p_win": 0.8054,
+    "p_win": 0.8051,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -140,7 +140,7 @@
   "lightning_war": {
     "name": "Lightning War",
     "axis": "over",
-    "p_win": 0.7411,
+    "p_win": 0.741,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -154,7 +154,7 @@
   "creative_destruction": {
     "name": "Creative Destruction",
     "axis": "over",
-    "p_win": 0.7393,
+    "p_win": 0.7389,
     "wraths": [
       "Blasphemous Act",
       "The Meathook Massacre"
@@ -171,7 +171,7 @@
   "crystal_sickness": {
     "name": "Crystal Sickness",
     "axis": "over",
-    "p_win": 0.5715,
+    "p_win": 0.5716,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -203,7 +203,7 @@
   "replication_crisis": {
     "name": "The Replication Crisis",
     "axis": "combat",
-    "p_win": 0.4862,
+    "p_win": 0.4929,
     "wraths": [
       "Cyclonic Rift"
     ],
@@ -219,7 +219,7 @@
   "exiles_return": {
     "name": "The Exile's Return",
     "axis": "combat",
-    "p_win": 0.4207,
+    "p_win": 0.4175,
     "wraths": [
       "Blasphemous Act",
       "Toxic Deluge"
@@ -236,7 +236,7 @@
   "lorehold_spirits": {
     "name": "Lorehold Spirits",
     "axis": "combat",
-    "p_win": 0.3784,
+    "p_win": 0.3789,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -250,7 +250,7 @@
   "bumbleflower": {
     "name": "Ms. Bumbleflower",
     "axis": "combat",
-    "p_win": 0.3704,
+    "p_win": 0.3657,
     "wraths": [],
     "fogs": [
       "Comeuppance",
@@ -268,7 +268,7 @@
   "curse_of_the_scarab": {
     "name": "Curse of the Scarab",
     "axis": "combat",
-    "p_win": 0.3254,
+    "p_win": 0.3279,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"
@@ -299,7 +299,7 @@
   "grand_design": {
     "name": "The Grand Design",
     "axis": "combat",
-    "p_win": 0.1995,
+    "p_win": 0.1992,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"

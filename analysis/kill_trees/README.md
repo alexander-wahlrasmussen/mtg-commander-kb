@@ -300,7 +300,7 @@ flowchart TD
 
 ## Ms. Bumbleflower — Ms. Bumbleflower
 
-Plural quiet exits (2026-07-03 package): the Intruder Alarm loop (table on assembly), a Reprieve-shortcut Approach of the Second Sun (table T9–10), the Jolrael full-hand alpha (decap T8), and Willbreaker theft — close-mixture 60% combat / 32% Approach / 8% Alarm.
+Plural quiet exits (2026-07-03 package): the Intruder Alarm loop (table on assembly), a Reprieve-shortcut Approach of the Second Sun (table T9–10), the Jolrael full-hand alpha (decap T8), and Willbreaker theft — close-mixture 58% combat / 33% Approach / 8% Alarm.
 
 ```mermaid
 flowchart TD
@@ -326,7 +326,7 @@ flowchart TD
     A5 -- assembled --> K5["<b>every draw → counter on Fathom → may draw → draw the library at will<br/>(find an exit; Jolrael X = huge)</b><br/>⏱ enabler"]:::enabler
     A5 --> A6{"pile +1/+1 counters & flying on one carrier each cast (fallback)"}:::ask
     A6 -- assembled --> K6["<b>a single evasive counter-grown threat flies over</b><br/>⏱ decap T8+ (slowest)"]:::combat
-    A6 -- not yet --> STALL["out-value the table — chain cantrips for the 2nd-cast draw-two, deploy draw payoffs,<br/>hold up the deep counter/removal suite; close from dominance via whichever quiet exit assembles<br/>(mixture 60% combat / 32% Approach / 8% Alarm — lab 2026-07-03)"]:::stall
+    A6 -- not yet --> STALL["out-value the table — chain cantrips for the 2nd-cast draw-two, deploy draw payoffs,<br/>hold up the deep counter/removal suite; close from dominance via whichever quiet exit assembles<br/>(mixture 58% combat / 33% Approach / 8% Alarm — lab 2026-12-21)"]:::stall
 ```
 
 ## Eldrazi Stampede Chaos — Zhulodok, Void Gorger
@@ -373,7 +373,7 @@ flowchart TD
 
     S(["Sauron, the Dark Lord on the battlefield — every opponent spell grows the Orc Army,<br/>and every time the Ring tempts you, you may discard your hand and draw four"]):::root
     S --> A1{"An Army plus evasion:<br/>Brotherhood Regalia, Minas Morgul, Rogue's Passage or The Black Gate"}:::ask
-    A1 -- assembled --> K1["<b>the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next</b><br/>⏱ decap T7 / table T9 without blockers, T8 / T10 with them"]:::combat
+    A1 -- assembled --> K1["<b>the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next</b><br/>⏱ decap T7 / table T9 without blockers, T8 / T9 with them"]:::combat
     A1 --> A2{"Two or more Nazgûl and a few tempts<br/>(Wonder in the graveyard gives everyone flying)"}:::ask
     A2 -- assembled --> K2["<b>every tempt grows every Wraith; the swarm attacks beside the Army, with or without Sauron</b><br/>⏱ same clock; the backup when Sauron is countered"]:::combat
     A2 --> A3{"All Will Be One with Nazgûl or an Army<br/>(each counter placement is damage)"}:::ask

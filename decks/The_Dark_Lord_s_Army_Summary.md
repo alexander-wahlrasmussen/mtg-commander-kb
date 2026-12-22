@@ -11,7 +11,7 @@
 | **Bracket** | 4 (6 of 6 Game Changers, none of them fast mana). No combos, no MLD, no extra turns. |
 | **Game Changers** | Cyclonic Rift, Demonic Tutor, Fierce Guardianship, Jeska's Will, Mana Drain, Orcish Bowmasters (6 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/4/4/5)** · audited 2026-12-21 from the list (re-audit after first games) |
-| **Kill Window** | Clock: **T7 decap / T9 table** without blockers, like every lab here (lab 2026-12-21, `dla_ring_lab.py --mode clock`). Against normal blockers: T8 / T10. |
+| **Kill Window** | Clock: **T7 decap / T9 table** without blockers, like every lab here (lab 2026-12-22, `dla_ring_lab.py --mode clock`). Against normal blockers: T8 / T9, with T9 right on the line. |
 | **Status** | Rebuilt 2026-12-21 from owned cards, €0; physical swap owed. Ground truth: `decks/the-dark-lords-army-20261221.txt`. Pull sheet: `Assembly_Guide_2026-12-21.md`. |
 
 -----
@@ -51,12 +51,12 @@ The Dark Lord's Army turns Ring temptations into cards and board size. Sauron gr
 
 ## Kill Window
 
-- **Goldfish:** Clock **T7 decap / T9 table** without blockers (lab 2026-12-21, `scripts/dla_ring_lab.py --mode clock`, 40k trials). First opponent dead by T7 68%, T8 89%; table by T8 36%, T9 73%, T10 90%. This is the figure to compare with other decks.
-- **Against normal blockers: T8 / T10** (same lab and run). First opponent dead by T7 44%, T8 72%, T9 88%; table by T9 49%, T10 75%, T12 94%.
-- **Through interaction** (with blockers, `dla_ring_lab.py` and `dla_resilience_lab.py`, 2026-12-21): first Sauron countered → T9 / T11. Board wipe on T6 → T9 / T11. A mixed pod (some counterspells, removal, one possible wipe, 2 mana held up) → table dead by T12 in about 65% of games.
-- **Against a T6–7 combo player:** kills them in time in about 38–43% of games while holding up 2 mana, so plan to counter that deck, not outrun it.
-- **Against the pod combo model** (no blockers, like every deck's row): P(win) 64%, #4 of 20, up from 24% (`pod_gauntlet.py`, 2026-12-21).
-- **Assumes** opponents cast 6 spells and draw 4 cards per turn cycle. A slow table (3 and 3) barely changes it: still T8 / T10. The lab does not count damage you take.
+- **Goldfish:** Clock **T7 decap / T9 table** without blockers (lab 2026-12-22, `scripts/dla_ring_lab.py --mode clock`, 40k trials). First opponent dead by T7 68%, T8 88%; table by T8 36%, T9 73%, T10 89%. This is the figure to compare with other decks.
+- **Against normal blockers: T8 / T9** (same lab and run). First opponent dead by T7 44%, T8 72%, T9 88%; table by T9 50%, T10 76%, T12 95%. T9 is right on the line, so expect the table to die on T9 or T10.
+- **Through interaction** (with blockers, `dla_ring_lab.py` and `dla_resilience_lab.py`, 2026-12-22): first Sauron countered → T9 / T11. Board wipe on T6 → T9 / T11. A mixed pod (some counterspells, removal, one possible wipe, 2 mana held up) → table dead by T12 in about 65% of games.
+- **Against a T6–7 combo player:** kills them in time in about 39–45% of games while holding up 2 mana, so plan to counter that deck, not outrun it.
+- **Against the pod combo model** (no blockers, like every deck's row): P(win) 64%, #4 of 20, up from 24% (`pod_gauntlet.py`, 2026-12-22).
+- **Assumes** opponents cast 6 spells and draw 4 cards per turn cycle. A slow table (3 and 3) changes little: T8 / T10, with the table dead by T9 in 42% of games instead of 50%. The lab does not count damage you take.
 
 -----
 
@@ -77,7 +77,7 @@ Scored from the list per `reference/REF_The_Conversion_Check.md`. Four judged ax
 
 ## Durability
 
-A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Army on the next opposing spell, and any tempt draws a fresh four. In the lab, a wipe on T6 moves the clock from T8 / T10 to T9 / T11. A countered or killed Sauron costs about the same; the four rocks that make two or three mana help pay for the recast. The deck is weakest when the Army is removed every single turn: then the table dies by T12 in only about 43% of games.
+A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Army on the next opposing spell, and any tempt draws a fresh four. In the lab, a wipe on T6 moves the clock from T8 / T9 to T9 / T11. A countered or killed Sauron costs about the same; the four rocks that make two or three mana help pay for the recast. The deck is weakest when the Army is removed every single turn: then the table dies by T12 in only about 44% of games.
 
 -----
 
@@ -90,7 +90,7 @@ A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Ar
 ## Known Weaknesses
 
 - **A countered Sauron.** It costs about a turn, and on turns 4–6 about 6–11% of turns then have nothing to do.
-- **Turn 2.** About 18% of turn 2s have no play and no answer to hold up.
+- **Turn 2.** About 17% of turn 2s have no play and no answer to hold up.
 - **Anything that stops attacks.** With attacks shut off from T6, the table is dead by T12 in under 10% of games.
 - **The draw-four discards held counterspells.** An answer is still in hand after about 30% of turns with Sauron out.
 - **Our own wipes hurt.** Toxic Deluge and Blasphemous Act kill the Nazgûl too.
@@ -229,7 +229,7 @@ A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Ar
 
 ## Piloting Notes (for borrowers)
 
-**Mulligan.** Looking for **three or four lands, a mana rock, and something to do on turn 3** (a Nazgûl, Call of the Ring, March from the Black Gate). Sauron on turn 5 is the goal; the lab gets there in about 59% of games.
+**Mulligan.** Looking for **three or four lands, a mana rock, and something to do on turn 3** (a Nazgûl, Call of the Ring, March from the Black Gate). Sauron on turn 5 is the goal; the lab gets there in about 58% of games.
 
 - **Keep:** two or more rocks with lands, even without a payoff. The deck draws plenty once Sauron lands.
 - **Toss:** no-land hands, and hands of five-drops with no rock.
@@ -251,5 +251,6 @@ A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Ar
 
 ## Changelog
 
-- **2026-12-21:** Rebuilt as "The Nine": 32 cards out, 32 in, all owned. Out: the drain, sacrifice and reanimation packages. In: five more Nazgûl, evasion, discard payoffs and more mana. Against normal blockers the clock went from T10 / T12 to T8 / T10. Evidence: `archive/proposals/PROP_Dark_Lords_Army_The_Nine.md`.
+- **2026-12-22:** No card changes. Lab figures re-run after a fix to the card index: Demonic Tutor had been simulated as a four-mana creature. The table clock against normal blockers moves from T10 to T9, by about one point; the clock without blockers holds.
+- **2026-12-21:** Rebuilt as "The Nine": 32 cards out, 32 in, all owned. Out: the drain, sacrifice and reanimation packages. In: five more Nazgûl, evasion, discard payoffs and more mana. Against normal blockers the clock went from T10 / T12 to T8 / T9. Evidence: `archive/proposals/PROP_Dark_Lords_Army_The_Nine.md`.
 - **2026-06-30:** −Sensei's Divining Top, +Dauthi Voidwalker.

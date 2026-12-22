@@ -63,6 +63,7 @@ def build_oid_index(cards):
     the persistent "engine" pieces and drops one-shot spells.
     """
     idx = {}
+    full_keys = set()     # full names outrank face names: "Demonic Tutor" is the sorcery, not a prepare card's half
     for c in cards:
         oid = c.get("oracle_id")
         if not oid:
@@ -78,8 +79,12 @@ def build_oid_index(cards):
         )
         junk = c.get("layout", "normal") in card_lookup.JUNK_LAYOUTS
         for nm in card_lookup.face_names(c):   # already lowercased, full name + faces
-            if nm and (nm not in idx or not junk):
-                idx[nm] = info
+            is_full = nm == c.get("name", "").lower()
+            if not nm or (nm in idx and (junk or (not is_full and nm in full_keys))):
+                continue
+            idx[nm] = info
+            if is_full and not junk:
+                full_keys.add(nm)
     return idx
 
 

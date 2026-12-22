@@ -87,6 +87,11 @@ def load_oracle_index():
         cards = json.load(f)
 
     index = {}
+    # Keys held by a real card's FULL printed name. A face name is only an alias:
+    # Secrets of Strixhaven "prepare" cards name their spell face after an existing
+    # card (Harmonized Trio // Brainstorm), and last-write-wins let the alias shadow
+    # the real card — idx["brainstorm"] was a creature (REGRESSION 2026-11-28).
+    full_keys = set()
     for c in cards:
         faces = c.get("card_faces", [])
         face_types = [f.get("type_line", "") for f in faces] or [c.get("type_line", "")]
@@ -97,15 +102,20 @@ def load_oracle_index():
             "color_identity": tuple(c.get("color_identity", [])),
             "produced_mana": tuple(c.get("produced_mana", [])),
         }
-        names = [c.get("name", "")]
+        names = [(c.get("name", ""), True)]
         for fc in faces:
             if fc.get("name"):
-                names.append(fc["name"])
+                names.append((fc["name"], False))
         junk = c.get("layout", "normal") in {"art_series", "double_faced_token", "token"}
-        for n in names:
+        for n, is_full in names:
             key = n.lower()
-            if key and (key not in index or not junk):
-                index[key] = record
+            if not key:
+                continue
+            if key in index and (junk or (not is_full and key in full_keys)):
+                continue  # junk never overwrites; a face alias never shadows a full name
+            index[key] = record
+            if is_full and not junk:
+                full_keys.add(key)
     return index
 
 

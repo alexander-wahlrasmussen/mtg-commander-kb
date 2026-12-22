@@ -1241,7 +1241,7 @@ OVERRIDES = {
         "clock": {"sub": "opponent-driven clock", "noteLabel": "opp-driven",
                   "note": "The Army grows on opponents’ spells, so a busy table makes this deck faster.",
                   "caption": "Measured without blockers, like every deck here. Against normal blockers the first "
-                             "player falls around turn 8 and the table around turn 10."},
+                             "player falls around turn 8 and the table around turn 9 or 10."},
         "killTree": {"stallLabel": "The long game"},
     },
     # 2026-08-08 REBUILD: Wanderer (Temur) -> Zhulodok colorless double-cascade.

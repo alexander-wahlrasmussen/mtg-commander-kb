@@ -8,10 +8,10 @@
 | **Colors** | Mono-red (R) |
 | **Archetype** | Treasure-loop combo — Dwarves tap for Treasure, five Treasures fetch the loop, a one-card artifact finish |
 | **Pitch** | Magda makes a Treasure every time one of your Dwarves becomes tapped, and five Treasures fetch any artifact. The deck fetches Clock of Omens to loop an artifact Dwarf for endless Treasures, then Grinding Station turns those Treasures into milling every opponent's library away. |
-| **Bracket** | 4. Its cards meet Bracket 3's limits (0 Game Changers, no two-card combos; every infinite needs Magda plus two cards), but at a T6 median it is too fast for a Bracket 3 table. No MLD, no extra turns. |
+| **Bracket** | 4. Its cards meet Bracket 3's limits (0 Game Changers, no two-card combos; every infinite needs Magda plus two cards), but at a T5 median it is too fast for a Bracket 3 table. No MLD, no extra turns. |
 | **Game Changers** | None (0 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **16/20 (5/4/3/4)** · audited 2026-12-20 from the list (pre-pod; re-audit after first games) |
-| **Kill Window** | Clock: **T6 decap / T6 table** (lab `hob_clock_lab.py --mode magda_hybrid_zhu`, 2026-12-20) — the loop kills the whole table at once; 50% of games by T5. |
+| **Kill Window** | Clock: **T5 decap / T5 table** (lab `hob_clock_lab.py --mode magda_hybrid_zhu`, 2026-12-21) — the loop kills the whole table at once; 51% of games by T5, 78% by T6. |
 | **Status** | Promoted 2026-12-20; cards bought (Magda, Brazen Outlaw still in the post). Ground truth: `decks/gold-standard-20261220-212549.txt`. Proposal: `proposals/PROP_Magda_Gold_Standard.md`. |
 
 -----
@@ -49,7 +49,7 @@ The deck turns tapping into Treasure. About 25 Dwarves, artifact Dwarves and cha
 
 ## Kill Window
 
-- **Goldfish:** Clock **T6 decap / T6 table** (lab `scripts/hob_clock_lab.py --mode magda_hybrid_zhu`, 20k trials, on `gold-standard-20261220-223731.txt`, 2026-12-20). Kill by T4 17%, T5 50%, T6 78%, T7 92%, T8 98%; 0% never in 14 turns. Every kill is infinite, so decap equals table.
+- **Goldfish:** Clock **T5 decap / T5 table** (lab `scripts/hob_clock_lab.py --mode magda_hybrid_zhu`, 200k trials, on `gold-standard-20261220-223731.txt`, 2026-12-21). Kill by T4 18%, T5 51%, T6 78%, T7 93%, T8 98%; 0% never in 14 turns. Every kill is infinite, so decap equals table.
 - **Fetching after combat (lab 2026-11-30, `--mode video_levers`):** attacking Dwarves tap for Treasure, so a second fetch in main phase 2 adds about 9 points by T5 on the pre-Zhulodok list. That's a piloting habit, not a card.
 - **Not modelled:** colours (mono-red, so near-free), blockers, and opposing removal. Milling counts as an immediate kill, but in a real game the mill wins when each opponent next draws.
 - **Through interaction:** commander killed once → T6, the kill answered once → T7 (`resilience_lab.py`, 2026-12-06, on the pre-rename hybrid list). Against the measured pod: about 98% (`magda_meta_lab.py --pod`, 2026-12-05). #1 of the roster at every table modelled.
@@ -215,6 +215,7 @@ A board wipe costs Gold Standard less than it costs most decks: Magda and the Dw
 
 ## Changelog
 
+- **2026-12-21:** Clock restated as T5 / T5; no card changed. The T6 / T6 figure came from a 20k-trial run that landed on the 50% line at T5; 200k trials give 51% by T5.
 - **2026-12-20 (later):** −Storm-Kiln Artist −Professional Face-Breaker −1 Mountain, +Óin the Brave +Dori, Bearer of Friends +Ancient Copper Dragon. Neither missing card could be found; Óin and Dori are cheaper Dwarves to tap for Magda, and Ancient Copper Dragon is a Magda-fetchable Dragon added for fun. Clock held T6 / T6 (50% by T5, was 49%). The lab doesn't model Storm-Kiln's magecraft Treasures or Face-Breaker's card flow, so the swap is probably a small real downgrade; swap them back if they turn up. List: `gold-standard-20261220-223731.txt`.
 - **2026-12-20:** −Flare of Duplication +Redirect Lightning (only one physical Flare; it stays in Collateral Damage). Redirect Lightning protects Magda and Clock of Omens. Clock held T6 / T6; P(disrupt the pod combo) on T6 72% → 74%. List: `gold-standard-20261220-212549.txt`.
 - **2026-12-20:** Promoted to the active roster as **Gold Standard** (working name "Dwarven Hoard"). The list is the considering list dwarven-hoard-magda-hybrid-zhu-20261205 unchanged, saved as `gold-standard-20261220.txt`. Clock re-run on the new file: T6 / T6, unchanged.

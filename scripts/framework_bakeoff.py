@@ -79,6 +79,8 @@ WIN_LINE = deck_registry.win_lines()
 # active decks in one pass (after the Gold Standard / Foreign Aid / Collateral Damage promotion):
 # pod_gauntlet = `pod_gauntlet.py --trials 20000` P(WIN) col (a=0.3, vs the archenemy combo pod);
 # self_meta = `self_meta_lab.py --trials 20000` WIN% col (random 4-seat roster pod, T_grind=10).
+# ALL 20 rows re-harvested again 2026-12-22 after the Dark Lord's Army rebuild and the card-name
+# index fix (every other deck moved by 2 at most).
 # Run on freshly regenerated delay_disruption.json + pod_gauntlet_clocks.json. self_meta is
 # POOL-DEPENDENT: the three fast entrants (T5/T6/T7) close first in any pod they sit in, so every
 # old deck's self_meta fell (Genome 72->46, Lightning War 50->32, Forced Liquidation 46->19) with
@@ -88,56 +90,56 @@ WIN_LINE = deck_registry.win_lines()
 # self_meta from the TABLE clock (+ durability), so pure_clock correlates with them partly by
 # construction — flagged in --bakeoff. CC/Disciple/BDD are independent of both.
 RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta P(win))
-    "genome_project":      (67, 46),
-    "radiation_sickness":  (60, 13),
-    "replication_crisis":  (60, 12),
-    "lorehold_spirits":    (42, 14),
-    "exiles_return":       (48, 16),
-    "zero_sum_game":       (46, 44),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
-    "curse_of_the_scarab": (36, 10),
+    "genome_project":      (67, 45),
+    "radiation_sickness":  (59, 11),
+    "replication_crisis":  (61, 11),
+    "lorehold_spirits":    (42, 13),
+    "exiles_return":       (48, 15),
+    "zero_sum_game":       (46, 43),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
+    "curse_of_the_scarab": (36, 9),
     "bumbleflower":        (47, 7),
-    "eldrazi_stampede":    (21, 5),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
-    "dark_lords_army":     (64, 24),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24 (others moved <=2, not re-spliced)
-    "lightning_war":       (52, 32),
+    "eldrazi_stampede":    (21, 4),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
+    "dark_lords_army":     (64, 24),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24
+    "lightning_war":       (52, 31),
     "grand_design":        (31, 2),
-    "crystal_sickness":    (9, 6),
-    "forced_liquidation":  (38, 19),  # 07-02 Kefka sickness fix (T8/T9->T9/T10) postdated the 06-29 harvest: pod 49->38
-    "croak_and_dagger":    (41, 35),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
-    "creative_destruction": (24, 10),
-    "mass_production":     (57, 18),
-    "gold_standard":       (91, 76),  # T6 Treasure loop; #1-2 vs the pod, #2/20 self-meta
-    "foreign_aid":         (91, 81),  # T5 one-card Dack kill; #1/20 self-meta
-    "collateral_damage":   (57, 48),  # T7 six-infinite Goblin pile; #3/20 self-meta
+    "crystal_sickness":    (9, 5),
+    "forced_liquidation":  (39, 18),  # 07-02 Kefka sickness fix (T8/T9->T9/T10) postdated the 06-29 harvest: pod 49->38
+    "croak_and_dagger":    (42, 34),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
+    "creative_destruction": (24, 9),
+    "mass_production":     (57, 17),
+    "gold_standard":       (92, 76),  # T5 Treasure loop; #1-2 vs the pod, #2/20 self-meta
+    "foreign_aid":         (91, 80),  # T5 one-card Dack kill; #1/20 self-meta
+    "collateral_damage":   (57, 47),  # T7 six-infinite Goblin pile; #3/20 self-meta
 }
 
 # Backlog #6 — the INTERACTION/durability overlay oracle (interaction_meta_lab.py): self_meta's
 # roster-pod P(win) but a closing seat must push through the table's available answers, so the
 # Conversion Check's Interaction + Durability axes (worth 0 in the goldfish oracles) finally move
 # the number. RE-HARVESTED 2026-12-20 @ TAX=0.6, 120k trials (regenerate: interaction_meta_lab.py
-# --tax 0.6 --trials 120000) for all 20 decks alongside RICHER_ORACLE; it inherits self_meta's
+# --tax 0.6 --trials 120000), again 2026-12-22, for all 20 decks alongside RICHER_ORACLE; it inherits self_meta's
 # pool dependence (Genome 65->40). Higher = better. TAX=0 reduces this column EXACTLY to
 # oracle_selfmeta.
 INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE P(win)
-    "genome_project":       40,       # lab delta -5
-    "radiation_sickness":   15,
-    "replication_crisis":   13,
-    "lorehold_spirits":     11,       # lab delta -3
-    "exiles_return":        16,
-    "zero_sum_game":        42,
-    "curse_of_the_scarab":  10,
+    "genome_project":       39,       # lab delta -5
+    "radiation_sickness":   14,
+    "replication_crisis":   12,
+    "lorehold_spirits":     10,       # lab delta -3
+    "exiles_return":        15,
+    "zero_sum_game":        41,
+    "curse_of_the_scarab":  9,
     "bumbleflower":          6,
-    "eldrazi_stampede":      4,
+    "eldrazi_stampede":      3,
     "dark_lords_army":      26,       # lab delta +2 (12-21 rebuild; was 11)
-    "lightning_war":        35,       # lab delta +2
+    "lightning_war":        34,       # lab delta +2
     "grand_design":          2,
     "crystal_sickness":      5,
-    "forced_liquidation":   18,
-    "croak_and_dagger":     37,
+    "forced_liquidation":   17,
+    "croak_and_dagger":     35,
     "creative_destruction": 12,
-    "mass_production":      17,
+    "mass_production":      16,
     "gold_standard":        76,
-    "foreign_aid":          80,
-    "collateral_damage":    49,
+    "foreign_aid":          79,
+    "collateral_damage":    48,
 }
 
 # Recurrence guard (2026-06-29 audit): the SIM oracles are computable for EVERY active deck, so

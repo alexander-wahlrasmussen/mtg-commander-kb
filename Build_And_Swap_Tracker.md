@@ -45,7 +45,7 @@ standing upgrade swap, with sourcing for each card.*
 > if they turn up. Óin, Dori and the Dragon are all spares; nothing to pull from another deck.
 > **2026-12-21 — The Dark Lord's Army REBUILT as "The Nine"** → `decks/the-dark-lords-army-20261221.txt`. 32 cards out, 32 in, €0: the drain,
 > sacrifice and reanimation packages leave; five more Nazgûl, evasion, discard payoffs and more mana come in. Clock T9/T12 → T7 decap / T9 table
-> (`dla_ring_lab.py --mode clock` 2026-12-21, no blockers; T8/T10 with them). P(win) vs the combo pod 24% → 64%. **Physical swap owed:**
+> (`dla_ring_lab.py --mode clock` 2026-12-22, no blockers; T8/T9 with them). P(win) vs the combo pod 24% → 64%. **Physical swap owed:**
 > `Assembly_Guide_2026-12-21.md`. It takes the last free Worn Powerstone. Freed: Underworld Dreams, Dauthi Voidwalker, Yawgmoth, Reanimate, Diabolic Intent
 > and the rest of the old engine.
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement

@@ -11,7 +11,7 @@
 | **Bracket** | 4, because of its two-card combos (Intruder Alarm + Shrieking Drake or Whitemane Lion, Fathom Mage + Wizard Class, Approach + Reprieve). |
 | **Game Changers** | None (0 of 6) |
 | **Conversion Check** | **16/20** (4/4/3/5) — Kill Reliability 3→4, 2026-07-03 quiet-exits package |
-| **Kill Window** | **Clock: T8 decap** (median; goldfish **ceiling** — see caveat) **/ T11 table** (lab 2026-07-03, `bmf_clock_lab.py` @40k, all-lines) · Table front edge: **T9 15% / T10 35%** (was 3%/17% pre-package) · Close-mixture: **60% combat / 32% Approach / 8% Alarm** · Through interaction: slower *(unverified — goldfish only)*. **Ceiling caveat:** the goldfish dumps the deck's interaction proactively for Bumbleflower triggers; the real control deck holds it up and closes slower — but the Approach/Alarm exits are exactly the lines that *don't* need the dump. Willbreaker theft is goldfish-invisible. See `analysis/Ms_Bumbleflower_FeelsGreat_Rebuild_2026-07-03.md`. |
+| **Kill Window** | **Clock: T8 decap** (median; goldfish **ceiling** — see caveat) **/ T11 table** (lab 2026-12-21, `bmf_clock_lab.py` @40k, all-lines) · Table front edge: **T9 17% / T10 37%** (was 3%/17% pre-package) · Close-mixture: **58% combat / 33% Approach / 8% Alarm** · Through interaction: slower *(unverified — goldfish only)*. **Ceiling caveat:** the goldfish dumps the deck's interaction proactively for Bumbleflower triggers; the real control deck holds it up and closes slower — but the Approach/Alarm exits are exactly the lines that *don't* need the dump. Willbreaker theft is goldfish-invisible. See `analysis/Ms_Bumbleflower_FeelsGreat_Rebuild_2026-07-03.md`. |
 | **Ramp** | 13 sources (Misleading Signpost cut 2026-07-03; was 14, in band per `ramp_audit.py` 2026-06-21) · 38 land |
 
 -----
@@ -37,7 +37,7 @@ The commander is the hub that ties three separate payoff packages together, but 
 
 ## What the Deck Does
 
-Cast a high volume of cheap spells. Each cast triggers Bumbleflower, and the deck is built so that every part of that trigger feeds a payoff: the forced opponent-draw feeds "opponents drawing" payoffs, the second-resolution draw-two feeds "you drawing" payoffs, and the +1/+1 counter feeds "counters placed" payoffs — or steals a creature outright. The result is a tempo-control deck that buries the table in card advantage while picking apart their board, then closes through whichever of its **quiet exits** the game hands it: a Jolrael alpha, a stolen army, a protected Approach of the Second Sun, or the Intruder Alarm bounce-loop. None of the exits is tutored — the 2026-07-03 lab measured the close-mixture at 60% combat / 32% Approach / 8% Alarm, so different games genuinely end differently.
+Cast a high volume of cheap spells. Each cast triggers Bumbleflower, and the deck is built so that every part of that trigger feeds a payoff: the forced opponent-draw feeds "opponents drawing" payoffs, the second-resolution draw-two feeds "you drawing" payoffs, and the +1/+1 counter feeds "counters placed" payoffs — or steals a creature outright. The result is a tempo-control deck that buries the table in card advantage while picking apart their board, then closes through whichever of its **quiet exits** the game hands it: a Jolrael alpha, a stolen army, a protected Approach of the Second Sun, or the Intruder Alarm bounce-loop. None of the exits is tutored — the lab (2026-12-21) measured the close-mixture at 58% combat / 33% Approach / 8% Alarm, so different games genuinely end differently.
 
 ### Layer 1 — Spell Fuel & Selection (~10 pieces)
 
@@ -108,7 +108,7 @@ With Willbreaker in play, aim Bumbleflower's counter at an opponent's creature e
 ### Line 5 — Evasive Counter Beats (fallback)
 A single creature (commander or a payoff body) accumulates a +1/+1 counter and flying every cast. Stack counters across a few turns and fly over. Slowest line; one removal spell on the carrier resets it.
 
-*The close-mixture (which line actually tables the goldfish: 60/32/8) is the measured answer to "does it always win the same way?" — it doesn't, and nothing is tutored. Enabler: Wizard Class lvl 3 + Fathom Mage draws the library at will and feeds every line above.*
+*The close-mixture (which line actually tables the goldfish: 58/33/8) is the measured answer to "does it always win the same way?" — it doesn't, and nothing is tutored. Enabler: Wizard Class lvl 3 + Fathom Mage draws the library at will and feeds every line above.*
 
 -----
 
@@ -120,7 +120,7 @@ The loop — "cast cheap spells → each cast triggers Bumbleflower (opponent dr
 **Checkpoint:** Cover the commander. ~10 cantrips, Ledger Shredder, Faerie Mastermind, Jolrael, Fathom Mage, Dusk Legion Duelist, Generous Patron, Esper Sentinel, Willbreaker. The identity (spellslinger card advantage) is clear.
 
 ### Kill Reliability: 4/5 (3→4, 2026-07-03 quiet-exits package)
-Five closing lines, and the two new ones fix the old profile's defining hole: **Approach of the Second Sun** is an alternate win that ignores combat, wipes, and blockers (with the Reprieve cast-check shortcut and 6 counterspells to protect the winning cast), and the **Intruder Alarm loop** is an infinite that tables everyone on the spot from cards the deck already plays. The lab's close-mixture (60% combat / 32% Approach / 8% Alarm @40k) shows the exits genuinely fire, and the table clock's front edge doubled (P(table ≤ T10) 17%→35%). Not a 5: the exits are un-tutored by design (the deck finds them by drawing, which is what it does, but a dedicated combo deck this is not), and the median table close is still T11.
+Five closing lines, and the two new ones fix the old profile's defining hole: **Approach of the Second Sun** is an alternate win that ignores combat, wipes, and blockers (with the Reprieve cast-check shortcut and 6 counterspells to protect the winning cast), and the **Intruder Alarm loop** is an infinite that tables everyone on the spot from cards the deck already plays. The lab's close-mixture (58% combat / 33% Approach / 8% Alarm @40k) shows the exits genuinely fire, and the table clock's front edge doubled (P(table ≤ T10) 17%→35%). Not a 5: the exits are un-tutored by design (the deck finds them by drawing, which is what it does, but a dedicated combo deck this is not), and the median table close is still T11.
 
 **Checkpoint:** Name two kills — Jolrael X/X alpha and a protected Approach. One ends the game through a board wipe; the other doesn't need the game to go long.
 
@@ -146,7 +146,7 @@ The 2026-07-03 package raised the old lowest axis (Kill Reliability 3→4): the 
 
 ## Expected Kill Window
 
-**Goldfish (lab 2026-07-03, @40k):** decap **T8** median (ceiling caveat applies) / table **T11** median, with the front edge at T9 15% / T10 35% — roughly double the pre-package odds of tabling by T10. Engine online ~T4–5 (commander T3–4, cantrips flowing).
+**Goldfish (lab 2026-12-21, @40k):** decap **T8** median (ceiling caveat applies) / table **T11** median, with the front edge at T9 17% / T10 37% — roughly double the pre-package odds of tabling by T10. Engine online ~T4–5 (commander T3–4, cantrips flowing).
 
 **Through interaction: slower (unverified — goldfish only), but the exits change the texture.** The combat lines still slow down against blockers and wipes; Approach doesn't care about either, and casting it into open counter-mana *with your own counters held* is the play pattern the deck was missing. Against a fast combo pod, lean on the counter suite to survive, then close with Approach rather than trying to race on board.
 

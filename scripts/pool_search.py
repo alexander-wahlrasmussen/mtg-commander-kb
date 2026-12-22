@@ -63,7 +63,8 @@ def main():
     by_name = {}
     for c in cards:
         by_name.setdefault(c["name"], c)
-        # also index each face name
+    # face names second, so they never shadow a real card's full name
+    for c in cards:
         for face in c.get("card_faces", []) or []:
             by_name.setdefault(face["name"], c)
 
