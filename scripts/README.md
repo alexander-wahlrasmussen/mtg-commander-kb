@@ -92,7 +92,7 @@ The per-deck tables below give the full mapping.
 | Ms. Bumbleflower | `bmf_clock_lab.py` |
 | Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py` |
 | The Grand Design (Atraxa) | `gd_clock_lab.py` |
-| The Dark Lord's Army (Sauron) | `dla_clock_lab.py` |
+| The Dark Lord's Army (Sauron) | `dla_ring_lab.py` (`--mode clock` = the deck's clock; also compares Sauron builds: Ring, blockers, colours, wipes; `--race` for the pod race), `dla_play_lab.py` (what each turn does: working / mana / waiting / nothing), `dla_resilience_lab.py` (Army removal, no attacks, Sauron countered or killed, wipes, a mixed pod), `dla_tune_lab.py` (paired swap tuner: same shuffles, scored on normal, countered and mixed games; `--blank` values every slot) |
 | Lorehold Spirits (Quintorius) | `lor_clock_lab.py` |
 
 ## Per-deck kill-turn labs — candidates / proposals (not built)

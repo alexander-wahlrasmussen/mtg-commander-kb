@@ -100,7 +100,7 @@ Rows ordered by blended **P(win)**. Each deck raced separately vs Acererak / H&K
 | 12 | Zero-Sum Game | 16 | T7 / T7 | 30% | 47% | 44% | 43% | **45%** | **Even–favoured (row re-run 2026-12-06: lab refit + Tooth and Nail, T9→T7; would sit #8 in a fresh `--matrix`).** Board-independent, Abolisher-proof lifeloop kill. |
 | 13 | Croak and Dagger | 18 | T8 / T8 | 50% | 45% | 41% | 40% | **43%** | **Even — combo-control that can now race (row re-run 2026-12-21 after the lab audit; would sit #9 in a fresh `--matrix`).** Free Sensei's Top loop → Aetherflux, a counter-immune table kill. The old row's 33% used a T9 clock that was really T11. |
 | 14 | Eldrazi Stampede Chaos | 15 | T9 / T11 | 10% | 28% | 24% | 24% | **26%** | **Underdog.** combat kill, ~no protect. *(Clock/CC = 2026-08-08 Zhulodok rebuild; P(win) cells are Wanderer-era — gauntlet re-harvest pending.)* |
-| 15 | The Dark Lord's Army | 19 | T9 / T12 | 45% | 28% | 24% | 23% | **26%** | **Underdog vs combo.** 7 counters but clock-bound T9; self-meta #1 (opponent-fed). |
+| 15 | The Dark Lord's Army | 18 | T7 / T9 | 45% | 68% | 62% | 61% | **65%** | **Bring (row re-run 2026-12-22 after the rebuild; would sit #3 in a fresh `--matrix`).** 7 counters and redirects plus an evasive Army. The clock has no blockers in it; with them it is T8 / T9. |
 | 16 | Diminishing Returns | 17 | T9 / >T14 | 10% | 19% | 16% | 14% | **17%** | **Underdog.** slow death-combo, no counters; self-meta strong. |
 | 17 | Crystal Sickness | 17 | T11 / T13 | 30% | 9% | 8% | 8% | **9%** | **Underdog.** slow clock (T11). |
 
@@ -163,7 +163,7 @@ don't differentiate decks — dropped from the table.
    universal**: ETB-hate hard-locks Acererak but **blanks** H&K; only Rule of
    Law-class + exile-on-sight hit both. GD's already-present **Elesh Norn** is the
    standout (`--vs-lock`).
-2. **The "too slow" tier (Dark Lord, Bumbleflower, Lorehold, Earthbend) is fine —
+2. **The "too slow" tier (Bumbleflower, Lorehold, Earthbend) is fine —
    just not the deck you bring to *this* pod.** Don't speed them up at the cost of
    their identity; pick a faster deck for this table.
 

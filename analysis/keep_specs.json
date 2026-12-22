@@ -499,40 +499,44 @@
     "cmdr": "sauron, the dark lord",
     "cmdr_cmc": 6.0,
     "key_cards": [
-      "gray merchant of asphodel"
+      "brotherhood regalia"
     ],
     "key_extra": [],
     "n_key_needed": 1,
     "tutors": [
-      "demonic tutor",
-      "diabolic intent",
+      "demonic tutor"
+    ],
+    "tutors_unbridged": [
       "ringsight"
     ],
-    "tutors_unbridged": [],
     "ramp": [
       "arcane signet",
       "black market connections",
       "dark ritual",
-      "deadly dispute",
+      "dimir signet",
       "fellwar stone",
+      "inherited envelope",
+      "izzet signet",
+      "jeska's will",
       "lotus petal",
-      "pitiless plunderer",
+      "monument to endurance",
+      "prismatic lens",
+      "relic of sauron",
       "sol ring",
-      "talisman of creativity",
-      "talisman of dominance"
+      "talisman of dominance",
+      "thought vessel",
+      "thran dynamo",
+      "worn powerstone"
     ],
     "selection": [
-      "baleful strix",
+      "archfiend of ifnir",
       "black market connections",
-      "braids, arisen nightmare",
       "call of the ring",
-      "deadly dispute",
-      "faithless looting",
-      "ledger shredder",
+      "monument to endurance",
       "night's whisper",
-      "nihil spellbomb",
-      "skullclamp",
-      "yawgmoth, thran physician"
+      "palant\u00edr of orthanc",
+      "proft's eidetic memory",
+      "relic of sauron"
     ],
     "n_selection_needed": 2,
     "mixed": null,

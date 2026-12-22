@@ -116,7 +116,7 @@ Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physi
 | Lorehold Spirits          | Quintorius, History Chaser  | 100%       | —                                  |
 | Mass Production           | Baylen, the Haymaker        | 100%       | Built from free copies 2026-07-11; Akroma swap 07-17 |
 | Radiation Sickness        | The Wise Mothman            | 100%       | —                                  |
-| The Dark Lord's Army      | Sauron, the Dark Lord       | 100%       | —                                  |
+| The Dark Lord's Army      | Sauron, the Dark Lord       | 100%       | **Rebuilt 2026-12-21** (`-20261221.txt`, 32 swaps, all from free copies; physical swap owed, `Assembly_Guide_2026-12-21.md`) |
 | The Exile's Return        | Fire Lord Zuko              | 100%       | 2nd Imperial Recruiter recorded 2026-12-18 (own 2; shared with Replication Crisis) |
 | The Genome Project        | Kuja, Genome Sorcerer       | 100%       | Aetherflux Reservoir: 2nd copy now owned (shared with Croak and Dagger) |
 | The Grand Design          | Atraxa, Grand Unifier       | 100%       | —                                  |

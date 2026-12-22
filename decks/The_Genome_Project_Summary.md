@@ -82,7 +82,7 @@ The 7 Wizard producers (beyond Kuja and Stormsplitter copies) each have non-obvi
 - **Not combat-phase spellslinger** (like Azula) — Kuja's engine is main-phase storm, not combat-phase doubling. Spells are cast for their own value, not to exploit a copy trigger.
 - **Not aristocrats** (like Teysa) — the Wizard tokens are damage sources, not sacrifice fodder. You want them alive, not dead.
 - **Not traditional burn** — damage comes from triggered abilities on tokens, not from the spells themselves. A Faithless Looting deals 8 damage to each opponent with Trance Kuja and 4 Wizards.
-- **Not amass/drain** (like Sauron) — you control many small tokens, not one big one. The Army reforms for free; Wizard tokens do not.
+- **Not amass** (like Sauron) — you control many small tokens, not one big one. The Army reforms for free; Wizard tokens do not.
 
 -----
 
@@ -178,12 +178,12 @@ Docked from 5 because Rakdos fundamentally cannot interact with the stack beyond
 | | Kuja (Genome Project) | Azula (Lightning War) | Sauron (Dark Lord's Army) |
 |---|---|---|---|
 | Engine timing | Main phase spell chains | Combat phase doubling | Passive (opponents' spells) |
-| Win condition | Wizard token pings × multipliers | Infinite combats / doubled value | Drain + Ring temptation + Army voltron |
+| Win condition | Wizard token pings × multipliers | Infinite combats / doubled value | Ring temptation + evasive Army and Nazgûl combat |
 | Colors | BR | UBR | UBR |
 | Token type | Many 0/1 Wizards (fragile) | Copied creatures (temporary) | One growing Army (self-replacing) |
-| Interaction density | Moderate (12 pieces, no counters) | Very high (8 counters + 7 removal) | High (6 counters + creature removal) |
+| Interaction density | Moderate (12 pieces, no counters) | Very high (8 counters + 7 removal) | High (7 counters and redirects + removal) |
 | Commander dependency | Very high | Medium | Medium–high |
-| Play pattern | Build → explode in one turn | Incremental pressure with protection | Passive accumulation + drain web |
+| Play pattern | Build → explode in one turn | Incremental pressure with protection | Connect → draw four → recast |
 
 Kuja is the only pure Rakdos deck in the collection. Its spellslinger burn archetype shares no engine overlap with any other deck — Azula doubles spells during combat (fundamentally different timing), and Sauron generates value from opponents' actions rather than your own spell sequencing.
 

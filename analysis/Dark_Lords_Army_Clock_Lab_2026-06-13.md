@@ -1,7 +1,9 @@
 # The Dark Lord's Army — Kill-Window Clock Lab (2026-06-13)
 
+> **Superseded 2026-12-21.** The deck was rebuilt and this lab removed. Current clock: `scripts/dla_ring_lab.py --mode clock`.
+
 Deck 10 of the Kill-Window Lab Sweep (`campaigns/Kill_Window_Lab_Sweep_2026-06-13.md`) — the
-**last row; the sweep is now complete.** Lab: `scripts/dla_clock_lab.py` (40 000 trials,
+**last row; the sweep is now complete.** Lab: `dla_clock_lab.py` (since removed; 40 000 trials,
 seed 20260613). Deck: `decks/the-dark-lords-army-20260417-211206.txt`. Commander: Sauron,
 the Dark Lord (Grixis). Score: **19/20**.
 

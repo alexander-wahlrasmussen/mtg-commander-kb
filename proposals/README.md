@@ -65,6 +65,8 @@ delay lab). Methodology: `../workflows/WF_Candidate_Bakeoff.md`.
 | `Radiation_Sickness_Upgrade_2026-06-13.md` | `decks/Radiation_Sickness_Summary.md` — GC-fix (resolves the 4-GC violation) + Loam synergy adds (Sylvan/Hedron Crab/Sidisi); lab: reliability not speed (decap T7 / table T9; front edge +5pp). |
 | `Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md` | `decks/Croak_And_Dagger_Summary.md` — Calamity Tax was rebuilt into Croak and Dagger as a grind/lands deck. The Thoracle-hybrid direction this doc evaluated was **abandoned** (Thoracle dropped from the roster 2026-06-27); kept for record only. |
 
+(`PROP_Dark_Lords_Army_The_Nine.md` archived to `../archive/proposals/` 2026-12-21 — **BUILT**, the tuned list is now The Dark Lord's Army, `the-dark-lords-army-20261221.txt`.)
+
 (`Diminishing_Returns_B4_Pivot_2026-06-10.md` archived to `../archive/proposals/` 2026-07-10 — Diminishing Returns dismantled 2026-07-08.)
 
 ---

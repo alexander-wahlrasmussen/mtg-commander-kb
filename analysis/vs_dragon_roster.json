@@ -68,10 +68,28 @@
     "race": false,
     "note": "Exsanguinate / Jarad+Lord drain / Mindcrank mill / Toxrill / Simic Asc \u2014 multiple board-independent lines"
   },
+  "dark_lords_army": {
+    "name": "The Dark Lord's Army",
+    "axis": "over",
+    "p_win": 0.9643,
+    "wraths": [
+      "Blasphemous Act",
+      "Cyclonic Rift",
+      "Toxic Deluge"
+    ],
+    "fogs": [],
+    "taxes": [],
+    "spot": 5,
+    "maze": [],
+    "lifegain": 1,
+    "protect": 0.45,
+    "race": false,
+    "note": "combat, but one unblockable/shadow attacker is enough (Regalia, Minas Morgul, Rogue's Passage, Black Gate). MEASURED: against 80% flying blockers the decap median goes T7 -> T8 (dla_ring_lab --block 0.8 --fly 1), hence late=1"
+  },
   "croak_and_dagger": {
     "name": "Croak and Dagger",
     "axis": "over",
-    "p_win": 0.9402,
+    "p_win": 0.9395,
     "wraths": [
       "The Meathook Massacre",
       "Toxic Deluge"
@@ -88,26 +106,6 @@
     "protect": 0.5,
     "race": false,
     "note": "free Sensei's Top loop -> Aetherflux Reservoir, 50 damage per activation: no combat, goes over any board"
-  },
-  "dark_lords_army": {
-    "name": "The Dark Lord's Army",
-    "axis": "over",
-    "p_win": 0.8547,
-    "wraths": [
-      "Blasphemous Act",
-      "Cyclonic Rift",
-      "Toxic Deluge"
-    ],
-    "fogs": [],
-    "taxes": [
-      "Propaganda"
-    ],
-    "spot": 5,
-    "maze": [],
-    "lifegain": 2,
-    "protect": 0.45,
-    "race": false,
-    "note": "Gray Merchant drain + opponent-FED amass-drain (+ Cover of Darkness fear = army largely unblockable by dragons)"
   },
   "zero_sum_game": {
     "name": "Zero-Sum Game",
@@ -142,7 +140,7 @@
   "lightning_war": {
     "name": "Lightning War",
     "axis": "over",
-    "p_win": 0.7415,
+    "p_win": 0.741,
     "wraths": [],
     "fogs": [],
     "taxes": [],
@@ -156,7 +154,7 @@
   "creative_destruction": {
     "name": "Creative Destruction",
     "axis": "over",
-    "p_win": 0.7358,
+    "p_win": 0.7389,
     "wraths": [
       "Blasphemous Act",
       "The Meathook Massacre"
@@ -173,7 +171,7 @@
   "crystal_sickness": {
     "name": "Crystal Sickness",
     "axis": "over",
-    "p_win": 0.5728,
+    "p_win": 0.5716,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -301,7 +299,7 @@
   "grand_design": {
     "name": "The Grand Design",
     "axis": "combat",
-    "p_win": 0.1975,
+    "p_win": 0.1992,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"

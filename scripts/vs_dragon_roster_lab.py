@@ -84,7 +84,8 @@ NAMES = {s: LL.NAMES[s] for s in DECKS}
 # --- KILL AXIS + which clock, verified per deck from the kill lines (Summaries, this
 # session). axis: over = goes over a flying board; combat = walled by blockers. cdf: which
 # lab clock is the board-RELEVANT kill. race = burn/ping that chases ONE life total (dragon
-# lifegain slows it; swept). note = the verified justification.
+# lifegain slows it; swept). late = turns the lab says flying blockers cost an "over" combat kill.
+# note = the verified justification.
 KILL = {
     "gold_standard":      dict(axis="over", cdf="decap", race=False,
         note="Clock of Omens Treasure loop -> Grinding Station mill (or Hellkite pings): no combat, goes over any board"),
@@ -106,8 +107,9 @@ KILL = {
         note="life-loop closes on our triggers, board-independent (Summary L1: 'the kill doesn't care')"),
     "crystal_sickness":   dict(axis="over", cdf="decap", race=False,
         note="drain + Mirrodin Besieged Phyrexian alt-win; 'win conditions (drain, mill) don't rely on creatures'"),
-    "dark_lords_army":    dict(axis="over", cdf="decap", race=False,
-        note="Gray Merchant drain + opponent-FED amass-drain (+ Cover of Darkness fear = army largely unblockable by dragons)"),
+    "dark_lords_army":    dict(axis="over", cdf="decap", race=False, late=1,
+        note="combat, but one unblockable/shadow attacker is enough (Regalia, Minas Morgul, Rogue's Passage, Black Gate). "
+             "MEASURED: against 80% flying blockers the decap median goes T7 -> T8 (dla_ring_lab --block 0.8 --fly 1), hence late=1"),
     "grand_design":       dict(axis="combat", cdf="decap", race=False,
         note="Summary: '96% of kills are incremental COMBAT, almost no trample' -> WALLED by the flying board"),
     "curse_of_the_scarab": dict(axis="combat", cdf="decap", race=False,
@@ -285,6 +287,7 @@ def simulate(deck, F, kdist, P, rng):
         t_kill = sample_kill(F, rng)
         if deck["race"]:
             t_kill += P.race_delay            # dragon lifegain slows a chase-the-total kill
+        t_kill += deck.get("late", 0)         # lab-measured turns lost to flying blockers
         G = rng.choices(ks, weights=kp)[0]
         life = START_LIFE + cap_life
         g_eff = G
@@ -364,7 +367,7 @@ def build_decks(trials):
         names = [nm for nm, _ in lib]
         tk = classify(names)
         rec = dict(slug=slug, name=NAMES[slug], axis=KILL[slug]["axis"],
-                   race=KILL[slug]["race"], note=KILL[slug]["note"],
+                   race=KILL[slug]["race"], late=KILL[slug].get("late", 0), note=KILL[slug]["note"],
                    protect=PG.PROTECT.get(slug, 0.0), toolkit=tk,
                    F=kill_cdf(slug, clocks), **cap_counts(tk))
         out[slug] = rec

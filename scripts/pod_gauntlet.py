@@ -198,7 +198,7 @@ PROTECT = {
     "radiation_sickness":  0.55,  # 5 counters + kill is a go-wide +1/+1 COMBAT board (re-audit 06-23: ~76% of closes) = counter-immune (NOT blocker-immune)
     "replication_crisis":  0.55,  # 7 counters + combat/Kiki BOARD kill (counters don't stop it)
     "grand_design":        0.40,  # 5 counters (FoW free) + Glen Elendra recursion; Grand Abolisher CUT 2026-06-23; Finale/Craterhoof IS counterable
-    "dark_lords_army":     0.45,  # 7 counters (reactive grind shell)
+    "dark_lords_army":     0.45,  # 7 counters/redirects (3 free) + Sink into Stupor; combat board kill, but the draw-four discards held answers
     "curse_of_the_scarab": 0.40,  # 5 counters + zombie-army board kill
     "croak_and_dagger":        0.50,  # 6 counters (Muddle the Mixture added 2026-12-14) + Tidal Barracuda; Aetherflux kill is an ABILITY (counter-immune). 2026-07-01: was 0.35 for the counterable-Torment grind
     "crystal_sickness":    0.30,  # 4 counters
@@ -359,12 +359,13 @@ CLOCKS = {
             "eldrazi-stampede-chaos-20261205.txt: Urza lands/Ornithopter/Vanquisher's "
             "Banner; 2026-08-08 Zhulodok rebuild)"),
     "dark_lords_army": dict(
-        name="The Dark Lord's Army", score="19", disrupt_class="warn",
-        lab=("dla_clock_lab", "pod"), sel=("MID pod", None),
-        grid=[6, 7, 8, 9, 10, 12, 14, 16],
-        decap=[4, 16, 37, 57, 68, 84, 93, 97], table=[0, 0, 1, 6, 19, 58, 78, 90],
-        med=("T9", "T12"), never=(3, 10),
-        src="lab dla_clock_lab @8k (MID pod tempo — engine is opponent-driven)"),
+        name="The Dark Lord's Army", score="18", disrupt_class="warn",
+        lab=("dla_ring_lab", "clock"), sel=("no blockers: decap", "no blockers: table"),
+        grid=[5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[4, 27, 68, 88, 96, 98, 100, 100], table=[0, 0, 6, 36, 73, 89, 98, 100],
+        med=("T7", "T9"), never=(0, 0),
+        src="lab dla_ring_lab @40k (2026-12-21 The Nine rebuild on the-dark-lords-army-20261221.txt; "
+            "no blockers, like every lab here. Against normal blockers it is T8/T9)"),
     "lightning_war": dict(
         name="Lightning War", score="19", disrupt_class="warn",
         lab=("lw_clock_lab", "bestline"), sel=("decap (one opponent", "table (all three)"),

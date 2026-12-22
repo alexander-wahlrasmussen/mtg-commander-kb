@@ -229,7 +229,7 @@ We build to Bracket 3 or 4. House rules on top of these limits: `REF_Bracket_3_H
 | Lorehold Spirits | 4 | Gamble, **Mox Amber**, Smothering Tithe, Teferi's Protection | 4 of 6 |
 | Ms. Bumbleflower | 4 | none | 0 of 6 |
 | Radiation Sickness | 4 | Cyclonic Rift, Seedborn Muse, Vampiric Tutor | 3 of 6 |
-| The Dark Lord's Army | 4 | Cyclonic Rift, Demonic Tutor, Mana Drain, Orcish Bowmasters | 4 of 6 |
+| The Dark Lord's Army | 4 | Cyclonic Rift, Demonic Tutor, Fierce Guardianship, Jeska's Will, Mana Drain, Orcish Bowmasters | 6 of 6 |
 | The Exile's Return | 4 | Enlightened Tutor, Jeska's Will, Teferi's Protection | 3 of 6 |
 | The Genome Project | 4 | Jeska's Will, Necropotence, Underworld Breach | 3 of 6 |
 | The Grand Design | 4 | Cyclonic Rift, Force of Will, Mana Drain, Rhystic Study | 4 of 6 |

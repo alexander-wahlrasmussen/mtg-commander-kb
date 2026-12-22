@@ -426,7 +426,11 @@ ELDRAZI = _A(  # Zhulodok colorless rebuild (2026-08-08) — still minimal inter
     # 8-mana sorceries as combo answers would overstate worse).
     ("Kozilek's Command", ({"R", "P"}, 5, {"ios"})))
 
-DARKLORD = _A(  # Sauron 6 -> FG/Rollick full cost; Grixis control, deep suite
+DARKLORD = _A(  # Sauron 6 -> FG/Rollick full cost; 2026-12-21 rebuild: +FG, Trickery, two spell-lands
+    ("Fierce Guardianship", ({"C"}, 3, {"ios", "ublue", "inst"})),
+    ("Saruman's Trickery", ({"C"}, 3, {"ios", "ublue", "inst"})),
+    ("Sink into Stupor", ({"R", "P"}, 3, {"ios", "ublue", "inst"})),
+    ("Fell the Profane", ({"R", "P"}, 4, {"ios", "inst"})),
     ("Counterspell", ({"C"}, 2, {"ios", "ublue"})),
     ("Mana Drain", ({"C"}, 2, {"ios", "ublue"})),
     ("Swan Song", ({"C"}, 1, {"ios", "ublue"})),
@@ -537,7 +541,7 @@ ROSTER = {
     "curse_of_the_scarab": ("curse-of-the-scarab-20260510-215526.txt", CURSE),
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
     "eldrazi_stampede": ("eldrazi-stampede-chaos-20261205.txt", ELDRAZI),
-    "dark_lords_army": ("the-dark-lords-army-20260630.txt", DARKLORD),
+    "dark_lords_army": ("the-dark-lords-army-20261221.txt", DARKLORD),
     "crystal_sickness": ("crystal-sickness-20260322-152311.txt", CRYSTAL),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),
     "croak_and_dagger": ("croak-and-dagger-20261214.txt", CROAK),

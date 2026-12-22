@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22 00:03",
+  "generated": "2026-12-22 19:59",
   "clocks": true,
   "gauntlet": {
     "pod": [
@@ -88,10 +88,10 @@
     "doctor": true,
     "autobrew": true,
     "decks": [
-      "dark_lords_army",
       "lightning_war",
       "radiation_sickness",
       "lorehold_spirits",
+      "dark_lords_army",
       "grand_design",
       "croak_and_dagger",
       "replication_crisis",

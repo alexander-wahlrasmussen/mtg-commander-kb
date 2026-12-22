@@ -560,44 +560,44 @@
   "dark_lords_army": {
     "name": "The Dark Lord's Army",
     "grid": [
+      5,
       6,
       7,
       8,
       9,
       10,
       12,
-      14,
-      16
+      14
     ],
     "decap": [
       4,
-      16,
-      37,
-      57,
+      27,
       68,
-      84,
-      93,
-      97
+      88,
+      96,
+      98,
+      100,
+      100
     ],
     "table": [
       0,
       0,
-      1,
       6,
-      19,
-      58,
-      78,
-      90
+      36,
+      73,
+      89,
+      98,
+      100
     ],
     "med": [
-      "T9",
-      "T12"
+      "T7",
+      "T9"
     ],
     "never": [
-      3,
-      10
+      0,
+      0
     ],
-    "src": "lab dla_clock_lab @8k (MID pod tempo \u2014 engine is opponent-driven)"
+    "src": "lab dla_ring_lab @40k (2026-12-21 The Nine rebuild on the-dark-lords-army-20261221.txt; no blockers, like every lab here. Against normal blockers it is T8/T9)"
   },
   "lightning_war": {
     "name": "Lightning War",
