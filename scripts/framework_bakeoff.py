@@ -89,13 +89,13 @@ WIN_LINE = deck_registry.win_lines()
 # construction — flagged in --bakeoff. CC/Disciple/BDD are independent of both.
 RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta P(win))
     "genome_project":      (67, 46),
-    "radiation_sickness":  (60, 13),
-    "replication_crisis":  (60, 12),
+    "radiation_sickness":  (59, 13),
+    "replication_crisis":  (61, 12),
     "lorehold_spirits":    (42, 14),
     "exiles_return":       (48, 16),
     "zero_sum_game":       (46, 44),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
     "curse_of_the_scarab": (36, 10),
-    "bumbleflower":        (47, 7),
+    "bumbleflower":        (47, 8),
     "eldrazi_stampede":    (21, 5),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
     "dark_lords_army":     (24, 8),
     "lightning_war":       (52, 32),
@@ -105,7 +105,7 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
     "croak_and_dagger":    (41, 35),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
     "creative_destruction": (24, 10),
     "mass_production":     (57, 18),
-    "gold_standard":       (91, 76),  # T6 Treasure loop; #1-2 vs the pod, #2/20 self-meta
+    "gold_standard":       (92, 76),  # T5 Treasure loop; #1-2 vs the pod, #2/20 self-meta
     "foreign_aid":         (91, 81),  # T5 one-card Dack kill; #1/20 self-meta
     "collateral_damage":   (57, 48),  # T7 six-infinite Goblin pile; #3/20 self-meta
 }
@@ -125,10 +125,10 @@ INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE
     "exiles_return":        16,
     "zero_sum_game":        42,
     "curse_of_the_scarab":  10,
-    "bumbleflower":          6,
+    "bumbleflower":          7,
     "eldrazi_stampede":      4,
     "dark_lords_army":      11,       # lab delta +3
-    "lightning_war":        35,       # lab delta +2
+    "lightning_war":        34,       # lab delta +2
     "grand_design":          2,
     "crystal_sickness":      5,
     "forced_liquidation":   18,
@@ -136,7 +136,7 @@ INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE
     "creative_destruction": 12,
     "mass_production":      17,
     "gold_standard":        76,
-    "foreign_aid":          80,
+    "foreign_aid":          79,
     "collateral_damage":    49,
 }
 

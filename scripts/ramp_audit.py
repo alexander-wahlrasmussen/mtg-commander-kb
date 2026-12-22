@@ -80,6 +80,7 @@ def load_rich_index():
     print("Loading card data (large file, a few seconds)...", file=sys.stderr)
     cards = json.loads(ORACLE.read_text(encoding="utf-8"))
     index = {}
+    full_keys = set()     # full names outrank face names: "Demonic Tutor" is the sorcery, not a prepare card's half
     for c in cards:
         faces = c.get("card_faces", [])
         face_types = [f.get("type_line", "") for f in faces] or [c.get("type_line", "")]
@@ -101,10 +102,13 @@ def load_rich_index():
         }
         names = [c.get("name", "")] + [f["name"] for f in faces if f.get("name")]
         junk = c.get("layout", "normal") in {"art_series", "double_faced_token", "token"}
-        for n in names:
+        for i, n in enumerate(names):
             key = n.lower()
-            if key and (key not in index or not junk):
-                index[key] = record
+            if not key or (key in index and (junk or (i and key in full_keys))):
+                continue
+            index[key] = record
+            if i == 0 and not junk:
+                full_keys.add(key)
     return index
 
 

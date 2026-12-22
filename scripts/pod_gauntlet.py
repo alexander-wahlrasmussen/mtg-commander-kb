@@ -269,9 +269,9 @@ CLOCKS = {
         name="Gold Standard", score="16", disrupt_class="warn",
         lab=("hob_clock_lab", "magda_hybrid_zhu"), sel=("decap (one opponent", "table (all three)"),
         grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[17, 50, 78, 92, 98, 99, 100, 100, 100], table=[17, 50, 78, 92, 97, 99, 100, 100, 100],
-        med=("T6", "T6"), never=(0, 0),
-        src="lab hob_clock_lab --mode magda_hybrid_zhu @20k on gold-standard-20261220-223731.txt (Treasure loop; promoted 2026-12-20)"),
+        decap=[18, 51, 78, 93, 98, 99, 100, 100, 100], table=[18, 51, 78, 92, 98, 99, 100, 100, 100],
+        med=("T5", "T5"), never=(0, 0),
+        src="lab hob_clock_lab --mode magda_hybrid_zhu @40k on gold-standard-20261220-223731.txt (Treasure loop; promoted 2026-12-20)"),
     "foreign_aid": dict(
         name="Foreign Aid", score="16", disrupt_class="warn",
         lab=("bps_clock_lab", "dack"), sel=("decap (one opponent", "table (all three)"),
@@ -311,7 +311,7 @@ CLOCKS = {
         lab=("rc_speed_lab", "clock"),
         sel=("ALL-IN: combo player dead", "ALL-IN: table dead"),
         grid=[3, 4, 5, 6, 7, 8, 10, 12],
-        decap=[0, 0, 4, 18, 59, 80, 94, 99], table=[0, 0, 2, 5, 9, 13, 41, 80],
+        decap=[0, 0, 4, 18, 60, 81, 94, 99], table=[0, 0, 2, 5, 9, 13, 41, 80],
         med=("T7", "T10"), never=(1, 20),
         src="lab rc_speed_lab @8k (ALL-IN ceiling; SQUAD defended proxy ~1 turn slower)"),
     "lorehold_spirits": dict(
@@ -325,7 +325,7 @@ CLOCKS = {
         lab=("er_speed_lab", "clock"),
         sel=("combo player dead (decap)", "table dead"),
         grid=[4, 5, 6, 7, 8, 10, 12],
-        decap=[0, 1, 11, 47, 78, 96, 99], table=[0, 0, 1, 7, 16, 58, 86],
+        decap=[0, 1, 11, 47, 77, 96, 99], table=[0, 0, 1, 7, 16, 57, 85],
         med=("T8", "T10"), never=(1, 12), src="lab er_speed_lab @8k (Zuko MV3 fix 2026-06-29)"),
     "zero_sum_game": dict(
         name="Zero-Sum Game", score="16", disrupt_class="none",
@@ -338,13 +338,13 @@ CLOCKS = {
         name="Curse of the Scarab", score="17", disrupt_class="warn",
         lab=("cos_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[3, 12, 30, 54, 74, 86, 96, 99], table=[0, 1, 3, 11, 26, 45, 75, 91],
+        decap=[3, 12, 30, 55, 74, 86, 96, 99], table=[0, 1, 3, 11, 27, 45, 75, 91],
         med=("T8", "T11"), never=(1, 9), src="lab cos_clock_lab @8k · Diregraf no-self-token fix 2026-06-29 (~1pp; med T8/T11 holds)"),
     "bumbleflower": dict(
         name="Ms. Bumbleflower", score="16", disrupt_class="warn",
         lab=("bmf_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[1, 7, 36, 78, 95, 98, 100, 100], table=[0, 1, 2, 5, 15, 35, 86, 98],
+        decap=[1, 6, 35, 78, 95, 98, 100, 100], table=[0, 1, 2, 6, 17, 37, 87, 98],
         med=("T8", "T11"), never=(0, 2),
         src="lab bmf_clock_lab @40k (2026-07-03 quiet-exits package: +Approach/+Alarm/"
             "+Wizard Class on this-bunny-goes-to-market-20260703.txt; close-mixture "
@@ -369,7 +369,7 @@ CLOCKS = {
         name="Lightning War", score="19", disrupt_class="warn",
         lab=("lw_clock_lab", "bestline"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[11, 28, 42, 56, 71, 84, 96, 99], table=[11, 28, 38, 45, 52, 59, 73, 84],
+        decap=[11, 28, 42, 56, 71, 84, 96, 99], table=[11, 28, 38, 45, 52, 59, 73, 85],
         med=("T8", "T9"), never=(1, 16),
         src="lab lw_clock_lab @8k bestline (Backlog #11: burn race + Reiterate/Seething Song "
             "combo raced on ONE game; was race-only decap T10/table >T14, combo invisible) "
@@ -381,7 +381,7 @@ CLOCKS = {
         name="The Grand Design", score="18", disrupt_class="warn",
         lab=("gd_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
         grid=[4, 5, 6, 7, 8, 9, 10, 12],
-        decap=[0, 0, 3, 12, 33, 59, 79, 95], table=[0, 0, 0, 0, 2, 6, 13, 38],
+        decap=[0, 0, 3, 12, 33, 59, 78, 95], table=[0, 0, 0, 0, 2, 5, 12, 38],
         med=("T9", ">T12"), never=(5, 62),
         src="lab gd_clock_lab @40k (2026-06-23 ramp+Craterhoof swap; --refresh)"),
     "crystal_sickness": dict(

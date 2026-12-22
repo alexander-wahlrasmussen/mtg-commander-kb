@@ -182,6 +182,7 @@ MAZE_INCLUDE = {"maze of ith", "glacial chasm", "moat", "solitary confinement",
 def load_oracle():
     if ORACLE:
         return
+    faces = {}     # full names outrank face names: "Demonic Tutor" is the sorcery, not a prepare card's half
     data = json.loads((ROOT / "collection" / "oracle-cards.json").read_text(encoding="utf-8"))
     for c in data:
         nm = c.get("name", "").lower()
@@ -200,8 +201,10 @@ def load_oracle():
         if " // " in nm:
             for part in nm.split(" // "):
                 p = part.strip()
-                if not ORACLE.get(p, "").strip():
-                    ORACLE[p] = txt
+                faces.setdefault(p, txt)
+    for p, txt in faces.items():
+        if not ORACLE.get(p, "").strip():
+            ORACLE[p] = txt
 
 
 def otext(name):

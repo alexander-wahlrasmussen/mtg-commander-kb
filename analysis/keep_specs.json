@@ -967,8 +967,10 @@
     ],
     "tutors_unbridged": [],
     "ramp": [
+      "ancient copper dragon",
       "arcane signet",
       "bottle-cap blast",
+      "dori, bearer of friends",
       "firdoch core",
       "flywheel racer",
       "gimli of the glittering caves",
@@ -977,19 +979,18 @@
       "liquimetal torque",
       "magda, the hoardmaster",
       "plundering barbarian",
-      "professional face-breaker",
       "rite of flame",
       "simian spirit guide",
       "sol ring",
       "springleaf drum",
-      "storm-kiln artist",
       "strike it rich",
       "three tree mascot",
       "xorn"
     ],
     "selection": [
       "pyrite spellbomb",
-      "smuggler's copter"
+      "smuggler's copter",
+      "\u00f3in the brave"
     ],
     "n_selection_needed": 2,
     "mixed": "Treasure-gated: keep wants a Dwarf + a tapper (Vehicle / Drum); Magda fetches the loop",
@@ -1005,7 +1006,9 @@
     "hi_curve": true,
     "cmdr": "dack fayden, helping hand",
     "cmdr_cmc": 6.0,
-    "key_cards": [],
+    "key_cards": [
+      "radiant solar"
+    ],
     "key_extra": [],
     "n_key_needed": 1,
     "tutors": [],
