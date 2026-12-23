@@ -1,0 +1,80 @@
+1 Pitiless Plunderer
+1 Gravecrawler
+1 Warren Soultrader
+1 Stridehangar Automaton
+1 Quina, Qu Gourmet
+1 Malevolent Rumble
+1 Marionette Apprentice
+1 Agent of the Iron Throne
+1 Ashaya, Soul of the Wild
+1 Buried Alive
+1 Badgermole Cub
+1 Ashnod's Altar
+1 Carrion Feeder
+1 Altar of Dementia
+1 Kokusho, the Evening Star
+1 Yawgmoth, Thran Physician
+1 Cauldron of Essence
+1 Nadier's Nightblade
+1 Al Bhed Salvagers
+1 Gray Merchant of Asphodel
+1 Sephiroth, Fabled SOLDIER // Sephiroth, One-Winged Angel
+1 Dina's Guidance
+1 Diabolic Intent
+1 Grim Servant
+1 Increasing Ambition
+1 Unmarked Grave
+1 Entomb
+1 Demonic Tutor
+1 Defense of the Heart
+1 Stitcher's Supplier
+1 Satyr Wayfinder
+1 Ripples of Undeath
+1 Hermit Druid
+1 Birthing Ritual
+1 Animate Dead
+1 Dark Matter Manipulator
+1 Invasion of Ikoria // Zilortha, Apex of Ikoria
+1 The Creation of Avacyn
+1 Grave Pact
+1 Phyrexian Arena
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Resilience
+1 Birds of Paradise
+1 Delighted Halfling
+1 Sakura-Tribe Elder
+1 Nature's Lore
+1 Farseek
+1 Studious First-Year // Rampant Growth
+1 Emeritus of Abundance // Regrowth
+1 Town Greeter
+1 Haywire Mite
+1 Spore Frog
+1 Putrefy
+1 Tear Asunder
+1 Toxic Deluge
+1 Heroic Intervention
+1 Skullclamp
+1 Midnight Reaper
+1 Morbid Opportunist
+1 The One Ring
+1 Reanimate
+1 Overgrown Tomb
+1 Woodland Cemetery
+1 Deathcap Glade
+1 Llanowar Wastes
+1 Vernal Fen
+1 Wastewood Verge
+1 Verdant Catacombs
+1 Fabled Passage
+1 Prismatic Vista
+1 Command Tower
+1 Boggart Trawler // Boggart Bog
+1 Boseiju, Who Endures
+1 Tranquil Thicket
+1 Desert of the Glorified
+11 Forest
+12 Swamp
+
+1 Meren of Clan Nel Toth
