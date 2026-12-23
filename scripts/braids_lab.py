@@ -18,7 +18,7 @@ three-card Pitiless Plunderer loops count as a win only with a drain card out.
 
   python scripts/braids_lab.py [--games 20000] [--list PATH]
 
-  python scripts/braids_lab.py --solo --list decks/considering/afterlife-insurance-meren-20261223-224434.txt
+  python scripts/braids_lab.py --solo --list decks/considering/afterlife-insurance-meren-20261223-232908.txt
 
 --solo runs a list under its own commander (Meren or Braids), models every Plunderer / Ashaya / Deathmantle
 loop it holds, tutors for the missing piece, and adds removal and answered-loop rows. NOTE: the Braids-vs-
@@ -102,12 +102,17 @@ AP, PP, AA, AD = "Marionette Apprentice", "Pitiless Plunderer", "Ashnod's Altar"
 CF, YA, GR, SK = "Carrion Feeder", "Yahenni, Undying Partisan", "Gravecrawler", "Reassembling Skeleton"
 ST_, QU, ND, GT = "Stridehangar Automaton", "Quina, Qu Gourmet", "Nim Deathmantle", "Grave Titan"
 AS, BA = "Ashaya, Soul of the Wild", "Myr Battlesphere"
-EB = ("Toph, the Blind Bandit", "Badgermole Cub", "Badgermole", "Bumi, Eclectic Earthbender")
+EB = ("Toph, the Blind Bandit", "Badgermole Cub", "Badgermole", "Bumi, Eclectic Earthbender",
+      "Earthbending Student", "Earth Kingdom General")
+TM = "Toph, Earthbending Master"
 K.update({
     ME: (4, "C", 3, dict(engine=1)), AD: (2, "A", 0, dict(outlet=1)), QU: (3, "C", 1, {}), ST_: (3, "C", 1, {}),
     ND: (2, "A", 0, {}), AS: (5, "C", 5, {}), BA: (7, "C", 4, dict(tok=4)),
     EB[0]: (3, "C", 2, dict(eb=1)), EB[1]: (2, "C", 2, dict(eb=1)), EB[2]: (5, "C", 2, dict(eb=1)),
-    EB[3]: (5, "C", 4, dict(eb=1)),
+    EB[3]: (5, "C", 4, dict(eb=1)), EB[4]: (3, "C", 1, dict(eb=1)), EB[5]: (4, "C", 2, dict(eb=1)),
+    TM: (4, "C", 2, dict(xpland=1)), "Avatar Kyoshi, Earthbender": (8, "C", 6, dict(kyo=1)),
+    "Earth Village Ruffians": (3, "C", 3, dict(ruff=1, fodder=3)), "Beifong's Bounty Hunters": (4, "C", 4, dict(bounty=1)),
+    "Earthbender Ascension": (3, "E", 0, dict(ramp=1, eb=1)),
     "Cauldron of Essence": (3, "A", 0, dict(zula=1, cauldron=1)), "Poison-Tip Archer": (4, "C", 2, dict(zula=1)),
     "Dina's Guidance": (3, "S", 0, dict(tutor="C", bin=1)), "Entomb": (1, "S", 0, dict(tutor="C", bin=2)),
     "Unmarked Grave": (2, "S", 0, dict(tutor="N", bin=2)), "Vile Entomber": (4, "C", 2, dict(tutor="C", bin=2)),
@@ -126,6 +131,7 @@ K.update({
     "Putrefy": (3, "S", 0, dict(kill=1)), "Beast Within": (3, "S", 0, dict(kill=1)),
     "Noxious Gearhulk": (6, "C", 5, dict(gear=1)), "Heroic Intervention": (2, "S", 0, dict(shield=1)),
 })
+TP = "Teacher's Pest"
 WT, MK, TD, GY = "Warren Soultrader", "Mikaeus, the Unhallowed", "Twilight Diviner", "Gray Merchant of Asphodel"
 KO = "Kokusho, the Evening Star"
 K.update({WT: (3, "C", 3, dict(outlet=1, trader=1)), MK: (6, "C", 5, dict(mik=1)), TD: (3, "C", 3, dict(diviner=1))})
@@ -174,6 +180,8 @@ K.update({                                              # cards from the physica
     "Whisper, Blood Liturgist": (4, "C", 2, dict(whisper=1)), "Corpse Augur": (4, "C", 4, dict(caugur=1, fodder=1)),
     "Tom, Bert, and William": (5, "C", 5, dict(tom=1)), "Endless Obedience": (6, "S", 0, dict(rean=1)),
     "Birthing Ritual": (2, "E", 0, dict(ritual=1)), "Obscuring Haze": (3, "S", 0, dict(shield=1)),   # Haze: a blank here
+    "Brightcap Badger // Fungus Frolic": (4, "C", 3, dict(badger=1)),    # a Saproling each end step; Frolic not modelled
+    "Teacher's Pest": (2, "C", 1, dict(fodder=3, back=2)),
     "Lich's Relic": (3, "S", 0, dict(kill=3)), "Tear Asunder": (4, "S", 0, dict(kill=1)),
     "Binding the Old Gods": (4, "S", 0, dict(kill=1, late=1)),
 })
@@ -216,7 +224,7 @@ def load_colors(deck):
             LCOL[n] = "F" if n in FETCH else "W" if b and g or "any color" in t else "B" if b else "G" if g else "C"
 
 
-LEGENDS = {AY, "Sméagol, Helpful Guide", "Whisper, Blood Liturgist", "Tom, Bert, and William", "Massacre Girl, Most Wanted", "Vanille, Cheerful l'Cie", MK, AS, YA, QU, TG, BR, ME, EB[0], EB[3], "Kokusho, the Evening Star", "Sheoldred, Whispering One",
+LEGENDS = {AY, TM, "Avatar Kyoshi, Earthbender", "Sméagol, Helpful Guide", "Whisper, Blood Liturgist", "Tom, Bert, and William", "Massacre Girl, Most Wanted", "Vanille, Cheerful l'Cie", MK, AS, YA, QU, TG, BR, ME, EB[0], EB[3], "Kokusho, the Evening Star", "Sheoldred, Whispering One",
            "Yawgmoth, Thran Physician", "Shirei, Shizo's Caretaker"}
 
 
@@ -234,8 +242,8 @@ def lines_for(deck):
             out.add((frozenset({MK, YW, x}), "Mikaeus"))
     for o in outs:
         drains = [()] if o == AD else [(x,) for x in (GAIN if o in (YW, WT) else PAY) if x in d]
-        for w in [x for x in (GR, SK, ST_, QU) if x in d and PP in d]:
-            if w == SK and o != AA:
+        for w in [x for x in (GR, SK, TP, ST_, QU) if x in d and PP in d]:
+            if w == SK and o not in (AA, WT) or w == TP and o != WT:    # two mana a loop: Plunderer plus the outlet's
                 continue
             for x in drains:
                 if not x or pays(x[0], w):
@@ -419,7 +427,7 @@ class Game:
     def access(self):
         """Names we can count on: in play, in hand, or a creature our recursion can reach."""
         acc = {p.name for p in self.bf} | set(self.hand)
-        acc |= {n for n in self.gy if n in (GR, SK)}
+        acc |= {n for n in self.gy if n in (GR, SK, TP)}
         if self.on(ME) or self.prep and self.on(GX) or self.has("recl") or \
                 any("rean" in K[n][3] or "tohand" in K[n][3] for n in self.hand if n in K):
             acc |= {n for n in self.gy if K[n][1] == "C"}
@@ -433,7 +441,7 @@ class Game:
 
     def infinite(self):
         on = {p.name for p in self.bf}
-        acc = on | {n for n in self.gy if n in (GR, SK)}
+        acc = on | {n for n in self.gy if n in (GR, SK, TP)}
         for cards, how in self.lines:
             if not cards <= acc:
                 continue
@@ -526,6 +534,12 @@ class Game:
         if p.kind != "C":
             return
         self.died = True
+        if "ruff" in fx:
+            self.bend()
+        if "ebl" in fx:                                 # it returns: landfall
+            self.xp += len(self.has("xpland"))
+        elif self.has("bounty") and p.pw > 0 and (p.tok or not self.on(AS)):
+            self.bend()
         if "caugur" in fx:
             self.draw(sum(K[n][1] == "C" for n in self.gy))
         if self.has("mik") and not p.tok and p.name not in HUMANS and p.name in self.gy and "und" not in fx:
@@ -593,12 +607,17 @@ class Game:
         if self.has("diviner") and not self.divd and name != TD and K[name][1] == "C":
             self.divd = True
             _, kind, pw, fx = K[name]
-            q = Perm("token" if name in (GR, SK) else name, kind, pw, dict(fx, fodder=3), True)
+            q = Perm("token" if name in (GR, SK, TP) else name, kind, pw, dict(fx, fodder=3), True)
             q.fx.pop("back", None)
             self.bf.append(q)
             self.etb(q, T)
             if name in LEGENDS:                         # legend rule: the copy dies at once
                 self.dies(q, T)
+
+    def bend(self):
+        """Earthbend: one land is a creature until it dies, and then it is a plain land again."""
+        if len(self.has("ebl")) < self.lands:
+            self.bf.append(Perm("stolen", "C", 1, dict(fodder=4, ebl=1)))
 
     def etb(self, p, T):
         fx = p.fx
@@ -616,6 +635,8 @@ class Game:
         if "edn" in fx:
             for o in self.alive():
                 self.edict(o, T, True)
+        if "eb" in fx and self.lands:                   # the earthbent land: one free sacrifice, then a plain land again
+            self.bend()
         if "tide" in fx:
             self.sagas.append([p, 1, None])
         if "avacyn" in fx:                              # chapter I exiles the card at once
@@ -867,7 +888,7 @@ class Game:
                 return
             b = fx.get("bin", 0)
             back = self.on(ME) and self.xp >= K[want][0] or any("rean" in K[n][3] for n in self.hand if n in K)
-            (self.gy if b == 2 or b == 1 and back or want in (GR, SK) and b else self.hand).append(want)
+            (self.gy if b == 2 or b == 1 and back or want in (GR, SK, TP) and b else self.hand).append(want)
 
     def best_dead(self):
         c = [n for n in self.gy if K[n][1] == "C"]
@@ -977,9 +998,14 @@ class Game:
                         break
                     if not self.island(c):
                         self.gy.append(c)
+        self.seen = self.lands
         tapped = self.landdrop()
         mana = self.lands - tapped + sum(p.fx["rock"] for p in self.bf if "rock" in p.fx)
         src = self.sources(tapped)
+        if self.on("Badgermole Cub"):                   # an extra G for each creature tapped for mana
+            extra = len(self.has("dork")) + min(len(self.has("ebl")), max(0, self.lands - tapped))
+            mana += extra
+            src += ["G"] * extra
         if used and mana:
             mana -= 1
             src and src.remove("G" if "G" in src else "W" if "W" in src else src[0])
@@ -1040,7 +1066,13 @@ class Game:
                 self.hand.remove(n)
             fx = K[n][3]
             if K[n][1] == "C" and self.has("endrek") and n != "Endrek Sahr, Master Breeder":
+                k = len(self.bf)
                 self.token(min(K[n][0], 6))
+                for q in self.bf[k:]:
+                    q.fx["thrull"] = 1
+                if len(self.has("thrull")) >= 7:
+                    for q in self.has("endrek"):
+                        self.dies(q, T)
             if K[n][1] != "S":
                 self.enter(n, T)
                 if "rock" in fx and n != "Solar Transformer" and "dork" not in fx:
@@ -1201,6 +1233,12 @@ class Game:
                     c = min(self.hand, key=lambda c: (c in self.whole, not self.island(c)))
                     self.hand.remove(c)
                     self.island(c) or self.gy.append(c)
+        for p in self.has("xpland"):
+            if not p.new:                               # she (or a hasty land) attacks; lands before that uncounted
+                self.xp += self.lands - self.seen
+                self.xp and self.bend()
+        for _ in self.has("kyo"):
+            self.bend()
         payoff = sum(len(self.has(d)) for d in DRAINS)
         if self.has("outlet") and (self.has("pact") or self.has("yawg") or payoff >= 2 or self.on(ME)):
             n = 0
@@ -1270,6 +1308,8 @@ class Game:
                     self.back += 1
                 else:
                     self.hand.append(b)
+        for _ in self.has("badger"):
+            self.token()
         self.ritual(T)                                  # stacked under Meren's trigger, so it sees her return
         if not self.on("Thought Vessel"):
             while len(self.hand) > 7:                   # spare lands first, then the least useful card
