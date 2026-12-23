@@ -387,6 +387,14 @@ EXTRA_COMMANDERS = {
     # 2026-12-07 mono-G Beorn Bear stompy candidate (decks/considering/) — free-pool build
     # + buy-upgraded sibling; name provisional
     "bear-market": "Beorn the Fierce",
+    # 2026-12-22 black / aristocrats / graveyard search (decks/considering/), lab
+    # grave_clock_lab.py; PROP_Gitrog_Compound_Interest.md; names provisional
+    "compound-interest-gitrog": "The Gitrog Monster",
+    "night-shift-eirdu": "Eirdu, Carrier of Dawn // Isilu, Carrier of Twilight",
+    "skeleton-staff-iname": "Iname, Death Aspect",
+    # 2026-12-23 Bracket 3 mono-B sacrifice (Tergrid in the 99), lab braids_lab.py; name provisional
+    "constructive-dismissal-braids": "Braids, Arisen Nightmare",
+    "afterlife-insurance-meren": "Meren of Clan Nel Toth",
 }
 
 # Display names for non-roster decks that deck_sim labels (the rest fall back to the stem).
@@ -531,14 +539,14 @@ KILL_TREES = {
         "root": "The Scarab God resolved (~T5)<br/>flood the board with Zombies (tribal + tokens + reanimation)<br/>Zombie count drives drain, draw & combat",
         "background": ("a wide Zombie board live",
                        "each opponent loses X = Zombies you control, every upkeep (no mana/attack)",
-                       "table ~T11", "table"),
+                       "table ~T10", "table"),
         "lines": [
             ("gary", "Gray Merchant of Asphodel ETB<br/>(devotion 6–10; recur via Reanimate / Necromancy / Scarab activated)",
              "each opponent loses your black devotion on ETB; recurs for repeat bursts", "table (fastest non-combo)", "table"),
-            ("loop", "Warren Soultrader + Gravecrawler + Plague Belcher<br/>(Rule 0)",
-             "sac/recast Gravecrawler loop → each cycle drains 1; up to 39 at 40 life", "table T8+", "combo"),
             ("storm", "Rooftop Storm + Necroduality + Diregraf Colossus",
              "empty a Zombie hand for free → 12+ Zombies → 12+ Scarab drain next upkeep", "table T9–10", "table"),
+            ("loop", "Rooftop Storm + Gravecrawler + Carrion Feeder<br/>+ Plague Belcher or Diregraf Captain (rare)",
+             "sacrifice and recast Gravecrawler for free → each death drains 1", "late, no tutors", "combo"),
             ("combat", "lord-pumped Zombies (Death Baron / Warchief / Mikaeus)<br/>+ Cyclonic Rift (overload) clears blockers (fallback)",
              "focus-fire one opponent with a 4/4+ wide board", "decap T8", "combat"),
         ],
@@ -834,9 +842,9 @@ KILL_TREE_POD = {
     "curse_of_the_scarab": {
         "lines": [
             "Gray Merchant of Asphodel makes each opponent lose life equal to your devotion to black when it enters, and the deck keeps bringing it back with Reanimate, Necromancy and The Scarab God.",
-            "Warren Soultrader, Gravecrawler and Plague Belcher make a loop (agreed with the pod): each cycle costs you 1 life and makes each opponent lose 1, as many times as your life allows.",
+            "Rooftop Storm makes every Zombie spell free. Necroduality copies each nontoken Zombie that enters and Diregraf Colossus adds a token for each one cast, so a full hand becomes a huge drain at your next upkeep.",
         ],
-        "titles": ["Gray Merchant of Asphodel", "Warren Soultrader + Gravecrawler"],
+        "titles": ["Gray Merchant of Asphodel", "Rooftop Storm + Necroduality"],
         "clocks": ["kills the table; its fastest way without the combo", None],
     },
     "dark_lords_army": {
@@ -1102,7 +1110,7 @@ BRACKET_TARGETS = {
     "lorehold_spirits": 4,
     "exiles_return": 4,
     "zero_sum_game": 4,
-    "curse_of_the_scarab": 4,
+    "curse_of_the_scarab": 3,     # Zombie typal since 2026-12-23: 2 GC, no two-card combos
     "bumbleflower": 4,
     "eldrazi_stampede": 4,
     "dark_lords_army": 4,

@@ -222,7 +222,7 @@ We build to Bracket 3 or 4. House rules on top of these limits: `REF_Bracket_3_H
 | Creative Destruction | 4 | Crop Rotation, Gamble, Natural Order | 3 of 6 |
 | Croak and Dagger | 4 | Bolas's Citadel, Fierce Guardianship, Mana Drain, Seedborn Muse | 4 of 6 |
 | Crystal Sickness | 4 | **Chrome Mox**, Fierce Guardianship, Mana Drain, **Mox Amber**, **Mox Opal**, The One Ring | 6 of 6 |
-| Curse of the Scarab | 4 | Cyclonic Rift, Demonic Tutor, Entomb, Fierce Guardianship | 4 of 6 |
+| Curse of the Scarab | 3 | Cyclonic Rift, Fierce Guardianship | 2 of 3 |
 | Eldrazi Stampede Chaos | 4 | **Ancient Tomb**, **Mana Vault**, The One Ring | 3 of 6 |
 | Forced Liquidation | 4 | Demonic Tutor, Displacer Kitten, **Mana Vault**, Notion Thief | 4 of 6 |
 | Lightning War | 4 | Fierce Guardianship, **Gemstone Caverns**, Gifts Ungiven, Mystical Tutor | 4 of 6 |

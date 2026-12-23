@@ -48,6 +48,10 @@ standing upgrade swap, with sourcing for each card.*
 > (`dla_ring_lab.py --mode clock` 2026-12-22, no blockers; T8/T9 with them). P(win) vs the combo pod 24% → 64%. **Physical swap owed:**
 > `Assembly_Guide_2026-12-21.md`. It takes the last free Worn Powerstone. Freed: Underworld Dreams, Dauthi Voidwalker, Yawgmoth, Reanimate, Diabolic Intent
 > and the rest of the old engine.
+> **2026-12-23 — Curse of the Scarab becomes Zombie typal, Bracket 3** → `decks/curse-of-the-scarab-20261223.txt`. Out: Warren Soultrader, Entomb,
+> Demonic Tutor, Bone Miser. In: Loyal Subordinate, Prophet of the Scarab, Bladestitched Skaab (all free copies) and Diregraf Captain (€0.51, not in the
+> 2026-12-18 export). Clock T8 decap / T10 table (`cos_clock_lab.py` 2026-12-23, no blockers), T9 / T10 with them. **Physical swap owed.** Freed: Warren
+> Soultrader (for the Meren proposal), one Entomb, one Demonic Tutor, Bone Miser.
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement
 > pool) — the precon arrived; promoted to the active roster (`creative-destruction-20260711.txt`, 100% owned,
 > 16-deck roster). See §1c. *(Was: queued as a proposal 2026-07-05 pending the precon.)*

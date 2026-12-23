@@ -1,0 +1,92 @@
+1 Dakmor Salvage
+1 Putrid Imp
+1 Olivia's Dragoon
+1 Cabal Initiate
+1 Wild Mongrel
+1 Noose Constrictor
+1 Oona's Prowler
+1 Iron-Shield Elf
+1 Oblivion Crown
+1 Songbird, Sonic Screamer
+1 Skirge Familiar
+1 Entomb
+1 Unmarked Grave
+1 Crop Rotation
+1 Expedition Map
+1 Sylvan Scrying
+1 Carnivorous Cultivator // Enroot
+1 Wight of the Reliquary
+1 Urza's Cave
+1 Life from the Loam
+1 Diabolic Intent
+1 Grim Servant
+1 Increasing Ambition
+1 Worldly Tutor
+1 Songs of the Damned
+1 Exsanguinate
+1 Gaea's Blessing
+1 Lotus Petal
+1 Syr Konrad, the Grim
+1 Sol Ring
+1 Arcane Signet
+1 Talisman of Resilience
+1 Chrome Mox
+1 Birds of Paradise
+1 Delighted Halfling
+1 Lotus Cobra
+1 Nature's Lore
+1 Farseek
+1 Sakura-Tribe Elder
+1 Rampant Growth
+1 Skull Prophet
+1 Malakir Rebirth // Malakir Mire
+1 Heroic Intervention
+1 Snakeskin Veil
+1 Royal Treatment
+1 Nature's Claim
+1 Beast Within
+1 Putrefy
+1 Bitter Triumph
+1 Feed the Swarm
+1 Tear Asunder
+1 Culling Ritual
+1 Opposition Agent
+1 Reanimate
+1 Necromancy
+1 Animate Dead
+1 Living Death
+1 Street Wraith
+1 Tireless Tracker
+1 Diabolic Tutor
+1 World Map
+1 Vile Entomber
+1 Skullclamp
+1 The One Ring
+1 Crypt of Agadeem
+1 Bojuka Bog
+1 Overgrown Tomb
+1 Woodland Cemetery
+1 Deathcap Glade
+1 Llanowar Wastes
+1 Nurturing Peatland
+1 Wastewood Verge
+1 Temple of Malady
+1 Verdant Catacombs
+1 Fabled Passage
+1 Evolving Wilds
+1 Terramorphic Expanse
+1 Prismatic Vista
+1 Bloodstained Mire
+1 Polluted Delta
+1 Marsh Flats
+1 Misty Rainforest
+1 Boseiju, Who Endures
+1 Strip Mine
+1 Ghost Quarter
+1 Command Tower
+1 Tranquil Thicket
+1 Desert of the Glorified
+6 Forest
+5 Swamp
+
+1 The Gitrog Monster

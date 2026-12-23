@@ -107,7 +107,7 @@ Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physi
 | Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps) verified on the 2026-12-18 CSV. Mystic Forge + Etherium Sculptor still also sit in the Crystal Sickness list (own 1 each), so the pool is 1 copy short of each until that list drops them |
 | Collateral Damage         | The Great Goblin            | 98%        | **Promoted 2026-12-20.** Kiki-Jiki in the post; Imperial Recruiter needs a 3rd copy; S.H.I.E.L.D. Spy Satellite is an alias gap (owned as Fellwar Stone) |
 | Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
-| Curse of the Scarab       | The Scarab God              | 100%       | —                                  |
+| Curse of the Scarab       | The Scarab God              | 99%        | **Zombie-typal swaps 2026-12-23** (`-20261223.txt`, 4 cards; physical swap owed). Diregraf Captain is not in the 2026-12-18 export: check for a copy or buy (€0.51) |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |
 | Forced Liquidation        | Kefka, Court Mage           | 100%       | **Physically assembled 2026-07-08** (final card — Lightning Greaves — from the DR teardown); DeckSafe-verified |
 | Foreign Aid               | Dack Fayden, Helping Hand   | 99%        | **Promoted 2026-12-20.** Vibranium Dynamo is an alias gap (owned reskin), not a buy |

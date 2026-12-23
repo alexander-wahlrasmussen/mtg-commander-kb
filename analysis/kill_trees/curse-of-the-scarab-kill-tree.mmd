@@ -11,12 +11,12 @@ flowchart TD
     S(["The Scarab God resolved (~T5)<br/>flood the board with Zombies (tribal + tokens + reanimation)<br/>Zombie count drives drain, draw & combat"]):::root
     S --> A1{"Gray Merchant of Asphodel ETB<br/>(devotion 6–10; recur via Reanimate / Necromancy / Scarab activated)"}:::ask
     A1 -- assembled --> K1["<b>each opponent loses your black devotion on ETB; recurs for repeat bursts</b><br/>⏱ table (fastest non-combo)"]:::table
-    A1 --> A2{"Warren Soultrader + Gravecrawler + Plague Belcher<br/>(Rule 0)"}:::ask
-    A2 -- assembled --> K2["<b>sac/recast Gravecrawler loop → each cycle drains 1; up to 39 at 40 life</b><br/>⏱ table T8+"]:::combo
-    A2 --> A3{"Rooftop Storm + Necroduality + Diregraf Colossus"}:::ask
-    A3 -- assembled --> K3["<b>empty a Zombie hand for free → 12+ Zombies → 12+ Scarab drain next upkeep</b><br/>⏱ table T9–10"]:::table
+    A1 --> A2{"Rooftop Storm + Necroduality + Diregraf Colossus"}:::ask
+    A2 -- assembled --> K2["<b>empty a Zombie hand for free → 12+ Zombies → 12+ Scarab drain next upkeep</b><br/>⏱ table T9–10"]:::table
+    A2 --> A3{"Rooftop Storm + Gravecrawler + Carrion Feeder<br/>+ Plague Belcher or Diregraf Captain (rare)"}:::ask
+    A3 -- assembled --> K3["<b>sacrifice and recast Gravecrawler for free → each death drains 1</b><br/>⏱ late, no tutors"]:::combo
     A3 --> A4{"lord-pumped Zombies (Death Baron / Warchief / Mikaeus)<br/>+ Cyclonic Rift (overload) clears blockers (fallback)"}:::ask
     A4 -- assembled --> K4["<b>focus-fire one opponent with a 4/4+ wide board</b><br/>⏱ decap T8"]:::combat
     A4 -- not yet --> STALL["grow the Zombie count + draw (Kindred Discovery); the upkeep drain is passive<br/>inevitability — board wipes feed the yard for Living Death, so don't fear them"]:::stall
     BG[["a wide Zombie board live"]]:::bg
-    BG -. always on .-> KBG["<b>each opponent loses X = Zombies you control, every upkeep (no mana/attack)</b><br/>⏱ table ~T11"]:::table
+    BG -. always on .-> KBG["<b>each opponent loses X = Zombies you control, every upkeep (no mana/attack)</b><br/>⏱ table ~T10"]:::table

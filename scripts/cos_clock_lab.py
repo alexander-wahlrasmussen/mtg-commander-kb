@@ -15,7 +15,7 @@ lines converge — like Genome/Radiation/Crystal Sickness, not a pure combat dec
       recurrable via the reanimation suite (Reanimate/Necromancy/Living Death).
     * Shepherd of Rot {T}: each player (you too) loses 1 per Zombie on the battlefield.
     * Plague Belcher: each opponent loses 1 per OTHER Zombie death (with a sac outlet).
-  COMBO  (kill_all): Warren Soultrader + Gravecrawler + Plague Belcher — sac Gravecrawler
+  COMBO  (kill_all; pre-2026-12-23 lists only, Soultrader is out of the deck since): Warren Soultrader + Gravecrawler + Plague Belcher — sac Gravecrawler
     to Soultrader (Treasure, lose 1), recast for {B}, Plague Belcher pings each
     opponent 1 per loop; ~39 loops at 40 life => whole table. Assembled = kill_all.
   COMBAT (hit_focus, DIVERGE): lord-pumped Zombies (Death Baron/Warchief/etc.) swing;
@@ -50,7 +50,7 @@ _spec = importlib.util.spec_from_file_location("speed_lab_core", Path(__file__).
 slc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(slc)
 ds = slc.ds
 
-DECK = ROOT / "decks" / "curse-of-the-scarab-20260510-215526.txt"
+DECK = ROOT / "decks" / "curse-of-the-scarab-20261223.txt"
 SEED = 20260613
 TURNS = 14
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14]
@@ -60,7 +60,8 @@ ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Dimir Signet": (2, 1),
          "Fellwar Stone": (2, 1), "Mind Stone": (2, 1), "Talisman of Dominance": (2, 1)}
 # per-Zombie power bonus from lords/anthems (Mikaeus pumps all non-Humans incl Zombies)
 LORDS = {"Death Baron": 1, "Lord of the Accursed": 1, "Undead Warchief": 2,
-         "Cemetery Reaper": 1, "Narfi, Betrayer King": 1, "Mikaeus, the Unhallowed": 1}
+         "Cemetery Reaper": 1, "Narfi, Betrayer King": 1, "Mikaeus, the Unhallowed": 1,
+         "Diregraf Captain": 1, "Bladestitched Skaab": 1}
 KINDRED = "Kindred Discovery"
 COLOSSUS = "Diregraf Colossus"
 NECRODUALITY = "Necroduality"
@@ -70,6 +71,8 @@ SHEPHERD = "Shepherd of Rot"
 GRAVEBORN = "Graveborn Muse"
 ROOFTOP = "Rooftop Storm"
 SCARAB = "The Scarab God"
+SUBORDINATE = "Loyal Subordinate"         # lieutenant: each opponent loses 3 at your combat
+PROPHET = "Prophet of the Scarab"         # ETB: draw max(Zombies on bf, Zombie cards in yard)
 REANIMATE_TARGETS = {GARY, GRAVE_TITAN}        # what we cheat in early
 REANIMATORS = {"Reanimate": 1, "Necromancy": 3, "Dread Return": 4, "Victimize": 3}
 LOOP_PIECES = {"Warren Soultrader", "Gravecrawler", "Plague Belcher"}
@@ -97,6 +100,9 @@ LOOP_PIECES = {"Warren Soultrader", "Gravecrawler", "Plague Belcher"}
 # on every creature death in normal play (goldfish-blind); if ever added, prefer the
 # wipe-proof enchantment Bastion of Remembrance over the 1/1 Zulaport in this
 # wipe-inviting deck. Committed deck left as-is.
+# SUPERSEDED 2026-12-23: scarab_build_lab.py casts the tutors and lets The Scarab God copy loop
+# pieces, and there the Soultrader loop won ~15% of games. The deck then became Zombie typal and
+# dropped Soultrader, Entomb and Demonic Tutor, so only the Rooftop engine can still assemble here.
 CARRION = "Carrion Feeder"
 PAYOFF2 = {"Zulaport Cutthroat", "Bastion of Remembrance", "Blood Artist"}
 COMBO_TRACK = LOOP_PIECES | {CARRION, ROOFTOP} | PAYOFF2
@@ -170,6 +176,7 @@ class Trial:
         self.graveborn = False
         self.rooftop = False
         self.shepherd = False
+        self.subordinate = False
         self.gary_yard = False      # Gary reanimatable
         self.titan_yard = False
         self.titan_bf = False       # Grave Titan on bf -> +2 tokens per attack
@@ -235,7 +242,7 @@ def apply_wipe(t, T):
     else:
         t.yard_z += t.nontoken_bf           # nontoken zombies -> reanimation fuel
         t.z = 0; t.nontoken_bf = 0
-        t.colossus = t.cryptbreaker = t.graveborn = t.shepherd = False
+        t.colossus = t.cryptbreaker = t.graveborn = t.shepherd = t.subordinate = False
         if t.titan_bf:
             t.titan_bf = False; t.titan_yard = True
 
@@ -343,6 +350,7 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
             if nm == ROOFTOP: t.rooftop = True
             if nm == GRAVEBORN: t.graveborn = True
             if nm == SHEPHERD: t.shepherd = True
+            if nm == SUBORDINATE: t.subordinate = True
             if nm == "Liliana, Death's Majesty": t.lili = True
             if nm == "Mikaeus, the Unhallowed": t.mikaeus = True   # undying blanket (wipe survival)
             if nm == "Cryptbreaker": t.cryptbreaker = True
@@ -363,6 +371,8 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
                 t.zombie_etb(t.yard_z); t.yard_z = 0  # mass reanimation dump
             elif zcre:
                 t.cast_zombie_spell(rec, colossus_active=colossus_active)
+                if nm == PROPHET:                     # counts itself (already in new_z)
+                    t.gdraw(max(t.z + t.new_z, t.yard_z))
 
         # cheap surveil selection (variant lever): unconditional draw + yard-fill.
         # Data-driven -> committed deck (no surveil) runs identically. Generous.
@@ -400,6 +410,10 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
         if tbl.done:
             return tbl.decap, tbl.table, t.combo_turn, t.recover_delay
 
+        # Loyal Subordinate: beginning of combat, with The Scarab God out (no haste needed)
+        if t.subordinate and t.scarab:
+            tbl.hit_all(3, T)
+
         # ---- COMBAT (focus-fire) ----
         if t.z >= 1:
             tbl.hit_focus(t.z * (2 + t.lord_pow), T)
@@ -417,14 +431,14 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
 def mode_clock(index, aliases, trials):
     print(f"\n### CLOCK — Curse of the Scarab kill-turn goldfish   trials={trials} seed={SEED}")
     print("    Scarab upkeep + Gary + Shepherd hit ALL opponents (converge); combat")
-    print("    focus-fires; the Soultrader loop is a table kill. decap / table split.\n")
+    print("    focus-fires (the Soultrader loop only exists in older lists). decap / table split.\n")
     library, commander = slc.load_parsed(DECK, index, aliases)
     pips = load_black_pips([nm for nm, _ in library] + [commander])
     rng = random.Random(SEED)
     res = [goldfish_kill(library, index, pips, rng) for _ in range(trials)]
 
     slc.report_clock(res, SHOW, TURNS, trials)
-    print("\n  Claimed in Summary: Goldfish T7-9. Front-edge T7 odds above are the test.")
+    print("\n  Claimed in Summary: decap T8 / table T10.")
 
 
 def mode_combo(index, aliases, trials, deck=None):

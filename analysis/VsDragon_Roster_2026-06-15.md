@@ -134,6 +134,11 @@ attacker the dragons can't block (Brotherhood Regalia, Minas Morgul, Rogue's Pas
 against 80% flying blockers the decap median slips from T7 to T8 (`dla_ring_lab.py --block 0.8 --fly 1`), so the lab keeps it on "over"
 with its kill one turn late (`late=1`). **85% -> 96%**, #5 of the 19 decks modelled. Other rows moved by less than a point.
 
+## Addendum 2026-12-23 — Curse of the Scarab becomes Zombie typal
+
+Four swaps (two lords, a drain and a refill for Soultrader and the tutors). Still a combat deck the dragons can wall: **33% -> 39%**.
+Other rows moved by less than a point. `analysis/vs_dragon_roster.json` re-baked @40k.
+
 ## Audit caveats (load-bearing)
 
 - Toolkit counts are oracle-classified and **printed by the lab** — verify the matches.

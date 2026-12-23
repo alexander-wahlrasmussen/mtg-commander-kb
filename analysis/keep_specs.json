@@ -332,27 +332,22 @@
     "key_extra": [],
     "n_key_needed": 1,
     "tutors": [
-      "buried alive",
-      "demonic tutor",
-      "entomb"
+      "buried alive"
     ],
     "tutors_unbridged": [],
     "ramp": [
       "arcane signet",
       "black market connections",
-      "bone miser",
       "crowded crypt",
       "dimir signet",
       "fellwar stone",
       "mind stone",
       "sol ring",
-      "talisman of dominance",
-      "warren soultrader"
+      "talisman of dominance"
     ],
     "selection": [
       "arcane denial",
       "black market connections",
-      "bone miser",
       "cryptbreaker",
       "gempalm polluter",
       "graveborn muse",
@@ -361,6 +356,7 @@
       "liliana, dreadhorde general",
       "midnight reaper",
       "mind stone",
+      "prophet of the scarab",
       "skullclamp",
       "undead augur",
       "wilhelt, the rotcleaver"
