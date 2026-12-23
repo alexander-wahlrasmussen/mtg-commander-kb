@@ -89,7 +89,7 @@ Change in wins by T8, averaged over the blockers-only and 35% removal rows (`scr
 
 - **Other earthbenders:** Bumi, Eclectic Earthbender and Earth Kingdom General make the Ashaya loop for more mana. Toph, Earthbending Master, Avatar Kyoshi, Earthbender, Earth Village Ruffians and Beifong's Bounty Hunters do not make it.
 - **Teacher's Pest and Endrek Sahr:** level on speed, more fodder, but no help to the backup loop.
-- **Pet cards under consideration (user):** Toph, Earthbending Master (her landfall experience counts for Meren) for Midnight Reaper costs about 0.7 points by T8. Grave Researcher for Midnight Reaper costs about nothing. Both together, for Midnight Reaper and Phyrexian Arena, cost about a point.
+- **Pet cards, left out by the user on 2026-12-24:** Toph, Earthbending Master (her landfall experience counts for Meren) for Midnight Reaper costs about 0.7 points by T8. Grave Researcher for Midnight Reaper costs about nothing. Both together, for Midnight Reaper and Phyrexian Arena, cost about a point.
 - **Cutting Ashaya:** about a point faster by T8, but leaves almost nothing when Soultrader and Plunderer are gone.
 - **Timeless Witness:** in the previous version; made room for Buried Alive (+3.2), the best cut of nine tried.
 - **Grave Researcher:** 0.5 points behind Ripples of Undeath. The best pick for a longer game.
