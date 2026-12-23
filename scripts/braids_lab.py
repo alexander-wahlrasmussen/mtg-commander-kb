@@ -18,7 +18,7 @@ three-card Pitiless Plunderer loops count as a win only with a drain card out.
 
   python scripts/braids_lab.py [--games 20000] [--list PATH]
 
-  python scripts/braids_lab.py --solo --list decks/considering/afterlife-insurance-meren-20261223-232908.txt
+  python scripts/braids_lab.py --solo --list decks/considering/afterlife-insurance-meren-20261223-234937.txt
 
 --solo runs a list under its own commander (Meren or Braids), models every Plunderer / Ashaya / Deathmantle
 loop it holds, tutors for the missing piece, and adds removal and answered-loop rows. NOTE: the Braids-vs-
