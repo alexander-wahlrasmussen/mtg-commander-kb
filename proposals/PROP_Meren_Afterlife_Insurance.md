@@ -44,13 +44,13 @@ Small creatures die for value, Meren brings one back every turn, and the same cr
 
 ## What it costs
 
-About **€6** if Warren Soultrader comes from Curse of the Scarab, about **€21** if he is bought. Indicative Scryfall prices from 2026-11-23. Everything else is owned and free, counting Crystal Sickness as dismantled.
+About **€5** with Warren Soultrader and Buried Alive from Curse of the Scarab, about **€21** if both are bought. Indicative Scryfall prices from 2026-11-23. Everything else is owned and free, counting Crystal Sickness as dismantled.
 
 | Card | Price | Why it's needed |
 |---|---|---|
 | Warren Soultrader | €15.23 | Own 2, in Curse of the Scarab and Zero-Sum Game |
 | Zulaport Cutthroat | €1.63 | Own 1, in Zero-Sum Game |
-| Buried Alive | €1.32 | Own 2, in Curse of the Scarab and The Grand Design |
+| Buried Alive | €1.32 | Own 2, in The Grand Design and free from Curse of the Scarab since 2026-12-23 |
 | Diabolic Tutor | €1.10 | Not owned |
 | Bastion of Remembrance | €0.97 | Not owned |
 | Village Rites | €0.42 | Not owned |
@@ -82,14 +82,14 @@ Leave Zero-Sum Game's copy where it is.
 ## Before building
 
 - [ ] Pull Warren Soultrader from Curse of the Scarab (its list changed 2026-12-23).
-- [ ] Buy or proxy the other seven cards.
+- [ ] Buy or proxy the other six cards.
 - [ ] Take a fresh Moxfield export and re-check that the owned cards are still free.
 - [ ] Pick the final name.
 - [ ] If promoted: a registry entry and `BRACKET_TARGETS` = 3, a Summary, and the opponent-facing labs (`workflows/WF_New_Deck.md`).
 
 ## Pull sheet
 
-**(buy)** marks the seven cards to buy or proxy; **(Scarab)** comes out of Curse of the Scarab.
+**(buy)** marks the six cards to buy or proxy; **(Scarab)** comes out of Curse of the Scarab.
 
 ### Creature (31)
 - [ ] 1 Al Bhed Salvagers
@@ -134,7 +134,7 @@ Leave Zero-Sum Game's copy where it is.
 - [ ] 1 Worldly Tutor
 
 ### Sorcery (11)
-- [ ] 1 Buried Alive **(buy)**
+- [ ] 1 Buried Alive **(Scarab)**
 - [ ] 1 Diabolic Intent
 - [ ] 1 Diabolic Tutor **(buy)**
 - [ ] 1 Farseek

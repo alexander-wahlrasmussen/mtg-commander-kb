@@ -171,7 +171,7 @@
   "crystal_sickness": {
     "name": "Crystal Sickness",
     "axis": "over",
-    "p_win": 0.5706,
+    "p_win": 0.5705,
     "wraths": [
       "Toxic Deluge"
     ],
@@ -236,7 +236,7 @@
   "curse_of_the_scarab": {
     "name": "Curse of the Scarab",
     "axis": "combat",
-    "p_win": 0.3871,
+    "p_win": 0.3831,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"
@@ -267,7 +267,7 @@
   "bumbleflower": {
     "name": "Ms. Bumbleflower",
     "axis": "combat",
-    "p_win": 0.367,
+    "p_win": 0.3666,
     "wraths": [],
     "fogs": [
       "Comeuppance",
@@ -299,7 +299,7 @@
   "grand_design": {
     "name": "The Grand Design",
     "axis": "combat",
-    "p_win": 0.1994,
+    "p_win": 0.1995,
     "wraths": [
       "Cyclonic Rift",
       "Toxic Deluge"

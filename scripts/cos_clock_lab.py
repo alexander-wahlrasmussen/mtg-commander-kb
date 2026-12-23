@@ -50,7 +50,7 @@ _spec = importlib.util.spec_from_file_location("speed_lab_core", Path(__file__).
 slc = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(slc)
 ds = slc.ds
 
-DECK = ROOT / "decks" / "curse-of-the-scarab-20261223.txt"
+DECK = ROOT / "decks" / "curse-of-the-scarab-20261223-214022.txt"
 SEED = 20260613
 TURNS = 14
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14]
@@ -72,6 +72,8 @@ GRAVEBORN = "Graveborn Muse"
 ROOFTOP = "Rooftop Storm"
 SCARAB = "The Scarab God"
 SUBORDINATE = "Loyal Subordinate"         # lieutenant: each opponent loses 3 at your combat
+LAST_HOPE = "Liliana, the Last Hope"      # +1 a turn (nobody attacks here), emblem at 7: 2 + Zombies tokens each end step
+OVERSEER = "Gleaming Overseer"            # ETB: amass 1 = one more Zombie (menace/hexproof not modelled: no blockers)
 PROPHET = "Prophet of the Scarab"         # ETB: draw max(Zombies on bf, Zombie cards in yard)
 REANIMATE_TARGETS = {GARY, GRAVE_TITAN}        # what we cheat in early
 REANIMATORS = {"Reanimate": 1, "Necromancy": 3, "Dread Return": 4, "Victimize": 3}
@@ -181,6 +183,8 @@ class Trial:
         self.titan_yard = False
         self.titan_bf = False       # Grave Titan on bf -> +2 tokens per attack
         self.lili = False           # Liliana DM +1: a 2/2 token + mill each turn
+        self.hope = 0               # Last Hope loyalty (0 = not in play)
+        self.emblems = 0            # Last Hope emblems (survive wipes)
         self.cryptbreaker = False   # tap+discard -> a 2/2 token each turn
         self.yard_z = 0             # Zombie cards in yard (mass-reanimation fuel)
         self.loop = set()           # LOOP_PIECES in play
@@ -352,6 +356,7 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
             if nm == SHEPHERD: t.shepherd = True
             if nm == SUBORDINATE: t.subordinate = True
             if nm == "Liliana, Death's Majesty": t.lili = True
+            if nm == LAST_HOPE: t.hope = 3
             if nm == "Mikaeus, the Unhallowed": t.mikaeus = True   # undying blanket (wipe survival)
             if nm == "Cryptbreaker": t.cryptbreaker = True
             if nm == "Stitcher's Supplier": t.yard_z += 1   # mill 3 ~ 1 zombie
@@ -371,6 +376,8 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
                 t.zombie_etb(t.yard_z); t.yard_z = 0  # mass reanimation dump
             elif zcre:
                 t.cast_zombie_spell(rec, colossus_active=colossus_active)
+                if nm == OVERSEER:
+                    t.zombie_etb(1)                   # the Army token
                 if nm == PROPHET:                     # counts itself (already in new_z)
                     t.gdraw(max(t.z + t.new_z, t.yard_z))
 
@@ -394,6 +401,11 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
             t.zombie_etb(1); t.yard_z += 1            # +1 token + mill 2 (~1 zombie)
         if t.cryptbreaker and len(g.hand) > 1:
             t.zombie_etb(1)                           # tap + discard -> a 2/2 token
+
+        if t.hope >= 7:
+            t.hope -= 7; t.emblems += 1
+        elif t.hope:
+            t.hope += 1
 
         # Shepherd of Rot: tap -> each player loses 1 per Zombie on bf (converge)
         if t.shepherd and t.z:
@@ -419,6 +431,9 @@ def goldfish_kill(library, index, pips, rng, combo_extended=False, wipe=None):
             tbl.hit_focus(t.z * (2 + t.lord_pow), T)
         if tbl.done:
             return tbl.decap, tbl.table, t.combo_turn, t.recover_delay
+
+        for _ in range(t.emblems):                    # end step: two plus the Zombies you control
+            t.zombie_etb(2 + t.z + t.new_z)
 
         # post-wipe recovery: turns until the board that drains next upkeep
         # (matured + entered-this-turn) is threatening again ('recover' mode)

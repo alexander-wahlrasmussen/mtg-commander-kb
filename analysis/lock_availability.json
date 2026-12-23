@@ -146,16 +146,16 @@
         "val": 0.55
       },
       {
-        "name": "Damping Sphere",
-        "kind": "manatax",
-        "cost": 2,
-        "val": 2.5
-      },
-      {
         "name": "Thorn of Amethyst",
         "kind": "manatax",
         "cost": 2,
         "val": 1.0
+      },
+      {
+        "name": "Damping Sphere",
+        "kind": "manatax",
+        "cost": 2,
+        "val": 2.5
       }
     ]
   },

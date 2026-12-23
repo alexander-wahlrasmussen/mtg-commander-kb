@@ -8,10 +8,10 @@
 | **Colors** | Dimir (UB) |
 | **Archetype** | Zombie typal / drain |
 | **Pitch** | The Scarab God drains each opponent at your upkeep for every Zombie you control and turns creatures in any graveyard into 4/4 Zombie copies; the deck floods the board with Zombies and grinds the table out. |
-| **Bracket** | 3, by choice: low to mid power (2026-12-23). Two Game Changers, no tutors that find any card, no two-card combos. |
+| **Bracket** | 3, by choice: low to mid power (2026-12-23). Two Game Changers, no tutors, no two-card combos. |
 | **Game Changers** | Cyclonic Rift, Fierce Guardianship (2 of 3; fast mana 0 of 0) |
 | **Conversion Check** | **17/20** (5/4/4/4) |
-| **Kill Window** | Clock: **T8 decap** / **T10 table** (lab 2026-12-23, `cos_clock_lab.py`, 40k, no blockers). Against blockers: T9 decap / T10 table; with removal T10 / T11; with a board wipe on turn 6 T11 / T12 (`scarab_build_lab.py` 2026-12-23, 10k). Lord **combat** takes out the first player; the **Scarab, Gary and Loyal Subordinate drain** finishes the table. See `analysis/Curse_of_the_Scarab_Zombie_Typal_2026-12-23.md`; the first lab is `analysis/Curse_of_the_Scarab_Clock_Lab_2026-06-13.md` |
+| **Kill Window** | Clock: **T8 decap** / **T10 table** (lab 2026-12-23, `cos_clock_lab.py`, 40k, no blockers). Against blockers: T9 decap / T10 table; with removal T10 / T11; with a board wipe on turn 6 T11 / T12, all with planeswalkers attacked in half the rounds (`scarab_build_lab.py` 2026-12-23, 10k). Lord **combat** takes out the first player; the **Scarab, Gary and Loyal Subordinate drain** finishes the table. See `analysis/Curse_of_the_Scarab_Zombie_Typal_2026-12-23.md`; the first lab is `analysis/Curse_of_the_Scarab_Clock_Lab_2026-06-13.md` |
 | **Ramp** | 10 sources (1 burst / 8 repeatable) · 45 mana sources, 36 land with Agadeem's Awakening (`ramp_audit.py` 2026-12-23) |
 
 -----
@@ -32,7 +32,7 @@ Key rulings: The upkeep trigger counts zombies at resolution, so instant-speed z
 
 The deck floods the board with zombies through tribal synergy, token generation, and reanimation, then exploits zombie count for passive drain, card advantage, and lethal combat. Every zombie entering the battlefield simultaneously grows the army (Diregraf Colossus, Necroduality), replaces itself on death (Wilhelt, the Rotcleaver), triggers card draw (Kindred Discovery, Undead Augur), and increases the upkeep drain from The Scarab God.
 
-### Layer 1 — Zombie Lords (8 pieces)
+### Layer 1 — Zombie Lords (7 pieces)
 
 The deck runs a deep lord package that turns individually weak zombies into a lethal combat force:
 
@@ -42,21 +42,20 @@ The deck runs a deep lord package that turns individually weak zombies into a le
 - **Cemetery Reaper:** +1/+1 to zombies, pay {2}{B} and tap to exile a creature card from a graveyard and create a 2/2 zombie token. Lord + graveyard hate + token generation on one card.
 - **Zombie Master:** Gives all zombies swampwalk and "{B}: Regenerate this permanent." With Urborg, Tomb of Yawgmoth in play, swampwalk is unblockable. Regeneration protects against destroy-based removal and damage-based wipes.
 - **Narfi, Betrayer King:** +1/+1 to snow and zombie creatures. Costs {3}{U}{B} but can return from graveyard to battlefield for {S}{S}{S} — self-recurring lord that doesn't need to be cast from hand.
-
-- **Diregraf Captain:** Deathtouch. +1/+1 to other Zombies, and whenever another Zombie you control dies, *target* opponent loses 1 life. The cheapest lord here ({1}{U}{B}), and it turns chump blocks and sacrifices into reach.
 - **Bladestitched Skaab:** +1/+0 to other Zombies for {U}{B}. Power only, but it arrives on turn two.
 
 With two of the +1/+1 lords in play, 2/2 zombie tokens become 4/4s. Three make them 5/5s or larger.
 
 **Mikaeus, the Unhallowed** functions as a pseudo-lord — he gives all non-Human creatures +1/+1 and undying. He's not a zombie himself, but the +1/+1 buff to the entire army is a lord-equivalent stat boost, and undying means every zombie comes back once after dying. This makes board wipes cost opponents two wipes to fully clear the board.
 
-### Layer 2 — Zombie Token Generation (6 pieces)
+### Layer 2 — Zombie Token Generation (7 pieces)
 
 - **Grave Titan:** Creates two 2/2 zombie tokens on ETB and on each attack. Six power plus four tokens over two turns. One of the highest-impact single cards in the deck.
 - **Ghoulcaller Gisa:** {B}, {T}, sacrifice another creature: create X 2/2 zombies where X is the sacrificed creature's power. With a lord-pumped zombie, this converts one creature into many. Sacrificing Grave Titan (6 power) creates 6 zombies.
 - **Diregraf Colossus:** Enters with +1/+1 counters equal to zombies in graveyard. Whenever you cast a zombie spell, create a tapped 2/2 zombie token. Snowballs rapidly — every zombie cast creates a free body (tapped, so it blocks the next turn but doesn't attack immediately).
 - **Necroduality:** Whenever a nontoken zombie enters the battlefield under your control, create a token copy of it. Doubles every zombie cast. A second lord, a second Grave Titan, a second of anything.
 - **Wilhelt, the Rotcleaver:** Whenever a zombie you control dies (if it didn't have decayed), create a 2/2 zombie with decayed. Also, at the beginning of your end step, sacrifice a zombie to draw a card. Replacement engine — every zombie death creates a new body.
+- **Gleaming Overseer:** {1}{U}{B}, a 1/4 Zombie Wizard. Enters with amass Zombies 1, so it is two Zombies for three mana. Your Zombie *tokens* have hexproof and menace: each takes two blockers to stop, and The Scarab God's 4/4 copies can't be targeted by opponents.
 - **Crowded Crypt:** Taps for {B}. Whenever a creature you control dies, put a corpse counter on Crowded Crypt. {4}{B}{B}, {T}, sacrifice it: create a 2/2 zombie token **with decayed** for each corpse counter. Tracks deaths throughout the game and converts them into a wide one-shot board — the decayed clause means the tokens self-sacrifice at end of combat when they attack, but they still trigger Plague Belcher, Wilhelt's replacement, and Scarab God's drain count for at least one upkeep before swinging.
 
 ### Layer 3 — Card Draw and Selection (6 pieces)
@@ -71,7 +70,7 @@ With two of the +1/+1 lords in play, 2/2 zombie tokens become 4/4s. Three make t
 
 ### Layer 4 — Reanimation and Recursion (10 pieces)
 
-- **Living Death:** Each player sacrifices all creatures, then returns all creature cards from their graveyard to the battlefield. In a deck designed to stock the graveyard (Buried Alive, Stitcher's Supplier self-mill, natural creature deaths), this is a one-sided mass reanimation. The single most explosive card in the deck.
+- **Living Death:** Each player sacrifices all creatures, then returns all creature cards from their graveyard to the battlefield. In a deck designed to stock the graveyard (Stitcher's Supplier and Liliana self-mill, natural creature deaths), this is a one-sided mass reanimation. The single most explosive card in the deck.
 - **Agadeem's Awakening:** MDFC that enters as a tapped land or casts as a mass reanimation spell returning creatures with different mana values. Late-game, this is Living Death #2. Zero deckbuilding cost since it occupies a land slot.
 - **Rot Hulk:** Menace. When Rot Hulk enters, return up to X target Zombie cards from your graveyard to the battlefield, where X equals the number of opponents. In a four-player pod, that's three free reanimations on a single ETB. Recurrable via Reanimate, Necromancy, or The Scarab God's activated ability for repeated mass reanimation. Replaces Zombie Apocalypse as the deck's asymmetric zombie-only mass reanimation.
 - **Liliana, Death's Majesty:** Five-mana planeswalker ({3}{B}{B}). +1 creates a 2/2 zombie token and mills 2 — fuels both the board and the graveyard simultaneously. -3 reanimates a creature card **from your graveyard** (and that creature becomes a black Zombie in addition to its other types — so anything you reanimate counts toward Zombie tribal). -7 destroys all non-zombie creatures. All three modes serve the deck's plan; the +1/-3 axis is a self-sufficient reanimation engine that survives one round of removal.
@@ -79,7 +78,7 @@ With two of the +1/+1 lords in play, 2/2 zombie tokens become 4/4s. Three make t
 - **Necromancy:** Reanimation at flash speed. Deploy at end of turn or in response to an opponent's attack. Flash reanimation is uniquely powerful because it lets you "hold up interaction" while actually deploying threats. Bring back Gray Merchant at instant speed for a surprise drain.
 - **Dread Return:** Reanimate a creature. Has flashback — sacrifice three creatures to cast from graveyard. With expendable zombie tokens, the flashback cost is trivial.
 - **Victimize:** Sacrifice a creature, return two creature cards from graveyard to the battlefield. Net +1 creature, and the sacrificed creature triggers death payoffs.
-- **Buried Alive:** Puts three creatures into the graveyard. It sets up Living Death, Reanimate, Necromancy, Dread Return, Rot Hulk, Liliana DM's -3, and The Scarab God's activated ability. It is the only tutor left in the deck.
+- **Liliana, the Last Hope:** Three-mana planeswalker ({1}{B}{B}). -2 mills two, then you may return a creature card from your graveyard to your hand. +1 gives a creature -2/-1 until your next turn, which kills mana dorks and other one-toughness creatures. -7 is an emblem: at each of your end steps, create two 2/2 Zombies plus one for each Zombie you control. No board wipe removes it. Played on turn 3 and only ticked up, she makes the emblem on turn 7, so protect her.
 - **Stitcher's Supplier:** One-mana 1/1 zombie that mills 3 on ETB and again when it dies. Cheap, repeatable graveyard fill that turns on every reanimation spell in the deck. Pairs with Carrion Feeder as a free sac outlet to immediately trigger the death mill.
 
 ### Layer 5 — Drain and Damage Acceleration (6 pieces)
@@ -89,7 +88,7 @@ Beyond The Scarab God's upkeep drain:
 - **Gray Merchant of Asphodel:** Drains each opponent for your black devotion on ETB. In a deck with Death Baron ({B}{B}{B}), Undead Warchief ({2}{B}{B}), Liliana ({4}{B}{B}), Black Market Connections, and Phyrexian mana symbols throughout, devotion of 6–10 is routine. That's 6–10 life drained from each opponent on a single ETB — and you gain all of it. Recurrable via Reanimate, Necromancy, Victimize, Dread Return, or The Scarab God's activated ability for repeated burst drain. This is the deck's highest-impact single card for closing games.
 - **Shepherd of Rot:** {T}: each player loses 1 life for each Zombie **on the battlefield** (yours plus any opponents'). Instant-speed activated ability, no mana cost. With 8 of your zombies on the battlefield, tapping Shepherd deals 8 to each player including you — combine with The Scarab God upkeep and Gray Merchant lifegain to net positive.
 - **Gempalm Polluter:** Cycle {B}{B}: target player loses life equal to the number of Zombies on the battlefield. Instant speed, draws a card. Targets *one player* only (pick the lowest-life opponent), not each opponent — this is a focused finisher rather than a board-wide drain.
-- **Plague Belcher:** ETBs by putting two -1/-1 counters on a creature you control (downside — pick a token, Carrion Feeder where the counters are absorbed alongside the +1/+1 ones, or a Mikaeus undying creature; never put on Gravecrawler/Stitcher's Supplier/Cryptbreaker, the -2/-2 will kill them). Then whenever **another** Zombie you control dies, **each opponent** loses 1 life — 3 across the table per death in a 4-player pod, doubled by Mikaeus's undying. Pairs with Carrion Feeder and stacks with Diregraf Captain.
+- **Plague Belcher:** ETBs by putting two -1/-1 counters on a creature you control (downside — pick a token, Carrion Feeder where the counters are absorbed alongside the +1/+1 ones, or a Mikaeus undying creature; never put on Gravecrawler/Stitcher's Supplier/Cryptbreaker, the -2/-2 will kill them). Then whenever **another** Zombie you control dies, **each opponent** loses 1 life — 3 across the table per death in a 4-player pod, doubled by Mikaeus's undying. Pairs with Carrion Feeder.
 - **Lost Monarch of Ifnir:** {3}{B}, 4/4 Zombie Noble. Has afflict 3, and other Zombies you control have afflict 3 — an army-wide damage anthem. With four attackers blocked, that's 12 life lost across the table independent of combat damage, and the effect applies to every token (Necroduality copies, Diregraf Colossus tokens, Wilhelt's 2/2s, Crowded Crypt's decayed wave) where flat lord-stacking compounds poorly. Secondary trigger at the beginning of your second main phase: if a player was dealt combat damage by a Zombie this turn, mill 3 then optionally return a creature card from your graveyard to your hand — value upside, not the reason to run it. Combat-conditional payoff scales with the deck's evasion suite (Hordewing Skaab flying, Lord of the Accursed menace, Zombie Master swampwalk + Urborg) — opponents who block lose 3 each, opponents who don't block take combat damage.
 - **Loyal Subordinate:** {2}{B}, 3/1 menace Zombie. At the beginning of combat on your turn, if you control The Scarab God, each opponent loses 3 life. It needs no attack and works the turn it lands, but only while the commander is out.
 
@@ -116,11 +115,11 @@ The drain stacks with Shepherd of Rot (tap: each player loses 1 per Zombie on th
 
 Gray Merchant of Asphodel drains each opponent for your black devotion on ETB. With devotion 8 (common with 2–3 black permanents and Gary's own {3}{B}{B} contributing 2), that's 8 from each opponent and 24 gained. Reanimate it for {B} (lose 5 life, net +19 with the drain). Necromancy it back at flash speed. Victimize it by sacrificing a token. Each recurrence drains 6–10 per opponent.
 
-Two Gray Merchant ETBs in a game = 16–20 drain per opponent. Combined with The Scarab God's passive upkeep drain, this often represents 60–80% of an opponent's life total. Buried Alive can put Gray Merchant in the graveyard for any reanimation spell or The Scarab God.
+Two Gray Merchant ETBs in a game = 16–20 drain per opponent. Combined with The Scarab God's passive upkeep drain, this often represents 60–80% of an opponent's life total. Once Gray Merchant is in the graveyard, any reanimation spell or The Scarab God brings the drain back.
 
 ### Line 3 — Lord-Pumped Zombie Combat + Cyclonic Rift
 
-With two lords in play, 2/2 zombie tokens are 4/4s. An army of five 4/4 zombies deals 20 damage per attack. Evasion comes from multiple sources: Lord of the Accursed grants menace, Hordewing Skaab grants flying to all zombies, Wonder grants flying from the graveyard, Zombie Master grants swampwalk (unblockable with Urborg).
+With two lords in play, 2/2 zombie tokens are 4/4s. An army of five 4/4 zombies deals 20 damage per attack. Evasion comes from multiple sources: Lord of the Accursed grants menace, Gleaming Overseer gives Zombie tokens menace all the time, Hordewing Skaab grants flying to all zombies, Wonder grants flying from the graveyard, Zombie Master grants swampwalk (unblockable with Urborg).
 
 Cyclonic Rift (overloaded for 7 mana) bounces all opponents' nonland permanents to their hands — creatures, artifacts, enchantments, everything. A developed zombie board + overloaded Rift = lethal alpha strike into empty defenses.
 
@@ -128,11 +127,11 @@ Champion of the Perished riding the army's growth — turn-1 Champion grows a +1
 
 ### Line 4 — Aristocrats Drain (Death Triggers)
 
-Plague Belcher drains **each opponent** for 1 life per zombie death — 3 across the table per death in a 4-player pod. Carrion Feeder is a free sacrifice outlet, and Ghoulcaller Gisa converts a single creature into many tokens to feed the engine. Mikaeus's undying means each zombie dies twice before staying dead, doubling the death triggers. Diregraf Captain adds 1 more per death to one opponent of your choice, so with both out each death costs that player 2.
+Plague Belcher drains **each opponent** for 1 life per zombie death — 3 across the table per death in a 4-player pod. Carrion Feeder is a free sacrifice outlet, and Ghoulcaller Gisa converts a single creature into many tokens to feed the engine. Mikaeus's undying means each zombie dies twice before staying dead, doubling the death triggers.
 
 ### Line 5 — Mass Reanimation into Burst Drain
 
-Buried Alive stocks the graveyard with high-impact zombies (Grave Titan, Gray Merchant, Rot Hulk). Living Death, Agadeem's Awakening, or a Rot Hulk ETB brings them all back simultaneously. A single Living Death resolving with 8+ zombies in the graveyard creates a board that threatens lethal drain on the next upkeep — and if Gray Merchant is among the returned creatures, the drain starts immediately on ETB. Rot Hulk specifically returns a zombie per opponent on ETB, making it a self-contained 4-for-1 in any pod.
+Stitcher's Supplier, both self-milling Lilianas (the Last Hope and Death's Majesty) and ordinary deaths stock the graveyard with high-impact creatures (Grave Titan, Gray Merchant, Rot Hulk). Living Death, Agadeem's Awakening, or a Rot Hulk ETB brings them all back simultaneously. A single Living Death resolving with 8+ zombies in the graveyard creates a board that threatens lethal drain on the next upkeep — and if Gray Merchant is among the returned creatures, the drain starts immediately on ETB. Rot Hulk specifically returns a zombie per opponent on ETB, making it a self-contained 4-for-1 in any pod.
 
 This line functions as a recovery kill — the deck is at its most dangerous immediately after a board wipe, when both graveyards are full and Living Death creates a massive asymmetry. Stitcher's Supplier on the way out also mills 3 fresh cards into the yard, often deepening the pile mid-recovery.
 
@@ -142,13 +141,14 @@ Rooftop Storm makes all zombie spells cost {0}. With Necroduality doubling every
 
 ### Line 7 — The Loops That Are Left (rare)
 
-Three loops survive the 2026-12-23 change. All need Carrion Feeder plus a drain (Plague Belcher or Diregraf Captain), and with no tutor for them they turn up by chance:
+Two loops that can win survive the 2026-12-23 changes. Both need Carrion Feeder plus Plague Belcher (or Gray Merchant in the second), and with no tutors they turn up by chance:
 
 - **Rooftop Storm + Gravecrawler + Carrion Feeder:** sacrifice Gravecrawler, recast it for free, repeat.
 - **Necroduality + Rot Hulk + Carrion Feeder:** the token copy of Rot Hulk returns the sacrificed original, which makes the next copy.
-- **Mikaeus + Plague Belcher + Carrion Feeder:** Belcher's own -1/-1 counters cancel the undying counter, so it keeps coming back. Belcher doesn't see its own death, so this one needs Diregraf Captain as the drain.
 
-They finish about 15% of simulated games against blockers (`scarab_build_lab.py` 2026-12-23). None is a two-card combo, so all are legal in Bracket 3. For a game with none at all, cut Carrion Feeder. **Kindred Discovery's draw is not optional**, so with it out, check your library before looping.
+Mikaeus + Plague Belcher + Carrion Feeder still repeats, because Belcher's -1/-1 counters cancel the undying counter. But Belcher doesn't see its own death and no other death drain is left, so it only grows Carrion Feeder.
+
+The two loops finish about 8% of simulated games against blockers (`scarab_build_lab.py` 2026-12-23). None is a two-card combo, so all are legal in Bracket 3. For a game with none at all, cut Carrion Feeder. **Kindred Discovery's draw is not optional**, so with it out, check your library before looping.
 
 -----
 
@@ -156,11 +156,11 @@ They finish about 15% of simulated games against blockers (`scarab_build_lab.py`
 
 ### Core Loop: 5/5
 
-The loop is "deploy zombies → zombies generate more zombies → zombie count drives drain, draw, and combat." 29 Zombie creatures and most of the noncreature spells serve the engine: 4 token generators, 2 token enchantments, 8 reanimation/recursion spells, Rot Hulk's ETB mass reanimation, Liliana Death's Majesty as a self-contained token+reanimation engine, Rooftop Storm cost reduction, a free sacrifice outlet (Carrion Feeder), Stitcher's Supplier as graveyard fuel, and Gravecrawler/Narfi as self-recurring zombies. On top of that engine, 8 lords and Mikaeus multiply combat output, and 7 drain payoffs and 6 draw engines convert the engine's output into wins. Every creature in the deck except Wonder and Mikaeus is a zombie or creates zombies.
+The loop is "deploy zombies → zombies generate more zombies → zombie count drives drain, draw, and combat." 29 Zombie creatures and most of the noncreature spells serve the engine: 5 token generators, 2 token enchantments, 6 reanimation/recursion spells, Rot Hulk's ETB mass reanimation, Liliana Death's Majesty as a self-contained token+reanimation engine, Rooftop Storm cost reduction, a free sacrifice outlet (Carrion Feeder), Stitcher's Supplier as graveyard fuel, and Gravecrawler/Narfi as self-recurring zombies. On top of that engine, 7 lords and Mikaeus multiply combat output, and 6 drain payoffs and 6 draw engines convert the engine's output into wins. Every creature in the deck except Wonder and Mikaeus is a zombie or creates zombies.
 
 The commander is the primary drain payoff, but the 99 alone is unmistakably a zombie tribal deck — cover the commander and the identity is immediately obvious from the lord density, death triggers, and tribal-specific spells.
 
-**Checkpoint:** Cover the commander. 8 lords, Mikaeus, Kindred Discovery, Necroduality, Rooftop Storm, Living Death, Rot Hulk, Buried Alive, 29 Zombie creatures. The strategy is unmistakable.
+**Checkpoint:** Cover the commander. 7 lords, Mikaeus, Kindred Discovery, Necroduality, Rooftop Storm, Living Death, Rot Hulk, 29 Zombie creatures. The strategy is unmistakable.
 
 ### Kill Reliability: 4/5
 
@@ -168,7 +168,7 @@ Six regular closing lines spanning Scarab God upkeep drain, Gray Merchant burst 
 
 The fastest reliable kill from engine-online (5+ zombies, Scarab God in play) is 2–3 turns through Gray Merchant recursion plus stacked drain and combat. Carrion Feeder as a free sac outlet adds a new instant-speed line: hold up B, sacrifice Gravecrawler at end of turn for a Plague Belcher death trigger, recast for {B} next turn.
 
-Diregraf Captain and Loyal Subordinate add steady damage that doesn't depend on finding one card. That replaces what Demonic Tutor and the Soultrader loop gave: fewer sudden wins, the same pace. The lab agrees: wins by turn 8 against blockers go from 17% to 15%, by turn 10 from 68% to 69%.
+Loyal Subordinate adds steady damage that doesn't depend on finding one card, and Liliana, the Last Hope's emblem is a late win condition a board wipe can't touch. That replaces what Demonic Tutor and the Soultrader loop gave: fewer sudden wins, the same pace. The lab agrees: wins by turn 8 against blockers go from 17% to 13%, by turn 10 they stay at 68%, with planeswalkers attacked in half the rounds in the new figure.
 
 All kill lines still depend on the shared resource of zombie/creature count on the battlefield — a board wipe weakens everything simultaneously. This structural dependency on a single resource type is what prevents a 5. Four ways to bring the board back (Living Death, Agadeem's Awakening, Rot Hulk, Liliana DM) soften that, but the deck now has to draw them.
 
@@ -187,7 +187,7 @@ Beyond the commander, the deck has layered recovery:
 - **Death replacement:** Wilhelt creates a 2/2 decayed replacement zombie on each non-decayed zombie death — 1-for-1 removal trades a creature for a token rather than clearing a slot. Headless Rider in the sideboard would stack with this for two replacement tokens per death.
 - **Refill:** Prophet of the Scarab counts Zombie cards in the graveyard too, so it draws a new hand right after a wipe.
 
-**Post-wipe resilience — measured, not narrated (`cos_clock_lab.py --mode recover` @40k, 2026-12-23).** A creature board wipe costs the deck **~3 turns** — it does *not* bounce off. Table clock T10→T13, decap T8→T10 — but it *does* grind back and still closes in the median. The engine of the comeback is the **enchantment/planeswalker core** (Kindred Discovery, Necroduality, Rooftop Storm, the two Lilianas) plus mana rocks — all survive a creature wipe and redeploy bodies — so the deck rebuilds *faster the later it is wiped* (median recovery to a threatening board +4 turns if swept at T6, +2 if at T10, as more engine and graveyard fuel is already down). **Mikaeus caveat:** undying only saves **nontoken** creatures, and this go-wide board is mostly tokens (which can't return via undying and don't stock the yard), so "two wipes to clear" held in only ~0–2% of swept games — the token swarm is genuinely gone after one wipe. Net: **resilient, not wipe-proof.** The absolute self-clock tax is real (about +3 turns); the goldfish can't see the *relative* pod upside — your persistent engines recover faster than a normal creature board, so a symmetric wipe can still favour you positionally even while it taxes your clock.
+**Post-wipe resilience — measured, not narrated (`cos_clock_lab.py --mode recover` @40k, 2026-12-23).** A creature board wipe costs the deck **~3 turns** — it does *not* bounce off. Table clock T10→T13, decap T8→T10 — but it *does* grind back and still closes in the median. The engine of the comeback is the **enchantment/planeswalker core** (Kindred Discovery, Necroduality, Rooftop Storm, the three Lilianas) plus mana rocks — all survive a creature wipe and redeploy bodies — so the deck rebuilds *faster the later it is wiped* (median recovery to a threatening board +4 turns if swept at T6, +1 if at T10, as more engine and graveyard fuel is already down). **Mikaeus caveat:** undying only saves **nontoken** creatures, and this go-wide board is mostly tokens (which can't return via undying and don't stock the yard), so "two wipes to clear" held in only ~0–4% of swept games — the token swarm is genuinely gone after one wipe. Net: **resilient, not wipe-proof.** The absolute self-clock tax is real (about +2 to +3 turns); the goldfish can't see the *relative* pod upside — your persistent engines recover faster than a normal creature board, so a symmetric wipe can still favour you positionally even while it taxes your clock.
 
 Doesn't reach 5 because graveyard hate cripples multiple recovery lines simultaneously. Rest in Peace, Leyline of the Void, and Dauthi Voidwalker shut off the entire reanimation package, Gravecrawler, Narfi, and The Scarab God's activated ability. The deck has Feed the Swarm and counterspells to answer these, but no tutor to find them, so a resolved Rest in Peace is devastating.
 
@@ -214,6 +214,8 @@ Doesn't reach 5 because Feed the Swarm remains the only answer to enchantments, 
 
 ### Total: 17/20 — Structurally excellent. Pilot skill is the main variable.
 
+2026-12-23, later the same day (user decision, final five swaps): **Diregraf Captain → Liliana, the Last Hope** (the Captain isn't owned) and **Buried Alive → Gleaming Overseer**. The whole change from the May list is Warren Soultrader, Entomb, Demonic Tutor, Bone Miser and Buried Alive out; Loyal Subordinate, Prophet of the Scarab, Bladestitched Skaab, Liliana, the Last Hope and Gleaming Overseer in. All five are owned and free. No tutors are left. One lord and one graveyard filler fewer, one wipe-proof win condition and one evasion piece more, same clock: 5/4/4/4 = **17/20** holds. The entry below describes the first version.
+
 2026-12-23 swap (4 cards, user direction: Zombie typal at low to mid Bracket 3): **Warren Soultrader → Loyal Subordinate, Entomb → Prophet of the Scarab, Demonic Tutor → Bladestitched Skaab, Bone Miser → Diregraf Captain** (from the sideboard list). The Soultrader loop and two Game Changers leave; two lords, a drain and a refill arrive. The axes hold at 5/4/4/4 = **17/20**: more Zombies and lords on an axis already at 5; Kill Reliability keeps several independent lines at the same speed; Durability loses its tutor but gains Prophet; the interaction suite is untouched. Soultrader goes to the Meren proposal.
 
 Re-audited 2026-04-29 after the Diregraf Captain / Headless Rider / Champion of the Perished / Zombie Apocalypse / Thought Vessel cut and the Bone Miser / Carrion Feeder / Stitcher's Supplier / Liliana DM / Rot Hulk / Polluted Delta inclusion. Same 5/4/4/4 = 17/20 as the prior build. The swap traded one death-trigger drain payoff (Diregraf Captain) and one death-replacement zombie (Headless Rider) for cheaper graveyard fuel (Stitcher's Supplier), a free sac outlet (Carrion Feeder), a discard payoff (Bone Miser), a fourth reanimation axis (Liliana DM), and a creature-based mass reanimation (Rot Hulk) — net lateral, with marginal gains on early-game speed and post-wipe recovery offsetting losses on the aristocrats kill line.
@@ -228,9 +230,9 @@ Re-audited 2026-05-05: documentation pass corrected ~15 card-text errors across 
 
 ## Expected Kill Window
 
-**No blockers: T8 decap / T10 table** (`cos_clock_lab.py` 2026-12-23, 40k). Scarab God typically resolves around turn 5. The first player is dead by turn 8 in 64% of games, and the whole table by turn 10 in 55%.
+**No blockers: T8 decap / T10 table** (`cos_clock_lab.py` 2026-12-23, 40k). Scarab God typically resolves around turn 5. The first player is dead by turn 8 in 64% of games, and the whole table by turn 10 in 57%.
 
-**Against blockers: T9 decap / T10 table** (`scarab_build_lab.py` 2026-12-23, 10k). The table is dead by turn 6 in 1% of games, by turn 8 in 15%, by turn 10 in 69%.
+**Against blockers: T9 decap / T10 table** (`scarab_build_lab.py --walkers 0.5` 2026-12-23, 10k: planeswalkers are attacked in half the rounds). The table is dead by turn 6 in under 1% of games, by turn 8 in 13%, by turn 10 in 68%. If nobody attacks them, T8 / T10 and 71% by turn 10.
 
 **Through interaction:** T10 / T11 with a 35% chance of removal each round, T11 / T13 at 60%, and T11 / T12 with a board wipe on turn 6 (same lab). Recovery runs off the surviving enchantment engines and four reanimation axes: Living Death, Agadeem's Awakening, Rot Hulk's ETB, and Liliana DM's -3. The labs give no credit for Fierce Guardianship and Force of Negation protecting key turns, and they don't model graveyard hate.
 
@@ -246,9 +248,9 @@ Re-audited 2026-05-05: documentation pass corrected ~15 card-text errors across 
 
 For a softer table, Cyclonic Rift → Endless Ranks of the Dead (owned) leaves one Game Changer at the same clock (lab 2026-12-23).
 
-**Notable non-GC power cards:** Force of Negation, Kindred Discovery, Rooftop Storm, Living Death, Necroduality, Skullclamp, Gray Merchant of Asphodel, Reanimate, Necromancy, Mikaeus the Unhallowed, Liliana Dreadhorde General, Liliana Death's Majesty, Rot Hulk, Toxic Deluge, Buried Alive, Agadeem's Awakening.
+**Notable non-GC power cards:** Force of Negation, Kindred Discovery, Rooftop Storm, Living Death, Necroduality, Skullclamp, Gray Merchant of Asphodel, Reanimate, Necromancy, Mikaeus the Unhallowed, Liliana Dreadhorde General, Liliana Death's Majesty, Rot Hulk, Toxic Deluge, Agadeem's Awakening.
 
-**Infinite combos:** No two-card combos. Three loops of three cards plus a drain remain, all through Carrion Feeder (Kill Line 7). With no tutor for them they are incidental, and all are allowed in Bracket 3.
+**Infinite combos:** No two-card combos. Two loops of three cards plus a drain remain, both through Carrion Feeder (Kill Line 7). With no tutor for them they are incidental, and all are allowed in Bracket 3.
 
 **Extra turns:** None.
 
@@ -335,21 +337,21 @@ The following cards are tracked as potential swaps or meta-dependent includes:
 1 Cyclonic Rift
 1 Fierce Guardianship
 
-### Zombie Lords (8)
+### Zombie Lords (7)
 
 1 Bladestitched Skaab
 1 Cemetery Reaper
 1 Death Baron
-1 Diregraf Captain
 1 Lord of the Accursed
 1 Narfi, Betrayer King
 1 Undead Warchief
 1 Zombie Master
 
-### Zombie Token Generators (4)
+### Zombie Token Generators (5)
 
 1 Diregraf Colossus
 1 Ghoulcaller Gisa
+1 Gleaming Overseer
 1 Grave Titan
 1 Wilhelt, the Rotcleaver
 
@@ -404,10 +406,9 @@ The following cards are tracked as potential swaps or meta-dependent includes:
 1 Hordewing Skaab
 1 Wonder
 
-### Reanimation / Recursion (7)
+### Reanimation / Recursion (6)
 
 1 Agadeem's Awakening
-1 Buried Alive
 1 Dread Return
 1 Living Death
 1 Necromancy
@@ -418,10 +419,11 @@ The following cards are tracked as potential swaps or meta-dependent includes:
 
 1 Rooftop Storm
 
-### Planeswalkers (2)
+### Planeswalkers (3)
 
 1 Liliana, Death's Majesty
 1 Liliana, Dreadhorde General
+1 Liliana, the Last Hope
 
 ### Counterspells (3)
 
@@ -500,7 +502,9 @@ The following cards are tracked as potential swaps or meta-dependent includes:
 - **Plague Belcher ETB puts two −1/−1 counters on a creature you control** — never a 1-toughness zombie (it dies); use a token, Carrion Feeder, or a Mikaeus undying creature.
 - **Crowded Crypt / Wilhelt decayed tokens** self-sac at end of combat when they attack, but still count for an upkeep drain and trigger death payoffs first.
 - **Mikaeus gives undying to every non-Human zombie** — board wipes cost opponents two wipes to clear.
-- **Diregraf Captain drains one target opponent per death; Plague Belcher drains each opponent.** Neither triggers on its own death.
+- **Plague Belcher drains each opponent per Zombie death, but not for its own.**
+- **Gleaming Overseer helps only Zombie *tokens*:** Scarab God copies and the Army count, creature cards don't.
+- **Liliana, the Last Hope's -2 doesn't target:** mill first, then choose any creature card in your graveyard.
 - **Loyal Subordinate** checks for The Scarab God at the beginning of combat *and* on resolution. No commander, no drain.
 
 ## Piloting Notes (for borrowers)
