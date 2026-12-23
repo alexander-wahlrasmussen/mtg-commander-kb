@@ -545,7 +545,7 @@ KILL_TREES = {
              "each opponent loses your black devotion on ETB; recurs for repeat bursts", "table (fastest non-combo)", "table"),
             ("storm", "Rooftop Storm + Necroduality + Diregraf Colossus",
              "empty a Zombie hand for free → 12+ Zombies → 12+ Scarab drain next upkeep", "table T9–10", "table"),
-            ("loop", "Rooftop Storm + Gravecrawler + Carrion Feeder<br/>+ Plague Belcher or Diregraf Captain (rare)",
+            ("loop", "Rooftop Storm + Gravecrawler + Carrion Feeder<br/>+ Plague Belcher (rare)",
              "sacrifice and recast Gravecrawler for free → each death drains 1", "late, no tutors", "combo"),
             ("combat", "lord-pumped Zombies (Death Baron / Warchief / Mikaeus)<br/>+ Cyclonic Rift (overload) clears blockers (fallback)",
              "focus-fire one opponent with a 4/4+ wide board", "decap T8", "combat"),

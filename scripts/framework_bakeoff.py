@@ -96,7 +96,7 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
     "lorehold_spirits":    (42, 13),
     "exiles_return":       (48, 15),
     "zero_sum_game":       (46, 43),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
-    "curse_of_the_scarab": (44, 11),  # 12-23 Zombie-typal swaps, table T11->T10: pod 36->44, self-meta 9->11
+    "curse_of_the_scarab": (44, 12),  # 12-23 Zombie-typal swaps, table T11->T10: pod 36->44, self-meta 9->12
     "bumbleflower":        (47, 7),
     "eldrazi_stampede":    (21, 4),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
     "dark_lords_army":     (64, 24),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24

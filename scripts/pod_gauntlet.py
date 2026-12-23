@@ -338,10 +338,10 @@ CLOCKS = {
         name="Curse of the Scarab", score="17", disrupt_class="warn",
         lab=("cos_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[4, 16, 39, 64, 81, 90, 97, 99], table=[0, 1, 4, 15, 34, 55, 83, 94],
-        med=("T8", "T10"), never=(1, 6),
-        src="lab cos_clock_lab @40k (2026-12-23 Zombie-typal swaps on curse-of-the-scarab-20261223.txt: "
-            "Subordinate drain, Prophet draw and two lords now modelled)"),
+        decap=[4, 15, 38, 64, 82, 91, 98, 99], table=[0, 1, 4, 15, 35, 57, 84, 95],
+        med=("T8", "T10"), never=(1, 5),
+        src="lab cos_clock_lab @40k (2026-12-23 Zombie-typal swaps on curse-of-the-scarab-20261223-214022.txt: "
+            "Subordinate drain, Prophet draw, Skaab, Last Hope emblem and Overseer token modelled)"),
     "bumbleflower": dict(
         name="Ms. Bumbleflower", score="16", disrupt_class="warn",
         lab=("bmf_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),

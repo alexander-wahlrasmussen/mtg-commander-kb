@@ -136,7 +136,7 @@ with its kill one turn late (`late=1`). **85% -> 96%**, #5 of the 19 decks model
 
 ## Addendum 2026-12-23 — Curse of the Scarab becomes Zombie typal
 
-Four swaps (two lords, a drain and a refill for Soultrader and the tutors). Still a combat deck the dragons can wall: **33% -> 39%**.
+Four swaps (two lords, a drain and a refill for Soultrader and the tutors). Still a combat deck the dragons can wall: **33% -> 39%** (38% with the final list from the same evening: Liliana, the Last Hope and Gleaming Overseer for Diregraf Captain and Buried Alive).
 Other rows moved by less than a point. `analysis/vs_dragon_roster.json` re-baked @40k.
 
 ## Audit caveats (load-bearing)

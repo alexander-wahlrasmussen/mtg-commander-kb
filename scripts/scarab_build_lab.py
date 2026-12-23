@@ -4,6 +4,7 @@
   python scripts/scarab_build_lab.py LIST                       # the list, four kinds of table
   python scripts/scarab_build_lab.py LIST --slots               # every nonland card swapped for a blank
   python scripts/scarab_build_lab.py LIST --swap "Out=In;A=B"   # named packages against the base
+  ... --walkers 0.5                                             # chance a round that each planeswalker is attacked for 1-4
 
 Why a second Scarab lab: cos_clock_lab.py swings into empty boards, never lets the deck use a tutor, and
 does not let The Scarab God copy a loop piece out of the graveyard. This one does all three, with the same
@@ -23,6 +24,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 MAXT = 14
+WALK = 0.0                                              # --walkers; 0 = nobody ever attacks a planeswalker
+HH, DN, LH = "Liliana, Heretical Healer", "Liliana, Defiant Necromancer", "Liliana, the Last Hope"
 SG, WT, GR, RS, CF, PB = "The Scarab God", "Warren Soultrader", "Gravecrawler", "Rooftop Storm", "Carrion Feeder", "Plague Belcher"
 VS, YA, PP, MK, ND, RH = "Viscera Seer", "Yahenni, Undying Partisan", "Pitiless Plunderer", "Mikaeus, the Unhallowed", "Necroduality", "Rot Hulk"
 GM, GT, AD, AA = "Gray Merchant of Asphodel", "Grave Titan", "Altar of Dementia", "Ashnod's Altar"
@@ -32,8 +35,8 @@ PAY = {PB: (1, 0, 0), "Zulaport Cutthroat": (1, 0, 1), "Bastion of Remembrance":
        "Vengeful Bloodwitch": (0, 1, 1), "Blood Artist": (0, 1, 1), "Falkenrath Noble": (0, 1, 1),
        "Al Bhed Salvagers": (0, 1, 1), "Diregraf Captain": (0, 1, 0)}
 LEGEND = {MK, YA, "Wilhelt, the Rotcleaver", "Narfi, Betrayer King", "Ghoulcaller Gisa", "Hancock, Ghoulish Mayor",
-          "Sidisi, Undead Vizier"}
-HUMAN = {PP, "Zulaport Cutthroat", "Al Bhed Salvagers", "Ghoulcaller Gisa"}
+          "Sidisi, Undead Vizier", HH}
+HUMAN = {PP, "Zulaport Cutthroat", "Al Bhed Salvagers", "Ghoulcaller Gisa", HH}
 
 # name: (value when nothing special applies, effects). Cost, type, power and pips come from oracle data.
 FX = {
@@ -61,6 +64,9 @@ FX = {
     "Loyal Subordinate": (55, dict(sub=1)), "Prophet of the Scarab": (62, dict(prophet=1)),
     GM: (63, dict(gary=1)), GT: (64, dict(titan=1)), RH: (62, dict(hulk=1)), "Kokusho, the Evening Star": (55, dict(koku=1)),
     "Liliana, Death's Majesty": (61, dict(lilm=1)), "Liliana, Dreadhorde General": (60, dict(lilg=1)),
+    "Gleaming Overseer": (51, dict(amass=1, tmen=1)), "Eternal Skylord": (52, dict(amass=2, tfly=1)),
+    "Postmortem Professor": (44, dict(prof=1)), "Mindless Conscription": (45, dict(amass=3)),
+    LH: (57, dict(lilh=1)), HH: (50, dict(heal=1)),
     "Demonic Tutor": (0, dict(tutor="hand")), "Diabolic Tutor": (0, dict(tutor="hand")),
     "Diabolic Intent": (0, dict(tutor="hand", sac=1)), "Increasing Ambition": (0, dict(tutor="hand")),
     "Grim Servant": (0, dict(tutor="hand", dev=1)), "Rune-Scarred Demon": (0, dict(tutor="hand")),
@@ -91,17 +97,19 @@ def load(names):
             continue
         cost = c.get("mana_cost") or c["card_faces"][0]["mana_cost"]
         kind = "C" if "Creature" in tl else "P" if "Planeswalker" in tl else "E" if "Enchantment" in tl else "A" if "Artifact" in tl else "S"
-        p = str(c.get("power") or 0)
+        p = str(c.get("power") or (c.get("card_faces") or [{}])[0].get("power") or 0)
         CARD[n] = (int(c["cmc"]), kind, int(p) if p.isdigit() else 0, "Zombie" in tl, cost.count("B"))
     CARD["BLANK"] = (99, "S", 0, False, 0)
+    CARD[DN] = (3, "P", 0, False, 0)
 
 
 class P:
-    __slots__ = ("n", "kind", "pw", "z", "tok", "new", "fx", "dec", "und", "loy", "tapd")
+    __slots__ = ("n", "kind", "pw", "z", "tok", "new", "fx", "dec", "und", "loy", "tapd", "act")
 
     def __init__(self, n, kind, pw, z, fx, tok=False, dec=False):
         self.n, self.kind, self.pw, self.z, self.fx, self.tok, self.dec = n, kind, pw, z, fx, tok, dec
-        self.new, self.und, self.loy, self.tapd = True, False, 5, False
+        self.new, self.und, self.tapd, self.act = True, False, False, 0
+        self.loy = {LH: 3, "Liliana, Dreadhorde General": 6}.get(n, 5)
 
 
 class Opp:
@@ -131,6 +139,8 @@ class Game:
         self.decap = self.table = self.how = None
         self.fizz = self.drained = self.combat_dmg = self.dead = 0
         self.first, self.sizes, self.corpse = {}, {}, 0
+        self.emb = self.emb2 = self.flips = 0           # Last Hope emblem, Necromancer emblem
+        self.ret = []
 
     # -- helpers
     def on(self, n):
@@ -216,6 +226,14 @@ class Game:
             p.pw += sum(CARD[c][3] for c in self.gy)
         if "tok" in fx:
             self.bf.append(P("soldier", "C", 1, False, {}, True))
+        if "amass" in fx:
+            a = next((q for q in self.bf if q.n == "army"), None)
+            if a:
+                a.pw += fx["amass"]
+            else:
+                a = P("army", "C", fx["amass"], True, {}, True)
+                self.bf.append(a)
+                self.zin(a)
         self.mill(fx.get("mill", 0))
         if "gary" in fx:
             d = self.devotion()
@@ -258,10 +276,17 @@ class Game:
         if p.n == SG:
             self.shand = True                           # back to hand at end step
         elif not p.tok:
-            self.gy.append(p.n)
+            self.gy.append(HH if p.n == DN else p.n)
         if p.kind != "C":
             return
         self.corpse += 1
+        if not p.tok and p.n != SG and self.emb2:
+            self.ret.append(p.n)
+        for q in self.has("heal"):                      # another nontoken creature died: flip, make a Zombie
+            if not p.tok and not q.tok:
+                q.n, q.kind, q.pw, q.z, q.fx, q.loy, q.act = DN, "P", 0, False, dict(necr=1), 3, 0
+                self.flips += 1
+                self.token()
         for q in list(self.bf):
             pay = PAY.get(q.n)
             if pay and (p.z or q.n not in (PB, "Diregraf Captain")):
@@ -480,8 +505,11 @@ class Game:
                 self.token()
                 self.mill(2)
         for p in self.has("lilg"):
+            p.loy += 1
             self.token()
+        self.walkers()
         self.casting()
+        self.walkers()
         if self.table:
             return
         self.tryloop()
@@ -490,6 +518,7 @@ class Game:
         self.extras()
         if self.table:
             return
+        self.walkers()
         self.casting()
         if self.table:
             return
@@ -502,6 +531,52 @@ class Game:
         if T >= 3 and self.spent <= 1:
             self.dead += 1
         self.endstep()
+
+    def walkers(self):
+        """Last Hope and Defiant Necromancer: one ability a turn each, the turn they arrive included."""
+        for p in self.has("lilh"):
+            if p.act == self.T:
+                continue
+            p.act = self.T
+            if p.loy >= 7:
+                p.loy -= 7
+                self.emb += 1
+                if p.loy == 0:
+                    self.bf.remove(p)
+                    self.gy.append(p.n)
+            elif p.loy in (3, 4) and sum(CARD[c][1] != "L" for c in self.hand) <= 1:
+                p.loy -= 2
+                self.mill(2)
+                c = [n for n in self.gy if CARD[n][1] == "C"]
+                if c:
+                    n = max(c, key=lambda n: (self.cost(n) <= self.lands + 1, self.worth(n)))
+                    self.gy.remove(n)
+                    self.hand.append(n)
+            else:
+                p.loy += 1                              # -2/-1 kills a 1-toughness blocker
+                o = max(self.opps, key=lambda o: o.tok)
+                o.tok = max(0, o.tok - 1)
+        for p in self.has("necr"):
+            if p.act == self.T:
+                continue
+            p.act = self.T
+            c = [n for n in self.gy if CARD[n][1] == "C" and n not in LEGEND and n != GR and CARD[n][0] <= p.loy]
+            n = max(c, key=self.worth, default=None)
+            if p.loy >= 8:
+                p.loy -= 8
+                self.emb2 += 1
+            elif n and CARD[n][0] >= 3:
+                p.loy -= CARD[n][0]
+                self.gy.remove(n)
+                self.enter(n)
+            else:
+                p.loy += 2
+                if self.hand:
+                    x = min(self.hand, key=lambda c: (CARD[c][1] != "L" or self.lands < 5, FX.get(c, (0,))[0]))
+                    self.hand.remove(x)
+                    self.gy.append(x)
+            if p.loy <= 0 and p in self.bf:
+                self.dies(p)
 
     def casting(self):
         for _ in range(60):
@@ -635,6 +710,10 @@ class Game:
 
     def extras(self):
         outlet = any(self.on(o) for o in OUT) or self.on(WT)
+        if self.has("heal") and outlet:                 # flip her on purpose
+            f = [q for q in self.fodder() if not q.tok]
+            if f:
+                self.dies(f[0])
         if self.has("clamp"):
             for _ in range(2):
                 f = self.fodder()
@@ -715,22 +794,48 @@ class Game:
                 o.crea, o.tok = [], 0
         fly = bool(self.has("fly")) or "Wonder" in self.gy
         walk = bool(self.has("walk"))
+        tfly, tmen = bool(self.has("tfly")), bool(self.has("tmen"))
+        ev = sorted(((p.pw + self.lords(p), p.tok and p.z) for p in att), reverse=True)
+        for p in att:                                   # Postmortem Professor drains on attack
+            if "prof" in p.fx:
+                self.each(1)
+                self.life += 1
+        a = self.alive()
+        if not a:
+            return
         pw = sorted((p.pw + self.lords(p) for p in att), reverse=True)
         aff = 3 * bool(self.has("afflict"))
 
         def dmg(o):
             if fly or walk and o.swamp:
                 return sum(pw)
-            b = min(len(o.crea) + o.tok, len(pw))
-            return sum(pw[b:]) + aff * b
+            left, b, got = len(o.crea) + o.tok, 0, 0
+            for x, tk in ev:                            # biggest first; Overseer: tokens have menace, Skylord: they fly
+                need = 99 if tk and tfly else 2 if tk and tmen else 1
+                if left >= need:
+                    left, b = left - need, b + 1
+                else:
+                    got += x
+            return got + aff * b
         o = max(a, key=lambda o: (dmg(o) >= o.life, dmg(o), -o.life))
         self.combat_dmg += dmg(o)
         self.hurt(o, dmg(o))
+        if self.has("heal") and not fly and len(o.crea) + o.tok:   # a cheap attacker is blocked and dies
+            f = [p for p in att if not p.tok and p in self.bf and p.n in CARD and p.z and CARD[p.n][0] <= 2]
+            if f:
+                self.dies(min(f, key=lambda p: CARD[p.n][0]))
         for p in [p for p in att if p.dec]:
             self.dies(p)
 
     def endstep(self):
         T = self.T
+        for n in self.ret:
+            if n in self.gy:
+                self.gy.remove(n)
+                self.enter(n)
+        self.ret = []
+        for _ in range(self.emb):
+            self.token(2 + len(self.zs()))
         for p in self.has("wil"):
             f = [q for q in self.fodder() if q.z]
             if f:
@@ -755,6 +860,12 @@ class Game:
             t = [p for p in self.bf if p.n in CARD and p.n not in (GR, "Stitcher's Supplier") and "rock" not in p.fx and CARD[p.n][0] >= 2]
             if t:
                 self.dies(max(t, key=lambda p: (p.n in goal, p.n == SG, CARD[p.n][0])))
+        if WALK:
+            for p in [p for p in self.bf if p.kind == "P"]:
+                if self.r.random() < WALK:
+                    p.loy -= self.r.randint(1, 4)
+                    if p.loy <= 0:
+                        self.dies(p)
         if self.wipe == T:
             for p in [p for p in self.bf if p.kind == "C"]:
                 self.dies(p)
@@ -789,7 +900,8 @@ ROWS = (("blockers only", 0, 0, 0), ("removal 35%, answered 35%", .35, .35, 0),
 
 
 def job(a):
-    name, base, swaps, games, rows = a
+    global WALK
+    name, base, swaps, games, rows, WALK = a
     d = list(base)
     for o, i in swaps:
         d[d.index(o)] = i
@@ -822,6 +934,7 @@ def main():
     ap.add_argument("--swap", action="append", default=[])
     ap.add_argument("--slots", action="store_true")
     ap.add_argument("--games", type=int, default=4000)
+    ap.add_argument("--walkers", type=float, default=0.0)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     deck, side = [], False
@@ -833,7 +946,7 @@ def main():
             deck += [n] * int(q)
     assert len(deck) == 100 and SG in deck, len(deck)
     if not a.swap and not a.slots:
-        _, res = job(("", deck, [], a.games, ROWS))
+        _, res = job(("", deck, [], a.games, ROWS, a.walkers))
         print(f"{a.list}: {len(goals(set(deck)))} card sets that win, {a.games} games per row")
         print(f"{'':28}{'decap':>6}{'table':>6}{'<=T6':>6}{'<=T7':>6}{'<=T8':>6}{'<=T10':>6}{'<=T12':>6}{'fizz':>6}{'dead':>6}{'0-1 cards T8':>14}  how it won")
         f = lambda t: "T" + str(t) if t < 99 else ">T14"
@@ -845,11 +958,11 @@ def main():
     rows = (ROWS[0], ROWS[1], ROWS[3])
     if a.slots:
         load(deck)
-        jobs = [(n, deck, [(n, "BLANK")], a.games, rows) for n in dict.fromkeys(deck) if CARD[n][1] != "L" and n != SG]
+        jobs = [(n, deck, [(n, "BLANK")], a.games, rows, a.walkers) for n in dict.fromkeys(deck) if CARD[n][1] != "L" and n != SG]
     else:
-        jobs = [(s, deck, [tuple(x.split("=")) for x in s.split(";")], a.games, rows) for s in a.swap]
+        jobs = [(s, deck, [tuple(x.split("=")) for x in s.split(";")], a.games, rows, a.walkers) for s in a.swap]
     with ProcessPoolExecutor() as ex:
-        out = list(ex.map(job, [("BASE", deck, [], a.games, rows)] + jobs))
+        out = list(ex.map(job, [("BASE", deck, [], a.games, rows, a.walkers)] + jobs))
     b = out[0][1]
     score = lambda r: sum((r[i]["t8"] + r[i]["t10"] - b[i]["t8"] - b[i]["t10"]) / 2 for i in range(3)) / 3 * 100
     print(f"{'':50}{'T8':>5}{'T10':>5} |{'T8*':>5}{'T10*':>5} |{'T8w':>5}{'T10w':>5}  change   (* 35% removal, w wipe on T6)")
