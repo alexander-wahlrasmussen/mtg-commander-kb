@@ -3,20 +3,21 @@
    The Pod Gauntlet: tokens.
 
    One idea: every deck is a box on the shelf, wrapped in its commander's
-   painting and dyed one colour from it. A dye is two numbers, a hue (--h) and
-   a strength (--c); every surface colour below is derived from them at a fixed
-   lightness, so text contrast holds whatever the hue. Set data-dye plus --h/--c
+   painting and dyed one colour from its commander. A dye is a hue (--h) and a
+   strength (--c); every surface colour below is derived from them at a fixed
+   lightness, so text contrast holds whatever the hue. The dye itself may be
+   lifted a little (--l, 0.37 to 0.43): gold at 0.37 is only brown. Set data-dye plus --h/--c
    on any element (a box, or <html> for a whole deck page) to dye it.
    The hand-picked dyes are in app/podKit.tsx.
    ========================================================================== */
-:root { --h: 168; --c: 0.045; color-scheme: dark; }
+:root { --h: 168; --c: 0.045; --l: 0.37; color-scheme: dark; }
 
 :root, [data-dye] {
-  --ground:   oklch(0.185 calc(var(--c) * 0.3) var(--h));   /* the page */
-  --raised:   oklch(0.228 calc(var(--c) * 0.36) var(--h));  /* panels, wells */
-  --raised-2: oklch(0.275 calc(var(--c) * 0.42) var(--h));  /* hover, selected */
-  --dye:      oklch(0.37 calc(var(--c) * 0.92) var(--h));   /* box labels, the deck head */
-  --dye-2:    oklch(0.43 var(--c) var(--h));                /* a dyed surface, hovered */
+  --ground:   oklch(0.20 calc(var(--c) * 0.5) var(--h));    /* the page */
+  --raised:   oklch(0.245 calc(var(--c) * 0.55) var(--h));  /* panels, wells */
+  --raised-2: oklch(0.29 calc(var(--c) * 0.6) var(--h));   /* hover, selected */
+  --dye:      oklch(var(--l) calc(var(--c) * 0.92) var(--h));   /* box labels, the deck head */
+  --dye-2:    oklch(min(0.445, var(--l) + 0.06) var(--c) var(--h));   /* a dyed surface, hovered */
   --mark:     oklch(0.70 calc(var(--c) * 1.1) var(--h));    /* bars and meters */
   --tone:     oklch(0.85 calc(var(--c) * 0.85) var(--h));   /* links, small accents */
 }

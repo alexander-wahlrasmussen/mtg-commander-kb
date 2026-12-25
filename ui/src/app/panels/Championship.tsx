@@ -103,7 +103,7 @@ export function Championship() {
       ) : (
         <>
           <div className={L.drawRow}>
-            <button className={L.run} onClick={redraw}>Draw again</button>
+            <button className={`${L.run} ${L.quiet}`} onClick={redraw}>Draw again</button>
             <Badge>{`draw ${idx + 1} of ${data.draws.length} · seed ${cur.draw_seed}`}</Badge>
             <span>
               {mode.static ? "a fixed set of sample draws; drawing again steps through them" : "drawing again reshuffles the pods"}

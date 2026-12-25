@@ -43,3 +43,18 @@ def test_no_lab_shorthand_in_page_clocks():
     assert [l["clock"] for l in payload["briefKills"]] == ["Kills the table: T9", "Kills one player: T7"]
     # the kill turns show once, in Tale of the Tape: the repeated "Clock" vital is dropped (F13)
     assert payload["vitals"] == [{"label": "Win by", "sub": "x"}]
+
+
+def test_main_line_is_the_route_that_wins_most():
+    """REGRESSION (design review 2026-12-25): the page tags its first kill line "main line", and
+    three decks tagged a combo behind 8 to 23% of their wins. Where the lab splits the closes,
+    the first line must have the biggest share among those stated."""
+    reg = kb.deck_registry
+    first = {sp["reg_slug"]: sp["lines"][0][0] for sp in reg.KILL_TREES.values()}
+    assert first["radiation_sickness"] == "combat"
+    assert first["creative_destruction"] == "drain"
+    assert first["bumbleflower"] == "jolrael"
+    for sp in reg.KILL_TREES.values():
+        shares = [int(m.group(1)) if (m := kb._LAB_SHARE.search(l[3])) else None for l in sp["lines"]]
+        if shares[0] is not None:
+            assert shares[0] == max(x for x in shares if x is not None), sp["reg_slug"]

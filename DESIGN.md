@@ -2,9 +2,9 @@
 name: The Pod Gauntlet
 description: A shelf of deck boxes, each wrapped in its commander's painting and dyed one colour from it; read on a phone mid-game.
 colors:
-  ground: "#0d1511"
-  raised: "#151f1b"
-  raised-2: "#1f2b26"
+  ground: "#0b1914"
+  raised: "#14241e"
+  raised-2: "#1e3029"
   dye: "#29473b"
   dye-2: "#36584b"
   mark: "#58b292"
@@ -149,7 +149,7 @@ There are two surfaces, set by `data-world` on `<html>`. **Pod pages** (`pod`) a
 
 **Key Characteristics:**
 - The commander's painting is the only picture, and it is always large enough to recognise.
-- One dye per deck: a hue and a strength. Every surface tone derives from it at a fixed lightness.
+- One dye per deck: a hue and a strength. Every surface tone derives from it, and lightness is fixed but for a small lift on gold.
 - Heavy Source Serif 4 for names, titles, turn figures and prose; the system sans for controls, lists and tables.
 - Real mana symbols, never coloured dots.
 - No gold, frames, ornament, kickers or tracked capitals.
@@ -160,7 +160,7 @@ There are two surfaces, set by `data-world` on `<html>`. **Pod pages** (`pod`) a
 Dark, because the room is. The frontmatter hexes are the undyed sage; on a dyed element the same tokens take the deck's hue. The source of truth is `ui/src/theme/tokens.css`, in OKLCH.
 
 ### Primary
-- **Dye** (dye, dye-2 on hover): box labels, the deck head, the "How to beat it" panel, the selected segment.
+- **Dye** (dye, dye-2 on hover): box labels, the deck head, the "How to beat it" panel, the band that opens the decklist, each deck's cell on Compare, the selected segment.
 - **Mark** (mark): bars and meters. **Tone** (tone): links, the current-tab underline, focus rings.
 
 ### Neutral
@@ -173,7 +173,7 @@ Dark, because the room is. The frontmatter hexes are the undyed sage; on a dyed 
 - **Chart hues** (chart-*): eight, in fixed order, checked for colour-blind separation on the raised tone. Heatmaps run red to grey to blue.
 
 ### Named Rules
-**The Dye Rule.** A dye is two numbers, --h and --c. Set data-dye with them on an element and use the derived tokens. Never write a deck's colour as a literal, and never change a surface's lightness: fixed lightness is what keeps text readable at every hue.
+**The Dye Rule.** A dye is a hue and a strength, --h and --c. Set data-dye with them on an element and use the derived tokens. Never write a deck's colour as a literal. Surfaces keep a fixed lightness, which is what keeps text readable at every hue. The one exception is --l, which may lift the dye itself from 0.37 to at most 0.43 for a gold commander, because dark gold is only brown.
 
 **The Painting Rule.** Text never sits on a painting. The painting gets its own area and the words sit on the dye beside or below it. Any page that shows art credits the artists.
 
@@ -203,7 +203,7 @@ The serif at 700 to 750, slightly tightened, gives names the weight of print on 
 
 Phone first. Content sits in a 1320px column with a 20px gutter (36px from 760px), and the logo, deck title and body share the same left edge. The shelf goes from full-width rows with the painting on the left (phones) to three columns at 860px and four at 1140px. On a phone the deck head puts the painting on top; on desktop it bleeds off the right edge.
 
-On phones the site header scrolls away on deck pages and only the section tabs stay. Compare becomes labelled stacked rows under 980px, with a sort menu. Lab tables scroll sideways inside themselves; the page never does.
+On phones the site header scrolls away on deck pages and only the section tabs stay. Under 980px Compare keeps its table but shows only the deck and its two kill turns, one short dyed row each under a pinned header; sorting by a hidden column shows its value under the deck's name. Lab tables scroll sideways inside themselves; the page never does.
 
 ## Elevation & Depth
 
@@ -226,11 +226,17 @@ Full-bleed dye with the painting on the right. Name, commander, plan, colours, b
 ### How to beat it
 The one dyed panel in the body, so the opponent's side is found at a glance.
 
+### How it wins
+Two or three ways to win. The first carries the "main line" tag and is the route that wins most often in the lab, not the fastest.
+
+### Meters
+A percentage bar is always drawn against 100, never against the leader.
+
 ### Buttons and segments
 At least 48px tall on pod pages. The primary button is bone on dark and appears once per view. The chosen segment is filled with the dye.
 
 ### Decklist
-38px rows in columns by role or type, with a mana curve. A card shows on hover, tap (the whole row) or keyboard focus, and a tapped card stays until the next tap or scroll. Rulings come before the list, so nobody scrolls past 100 cards to settle a rule. Game Changers carry a "GC" pill.
+Opens with a full-width band in the deck's dye holding the commander, the controls and the mana curve, so the lower half of the page still belongs to its deck. Then 38px rows in columns by role or type. A card shows on hover, tap (the whole row) or keyboard focus, and a tapped card stays until the next tap or scroll. Rulings come before the list, so nobody scrolls past 100 cards to settle a rule. Game Changers carry a "GC" pill.
 
 ### Charts
 Hand-drawn SVG. Lines have a crosshair tooltip. More than eight series draw in grey and the reader picks which to colour. On phones, bar labels sit above their bars.

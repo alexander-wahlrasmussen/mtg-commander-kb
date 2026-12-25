@@ -23,7 +23,6 @@ const PLACE: Record<Medal, string> = { gold: "champion", silver: "runner-up", br
 
 /** One tournament pod: its seats, each with a win-share meter and who goes through. */
 export function BracketPod({ title, hint, seats, final = false }: BracketPodProps) {
-  const max = Math.max(1e-9, ...seats.map((s) => s.share));
   return (
     <div className={`${styles.pod} ${final ? styles.final : ""}`}>
       <h2 className={styles.head}>
@@ -37,7 +36,7 @@ export function BracketPod({ title, hint, seats, final = false }: BracketPodProp
             .filter(Boolean)
             .join(" ")}
         >
-          <span className={styles.fill} style={{ width: `${(s.share / max) * 100}%` }} />
+          <span className={styles.fill} style={{ width: `${s.share * 100}%` }} />
           <span className={styles.nm}>
             {s.name}
             {s.medal && <span className={styles.place}>{PLACE[s.medal]}</span>}

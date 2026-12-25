@@ -46,8 +46,8 @@ export function TierList() {
         <strong>
           anti‑pod&nbsp;{w.antipod}, interaction&nbsp;{w.inter}, self‑meta&nbsp;{w.self}
         </strong>
-        . The Conversion Check <code>(cc)</code> is shown for contrast only: note how the 19/20
-        builds scatter down the board (<em>score ⊥ winning</em>).
+        . The Conversion Check <code>(cc)</code> is shown for contrast only: a high build
+        score doesn't put a deck at the top (<em>score ⊥ winning</em>).
       </p>
 
       <div className={s.tableWrap}>

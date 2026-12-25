@@ -7,17 +7,17 @@
       "ground": {
         "role": "neutral",
         "displayName": "Ground",
-        "canonical": "oklch(0.185 0.0135 168)"
+        "canonical": "oklch(0.2 0.0225 168)"
       },
       "raised": {
         "role": "neutral",
         "displayName": "Raised",
-        "canonical": "oklch(0.228 0.0162 168)"
+        "canonical": "oklch(0.245 0.0248 168)"
       },
       "raised-2": {
         "role": "neutral",
         "displayName": "Raised 2",
-        "canonical": "oklch(0.275 0.0189 168)"
+        "canonical": "oklch(0.29 0.027 168)"
       },
       "dye": {
         "role": "primary",
@@ -203,7 +203,7 @@
       "kind": "card",
       "refersTo": "deck-box",
       "description": "The signature: painting area above, dye below. Shown in Lightning War's dye.",
-      "html": "<a class=\"ds-box\" href=\"#\"><span class=\"ds-box-art\"></span><span class=\"ds-box-label\"><b>Lightning War</b><span>Fire Lord Azula</span><small>T8 player · T9 table</small></span></a>",
+      "html": "<a class=\"ds-box\" href=\"#\"><span class=\"ds-box-art\"></span><span class=\"ds-box-label\"><b>Lightning War</b><span>Fire Lord Azula</span><small>Kills one T8 · all T9</small></span></a>",
       "css": ".ds-box{display:block;width:260px;border-radius:10px;overflow:hidden;background:#00456f;text-decoration:none;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#f2f0e9}.ds-box:hover{background:#005685}.ds-box-art{display:block;height:150px;background:#4ea8e2}.ds-box-label{display:grid;gap:4px;padding:12px 14px;font-size:15px}.ds-box-label b{font:700 21px/1.1 'Source Serif 4', Georgia, 'Times New Roman', serif}.ds-box-label small{font-size:15px;color:#ccc9c0}"
     },
     {
@@ -220,7 +220,7 @@
       "refersTo": "button",
       "description": "Quiet default, 48px tall.",
       "html": "<button class=\"ds-btn\">Copy list</button>",
-      "css": ".ds-btn{height:48px;padding:0 18px;border:0;border-radius:7px;background:#1f2b26;font-size:16px;font-weight:600;cursor:pointer;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#f2f0e9}.ds-btn:hover{background:#29473b}.ds-btn:focus-visible{outline:2px solid #95e0c3;outline-offset:3px}"
+      "css": ".ds-btn{height:48px;padding:0 18px;border:0;border-radius:7px;background:#1e3029;font-size:16px;font-weight:600;cursor:pointer;font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;color:#f2f0e9}.ds-btn:hover{background:#29473b}.ds-btn:focus-visible{outline:2px solid #95e0c3;outline-offset:3px}"
     },
     {
       "name": "Primary button",
@@ -228,7 +228,7 @@
       "refersTo": "button-primary",
       "description": "Bone on dark; one per view.",
       "html": "<button class=\"ds-btn-p\">Run the tournament</button>",
-      "css": ".ds-btn-p{height:48px;padding:0 20px;border:0;border-radius:7px;background:#f2f0e9;color:#0d1511;font:650 16px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;cursor:pointer}.ds-btn-p:hover{background:#fff}.ds-btn-p:focus-visible{outline:2px solid #95e0c3;outline-offset:3px}"
+      "css": ".ds-btn-p{height:48px;padding:0 20px;border:0;border-radius:7px;background:#f2f0e9;color:#0b1914;font:650 16px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;cursor:pointer}.ds-btn-p:hover{background:#fff}.ds-btn-p:focus-visible{outline:2px solid #95e0c3;outline-offset:3px}"
     },
     {
       "name": "Decklist row",
@@ -244,7 +244,7 @@
     "overview": "Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from the commander. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.",
     "keyCharacteristics": [
       "The commander's painting is the only picture, and it is always large enough to recognise.",
-      "One dye per deck: a hue and a strength. Every surface tone derives from it at a fixed lightness.",
+      "One dye per deck: a hue and a strength. Every surface tone derives from it, and lightness is fixed but for a small lift on gold.",
       "Heavy Source Serif 4 for names, titles, turn figures and prose; the system sans for controls, lists and tables.",
       "Real mana symbols, never coloured dots.",
       "No gold, frames, ornament, kickers or tracked capitals.",
@@ -253,7 +253,7 @@
     "rules": [
       {
         "name": "The Dye Rule",
-        "body": "A dye is two numbers, --h and --c. Set data-dye with them on an element and use the derived tokens. Never write a deck's colour as a literal, and never change a surface's lightness: fixed lightness is what keeps text readable at every hue.",
+        "body": "A dye is a hue and a strength, --h and --c. Set data-dye with them on an element and use the derived tokens. Never write a deck's colour as a literal. Surfaces keep a fixed lightness, which is what keeps text readable at every hue. The one exception is --l, which may lift the dye itself from 0.37 to at most 0.43 for a gold commander, because dark gold is only brown.",
         "section": "colors"
       },
       {

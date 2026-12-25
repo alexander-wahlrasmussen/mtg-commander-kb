@@ -1,6 +1,6 @@
 /* the champion is a deck box laid on its side: painting, then name, on its dye */
-.banner { display: flex; align-items: stretch; min-height: 128px; border-radius: var(--radius); overflow: hidden; background: var(--dye); }
-.art { position: relative; flex: 0 0 min(32%, 260px); overflow: hidden; }
+.banner { display: flex; align-items: stretch; min-height: clamp(128px, 14vw, 190px); border-radius: var(--radius); overflow: hidden; background: var(--dye); }
+.art { position: relative; flex: 0 0 min(38%, 460px); overflow: hidden; }
 .art img { position: absolute; inset: 0; }
 .words { align-self: center; min-width: 0; padding: 18px 24px; }
 .name { margin: 0; font: 750 30px/1.1 var(--title); letter-spacing: -0.02em; text-wrap: balance; }

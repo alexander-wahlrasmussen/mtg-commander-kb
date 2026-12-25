@@ -9,16 +9,16 @@ flowchart TD
     classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
 
     S(["Jund land-sac value — sacrifice your OWN lands for draw / ramp / drain, then rebuy them bigger<br/>Hearthhull stationed to 8+ → every land you sacrifice makes each opponent lose 2"]):::root
-    S --> A1{"Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)"}:::ask
-    A1 -- assembled --> K1["<b>infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table</b><br/>⏱ table T9–11"]:::combo
-    A1 --> A2{"stationed Hearthhull + repeated land sacs<br/>+ landfall slugs (Tannuk / Sabotender / Ob Nixilis)"}:::ask
-    A2 -- assembled --> K2["<b>2/opp per land sac + 1/opp per landfall → passive all-table drain</b><br/>⏱ table T11"]:::table
-    A2 --> A3{"Springheart Nantuko + Lotus Cobra / Tireless Provisioner<br/>+ Ashaya / Badgermole (lands are creatures)"}:::ask
-    A3 -- assembled --> K3["<b>infinite landfall → infinite tokens / mana / drain triggers</b><br/>⏱ table (later)"]:::combo
-    A3 --> A4{"Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings) (fallback)"}:::ask
-    A4 -- assembled --> K4["<b>wide land-creature board + death / counter pings → focus one opponent</b><br/>⏱ decap T9–10"]:::combat
+    S --> A1{"stationed Hearthhull + repeated land sacs<br/>+ landfall slugs (Tannuk / Sabotender / Ob Nixilis)"}:::ask
+    A1 -- assembled --> K1["<b>2/opp per land sac + 1/opp per landfall → passive all-table drain</b><br/>⏱ table T11 (32% of closes)"]:::table
+    A1 --> A2{"Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings)"}:::ask
+    A2 -- assembled --> K2["<b>wide land-creature board + death / counter pings → focus one opponent</b><br/>⏱ decap T9–10 (31% of closes)"]:::combat
+    A2 --> A3{"Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)"}:::ask
+    A3 -- assembled --> K3["<b>infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table</b><br/>⏱ table T9–11 (23% of closes)"]:::combo
+    A3 --> A4{"Springheart Nantuko + Lotus Cobra / Tireless Provisioner<br/>+ Ashaya / Badgermole (lands are creatures)"}:::ask
+    A4 -- assembled --> K4["<b>infinite landfall → infinite tokens / mana / drain triggers</b><br/>⏱ table (later)"]:::combo
     A4 --> A5{"The Gitrog Monster + Dakmor Salvage<br/>(discard-loop self-mill) (enabler)"}:::ask
     A5 -- assembled --> K5["<b>bottomless card advantage + yard-fill → fuels Splendid Reclamation mass returns</b><br/>⏱ enabler"]:::enabler
-    A5 -- not yet --> STALL["ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the combo is the fast Abolisher-proof close; the fair drain / combat plan is the floor"]:::stall
+    A5 -- not yet --> STALL["ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the drain and combat close most games; the combo is the fast Abolisher-proof line"]:::stall
     BG[["stationed Hearthhull (8+) + a land-sac engine<br/>(Splendid Reclamation / Crucible / Ramunap rebuys)"]]:::bg
     BG -. always on .-> KBG["<b>2 to each opponent per land sacrifice</b><br/>⏱ table ~T11"]:::table

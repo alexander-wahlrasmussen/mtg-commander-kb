@@ -19,15 +19,16 @@ const byTurn = (t: string | null | undefined) => {
   return m ? Number(m[2]) + (m[1] ? 0.5 : 0) : 99;
 };
 
-/** The columns the table sorts by, in header order. Ties fall back to name. */
-const SORTS: { key: string; label: string; num?: boolean; cmp: (a: Deck, b: Deck) => number }[] = [
+/** The columns the table sorts by, in header order. Ties fall back to name. A column with
+ *  `value` is left out on phones, which show it under the deck's name while sorting by it. */
+const SORTS: { key: string; label: string; short?: string; num?: boolean; value?: (d: Deck) => string; cmp: (a: Deck, b: Deck) => number }[] = [
   { key: "name", label: "Deck", cmp: (a, b) => byName(a.name).localeCompare(byName(b.name)) },
-  { key: "colours", label: "Colours", cmp: (a, b) => a.pips.length - b.pips.length || a.colors.localeCompare(b.colors) },
-  { key: "plays", label: "Plays as", cmp: (a, b) => (a.archetype || "~").localeCompare(b.archetype || "~") },
-  { key: "decap", label: "Kills one player", num: true, cmp: (a, b) => byTurn(a.decap) - byTurn(b.decap) },
-  { key: "table", label: "Kills the table", num: true, cmp: (a, b) => byTurn(a.table) - byTurn(b.table) },
-  { key: "bracket", label: "Bracket", num: true, cmp: (a, b) => (a.bracket ?? 9) - (b.bracket ?? 9) },
-  { key: "gc", label: "Game Changers", num: true, cmp: (a, b) => (b.gc ?? -1) - (a.gc ?? -1) },
+  { key: "colours", label: "Colours", value: (d) => d.colors, cmp: (a, b) => a.pips.length - b.pips.length || a.colors.localeCompare(b.colors) },
+  { key: "plays", label: "Plays as", value: (d) => d.archetype || "—", cmp: (a, b) => (a.archetype || "~").localeCompare(b.archetype || "~") },
+  { key: "decap", label: "Kills one player", short: "Kills one", num: true, cmp: (a, b) => byTurn(a.decap) - byTurn(b.decap) },
+  { key: "table", label: "Kills the table", short: "Kills all", num: true, cmp: (a, b) => byTurn(a.table) - byTurn(b.table) },
+  { key: "bracket", label: "Bracket", num: true, value: (d) => `Bracket ${d.bracket ?? "—"}`, cmp: (a, b) => (a.bracket ?? 9) - (b.bracket ?? 9) },
+  { key: "gc", label: "Game Changers", num: true, value: (d) => (d.gc == null ? "—" : `${d.gc} of ${d.gcMax} Game Changers`), cmp: (a, b) => (b.gc ?? -1) - (a.gc ?? -1) },
 ];
 
 export function Decks() {
@@ -52,10 +53,9 @@ export function Decks() {
   return (
     <div>
       <header className={s.intro}>
-        <h1 className={s.pageTitle}>All decks, side by side</h1>
+        <h1 className={s.pageTitle}>Compare decks</h1>
         <p className={s.lede}>
-          Kill turns are the median turn each deck wins in its simulations, with no one
-          interfering: real games run slower.
+          Median kill turns in simulated games, with nobody interfering. Real games run slower.
         </p>
       </header>
 
@@ -84,11 +84,12 @@ export function Decks() {
                 <th
                   key={c.key}
                   scope="col"
-                  className={c.num ? s.num : undefined}
+                  className={`${c.num ? s.num : ""} ${c.value ? s.wide : ""}`}
+                  data-last={c.key === "table" || undefined}
                   aria-sort={on ? (desc ? "descending" : "ascending") : undefined}
                 >
                   <button type="button" className={s.sortBtn} data-on={on || undefined} onClick={() => sortBy(c.key)}>
-                    {c.label}
+                    {c.short ? <><span className={s.long}>{c.label}</span><span className={s.short}>{c.short}</span></> : c.label}
                     <svg className={s.sortMark} viewBox="0 0 8 10" aria-hidden="true">
                       <path d={on && desc ? "M1 3.5 4 7.5 7 3.5" : "M1 6.5 4 2.5 7 6.5"} />
                     </svg>
@@ -100,28 +101,29 @@ export function Decks() {
         </thead>
         <tbody>
           {decks.map((d) => (
-            <tr key={d.slug} className={s.row}
+            <tr key={d.slug} className={s.row} {...dyeProps(d.slug, d.pips)}
                 onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) go(deckHref(d.slug)); }}>
-              <td data-label="Deck">
-                <span className={s.rowDeck} {...dyeProps(d.slug, d.pips)}>
+              <td className={s.deck}>
+                <span className={s.rowDeck} data-alt={sort.value ? "" : undefined}>
                   <span className={s.rowArt}><Painting slug={d.slug} art={d.art} /></span>
                   <span>
                     <a className={s.rowName} href={deckHref(d.slug)}>{d.name}</a>
                     <span className={s.rowCmdr}>{d.commander}</span>
+                    {sort.value && <span className={s.rowAlt}>{sort.value(d)}</span>}
                   </span>
                 </span>
               </td>
-              <td data-label="Colours">
+              <td className={s.wide}>
                 <span className={s.colours}>
                   <ManaPips letters={d.pips} />
                   {d.colors}
                 </span>
               </td>
-              <td data-label="Plays as">{d.archetype || "—"}</td>
-              <td data-label="Kills one player" className={`${s.num} ${s.turn}`}>{d.decap ?? "—"}</td>
-              <td data-label="Kills the table" className={`${s.num} ${s.turn}`}>{d.table ?? "—"}</td>
-              <td data-label="Bracket" className={s.num}>{d.bracket ?? "—"}</td>
-              <td data-label="Game Changers" className={s.num}>{d.gc == null ? "—" : `${d.gc} of ${d.gcMax}`}</td>
+              <td className={`${s.wide} ${s.playsAs}`}>{d.archetype || "—"}</td>
+              <td className={`${s.num} ${s.turn}`}>{d.decap ?? "—"}</td>
+              <td data-last className={`${s.num} ${s.turn}`}>{d.table ?? "—"}</td>
+              <td className={`${s.num} ${s.wide}`}>{d.bracket ?? "—"}</td>
+              <td className={`${s.num} ${s.wide}`}>{d.gc == null ? "—" : `${d.gc} of ${d.gcMax}`}</td>
             </tr>
           ))}
         </tbody>

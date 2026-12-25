@@ -148,17 +148,18 @@ main:focus { outline: none; }
 
 /* ---------- Compare: the roster as a sortable table ---------- */
 .sortPhone { display: none; }
-.table { width: 100%; border-collapse: collapse; font: 16px/1.4 var(--ui); font-variant-numeric: tabular-nums lining-nums; }
+/* each row is a box on its side: painting and name on the deck's dye, the facts beside it */
+.table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font: 16px/1.4 var(--ui); font-variant-numeric: tabular-nums lining-nums; }
 .table th {
   text-align: left;
   font-weight: 600;
   font-size: 15px;
+  line-height: 1.25;
   color: var(--text-2);
   padding: 0 18px 0 0;
-  border-bottom: 1px solid var(--line-2);
-  vertical-align: bottom;
 }
-.table th.num { text-align: right; padding-right: 0; padding-left: 18px; white-space: nowrap; }
+.table th:not(:first-child), .table td:not(:first-child) { padding-left: 18px; }
+.table th.num { text-align: right; padding-right: 0; white-space: nowrap; }
 .sortBtn {
   all: unset;
   box-sizing: border-box;
@@ -173,36 +174,48 @@ main:focus { outline: none; }
 .table th.num .sortBtn { flex-direction: row-reverse; }
 .sortBtn[data-on], .sortBtn:hover { color: var(--text); }
 .sortBtn:focus-visible { outline: 2px solid var(--tone); outline-offset: 2px; }
-.sortMark { width: 9px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: 0.35; }
+/* the caret belongs to the sorted column; the others show one only when pointed at */
+.sortMark { width: 9px; height: 11px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; opacity: 0; }
+.sortBtn:hover .sortMark, .sortBtn:focus-visible .sortMark { opacity: 0.6; }
 .sortBtn[data-on] .sortMark { opacity: 1; stroke: var(--tone); }
-.table td { padding: 9px 18px 9px 0; border-bottom: 1px solid var(--line); vertical-align: middle; }
-.table td.num { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 18px; }
+.table td { padding: 8px 0; background: var(--raised); vertical-align: middle; }
+.table th:first-child { width: 31%; }
+.table td.playsAs { width: 18%; }
+.table td.deck { position: relative; padding: 0; background: var(--dye); border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+.table td:last-child { padding-right: 18px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.table th:last-child { padding-right: 18px; }
+.table td.num { text-align: right; white-space: nowrap; }
 .table td.turn { font: 700 21px/1 var(--title); }
 .row { cursor: pointer; }
 @media (hover: hover) {
-  .row:hover td { background: var(--raised); }
+  .row:hover td { background: var(--raised-2); }
+  .row:hover td.deck { background: var(--dye-2); }
   .row:hover .rowName { text-decoration-color: currentColor; }
 }
-.rowDeck { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; }
-.rowArt { height: 60px; border-radius: var(--radius-sm); overflow: hidden; background: var(--dye); }
+/* the painting fills the row however many lines the name takes */
+.rowDeck { --art: 104px; display: flex; align-items: center; min-height: 68px; padding: 6px 14px 6px calc(var(--art) + 16px); }
+.rowArt { position: absolute; inset: 0 auto 0 0; width: var(--art); border-radius: var(--radius-sm) 0 0 var(--radius-sm); overflow: hidden; }
 .rowName {
   display: block;
-  font: 700 19px/1.2 var(--title);
+  font: 700 19px/1.15 var(--title);
   letter-spacing: -0.01em;
   color: var(--text);
   text-decoration: underline transparent;
 }
-.rowCmdr { display: block; margin-top: 2px; font-size: 15px; color: var(--text-2); }
-.colours { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.rowCmdr { display: block; margin-top: 2px; font-size: 15px; line-height: 1.3; color: var(--text-2); }
+.rowAlt, .short { display: none; }
+.colours { display: inline-flex; align-items: center; gap: 9px; vertical-align: middle; }
+.colours .pips { flex: none; }
 
 @media (max-width: 1160px) {
-  .table th.num { white-space: normal; padding-left: 10px; }
-  .table th, .table td { padding-right: 12px; }
-  .rowDeck { grid-template-columns: 76px 1fr; gap: 13px; }
-  .rowArt { height: 50px; }
+  .table th.num { white-space: normal; }
+  .table th:not(:first-child), .table td:not(:first-child) { padding-left: 12px; }
+  .rowDeck { --art: 84px; padding-left: calc(var(--art) + 12px); }
 }
+/* phones and small tablets: name and the two turns, one short row per deck under a pinned
+   header. Sorting by one of the hidden columns shows its value in place of the commander. */
 @media (max-width: 979px) {
-  .sortPhone { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 16px var(--ui); color: var(--text-2); }
+  .sortPhone { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font: 16px var(--ui); color: var(--text-2); }
   .sortPhone select {
     min-width: 0;
     flex: 1;
@@ -215,20 +228,30 @@ main:focus { outline: none; }
     color: var(--text);
     font: 17px var(--ui);
   }
-  .table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
-  .table tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .table td, .table td.num { padding: 3px 0; border: none; }
-  .table td[data-label="Deck"] { padding-bottom: 10px; }
-  .table td:not([data-label="Deck"]) { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: right; }
-  .table td:not([data-label="Deck"])::before { content: attr(data-label); font: 16px var(--ui); color: var(--text-2); text-align: left; }
+  .wide, .long { display: none; }
+  .short { display: inline; }
+  .table { border-spacing: 0 4px; table-layout: fixed; }
+  .table th:first-child { width: auto; }
+  .table th { position: sticky; top: 60px; z-index: 5; background: var(--ground); }
+  .table th.num { width: 50px; }
+  .table th.num .sortBtn { gap: 4px; }
+  .table td, .table td.num { background: var(--dye); padding: 0; }
+  .table th:not(:first-child), .table td:not(:first-child) { padding-left: 4px; }
+  .table td[data-last], .table th[data-last] { padding-right: 12px; width: 62px; }
+  .table td.turn { font-size: 20px; }
+  .table td[data-last] { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+  .rowDeck { --art: 54px; min-height: 58px; padding: 6px 0 6px calc(var(--art) + 10px); }
+  .rowName { font-size: 17px; letter-spacing: -0.015em; }
+  .rowDeck[data-alt] .rowCmdr { display: none; }
+  .rowDeck[data-alt] .rowAlt { display: block; margin-top: 2px; font-size: 15px; line-height: 1.3; color: var(--text-2); }
 }
+@media (min-width: 760px) and (max-width: 979px) { .table th { top: 64px; } .table th.num { width: 110px; } }
 
 /* ============================== deck page ============================== */
 
 /* the head: a band in the deck's dye, the painting filling one side of it */
 .head { background: var(--dye); }
-.headArt { height: 216px; overflow: hidden; background: var(--dye-2); animation: uncover 0.7s var(--ease); }
+.headArt { height: 196px; overflow: hidden; background: var(--dye-2); animation: uncover 0.7s var(--ease); }
 /* the one authored moment: the painting uncovers as the box is opened */
 @keyframes uncover {
   from { clip-path: inset(0 0 0 34%); filter: brightness(0.6); }
@@ -255,7 +278,8 @@ main:focus { outline: none; }
   font: 16px/1.4 var(--ui);
   color: var(--text-2);
 }
-.facts .pips { margin-right: 5px; }
+.facts li { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.colourName { display: none; }   /* phones: the symbols say it, and bracket and Game Changers stay on their line */
 /* kill turns: the two figures a player looks up mid-game */
 .clock { display: flex; gap: 28px; margin-top: 20px; }
 .fig { display: flex; align-items: center; gap: 11px; }
@@ -314,7 +338,7 @@ main:focus { outline: none; }
 .h2 { margin: 0 0 14px; font: 750 28px/1.1 var(--title); letter-spacing: -0.02em; }
 .h2Aside { margin: -8px 0 18px; font: 16px/1.4 var(--ui); color: var(--text-3); }
 .p { margin: 0; max-width: var(--measure); font-family: var(--title); text-wrap: pretty; }
-.wins { margin-top: 30px; }
+.wins { margin-top: 24px; }
 .lead { margin: 0 0 16px; font: 21px/1.5 var(--title); max-width: 60ch; text-wrap: pretty; }
 .engine { margin: 0; max-width: var(--measure); font-family: var(--title); color: var(--text-2); }
 .engine b { color: var(--text); font-weight: 700; }
@@ -338,7 +362,7 @@ main:focus { outline: none; }
 .beatList li:first-child { border-top: 0; }
 
 /* controls */
-.dlBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
+.dlBar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .seg { display: inline-flex; padding: 3px; border-radius: var(--radius); background: var(--raised-2); }
 .seg button {
   min-height: var(--tap);
@@ -365,14 +389,27 @@ main:focus { outline: none; }
 .btnPrimary { background: var(--text); color: var(--ground); }
 @media (hover: hover) {
   .seg button:hover { color: var(--text); }
-  .btn:hover { background: var(--dye); }
+  .btn:hover, .band .btn:hover { background: var(--dye-2); }
   .btnPrimary:hover { background: var(--tone); }
 }
 
 /* decklist */
-.curve { display: grid; grid-template-columns: auto 1fr; gap: 18px; max-width: 620px; margin-bottom: 30px; }
-.curveLabel { font: 15px/1.3 var(--ui); color: var(--text-2); align-self: center; }
-.curveBars { display: flex; align-items: flex-end; gap: 6px; height: 124px; }
+/* the shadow carries the dye out to both edges of the screen; the clip keeps it off the rest */
+.band {
+  display: grid;
+  gap: 26px;
+  margin-bottom: 30px;
+  padding: 28px 0;
+  background: var(--dye);
+  box-shadow: 0 0 0 100vmax var(--dye);
+  clip-path: inset(0 -100vmax);
+}
+.band .h2Aside, .band .curveCmc { color: var(--text-2); }
+.band .seg, .band .btn { background: var(--ground); }
+.band .gc { background: var(--ground); }
+.curve { display: grid; gap: 10px; align-content: end; }
+.curveLabel { font: 16px/1.3 var(--ui); color: var(--text-2); }
+.curveBars { display: flex; align-items: flex-end; gap: 6px; height: 132px; }
 .curveCol {
   flex: 1;
   display: flex;
@@ -386,7 +423,7 @@ main:focus { outline: none; }
 .curveCol i { display: block; width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: var(--mark); }
 .curveN { color: var(--text); font-weight: 600; }
 .curveCmc { color: var(--text-3); }
-.cmdr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 26px; }
+.cmdr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 20px; }
 .cmdrLabel { font: 16px var(--ui); color: var(--text-2); }
 .cmdrName { font: 700 21px/1.3 var(--title); letter-spacing: -0.01em; }
 .cols { columns: 1; column-gap: 44px; }
@@ -548,6 +585,7 @@ main:focus { outline: none; }
   .title { font-size: 54px; }
   .commander { margin-top: 18px; font-size: 19px; }
   .facts { margin-top: 16px; }
+  .colourName { display: inline; }
   .clock { gap: 40px; margin-top: 34px; }
   .figNum { font-size: 76px; }
   .figCap { font-size: 17px; }
@@ -555,6 +593,8 @@ main:focus { outline: none; }
   .section { margin-top: 64px; }
   .h2 { font-size: 34px; }
   .cols { columns: 2; }
+  .band { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; padding: 40px 0; margin-bottom: 38px; }
+  .curveBars { height: 176px; }
   .hand { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
   .trainer { padding: 28px 30px; }
   .lead { font-size: 22px; }
@@ -567,5 +607,7 @@ main:focus { outline: none; }
   .play .section { margin-top: 48px; }
   .beat { padding: 28px 30px 14px; }
   .cols { columns: 3; }
-  .rulings { grid-template-columns: 1fr 1fr; }
+  /* columns, not a grid: a long ruling must not leave a hole beside it */
+  .rulings { display: block; columns: 2; }
+  .rulings li { break-inside: avoid; }
 }

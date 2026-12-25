@@ -32,7 +32,8 @@
   cursor: pointer;
   transition: background-color 0.15s var(--ease);
 }
-@media (hover: hover) { .run:hover { background: var(--tone); } }
+.quiet { background: var(--raised-2); color: var(--text); }
+@media (hover: hover) { .run:hover { background: var(--tone); } .quiet:hover { background: var(--dye-2); } }
 
 .discipline {
   max-width: 1320px;

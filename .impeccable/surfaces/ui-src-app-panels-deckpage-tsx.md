@@ -12,9 +12,9 @@ Replaces "The Archive" (2026-12-06), which the user called "fairly ugly" on 2026
 
 ## Direction contract
 
-THESIS: Every deck is a box on the shelf, wrapped in its commander's painting and dyed one colour taken from it. Magic's own art does the decorating, so the interface doesn't have to. It refuses fantasy-UI costume (gold double rules, small-caps lettering, ornaments) and the grey-with-one-accent dashboard.
+THESIS: Every deck is a box on the shelf, wrapped in its commander's painting and dyed one colour taken from the commander. Magic's own art does the decorating, so the interface doesn't have to. It refuses fantasy-UI costume (gold double rules, small-caps lettering, ornaments) and the grey-with-one-accent dashboard.
 
-OWN-WORLD: A dark felt-green neutral shell. Each deck has a hand-picked dye (hue and strength from its painting) that colours its box label on Decks, its thumbnail row on Compare, and the entire deck page: ground, header, panels, chart bars. Lightness is fixed per role, so contrast holds whatever the hue. Source Serif 4, heavy and tight, for names, titles, turn figures and prose; the device's own sans for controls, lists, tables and labels. Real mana symbols. Soft 10px corners, no borders where tone can separate.
+OWN-WORLD: A dark felt-green neutral shell. Each deck has a hand-picked dye (hue and strength from the commander, not the background) that colours its box label on Decks, its thumbnail row on Compare, and the entire deck page: ground, header, panels, chart bars. Lightness is fixed per role, so contrast holds whatever the hue. Source Serif 4, heavy and tight, for names, titles, turn figures and prose; the device's own sans for controls, lists, tables and labels. Real mana symbols. Soft 10px corners, no borders where tone can separate.
 
 STORY: A pod member spots the deck by its painting, opens it, and at a glance has its kill turns, how it wins and how to stop it. The owner reads the Lab in the same material, quieter.
 

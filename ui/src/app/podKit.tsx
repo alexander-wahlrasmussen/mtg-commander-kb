@@ -10,8 +10,9 @@ const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black",
 /** Each deck's dye: OKLCH hue, strength, and where the face sits across and down the
  *  painting (%), for narrow crops. The colour comes from the commander itself (skin, armour,
  *  clothes, fire), not from the sky or room behind it; two decks may share a colour if their
- *  commanders do. A deck that isn't here still works: it falls back to its colour identity. */
-const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number]> = {
+ *  commanders do. The last number lifts the dye (0.37 to 0.43) for a gold commander, because
+ *  gold any darker is brown. A deck that isn't here still works: it falls back to its colour identity. */
+const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number, l?: number]> = {
   collateral_damage: [52, 0.075, 42],
   creative_destruction: [172, 0.075, 30],
   croak_and_dagger: [128, 0.065, 58],
@@ -21,9 +22,9 @@ const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number]
   eldrazi_stampede: [284, 0.065, 52],
   exiles_return: [26, 0.12, 42],
   forced_liquidation: [18, 0.115, 34],
-  foreign_aid: [78, 0.085, 62],
+  foreign_aid: [86, 0.1, 62, 20, 0.43],
   genome_project: [270, 0.095, 52],
-  gold_standard: [60, 0.09, 42, 0],
+  gold_standard: [74, 0.1, 42, 0, 0.43],
   grand_design: [300, 0.11, 48],
   lightning_war: [240, 0.11, 56],
   lorehold_spirits: [44, 0.07, 50],
@@ -31,35 +32,37 @@ const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number]
   bumbleflower: [132, 0.065, 54],
   radiation_sickness: [338, 0.06, 46],
   replication_crisis: [230, 0.09, 62],
-  zero_sum_game: [292, 0.055, 36],
+  zero_sum_game: [172, 0.05, 36],
 };
-const PIP_DYE: Record<string, [number, number]> = {
+const PIP_DYE: Record<string, [h: number, c: number]> = {
   W: [85, 0.06], U: [245, 0.1], B: [305, 0.05], R: [30, 0.12], G: [148, 0.08], C: [80, 0.02],
 };
 
-const dyeOf = (slug: string, pips: string[] = []) => DYE[slug] ?? PIP_DYE[pips[0]] ?? PIP_DYE.C;
+const dyeOf = (slug: string, pips: string[] = []): [number, number, number?, number?, number?] => DYE[slug] ?? PIP_DYE[pips[0]] ?? PIP_DYE.C;
 
 /** Props that dye an element, and everything inside it, in a deck's colour. */
 export function dyeProps(slug: string, pips?: string[]): { "data-dye": string; style: CSSProperties } {
-  const [h, c] = dyeOf(slug, pips);
-  return { "data-dye": "", style: { "--h": h, "--c": c } as CSSProperties };
+  const [h, c, , , l = 0.37] = dyeOf(slug, pips);
+  return { "data-dye": "", style: { "--h": h, "--c": c, "--l": l } as CSSProperties };
 }
 
 /** Dye the whole interface (header, page, scrollbar, the phone's browser bar) for as long
  *  as a deck page is open. Returns the undo. */
 export function dyePage(slug: string, pips?: string[]) {
   const root = document.documentElement;
-  const [h, c] = dyeOf(slug, pips);
+  const [h, c, , , l = 0.37] = dyeOf(slug, pips);
   const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   const was = bar?.content;
   root.dataset.dye = "";
   root.style.setProperty("--h", String(h));
   root.style.setProperty("--c", String(c));
-  if (bar) bar.content = `oklch(0.185 ${(c * 0.3).toFixed(3)} ${h})`;
+  root.style.setProperty("--l", String(l));
+  if (bar) bar.content = `oklch(0.2 ${(c * 0.5).toFixed(3)} ${h})`;
   return () => {
     delete root.dataset.dye;
     root.style.removeProperty("--h");
     root.style.removeProperty("--c");
+    root.style.removeProperty("--l");
     if (bar && was) bar.content = was;
   };
 }

@@ -294,7 +294,7 @@ def roster():
         med = ck.get("med", [None, None])
         bracket = deck_registry.BRACKET_TARGETS[slug]
         out.append(dict(
-            slug=slug, name=d["name"], commander=d["commander"],
+            slug=slug, name=d["name"], commander=commander_name(d["commander"]),
             colors=colour_name(ix.get("colors", "")),
             pips=_commander_pips(d["commander"], ix.get("colors", "")),
             score=d["cc"], archetype=ix.get("archetype", ""),
@@ -641,6 +641,13 @@ def card_images(names):
         if url:
             out[n] = url
     return out
+
+
+def commander_name(commander):
+    """The commander as its card prints it: the registry drops the article from some names
+    ("Wise Mothman"), while the page's own decklist shows "The Wise Mothman"."""
+    full = f"The {commander}"
+    return full if not _resolve(commander) and _resolve(full) else commander
 
 
 def commander_art(commander):
@@ -1149,7 +1156,7 @@ def line_clock(lab_clock):
 
 
 def _brief_kills(kill_tree, finishers):
-    """The two kill lines that win, for BRIEF mode — the top kill-tree lines (or finishers).
+    """The kill lines that win, for BRIEF mode — the two or three with pod text (or finishers).
     Each carries a pod title (its key cards) and a clock in the one pod format."""
     out = []
     if kill_tree and kill_tree.get("lines"):
@@ -1157,7 +1164,7 @@ def _brief_kills(kill_tree, finishers):
         plain = pod.get("lines") or []
         titles = pod.get("titles") or []
         clocks = pod.get("clocks") or []  # authored where the lab clock has no turn
-        for i, l in enumerate(kill_tree["lines"][:2]):
+        for i, l in enumerate(kill_tree["lines"][:max(2, min(3, len(plain)))]):
             line = plain[i] if i < len(plain) else f"{_flatbr(l['need'])} → {_flatbr(l['kill'])}"
             authored = clocks[i] if i < len(clocks) else None
             clock = authored or line_clock(l.get("clock", ""))
@@ -1333,7 +1340,7 @@ def deck(slug):
     bracket = deck_registry.BRACKET_TARGETS[slug]
 
     payload = dict(
-        slug=slug, name=d["name"], commander=d["commander"],
+        slug=slug, name=d["name"], commander=commander_name(d["commander"]),
         colors=colors, pips=pips,
         archetype=ix.get("archetype", ""), status=ix.get("status", ""),
         bracket=bracket, gcMax=brackets.LIMITS[bracket].max_gc,

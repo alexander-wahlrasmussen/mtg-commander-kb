@@ -418,14 +418,14 @@ KILL_TREES = {
         "background": ("rad counters + proliferate<br/>(Vorinclex / Tekuthal / Inexorable Tide)",
                        "all-opponent rad drain", "table ~T10", "table"),
         "lines": [
+            ("combat", "a wide board grown by +1/+1 counters connects",
+             "focus one opponent at a time (76% of table closes)", "decap T7 / table T10", "combat"),
             ("combo", "Mindcrank + Bloodchief Ascension<br/>(3 quest counters live)",
              "infinite mill → drain loop", "table T7", "combo"),
             ("simic", "Simic Ascendancy reaches<br/>20 growth counters",
              "win at your upkeep", "table T8–9", "combo"),
             ("triumph", "Triumph of the Hordes<br/>+ a wide creature board",
              "+1/+1, trample & INFECT → 10 poison", "table T8", "table"),
-            ("combat", "counter-grown creatures connect<br/>(fallback)",
-             "focus one opponent", "decap T7", "combat"),
         ],
         "stall": "keep ticking rad + stacking counters —<br/>the passive drain closes ~T10",
         "src": "rs_clock_lab.py + Radiation_Sickness_Summary.md",
@@ -559,12 +559,12 @@ KILL_TREES = {
         "root": "Ms. Bumbleflower online (~T3–4)<br/>each spell you cast: an opp draws, +1/+1 counter (+flying) on a creature;<br/>the 2nd cast each turn → you draw two",
         "background": None,
         "lines": [
-            ("alarm", "Intruder Alarm + Shrieking Drake / Whitemane Lion + any repeatable dork<br/>+ the commander",
-             "each self-bounce recast = a Bumbleflower trigger (mana-neutral) → \"target opponent<br/>draws\" iterated: the table draws out on the spot (Lion = instant speed)", "table on assembly (8% of closes)", "combo"),
-            ("approach", "Approach of the Second Sun — 2nd cast from HAND = win<br/>(Reprieve bounces your own 1st cast back to hand: win checks CAST, not resolved)",
-             "cast #1 at 7 mana → redraw it (7th from top; the engine draws 2–4/turn)<br/>or Reprieve-split (9 mana, then 7) — protected by the counter suite", "table T9–10 (32% of closes)", "combo"),
             ("jolrael", "Jolrael, Mwonvuli Recluse + a full hand + a board<br/>(Cats / payoff creatures / stolen bodies)",
              "Jolrael's 4GG pump sets your team to X/X (X = cards in hand) → 8–12-power alpha", "decap T8", "combat"),
+            ("approach", "Approach of the Second Sun — 2nd cast from HAND = win<br/>(Reprieve bounces your own 1st cast back to hand: win checks CAST, not resolved)",
+             "cast #1 at 7 mana → redraw it (7th from top; the engine draws 2–4/turn)<br/>or Reprieve-split (9 mana, then 7) — protected by the counter suite", "table T9–10 (32% of closes)", "combo"),
+            ("alarm", "Intruder Alarm + Shrieking Drake / Whitemane Lion + any repeatable dork<br/>+ the commander",
+             "each self-bounce recast = a Bumbleflower trigger (mana-neutral) → \"target opponent<br/>draws\" iterated: the table draws out on the spot (Lion = instant speed)", "table on assembly (8% of closes)", "combo"),
             ("willbreaker", "Willbreaker + aim Bumbleflower's counter at an opp's creature each cast",
              "steal a creature every spell (it flies in that turn) → swing with their own board", "decap (grindy)", "combat"),
             ("wizfathom", "Wizard Class lvl 3 + Fathom Mage",
@@ -717,18 +717,18 @@ KILL_TREES = {
         "background": ("stationed Hearthhull (8+) + a land-sac engine<br/>(Splendid Reclamation / Crucible / Ramunap rebuys)",
                        "2 to each opponent per land sacrifice", "table ~T11", "table"),
         "lines": [
-            ("combo", "Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)",
-             "infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table", "table T9–11", "combo"),
             ("drain", "stationed Hearthhull + repeated land sacs<br/>+ landfall slugs (Tannuk / Sabotender / Ob Nixilis)",
-             "2/opp per land sac + 1/opp per landfall → passive all-table drain", "table T11", "table"),
+             "2/opp per land sac + 1/opp per landfall → passive all-table drain", "table T11 (32% of closes)", "table"),
+            ("combat", "Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings)",
+             "wide land-creature board + death / counter pings → focus one opponent", "decap T9–10 (31% of closes)", "combat"),
+            ("combo", "Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)",
+             "infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table", "table T9–11 (23% of closes)", "combo"),
             ("springheart", "Springheart Nantuko + Lotus Cobra / Tireless Provisioner<br/>+ Ashaya / Badgermole (lands are creatures)",
              "infinite landfall → infinite tokens / mana / drain triggers", "table (later)", "combo"),
-            ("combat", "Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings) (fallback)",
-             "wide land-creature board + death / counter pings → focus one opponent", "decap T9–10", "combat"),
             ("gitrog", "The Gitrog Monster + Dakmor Salvage<br/>(discard-loop self-mill) (enabler)",
              "bottomless card advantage + yard-fill → fuels Splendid Reclamation mass returns", "enabler", "enabler"),
         ],
-        "stall": "ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the combo is the fast Abolisher-proof close; the fair drain / combat plan is the floor",
+        "stall": "ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the drain and combat close most games; the combo is the fast Abolisher-proof line",
         "src": "ws_clock_lab.py + Creative_Destruction_Summary.md",
     },
     "mass-production": {
@@ -804,24 +804,28 @@ KILL_TREES = {
 # Plain-language "How it wins" for the pod-facing deck page (critique 2026-12-05 F11).
 # KILL_TREES above stays the owner's detailed ladder (Lab notes, kill_tree.py); this is the
 # same engine and the same top two lines, said in words a casual player reads at a glance:
-# no MV / ETB / opp / yard / sac shorthand. "lines" pair with KILL_TREES[...]["lines"][0:2]
+# no MV / ETB / opp / yard / sac shorthand. "lines" pair with the first two or three of KILL_TREES[...]["lines"]
 # (their clock and tag come from there). Every card named was card_lookup-checked 2026-12-05
 # and is in the deck's dated .txt (kb_content.content_problems enforces the second part).
+# The FIRST line carries the page's "main line" tag, so it is the route that closes most
+# games in the lab (or, where no lab splits the wins, the deck's stated plan), not the fastest.
 KILL_TREE_POD = {
     "bumbleflower": {
         "lines": [
-            "Intruder Alarm untaps your creatures whenever one enters, so a mana creature can pay to recast Shrieking Drake (or Whitemane Lion) as it bounces itself, over and over. Each recast triggers Bumbleflower, and the opponents draw until their libraries run out.",
+            "Jolrael, Mwonvuli Recluse can pay six mana to make every creature you control as big as the number of cards in your hand. This deck's hand is usually full, so Jolrael's Cats, stolen creatures and anything Bumbleflower gave flying attack for the kill.",
             "Approach of the Second Sun wins if you cast it from your hand a second time. The deck draws back into it fast, or Reprieve returns your own first copy to your hand, and counterspells protect it.",
+            "Intruder Alarm untaps your creatures whenever one enters, so a mana creature can pay to recast Shrieking Drake (or Whitemane Lion) as it bounces itself, over and over. Each recast triggers Bumbleflower, and the opponents draw until their libraries run out.",
         ],
-        "titles": ["Intruder Alarm + Shrieking Drake", "Approach of the Second Sun"],
-        "clocks": ["kills the table as soon as it's assembled", None],
+        "titles": ["Jolrael and a full hand", "Approach of the Second Sun", "Intruder Alarm + Shrieking Drake"],
+        "clocks": ["kills one player around T8 · more than half of its wins", None, "kills the table as soon as it's assembled"],
     },
     "creative_destruction": {
         "lines": [
+            "Once Hearthhull is stationed to 8, every land you sacrifice makes each opponent lose 2 life, and landfall creatures like Tannuk and Ob Nixilis add more. The deck keeps bringing its lands back to do it again.",
+            "Titania makes a 5/3 Elemental whenever one of your lands goes to the graveyard, and Scute Swarm copies itself with each land that enters once you have six. That board attacks one player at a time.",
             "Mazirek and Basking Broodscale together make endless mana, sacrifices and +1/+1 counters; a payoff such as Exsanguinate or Syr Konrad then drains the whole table.",
-            "With Hearthhull stationed, repeated land sacrifices and landfall creatures like Tannuk and Ob Nixilis drain every opponent a little at a time until they're out.",
         ],
-        "titles": ["Mazirek + Basking Broodscale", "Hearthhull's land drain"],
+        "titles": ["Hearthhull's land drain", "A board made of lands", "Mazirek + Basking Broodscale"],
     },
     "croak_and_dagger": {
         "note": "Sensei's Divining Top draws a card and puts itself back on top of your library; a card that lets you cast from the top of your library lets you recast it again and again, drawing the whole deck.",
@@ -919,10 +923,12 @@ KILL_TREE_POD = {
     "radiation_sickness": {
         "note": "Rad counters work at the start of each player's first main phase: that player mills one card per counter, then loses 1 life and removes a counter for each nonland card milled.",
         "lines": [
+            "Every nonland card milled lets Mothman put +1/+1 counters on your creatures, and proliferate and the counter doublers grow them further. Champion of Lambholt stops smaller creatures from blocking, so the board attacks one player at a time.",
             "Mindcrank plus Bloodchief Ascension (with three quest counters) is an endless loop: every life loss mills cards, and every milled card costs another 2 life. It kills the table.",
             "Simic Ascendancy wins the game at your upkeep once it has 20 growth counters, and the deck's +1/+1 counters fill it fast.",
         ],
-        "titles": ["Mindcrank + Bloodchief Ascension", "Simic Ascendancy"],
+        "titles": ["A board grown by counters", "Mindcrank + Bloodchief Ascension", "Simic Ascendancy"],
+        "clocks": ["kills one player around T7, the table around T10 · about 3 wins in 4", None, None],
     },
     "replication_crisis": {
         "note": "Every line needs Satya to attack, and each attack also gives you two energy.",

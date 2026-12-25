@@ -62,7 +62,7 @@ const SUBTITLES: Record<string, string> = {
   clocks: "How likely each deck is to have killed one player, or the table, by a given turn.",
   locks: "How much each lock piece adds to each deck's chance of winning.",
   matchups: "Every deck against each deck in the opponent's stable.",
-  championship: "The 16-deck bracket, simulated.",
+  championship: "The whole roster in four pods, then a final, all simulated.",
 };
 
 export function App() {

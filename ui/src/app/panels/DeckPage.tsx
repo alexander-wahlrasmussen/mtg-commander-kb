@@ -2,7 +2,7 @@
 // colours the whole interface. Ordered for the pod (people learning to play the deck, or
 // play against it):
 //   head (name, commander, colours, kill turns) → How it wins → How to beat it →
-//   Decklist → Rulings → Mulligan (+ trainer) → Lab notes (folded, for the owner).
+//   Rulings → Decklist → Mulligan (+ trainer) → Lab notes (folded, for the owner).
 // Every section has its own address. All deck content comes from the data layer.
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { getDeck } from "../data";
@@ -110,9 +110,9 @@ function Head({ d }: { d: DeckPageData }) {
         <p className={a.commander}>Commander <b>{d.commander}</b></p>
         {d.archetype && <p className={a.plays}>{d.archetype}</p>}
         <ul className={a.facts}>
-          <li><ManaPips letters={d.pips} large /> <b>{d.colors}</b></li>
-          <li>Bracket <b>{d.bracket}</b></li>
-          <li>Game Changers <b>{d.gc.length} of {d.gcMax ?? 3}</b></li>
+          <li><ManaPips letters={d.pips} large /><b className={a.colourName}>{d.colors}</b></li>
+          <li><span>Bracket <b>{d.bracket}</b></span></li>
+          <li><span>Game Changers <b>{d.gc.length} of {d.gcMax ?? 3}</b></span></li>
         </ul>
       {figs.length > 0 && (
         <>
@@ -127,7 +127,7 @@ function Head({ d }: { d: DeckPageData }) {
               );
             })}
           </div>
-          <p className={a.clockNote}>Median turn in simulated games, with no one interfering. Each way to win below has its own turn, counted only in the games it wins, so it can be faster or slower than these.</p>
+          <p className={a.clockNote}>Median simulated turn, nobody interfering.</p>
         </>
       )}
       </div>
@@ -206,36 +206,42 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
     () => {},
   );
   return (
-    <Section id="decklist" title="Decklist"
-             aside={`${dl.total} cards${d.images ? ` · ${touch ? "tap" : "hover over"} a name to see the card` : ""}`}>
-      <div className={a.dlBar}>
-        {dl.groupsByType ? (
-          <div className={a.seg} role="group" aria-label="Group the decklist">
-            <button type="button" aria-pressed={view === "role"} onClick={() => setView("role")}>By role</button>
-            <button type="button" aria-pressed={view === "type"} onClick={() => setView("type")}>By type</button>
+    <section id="decklist" className={a.section} aria-labelledby="decklist-h">
+      {/* a full-width band in the deck's dye, so the page still belongs to its deck down here */}
+      <div className={a.band}>
+        <div>
+          <h2 id="decklist-h" className={a.h2}>Decklist</h2>
+          <p className={a.h2Aside}>{`${dl.total} cards${d.images ? ` · ${touch ? "tap" : "hover over"} a name to see the card` : ""}`}</p>
+          <div className={a.cmdr}>
+            <span className={a.cmdrLabel}>Commander</span>
+            <span className={a.cmdrName} {...bind(dl.commander.n)}>{dl.commander.n}</span>
+            {dl.commander.gc && <span className={a.gc} title="Game Changer">GC</span>}
           </div>
-        ) : <span />}
-        <button type="button" className={a.btn} onClick={copy} aria-live="polite">{copied ? "Copied" : "Copy list"}</button>
-      </div>
-      {dl.curve && (
-        <div className={a.curve} role="img"
-             aria-label={`Mana curve: ${dl.curve.map((b) => `${b.n} at ${b.cmc}`).join(", ")}`}>
-          <span className={a.curveLabel}>Mana<br />curve</span>
-          <div className={a.curveBars} aria-hidden="true">
-            {dl.curve.map((b) => (
-              <div key={b.cmc} className={a.curveCol}>
-                <span className={a.curveN}>{b.n || ""}</span>
-                <i style={{ height: `${(b.n / curveMax) * 66}%` }} />
-                <span className={a.curveCmc}>{b.cmc}</span>
+          <div className={a.dlBar}>
+            {dl.groupsByType && (
+              <div className={a.seg} role="group" aria-label="Group the decklist">
+                <button type="button" aria-pressed={view === "role"} onClick={() => setView("role")}>By role</button>
+                <button type="button" aria-pressed={view === "type"} onClick={() => setView("type")}>By type</button>
               </div>
-            ))}
+            )}
+            <button type="button" className={a.btn} onClick={copy} aria-live="polite">{copied ? "Copied" : "Copy list"}</button>
           </div>
         </div>
-      )}
-      <div className={a.cmdr}>
-        <span className={a.cmdrLabel}>Commander</span>
-        <span className={a.cmdrName} {...bind(dl.commander.n)}>{dl.commander.n}</span>
-        {dl.commander.gc && <span className={a.gc} title="Game Changer">GC</span>}
+        {dl.curve && (
+          <div className={a.curve} role="img"
+               aria-label={`Mana curve: ${dl.curve.map((b) => `${b.n} at ${b.cmc}`).join(", ")}`}>
+            <span className={a.curveLabel}>Mana curve</span>
+            <div className={a.curveBars} aria-hidden="true">
+              {dl.curve.map((b) => (
+                <div key={b.cmc} className={a.curveCol}>
+                  <span className={a.curveN}>{b.n || ""}</span>
+                  <i style={{ height: `${(b.n / curveMax) * 72}%` }} />
+                  <span className={a.curveCmc}>{b.cmc}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
       <div className={a.cols}>
         {buckets.map((g, i) => (
@@ -256,7 +262,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
           </div>
         ))}
       </div>
-    </Section>
+    </section>
   );
 }
 
@@ -340,7 +346,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
         That's a simpler rule than the advice above; when they disagree, go with the advice.
       </p>
       <Hand cards={hand.cards} images={d.images} bind={bind} />
-      <p className={a.handLands}>{hand.lands} lands in hand</p>
+      <p className={a.handLands}>{hand.lands} {hand.lands === 1 ? "land" : "lands"} in hand</p>
       {guess === null ? (
         <div className={a.choices}>
           <button type="button" className={`${a.btn} ${a.btnPrimary}`} onClick={() => answer(true)}>Keep</button>
@@ -470,6 +476,10 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
           )}
           <ClockChart clock={d.clock} />
           <p className={a.small}>{d.clock.caption} {d.clock.src}</p>
+          <p className={a.small}>
+            The two turns at the top of the page are medians over every simulated game. Each way
+            to win has its own turn, counted only in the games it wins, so it can be faster or slower.
+          </p>
         </div>
 
         <div id="ladder">
@@ -536,7 +546,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
           <div>
             <h3 className={a.labH}>A hand the simulator keeps</h3>
             <Hand cards={sample.cards} images={d.images} bind={bind} />
-            <p className={a.small}>{sample.lands} lands. {sample.reasons.map(plainReason).join(" ")}</p>
+            <p className={a.small}>{sample.lands} {sample.lands === 1 ? "land" : "lands"}. {sample.reasons.map(plainReason).join(" ")}</p>
           </div>
         )}
 
@@ -564,7 +574,7 @@ function scrollToSection(id: string) {
   const h = document.querySelector("header[data-shell]");
   const header = h && getComputedStyle(h).position === "sticky" ? h.getBoundingClientRect().height : 0;
   const nav = document.querySelector(`.${a.nav}`)?.getBoundingClientRect().height ?? 0;
-  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - nav - 8 });
+  window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - nav - (id === "decklist" ? 0 : 20) });
 }
 
 export function DeckPage({ slug, section }: { slug: string; section: string | null }) {
@@ -590,10 +600,11 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
     if (!d) return;
     const onScroll = () => {
       const line = (document.querySelector(`.${a.nav}`)?.getBoundingClientRect().bottom ?? 0) + 24;
-      let cur: string | null = null;
+      let cur: string | null = null, curTop = -Infinity;
       for (const [id] of NAV) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) cur = id;
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        // side by side on a wide screen, "Wins" and "Beat it" start level: the first one counts
+        if (top != null && top <= line && top > curTop + 60) { cur = id; curTop = top; }
       }
       setActive(cur);
     };
