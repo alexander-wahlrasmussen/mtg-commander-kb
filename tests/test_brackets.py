@@ -60,7 +60,8 @@ def test_every_active_deck_has_a_target_bracket():
 
 def test_bracket_for_resolves_versions_and_defaults_for_candidates():
     assert reg.bracket_for("mass-production-owned-20260717") == 3
-    assert reg.bracket_for("crystal-sickness-20260322-152311") == 4
+    assert reg.bracket_for("lightning-war-20260706") == 4
+    assert reg.bracket_for("afterlife-insurance-20261225") == 3
     assert reg.bracket_for("some-new-brew-20270101") == brackets.DEFAULT
 
 

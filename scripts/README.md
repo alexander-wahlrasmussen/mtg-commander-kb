@@ -87,7 +87,7 @@ The per-deck tables below give the full mapping.
 | The Replication Crisis (Satya) | `rc_speed_lab.py` |
 | Lightning War (Fire Lord Azula) | `lw_clock_lab.py`, `lw_combo_lab.py` |
 | Croak and Dagger (Glarb) | `glarb_inevitable_lab.py` |
-| Crystal Sickness (Golbez) | `cs_clock_lab.py` |
+| Afterlife Insurance (Meren) | `braids_lab.py` (`--mode clock` = the deck's clock; `--solo` adds blockers, removal and loop answers), `slot_test.py` (what each slot is worth) |
 | Curse of the Scarab (The Scarab God) | `cos_clock_lab.py` |
 | Ms. Bumbleflower | `bmf_clock_lab.py` |
 | Zero-Sum Game (Witherbloom) | `wb_clock_lab.py`, `wb_storm_lab.py` |
@@ -127,6 +127,7 @@ out the version before it:
 | Gold Standard: external vs hybrid list | `magda_play_lab` |
 | Whole roster: mulligan vs card draw (use `deck_sim.py --flow` per deck) | `smoothness_sweep` |
 | 2026-06-25 buy list (replaced by `buy_list.py`) | `assemble_buy_list` |
+| Crystal Sickness (removed 2026-12-25) | `cs_clock_lab` |
 
 When a lab is removed, add it here and to `REMOVED_LABS` in `lint_links.py`.
 

@@ -1,10 +1,10 @@
 # Proposal: "Afterlife Insurance": Meren of Clan Nel Toth (BG aristocrats combo, Bracket 3)
 
-*Status: **PIPELINE, commander picked by the user 2026-12-23.** Name provisional. Being assembled: the list was rebuilt the same day around the cards the user could physically find.*
+*Status: **BUILT and promoted 2026-12-25** as Afterlife Insurance (`decks/Afterlife_Insurance_Summary.md`). Commander picked 2026-12-23; the list was rebuilt the same day around the cards the user could physically find. Kept as the record of what was tested.*
 
 | File | Role |
 |---|---|
-| `decks/considering/afterlife-insurance-meren-20261223-234937.txt` | **The build.** 100 cards, Bracket 3, 3/3 Game Changers. |
+| `decks/afterlife-insurance-20261225.txt` | **The build.** 100 cards, Bracket 3, 3/3 Game Changers. |
 | `decks/considering/constructive-dismissal-braids-20261223.txt` | Runner-up (Braids, mono-black). Shares about 21 single copies with this list, so building both needs proxies. |
 
 ## The deck
@@ -56,7 +56,7 @@ Small creatures die for value, Meren brings one back every turn, and the same cr
 
 ## What it costs
 
-**Nothing.** Every card is owned. Hermit Druid is missing from the 2026-12-18 Moxfield export, but the user has it in hand. Buried Alive came out of Curse of the Scarab, whose final list no longer runs it.
+**Nothing.** Every card is owned. Hermit Druid is recorded since the 2026-12-25 Moxfield export. Buried Alive came out of Curse of the Scarab, whose final list no longer runs it.
 
 **Worth buying: Final Parting (€0.21)**, Scryfall 2026-11-23, for Dark Matter Manipulator: 73% by T8 instead of 70%. The one owned copy is in Forced Liquidation.
 
@@ -120,14 +120,9 @@ Change in wins by T8, averaged over the blockers-only and 35% removal rows (`scr
 - **Midnight Reaper must draw and costs life on every Gravecrawler loop.** Sacrifice it first.
 - **Into graveyard hate,** lead with the Stridehangar and Quina loops, which don't use the graveyard.
 
-## Before building
+## Still open
 
-- [ ] Pull the cards marked **(check)**. They are free in the export but not confirmed by hand.
-- [ ] Pull Warren Soultrader from Curse of the Scarab.
 - [ ] Buy or proxy Final Parting (optional).
-- [ ] Add Hermit Druid to Moxfield and take a fresh export.
-- [ ] Pick the final name.
-- [ ] If promoted: a registry entry and `BRACKET_TARGETS` = 3, a Summary, and the opponent-facing labs (`workflows/WF_New_Deck.md`).
 
 ## Pull sheet
 

@@ -444,11 +444,13 @@ DARKLORD = _A(  # Sauron 6 -> FG/Rollick full cost; 2026-12-21 rebuild: +FG, Tri
 
 # DIMINISHING (Teysa) removed 2026-07-08 — deck dismantled, dropped from the roster.
 
-CRYSTAL = _A(  # Golbez 2 -> FG free; Dimir, lean counter + sweeper
-    ("Mana Drain", ({"C"}, 2, {"ios", "ublue"})),
-    ("An Offer You Can't Refuse", ({"C"}, 1, {"ios", "ublue"})),
-    ("Arcane Denial", ({"C"}, 2, {"ios", "ublue"})),
-    ("Fierce Guardianship", ({"C"}, 0, {"ios", "ublue", "inst"})),
+# CRYSTAL (Golbez) removed 2026-12-25 - deck dismantled, dropped from the roster.
+
+AFTERLIFE = _A(  # Meren (BG sacrifice loops) - two instant removal spells and a sweeper, no counters.
+    # Not credited: Boseiju and Haywire Mite (noncreature only; other suites leave Boseiju out too),
+    # Boggart Trawler (graveyard hate on entering), Spore Frog (a fog).
+    ("Beast Within", ({"R", "P"}, 3, {"ios"})),
+    ("Putrefy", ({"R", "P"}, 3, {"ios"})),
     ("Toxic Deluge", ({"P"}, 3, {"ios"})))
 
 CREATIVE = _A(  # Hearthhull (Jund land-sac) — deep targeted removal + a sweeper, no counters
@@ -542,7 +544,6 @@ ROSTER = {
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
     "eldrazi_stampede": ("eldrazi-stampede-chaos-20261205.txt", ELDRAZI),
     "dark_lords_army": ("the-dark-lords-army-20261221.txt", DARKLORD),
-    "crystal_sickness": ("crystal-sickness-20260322-152311.txt", CRYSTAL),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),
     "croak_and_dagger": ("croak-and-dagger-20261214.txt", CROAK),
     "grand_design": ("the-grand-design-20260623.txt", GRAND_DESIGN),
@@ -552,6 +553,7 @@ ROSTER = {
     "gold_standard": ("gold-standard-20261220-223731.txt", GOLD_STANDARD),
     "foreign_aid": ("foreign-aid-20261220.txt", FOREIGN_AID),
     "collateral_damage": ("collateral-damage-20261220.txt", COLLATERAL_DAMAGE),
+    "afterlife_insurance": ("afterlife-insurance-20261225.txt", AFTERLIFE),
 }
 
 

@@ -204,7 +204,7 @@ PROTECT = {
     "dark_lords_army":     0.45,  # 7 counters/redirects (3 free) + Sink into Stupor; combat board kill, but the draw-four discards held answers
     "curse_of_the_scarab": 0.40,  # 5 counters + zombie-army board kill
     "croak_and_dagger":        0.50,  # 6 counters (Muddle the Mixture added 2026-12-14) + Tidal Barracuda; Aetherflux kill is an ABILITY (counter-immune). 2026-07-01: was 0.35 for the counterable-Torment grind
-    "crystal_sickness":    0.30,  # 4 counters
+    "afterlife_insurance": 0.25,  # Heroic Intervention + loops made of abilities (Stridehangar / Quina need no recast); no counters
     "exiles_return":       0.30,  # 1 counter + its OWN Grand Abolisher (protect-own) + Kiki/combat kill
     "zero_sum_game":       0.30,  # board-independent, Abolisher-proof lifeloop kill + Veil
     "creative_destruction": 0.25,  # Veil of Summer + Deflecting Swat protect the Mazirek combo; land-sac drain (ability) is counter-immune
@@ -390,12 +390,6 @@ CLOCKS = {
         decap=[0, 0, 3, 12, 33, 59, 78, 95], table=[0, 0, 0, 0, 2, 5, 12, 38],
         med=("T9", ">T12"), never=(5, 62),
         src="lab gd_clock_lab @40k (2026-06-23 ramp+Craterhoof swap; --refresh)"),
-    "crystal_sickness": dict(
-        name="Crystal Sickness", score="17", disrupt_class="warn",
-        lab=("cs_clock_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
-        grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[0, 1, 7, 19, 34, 48, 68, 79], table=[0, 0, 1, 6, 15, 27, 50, 66],
-        med=("T11", "T13"), never=(20, 34), src="lab cs_clock_lab @8k"),
     "croak_and_dagger": dict(
         name="Croak and Dagger", score="18", disrupt_class="warn",
         lab=("glarb_inevitable_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
@@ -422,6 +416,13 @@ CLOCKS = {
         decap=[0, 1, 6, 24, 53, 75, 93, 98, 99], table=[0, 1, 3, 7, 17, 35, 76, 93, 98],
         med=("T9", "T11"), never=(1, 2),
         src="lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)"),
+    "afterlife_insurance": dict(
+        name="Afterlife Insurance", score="14", disrupt_class="warn",
+        lab=("braids_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
+        grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[1, 7, 28, 56, 83, 96, 99, 100, 100], table=[1, 7, 28, 51, 68, 79, 87, 95, 98],
+        med=("T7", "T7"), never=(0, 0),
+        src="lab braids_lab --mode clock @20k on afterlife-insurance-20261225.txt (three-card sacrifice loops; promoted 2026-12-25)"),
 }
 
 # Guard: the display name + lab pointer in each harvest entry must match the registry (the

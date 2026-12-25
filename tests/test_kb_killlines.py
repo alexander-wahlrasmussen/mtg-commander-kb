@@ -170,7 +170,8 @@ def test_kill_tree_every_encoded_deck_resolves():
     a title/root/stall/src, and (if present) a valid background kind. All 20 active decks
     are encoded (Diminishing Returns retired 2026-07-08, Earthbend the Meta 2026-07-11;
     Creative Destruction promoted 2026-07-11, Mass Production promoted 2026-07-11;
-    Gold Standard, Foreign Aid and Collateral Damage promoted 2026-12-20 -> 20);
+    Gold Standard, Foreign Aid and Collateral Damage promoted 2026-12-20 -> 20;
+    Crystal Sickness retired and Afterlife Insurance promoted 2026-12-25);
     assert the registry and the resolver agree."""
     specs = kb.deck_registry.KILL_TREES
     encoded = [sp["reg_slug"] for sp in specs.values()]

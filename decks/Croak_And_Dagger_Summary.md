@@ -12,7 +12,7 @@
 | **Game Changers** | Bolas's Citadel, Fierce Guardianship, Mana Drain, Seedborn Muse (4 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/5/4/4)** · audited 2026-07-01, axes re-checked after the 2026-12-14 swaps |
 | **Kill Window** | Clock: **T8 decap / T8 table** (lab `glarb_inevitable_lab.py`, 2026-12-21) — the loop kills the whole table at once. Counter-immune Aetherflux payoff; a protection piece is drawn by T7 in ~80% of games. With Top exiled all game: table ~T13; exiled just as you go off, a median of 7–9 more turns. |
-| **Status** | Built — eight-swap rebuild 2026-12-14 on the 2026-07-01 combo shell. Ground truth: `decks/croak-and-dagger-20261214.txt`. **To sleeve:** Mystic Forge and Etherium Sculptor are single copies that come out of Crystal Sickness. |
+| **Status** | Built — eight-swap rebuild 2026-12-14 on the 2026-07-01 combo shell. Ground truth: `decks/croak-and-dagger-20261214.txt`. **To sleeve, if not done yet:** Mystic Forge and Etherium Sculptor, freed when Crystal Sickness was taken apart (2026-12-25). |
 
 -----
 

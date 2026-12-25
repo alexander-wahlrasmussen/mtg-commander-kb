@@ -1,5 +1,7 @@
 # Crystal Sickness — Golbez, Crystal Collector
 
+> **⛔ RETIRED 2026-12-25.** This deck (Golbez, Crystal Collector, Dimir, 17/20) was taken apart and **left the active roster**; its cards went back to the collection pool and its seat went to **Afterlife Insurance** (Meren). It was the slowest closer on the roster (T11 decap / T13 table). This summary and its decklist are kept for the record only, and its lab `cs_clock_lab.py` is in git history. See `Deck_Index.md` (Retired) and `Collection_Master_Status.md`.
+
 **Status:** Full card-text re-audit 2026-05-06. Previous version contained material hallucinations: Mirrodin Besieged Phyrexian mode was described as opponent-mill (it's actually a self-loot + 15-artifacts-in-your-yard alt-win); Tezzeret, Master of the Bridge was described as a static drain at combat (it's an activated +2 ability); Forensic Gadgeteer was described as ETB-triggered (cast-triggered); Prized Statue, Enhanced Surveillance, Tithing Blade direction, Flare of Denial / Malice sacrifice colors all corrected. All card text below verified against local Scryfall data. Note: "Merata, Neuron Hacker" in the decklist is a user-applied custom name for **Lady Octopus, Inspired Inventor** (alias logged in `REF_Reskin_Aliases.md`).
 
 ## Quick Reference

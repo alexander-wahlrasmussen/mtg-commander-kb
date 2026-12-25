@@ -2,8 +2,28 @@
 
 Cross-deck collection rollup — what's owned, deployed, and shared across decks (DeckSafe snapshot). Deck *contents* are ground-truthed by each `.txt`; this is the collection-wide view.
 
-Last updated: **2026-12-20 (real DeckSafe run, 20 decks).**
-Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run against the 20 active digitized decks.
+Last updated: **2026-12-25 (real DeckSafe run, 20 decks, after the Crystal Sickness → Afterlife Insurance change).**
+Source: `collection/moxfield_haves_2026-12-25-1809Z.csv` — DeckSafe run against the 20 active digitized decks.
+
+> **2026-12-25 (later) — Crystal Sickness dismantled, Afterlife Insurance (Meren) built in its seat. Roster stays at 20.**
+> **Afterlife Insurance** (Meren of Clan Nel Toth, Golgari, Bracket 3, 14/20) is **100% owned**:
+> `decks/afterlife-insurance-20261225.txt`. **Crystal Sickness** (Golbez, Dimir, 17/20) is out; `.txt` + summary archived to
+> `archive/old_decklists/`, cards back in the pool. Same CSV; rebuilt `collection/deck_safe_collection.xlsx`: **20 decks,
+> 6 short copies, 272 shared cards**. **Mystic Forge** and **Etherium Sculptor** left the shopping list: the teardown frees the
+> single copies Croak and Dagger needs. Zero-surplus shares 137 → **139**; 20 of them are in the Meren deck (Demonic Tutor,
+> Beast Within, Boseiju, Ashnod's Altar, Warren Soultrader, Buried Alive, Badgermole Cub among them).
+>
+
+> **2026-12-25 — fresh Moxfield export.** +387 copies / +207 unique names (7,651 → 8,038 copies;
+> 3,599 → 3,806 unique). Nearly all of it is **Lorwyn Eclipsed (ecl)**, plus the singles **Magda, Brazen Outlaw**,
+> **Kiki-Jiki, Mirror Breaker**, a 3rd **Viscera Seer** (1 spare) and **Hermit Druid** (already in hand, now recorded).
+> Rebuilt `collection/deck_safe_collection.xlsx`: **20 decks, 8 short copies, 265 shared cards**. **Gold Standard → 100%**;
+> **Collateral Damage → 99%** (only the S.H.I.E.L.D. Spy Satellite alias gap, plus the contested 3rd Imperial Recruiter).
+> Seven names went down, all still covering demand except one: **Izzet Signet 3 → 2**, wanted by Forced Liquidation,
+> The Dark Lord's Army and The Replication Crisis, so it is **1 short**. The others: Entomb 2 → 1 (now a proxy), Flare of
+> Duplication, Guardian Project, Storm-Kiln Artist, Tear Asunder, Undead Augur. Izzet Signet and Storm-Kiln Artist were
+> two of the 72 double-imported precon cards; the other **70 still count one copy too many**. Old CSV deleted (git history keeps it).
+>
 
 > **2026-12-20 — Gold Standard, Foreign Aid and Collateral Damage promoted: three NEW seats, no retirement (17 → 20).**
 > Same 2026-12-18 CSV; rebuilt `collection/deck_safe_collection.xlsx`: **20 decks, 9 short copies, 272 shared cards**.
@@ -88,30 +108,30 @@ Source: `collection/moxfield_haves_2026-12-18-1509Z.csv` — DeckSafe run agains
 
 | Stat | Value |
 |---|---|
-| Unique cards owned | 3,599 |
-| Total copies owned | 7,651 |
-| Digitized decks tracked | 17 |
-| Decks at 100% owned | 16 of 17 (This Bunny Goes to Market 98%) |
-| Cards with insufficient copies | 4 unique / 4 copies |
-| Shared cards (2+ decks) | 241 |
+| Unique cards owned | 3,806 |
+| Total copies owned | 8,038 |
+| Digitized decks tracked | 20 |
+| Decks at 100% owned | 17 of 20 (Collateral Damage 99%, Foreign Aid 99%, This Bunny Goes to Market 98%) |
+| Cards with insufficient copies | 6 unique / 6 copies |
+| Shared cards (2+ decks) | 272 |
 
 ---
 
 ## Per-deck completion
 
-Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-20 DeckSafe run.
+Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-25 DeckSafe run.
 
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
+| Afterlife Insurance       | Meren of Clan Nel Toth      | 100%       | **Built 2026-12-25** (`-20261225.txt`); 20 zero-surplus shares |
 | Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
-| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps) verified on the 2026-12-18 CSV. Mystic Forge + Etherium Sculptor still also sit in the Crystal Sickness list (own 1 each), so the pool is 1 copy short of each until that list drops them |
-| Collateral Damage         | The Great Goblin            | 98%        | **Promoted 2026-12-20.** Kiki-Jiki in the post; Imperial Recruiter needs a 3rd copy; S.H.I.E.L.D. Spy Satellite is an alias gap (owned as Fellwar Stone) |
-| Crystal Sickness          | Golbez, Crystal Collector   | 100%       | —                                  |
+| Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps). Mystic Forge + Etherium Sculptor (own 1 each) are free since Crystal Sickness was taken apart 2026-12-25 |
+| Collateral Damage         | The Great Goblin            | 99%        | **Promoted 2026-12-20.** Kiki-Jiki arrived 2026-12-25; Imperial Recruiter needs a 3rd copy; S.H.I.E.L.D. Spy Satellite is an alias gap (owned as Fellwar Stone) |
 | Curse of the Scarab       | The Scarab God              | 100%       | **Zombie-typal swaps 2026-12-23** (`-20261223-214022.txt`, 5 cards, all owned and free; physical swap under way) |
 | Eldrazi Stampede Chaos    | Zhulodok, Void Gorger       | 100%       | **Rebuilt 2026-08-08** (Wanderer → colorless Zhulodok; all 100 free-pool-verified; Temur shell incl. Craterhoof/Ghalta/green ramp returned to the free pool — shared-card rows below predate the rebuild) |
 | Forced Liquidation        | Kefka, Court Mage           | 100%       | **Physically assembled 2026-07-08** (final card — Lightning Greaves — from the DR teardown); DeckSafe-verified |
 | Foreign Aid               | Dack Fayden, Helping Hand   | 99%        | **Promoted 2026-12-20.** Vibranium Dynamo is an alias gap (owned reskin), not a buy |
-| Gold Standard             | Magda, Brazen Outlaw        | 99%        | **Promoted 2026-12-20.** Magda, Brazen Outlaw (the commander) is in the post |
+| Gold Standard             | Magda, Brazen Outlaw        | 100%       | **Promoted 2026-12-20.** Magda, Brazen Outlaw (the commander) arrived 2026-12-25 |
 | Lightning War             | Fire Lord Azula             | 100%       | —                                  |
 | Lorehold Spirits          | Quintorius, History Chaser  | 100%       | —                                  |
 | Mass Production           | Baylen, the Haymaker        | 100%       | Built from free copies 2026-07-11; Akroma swap 07-17 |
@@ -121,13 +141,14 @@ Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physi
 | The Genome Project        | Kuja, Genome Sorcerer       | 100%       | Aetherflux Reservoir: 2nd copy now owned (shared with Croak and Dagger) |
 | The Grand Design          | Atraxa, Grand Unifier       | 100%       | —                                  |
 | The Replication Crisis    | Satya, Aetherflux Genius    | 100%       | −Strionic +Imperial Recruiter (`-20260630.txt`); 2nd Recruiter now owned (2026-12-18 CSV) |
-| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) are still not in the 2026-12-18 CSV |
+| This Bunny Goes To Market | Ms. Bumbleflower            | 98%        | 2 short — the quiet-exits buys (Intruder Alarm, Approach of the Second Sun) are still not in the 2026-12-25 CSV |
 | Zero-Sum Game             | Witherbloom, the Balancer   | 100%       | **Physically assembled 2026-07-08** (10 cards from the DR teardown); `-20261206.txt` (+Tooth and Nail, Ashnod's Altar) DeckSafe-verified on the 2026-12-07 CSV |
 
 ### Retired / dismantled (not tracked by DeckSafe)
 
 | Deck                | Commander                 | Note |
 | ------------------- | ------------------------- | ---- |
+| Crystal Sickness    | Golbez, Crystal Collector | **Dismantled 2026-12-25** — seat went to Afterlife Insurance (Meren); Mystic Forge + Etherium Sculptor go to Croak and Dagger; cards returned to pool, `.txt`+summary archived |
 | Earthbend the Meta  | Toph, the First Metalbender | **Retired 2026-07-11** — torn down; card pool redistributed in the teardown-swap pass (Lorehold +4, Exile's Return +2), lands-matter core reserved for the queued Creative Destruction (Hearthhull) seat, remainder returned to pool; `.txt`+summary archived |
 | Diminishing Returns | Teysa Karlov              | **Dismantled 2026-07-08** — donor for Zero-Sum Game (10 cards) + Forced Liquidation (Lightning Greaves); cards returned to pool, `.txt`+summary archived |
 | Peace Offering      | Ms. Bumbleflower          | **Dismantled 2026-06-13** — redundant 2nd Bumbleflower (This Bunny is active); cards returned to pool |
@@ -147,17 +168,14 @@ These appear in `Deck_Index.md` but have no `.txt` in `decks/`. Not tracked by D
 
 ## Shopping list
 
-The 9 copies short across the full demand pool (2026-12-20 run, 20 decks). Two of them (S.H.I.E.L.D. Spy Satellite, Vibranium Dynamo) are alias gaps, not buys; Magda and Kiki-Jiki are already ordered. Mystic Forge and Etherium Sculptor are on it only because the Crystal Sickness list still names them after they moved to Croak and Dagger on 2026-12-14.
+The 6 copies short across the full demand pool (2026-12-25 run, 20 decks). Two of them (S.H.I.E.L.D. Spy Satellite, Vibranium Dynamo) are alias gaps, not buys.
 
 | Card                    | Need | Have | Decks                                          |
 | ----------------------- | ---- | ---- | ---------------------------------------------- |
 | Intruder Alarm          | 1    | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
 | Approach of the Second Sun | 1 | 0    | This Bunny Goes To Market (quiet-exits 07-03)  |
-| Mystic Forge            | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
-| Etherium Sculptor       | 2    | 1    | Croak and Dagger, Crystal Sickness (decklist follow-up) |
 | Imperial Recruiter      | 3    | 2    | Collateral Damage, The Exile's Return, The Replication Crisis (**real buy**) |
-| Magda, Brazen Outlaw    | 1    | 0    | Gold Standard (ordered, in the post) |
-| Kiki-Jiki, Mirror Breaker | 1  | 0    | Collateral Damage (ordered, in the post) |
+| Izzet Signet            | 3    | 2    | Forced Liquidation, The Dark Lord's Army, The Replication Crisis (buy one, or swap one deck to another rock) |
 | S.H.I.E.L.D. Spy Satellite | 1 | 0    | Collateral Damage — alias gap: owned as Fellwar Stone |
 | Vibranium Dynamo        | 1    | 0    | Foreign Aid — alias gap: owned reskin |
 
@@ -167,7 +185,7 @@ See full Shopping List tab in `collection/deck_safe_collection.xlsx` or the [Goo
 
 ## Zero-surplus shared cards (physical swap required to play both decks)
 
-Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **150** cards sit at zero surplus (2026-12-20 run, 20 decks; the table below is the 2026-12-18 ranking); top instances by deck count:
+Cards where owned copies exactly equal demand across multiple decks — physically moving them between decks to play simultaneously. Not a collection gap, but a logistics note. **139** cards sit at zero surplus (2026-12-25 run, 20 decks; the table below is the 2026-12-18 ranking); top instances by deck count:
 
 | Card                       | Copies | # Decks |
 | -------------------------- | ------ | ------- |

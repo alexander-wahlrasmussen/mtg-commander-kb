@@ -1,0 +1,22 @@
+flowchart TD
+    classDef root fill:#3c3836,color:#fbf1c7,stroke:#fabd2f,stroke-width:3px;
+    classDef ask fill:#ebdbb2,color:#1d2021,stroke:#7c6f64,stroke-width:1.5px;
+    classDef combo fill:#f5b8d6,color:#1d2021,stroke:#b16286,stroke-width:2px;
+    classDef table fill:#aed1f0,color:#1d2021,stroke:#458588,stroke-width:2px;
+    classDef combat fill:#fec07c,color:#1d2021,stroke:#d65d0e,stroke-width:2px;
+    classDef enabler fill:#b8e6a0,color:#1d2021,stroke:#689d6e,stroke-width:2px;
+    classDef bg fill:#cbe8b8,color:#1d2021,stroke:#689d6e,stroke-width:1.5px,stroke-dasharray:5 4;
+    classDef stall fill:#d5c4a1,color:#3c3836,stroke:#928374,stroke-width:1.5px;
+
+    S(["Small creatures die for value; each other creature that dies gives Meren an experience counter<br/>each of your end steps she returns a creature card from your graveyard (to play if its MV ≤ your experience, else to hand)"]):::root
+    S --> A1{"Warren Soultrader + Gravecrawler<br/>(or Stridehangar Automaton / Quina) + a drain"}:::ask
+    A1 -- assembled --> K1["<b>pay 1 life, sacrifice, get a Treasure, recast or remake the body → drain the table</b><br/>⏱ table T7"]:::combo
+    A1 --> A2{"Pitiless Plunderer + a free outlet (Carrion Feeder / Ashnod's Altar / Yawgmoth)<br/>+ Gravecrawler / Stridehangar Automaton / Quina + a drain"}:::ask
+    A2 -- assembled --> K2["<b>each death makes the Treasure that pays for the next body → drain the table</b><br/>⏱ table T7"]:::combo
+    A2 --> A3{"Ashaya + Badgermole Cub / Toph, the Blind Bandit / Earthbending Student<br/>+ a free outlet + a drain"}:::ask
+    A3 -- assembled --> K3["<b>the earthbender is a land, earthbends itself and comes back each time it dies → drain the table</b><br/>⏱ backup"]:::combo
+    A3 --> A4{"Meren + a sacrifice outlet + Kokusho or Gray Merchant of Asphodel (no loop needed)"}:::ask
+    A4 -- assembled --> K4["<b>return and sacrifice one each turn → Kokusho drains 5 per death</b><br/>⏱ backup"]:::table
+    A4 -- not yet --> STALL["put the missing piece in the graveyard and let Meren return it; keep one creature to sacrifice every turn;<br/>hold Heroic Intervention for the loop turn"]:::stall
+    BG[["the graveyard is a second hand<br/>(Entomb / Buried Alive / Unmarked Grave / mill)"]]:::bg
+    BG -. always on .-> KBG["<b>Meren returns the missing loop piece</b><br/>⏱ T5-7"]:::enabler

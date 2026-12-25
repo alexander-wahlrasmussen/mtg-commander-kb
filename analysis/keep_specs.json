@@ -652,75 +652,6 @@
     "mixed": "ramp-gated; Craterhoof now tutorable (Finale was the single point of failure, fixed 2026-06-23)",
     "key_missing": []
   },
-  "crystal-sickness": {
-    "deck_key": "crystal-sickness",
-    "name": "Crystal Sickness",
-    "bottleneck": "BOARD",
-    "also": [],
-    "min_lands": 2,
-    "max_lands": 4,
-    "hi_curve": false,
-    "cmdr": "golbez, crystal collector",
-    "cmdr_cmc": 2.0,
-    "key_cards": [
-      "phyrexian dreadnought"
-    ],
-    "key_extra": [],
-    "n_key_needed": 1,
-    "tutors": [
-      "tezzeret, cruel captain"
-    ],
-    "tutors_unbridged": [],
-    "ramp": [
-      "arcane signet",
-      "chrome mox",
-      "crystal skull, isu spyglass",
-      "dimir signet",
-      "fellwar stone",
-      "krark-clan ironworks",
-      "liquimetal torque",
-      "lotus petal",
-      "mox amber",
-      "mox opal",
-      "prized statue",
-      "sol ring",
-      "springleaf drum",
-      "talisman of dominance",
-      "the mightstone and weakstone",
-      "urza, lord high artificer"
-    ],
-    "selection": [
-      "aether spellbomb",
-      "arcane denial",
-      "baleful strix",
-      "basim ibn ishaq",
-      "blood fountain",
-      "cryogen relic",
-      "forensic gadgeteer",
-      "l\u00f3rien revealed",
-      "matoya, archon elder",
-      "mirrodin besieged",
-      "mishra's bauble",
-      "obsessive pursuit",
-      "ponder",
-      "preordain",
-      "riddlesmith",
-      "sai, master thopterist",
-      "skullclamp",
-      "soul-guide lantern",
-      "street wraith",
-      "the mechanist, aerial artisan",
-      "the mightstone and weakstone",
-      "the one ring",
-      "thought monitor",
-      "thoughtcast",
-      "urza's bauble",
-      "uthros research craft"
-    ],
-    "n_selection_needed": 2,
-    "mixed": "dev-gated (8 artifacts + fat creature), not pure finding",
-    "key_missing": []
-  },
   "croak-and-dagger": {
     "deck_key": "croak-and-dagger",
     "name": "Croak and Dagger",
@@ -1104,6 +1035,72 @@
     ],
     "n_selection_needed": 2,
     "mixed": "finding-gated: keep a tutor or two pieces of one line; commander on T3",
+    "key_missing": []
+  },
+  "afterlife-insurance": {
+    "deck_key": "afterlife-insurance",
+    "name": "Afterlife Insurance",
+    "bottleneck": "FINDING",
+    "also": [
+      "BOARD"
+    ],
+    "min_lands": 2,
+    "max_lands": 4,
+    "hi_curve": false,
+    "cmdr": "meren of clan nel toth",
+    "cmdr_cmc": 4.0,
+    "key_cards": [
+      "cauldron of essence",
+      "gravecrawler",
+      "pitiless plunderer",
+      "quina, qu gourmet",
+      "stridehangar automaton",
+      "warren soultrader"
+    ],
+    "key_extra": [
+      "pitiless plunderer",
+      "quina, qu gourmet",
+      "stridehangar automaton"
+    ],
+    "n_key_needed": 1,
+    "tutors": [
+      "buried alive",
+      "defense of the heart",
+      "demonic tutor",
+      "diabolic intent",
+      "dina's guidance",
+      "entomb",
+      "grim servant",
+      "increasing ambition",
+      "the creation of avacyn",
+      "unmarked grave"
+    ],
+    "tutors_unbridged": [],
+    "ramp": [
+      "arcane signet",
+      "ashnod's altar",
+      "birds of paradise",
+      "delighted halfling",
+      "farseek",
+      "malevolent rumble",
+      "nature's lore",
+      "pitiless plunderer",
+      "sakura-tribe elder",
+      "sol ring",
+      "studious first-year // rampant growth",
+      "talisman of resilience",
+      "warren soultrader"
+    ],
+    "selection": [
+      "midnight reaper",
+      "phyrexian arena",
+      "sephiroth, fabled soldier // sephiroth, one-winged angel",
+      "skullclamp",
+      "the one ring",
+      "yawgmoth, thran physician"
+    ],
+    "n_selection_needed": 2,
+    "mixed": "finding-gated: keep a tutor or a loop piece; a piece in the graveyard is as good as in hand",
     "key_missing": []
   }
 }

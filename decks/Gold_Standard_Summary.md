@@ -12,7 +12,7 @@
 | **Game Changers** | None (0 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **16/20 (5/4/3/4)** · audited 2026-12-20 from the list (pre-pod; re-audit after first games) |
 | **Kill Window** | Clock: **T5 decap / T5 table** (lab `hob_clock_lab.py --mode magda_hybrid_zhu`, 2026-12-21) — the loop kills the whole table at once; 51% of games by T5, 78% by T6. |
-| **Status** | Promoted 2026-12-20; cards bought (Magda, Brazen Outlaw still in the post). Ground truth: `decks/gold-standard-20261220-212549.txt`. Proposal: `proposals/PROP_Magda_Gold_Standard.md`. |
+| **Status** | Promoted 2026-12-20; 100% owned (Magda, Brazen Outlaw arrived 2026-12-25). Ground truth: `decks/gold-standard-20261220-223731.txt`. Proposal: `proposals/PROP_Magda_Gold_Standard.md`. |
 
 -----
 

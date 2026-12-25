@@ -102,7 +102,7 @@ Rows ordered by blended **P(win)**. Each deck raced separately vs Acererak / H&K
 | 14 | Eldrazi Stampede Chaos | 15 | T9 / T11 | 10% | 28% | 24% | 24% | **26%** | **Underdog.** combat kill, ~no protect. *(Clock/CC = 2026-08-08 Zhulodok rebuild; P(win) cells are Wanderer-era — gauntlet re-harvest pending.)* |
 | 15 | The Dark Lord's Army | 18 | T7 / T9 | 45% | 68% | 62% | 61% | **65%** | **Bring (row re-run 2026-12-22 after the rebuild; would sit #3 in a fresh `--matrix`).** 7 counters and redirects plus an evasive Army. The clock has no blockers in it; with them it is T8 / T9. |
 | 16 | Diminishing Returns | 17 | T9 / >T14 | 10% | 19% | 16% | 14% | **17%** | **Underdog.** slow death-combo, no counters; self-meta strong. |
-| 17 | Crystal Sickness | 17 | T11 / T13 | 30% | 9% | 8% | 8% | **9%** | **Underdog.** slow clock (T11). |
+| 17 | Afterlife Insurance | 14 | T7 / T7 | 25% | 51% | 46% | 45% | **48%** | **Even (row added 2026-12-25; would sit #11 in a fresh `--matrix` that includes the three December decks).** Three-card sacrifice loops that need no combat. Heroic Intervention is the only real protection. The model has no graveyard hate, its worst matchup. |
 
 *(Peace Offering is off the active roster and excluded. Scores are the current
 Conversion-Check audit. BLEND weights and the `prot` / opponent `answer` /

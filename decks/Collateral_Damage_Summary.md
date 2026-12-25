@@ -12,7 +12,7 @@
 | **Game Changers** | Mana Vault, Chrome Mox, Grim Monolith (3 of 6; fast mana 3 of 3) |
 | **Conversion Check** | **16/20 (4/5/3/4)** · audited 2026-12-20 from the list (pre-pod; re-audit after first games) |
 | **Kill Window** | Clock: **T7 decap / T7 table** (lab `bps_clock_lab.py --mode goblin_owned_gc`, 2026-12-20) — every line is infinite and kills the whole table at once; 38% of games by T6. |
-| **Status** | Promoted 2026-12-20; cards bought except Kiki-Jiki (in the post). **Short one Imperial Recruiter:** you own 2 and Exile's Return and Replication Crisis use both. Ground truth: `decks/collateral-damage-20261220.txt`. Proposal: `proposals/PROP_Great_Goblin_Collateral_Damage.md`. |
+| **Status** | Promoted 2026-12-20; all bought cards in hand (Kiki-Jiki arrived 2026-12-25). **Short one Imperial Recruiter:** you own 2 and Exile's Return and Replication Crisis use both. Ground truth: `decks/collateral-damage-20261220.txt`. Proposal: `proposals/PROP_Great_Goblin_Collateral_Damage.md`. |
 
 -----
 

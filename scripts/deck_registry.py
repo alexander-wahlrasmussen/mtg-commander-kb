@@ -195,15 +195,9 @@ DECKS = {
         "bottleneck": "MANA", "min_lands": 2, "max_lands": 5, "hi_curve": True,
         "mixed": "ramp-gated; Craterhoof now tutorable (Finale was the single point of failure, fixed 2026-06-23)",
     },
-    "crystal_sickness": {
-        "name": "Crystal Sickness", "stem": "crystal-sickness",
-        "commander": "Golbez, Crystal Collector", "lab": ("cs_clock_lab", "clock"),
-        "cc": 17, "cc_axes": (5, 4, 4, 4),
-        "win_line": {"pieces": ["Phyrexian Dreadnought"], "fuzzy": True,
-                     "line": "Golbez drain off a high-power creature (needs digging + cycles)"},
-        "bottleneck": "BOARD", "min_lands": 2, "max_lands": 4, "hi_curve": False,
-        "mixed": "dev-gated (8 artifacts + fat creature), not pure finding",
-    },
+    # Crystal Sickness (Golbez, Crystal Collector) DISMANTLED 2026-12-25 - decklist and Summary
+    # archived, moved to EXTRA_COMMANDERS below. Was: cc 17 (5/4/4/4), T11 / T13, lab cs_clock_lab
+    # (removed with it; git history).
     "croak_and_dagger": {
         "name": "Croak and Dagger", "stem": "croak-and-dagger",
         "commander": "Glarb, Calamity's Augur", "lab": ("glarb_inevitable_lab", "clock"),
@@ -315,6 +309,21 @@ DECKS = {
         "mixed": "finding-gated: keep a tutor or two pieces of one line; commander on T3",
         "also": ["BOARD"],
     },
+    # 2026-12-25: Meren, built in the seat Crystal Sickness left.
+    "afterlife_insurance": {
+        "name": "Afterlife Insurance", "stem": "afterlife-insurance",
+        "commander": "Meren of Clan Nel Toth", "lab": ("braids_lab", "clock"),
+        "cc": 14, "cc_axes": (5, 4, 3, 2),   # self-assessed 2026-12-25 (Summary), pre-pod
+        "win_line": {"pieces": ["Warren Soultrader", "Gravecrawler", "Cauldron of Essence"], "needs_cmdr": False,
+                     "line": "Warren Soultrader + Gravecrawler + any drain: sacrifice, Treasure, recast, "
+                             "repeat (75% of lab kills; Plunderer 14%, Ashaya 11%)"},
+        # Finding-gated: 129 card sets win, and the graveyard counts as a hand because Meren returns
+        # the piece. Creature tutors that bin (Entomb, Buried Alive, Unmarked Grave) are real tutors.
+        "bottleneck": "FINDING", "min_lands": 2, "max_lands": 4, "hi_curve": False,
+        "mixed": "finding-gated: keep a tutor or a loop piece; a piece in the graveyard is as good as in hand",
+        "also": ["BOARD"],
+        "key_extra": ["Pitiless Plunderer", "Stridehangar Automaton", "Quina, Qu Gourmet"],
+    },
 }
 
 
@@ -394,7 +403,9 @@ EXTRA_COMMANDERS = {
     "skeleton-staff-iname": "Iname, Death Aspect",
     # 2026-12-23 Bracket 3 mono-B sacrifice (Tergrid in the 99), lab braids_lab.py; name provisional
     "constructive-dismissal-braids": "Braids, Arisen Nightmare",
-    "afterlife-insurance-meren": "Meren of Clan Nel Toth",
+    # afterlife-insurance-meren PROMOTED to the active roster 2026-12-25 (now a DECKS row)
+    # 2026-12-25: dismantled; archived decklist still parses
+    "crystal-sickness": "Golbez, Crystal Collector",
 }
 
 # Display names for non-roster decks that deck_sim labels (the rest fall back to the stem).
@@ -403,6 +414,7 @@ EXTRA_DISPLAY = {
     "the-loam-cycle": "The Loam Cycle",
     "diminishing-returns": "Diminishing Returns",
     "earthbend-the-meta": "Earthbend the Meta",
+    "crystal-sickness": "Crystal Sickness",
 }
 
 
@@ -654,26 +666,6 @@ KILL_TREES = {
         "stall": "build the engine (reanimate a bomb T3–4, cast Atraxa T6–7, or start a Pod chain) —<br/>the deck grinds at sorcery speed; protect the kill turn behind a counter or Teferi (protection is thin)",
         "src": "gd_clock_lab.py + The_Grand_Design_Summary.md",
     },
-    "crystal-sickness": {
-        "reg_slug": "crystal_sickness",
-        "title": "Crystal Sickness — Golbez, Crystal Collector",
-        "root": "Golbez online with 8+ artifacts<br/>each end step return a creature from your yard; with 8+ artifacts EACH opponent loses life = its power",
-        "background": None,
-        "lines": [
-            ("dreadnought", "Phyrexian Dreadnought in the yard (12 power)<br/>recur + re-bin for 1 mana each turn",
-             "12 drain to each opponent every end step → ~4 cycles", "table T13", "table"),
-            ("master", "Master of Etherium in the yard<br/>(= your artifact count; reads in graveyard)",
-             "10+ drain to each opponent, scales with the 8-artifact board", "table T13", "table"),
-            ("tezzeret", "Tezzeret, Master of the Bridge +2<br/>(X = artifacts, to EACH opponent, once/turn)",
-             "stacks with Golbez → 20+ life loss per opp per turn", "table ~T11", "table"),
-            ("thopters", "Urza's Construct (= artifacts) / 6+ flying Thopters<br/>(3/3 with Master + Stridehangar)",
-             "focus-fire one opponent in the air (decap leads by ~2)", "decap T11", "combat"),
-            ("mirrodin", "Mirrodin Besieged (Phyrexian)<br/>+ 15 artifact cards in YOUR graveyard (fallback)",
-             "target opponent loses the game each end step (dodges lifegain/fog)", "table T13+ (slowest)", "table"),
-        ],
-        "stall": "deploy artifacts toward the 8-count and bin a drain bomb (Dreadnought self-sac / Troll swampcycle / surveil);<br/>refill the hand — the engine is card draw, not the curve",
-        "src": "cs_clock_lab.py + Crystal_Sickness_Summary.md",
-    },
     "croak-and-dagger": {
         "reg_slug": "croak_and_dagger",
         "title": "Croak and Dagger — Glarb, Calamity's Augur",
@@ -801,6 +793,25 @@ KILL_TREES = {
         "stall": "lead with a line that doesn't need the commander when removal is up;<br/>hold Goblin Recruiter for the winning turn and keep Kiki-Jiki in the library",
         "src": "bps_clock_lab.py + Collateral_Damage_Summary.md",
     },
+    "afterlife-insurance": {
+        "reg_slug": "afterlife_insurance",
+        "title": "Afterlife Insurance — Meren of Clan Nel Toth",
+        "root": "Small creatures die for value; each other creature that dies gives Meren an experience counter<br/>each of your end steps she returns a creature card from your graveyard (to play if its MV ≤ your experience, else to hand)",
+        "background": ("the graveyard is a second hand<br/>(Entomb / Buried Alive / Unmarked Grave / mill)",
+                       "Meren returns the missing loop piece", "T5-7", "enabler"),
+        "lines": [
+            ("soultrader", "Warren Soultrader + Gravecrawler<br/>(or Stridehangar Automaton / Quina) + a drain",
+             "pay 1 life, sacrifice, get a Treasure, recast or remake the body → drain the table", "table T7", "combo"),
+            ("plunderer", "Pitiless Plunderer + a free outlet (Carrion Feeder / Ashnod's Altar / Yawgmoth)<br/>+ Gravecrawler / Stridehangar Automaton / Quina + a drain",
+             "each death makes the Treasure that pays for the next body → drain the table", "table T7", "combo"),
+            ("ashaya", "Ashaya + Badgermole Cub / Toph, the Blind Bandit / Earthbending Student<br/>+ a free outlet + a drain",
+             "the earthbender is a land, earthbends itself and comes back each time it dies → drain the table", "backup", "combo"),
+            ("grind", "Meren + a sacrifice outlet + Kokusho or Gray Merchant of Asphodel (no loop needed)",
+             "return and sacrifice one each turn → Kokusho drains 5 per death", "backup", "table"),
+        ],
+        "stall": "put the missing piece in the graveyard and let Meren return it; keep one creature to sacrifice every turn;<br/>hold Heroic Intervention for the loop turn",
+        "src": "braids_lab.py + Afterlife_Insurance_Summary.md",
+    },
 }
 
 # Plain-language "How it wins" for the pod-facing deck page (critique 2026-12-05 F11).
@@ -837,13 +848,6 @@ KILL_TREE_POD = {
         ],
         "titles": ["Top + Aetherflux Reservoir", "Springheart Nantuko + Ba Sing Se"],
         "clocks": [None, "kills the table the turn after it starts"],
-    },
-    "crystal_sickness": {
-        "lines": [
-            "Phyrexian Dreadnought has 12 power and costs one mana: cast it, let it die to its own drawback, and Golbez makes each opponent lose 12 every turn. About four turns finish the table.",
-            "Master of Etherium's power equals your artifact count even in the graveyard, so with eight or more artifacts it drains each opponent for 10 or more every turn.",
-        ],
-        "titles": ["Phyrexian Dreadnought", "Master of Etherium"],
     },
     "curse_of_the_scarab": {
         "lines": [
@@ -974,6 +978,16 @@ KILL_TREE_POD = {
         ],
         "titles": ["Murderous Redcap persist loop", "Goblin Recruiter pile"],
     },
+    "afterlife_insurance": {
+        "lines": [
+            "Warren Soultrader turns a creature and 1 life into a Treasure. Sacrifice Gravecrawler, use the Treasure to cast it again from the graveyard, and repeat; a card like Cauldron of Essence drains every opponent each time it dies.",
+            "Pitiless Plunderer makes a Treasure whenever another of your creatures dies. With Carrion Feeder to sacrifice and Gravecrawler to come back, that is the same endless loop without Soultrader.",
+            "Ashaya, Soul of the Wild turns creatures into lands, so Badgermole Cub can earthbend itself. It returns to the battlefield every time it dies, and a sacrifice outlet and a drain do the rest.",
+        ],
+        "titles": ["Warren Soultrader + Gravecrawler", "Pitiless Plunderer + Carrion Feeder", "Ashaya + Badgermole Cub"],
+        "clocks": ["kills the table around T7 · about three quarters of its wins", "kills the table as soon as it's assembled",
+                   "kills the table as soon as it's assembled"],
+    },
 }
 
 # "How to beat it" for the pod-facing deck page (critique 2026-12-05 F6): playing against a
@@ -997,11 +1011,6 @@ HOW_TO_BEAT = {
         "Nearly every win runs through Sensei's Divining Top. Exile it and the deck falls back on a slower lands combo. Respond when Top is tapped to draw: tapping it is also how it dodges removal.",
         "The lands combo needs Lotus Cobra or Nissa and a land that has become a creature. Kill either one, or use the turn it gives you before the mana arrives.",
         "Bolas's Citadel is paid for with life. Pressure its life total and digging with it gets dangerous.",
-    ],
-    "crystal_sickness": [
-        "Artifact removal is its worst enemy: a sweeper that destroys artifacts takes the deck apart.",
-        "Graveyard hate stops Golbez returning creatures, and with nothing returned there is no drain.",
-        "It holds counterspells, two of them free (Fierce Guardianship, Flare of Denial). Bait them before your own win attempt.",
     ],
     "curse_of_the_scarab": [
         "Graveyard hate like Rest in Peace switches off its reanimation, Gravecrawler and The Scarab God's copy ability at once.",
@@ -1084,6 +1093,11 @@ HOW_TO_BEAT = {
         "Kill The Great Goblin to take out its main line, but Dualcaster Mage and Kiki-Jiki still win without it.",
         "It needs two or three pieces and tutors for them; a counter on a tutor or a key piece buys a turn or two.",
     ],
+    "afterlife_insurance": [
+        "Graveyard hate is its worst matchup. Rest in Peace stops Meren, Gravecrawler and every card it put in the graveyard on purpose.",
+        "Exile Warren Soultrader. About three quarters of its wins use it, and destroying it only puts it where Meren can bring it back.",
+        "It has no counterspells and only two instant removal spells, so a win that uses the stack usually resolves.",
+    ],
 }
 
 
@@ -1128,7 +1142,6 @@ BRACKET_TARGETS = {
     "dark_lords_army": 4,
     "lightning_war": 4,
     "grand_design": 4,
-    "crystal_sickness": 4,
     "croak_and_dagger": 4,
     "forced_liquidation": 4,
     "creative_destruction": 4,
@@ -1136,6 +1149,7 @@ BRACKET_TARGETS = {
     "gold_standard": 4,           # fits Bracket 3's card limits (0 GC, no two-card combo), but too fast (T5) for that table
     "foreign_aid": 4,             # Restoration Angel + Felidar Guardian two-card infinite
     "collateral_damage": 4,       # 3 fast-mana GCs + several two-card infinites
+    "afterlife_insurance": 3,     # 3 GC, none fast mana; every infinite needs three cards or more
 }
 
 

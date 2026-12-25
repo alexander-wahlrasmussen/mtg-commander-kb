@@ -15,6 +15,24 @@
     "race": false,
     "note": "Clock of Omens Treasure loop -> Grinding Station mill (or Hellkite pings): no combat, goes over any board"
   },
+  "afterlife_insurance": {
+    "name": "Afterlife Insurance",
+    "axis": "over",
+    "p_win": 0.9893,
+    "wraths": [
+      "Toxic Deluge"
+    ],
+    "fogs": [
+      "Spore Frog"
+    ],
+    "taxes": [],
+    "spot": 2,
+    "maze": [],
+    "lifegain": 8,
+    "protect": 0.25,
+    "race": false,
+    "note": "Soultrader / Plunderer / Ashaya sacrifice loops + a drain: infinite, no combat, goes over any board"
+  },
   "genome_project": {
     "name": "The Genome Project",
     "axis": "over",
@@ -167,22 +185,6 @@
     "protect": 0.25,
     "race": false,
     "note": "land-sac drain + Mazirek loop are board-independent \u2192 grinds the fair Ur-Dragon seat (PROP ~69%)"
-  },
-  "crystal_sickness": {
-    "name": "Crystal Sickness",
-    "axis": "over",
-    "p_win": 0.5705,
-    "wraths": [
-      "Toxic Deluge"
-    ],
-    "fogs": [],
-    "taxes": [],
-    "spot": 0,
-    "maze": [],
-    "lifegain": 3,
-    "protect": 0.3,
-    "race": false,
-    "note": "drain + Mirrodin Besieged Phyrexian alt-win; 'win conditions (drain, mill) don't rely on creatures'"
   },
   "mass_production": {
     "name": "Mass Production",

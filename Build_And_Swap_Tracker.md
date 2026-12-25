@@ -3,6 +3,11 @@
 *Created 2026-06-14. One place to track the active build order and every
 standing upgrade swap, with sourcing for each card.*
 
+> **✅ STATUS UPDATE 2026-12-25 — Crystal Sickness dismantled, Afterlife Insurance (Meren) built.** Roster stays at 20.
+> `decks/afterlife-insurance-20261225.txt` is the 2026-12-23 proposal list unchanged: Bracket 3, 100% owned, clock T7 / T7.
+> Every Crystal Sickness mention below as a donor or a holder of cards is now history: its cards are in the free pool,
+> including the **Mystic Forge** and **Etherium Sculptor** that Croak and Dagger was waiting for.
+
 > **✅ STATUS UPDATE 2026-07-08 — the Kefka/Witherbloom build order is settled physically.**
 > **Forced Liquidation (Kefka)** and **Zero-Sum Game (Witherbloom)** are now **physically assembled**
 > (sleeved `forced-liquidation-20260707.txt` / `zero-sum-game-20261206.txt`). The 2026-06-30
@@ -28,11 +33,11 @@ standing upgrade swap, with sourcing for each card.*
 > `archive/old_decklists/croak-and-dagger-20260701.txt`. Clock T13→T9, P(beat pod) ~7–8%→~30%. 8 buys ≈ €32 (+ a 2nd
 > Aetherflux; Sensei's Top was owned/free). See `proposals/Glarb_Inevitable_Topdeck_Combo_2026-06-30.md`.
 > **2026-12-14 — Croak and Dagger, eight swaps** → `decks/croak-and-dagger-20261214.txt`, clock T8/T8 (the old list re-measures at T11/T11).
-> See §2. **Physical pull owed:** Mystic Forge + Etherium Sculptor, single copies currently in Crystal Sickness.
+> See §2. **Mystic Forge + Etherium Sculptor** are free since Crystal Sickness was taken apart 2026-12-25; sleeve them if you haven't yet.
 > **2026-12-20 — Gold Standard, Foreign Aid, Collateral Damage PROMOTED** (Magda / Dack Fayden / The Great Goblin) —
 > three NEW seats, no retirement, roster 17 → 20. Lists moved unchanged out of `considering/`: `gold-standard-20261220.txt`,
 > `foreign-aid-20261220.txt`, `collateral-damage-20261220.txt` (clocks re-run on the new files: T6/T6, T5/T5, T7/T7).
-> Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. **Still owed:** Magda + Kiki-Jiki (in the post), a 3rd
+> Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. Magda + Kiki-Jiki arrived 2026-12-25. **Still owed:** a 3rd
 > Imperial Recruiter (Collateral Damage, Exile's Return and Replication Crisis each run one), and Springheart Nantuko's
 > pull from Zero-Sum Game for Croak. Pull sheet: `Assembly_Guide_2026-12-18.md` (local, uncommitted).
 > **2026-12-20 — Gold Standard: −Flare of Duplication +Redirect Lightning** → `decks/gold-standard-20261220-212549.txt`.
