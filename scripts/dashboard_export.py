@@ -63,7 +63,6 @@ MULLIGAN_HANDS = 40                       # opening hands baked per deck for the
 GAUNTLET_A = [round(i * 0.05, 2) for i in range(0, 21)]   # 0.00 .. 1.00 step .05 (matches slider)
 GAUNTLET_POD = ["fast", "base", "slow"]
 GAUNTLET_STRICT = [False, True]
-GAUNTLET_TRIALS = 20000
 
 LOCKS_A = [0.0, 0.15, 0.30, 0.45, 0.60, 0.75]   # step .15, includes baseline .30
 LOCKS_R = [0.0, 0.25, 0.50, 0.75]               # step .25, includes baseline .25
@@ -209,10 +208,9 @@ def bake(args, pool):
         def write(name, payload):
             (OUT / name).write_text(json.dumps(payload), encoding="utf-8")
 
-        write("gauntlet.json", bake_grid(pool, "gauntlet", "compute_gauntlet", {
-            f"{pod}|{k_strict(strict)}|{a:.2f}": dict(
-                a=a, pod=pod, strict=strict, trials=GAUNTLET_TRIALS, seed=GSEED)
-            for pod in GAUNTLET_POD for strict in GAUNTLET_STRICT for a in GAUNTLET_A}))
+        write("gauntlet.json", {          # closed form: the whole grid takes well under a second
+            f"{pod}|{k_strict(strict)}|{a:.2f}": ds.compute_gauntlet(a=a, pod=pod, strict=strict)
+            for pod in GAUNTLET_POD for strict in GAUNTLET_STRICT for a in GAUNTLET_A})
         write("championship.json", bake_grid(pool, "championship", "compute_championship", {
             f"{tg}|{k_strict(sw)}": dict(
                 trials=CHAMP_TRIALS, season_trials=CHAMP_SEASON, t_grind=tg, swapped=sw,
@@ -266,7 +264,7 @@ def bake(args, pool):
         # published by the public Pages build, so these two pages are live-server only
         # (/api/collection, /api/wishlist). PRIVATE_BUNDLES are also swept from the
         # data dir below so an old copy can't ride along.
-        (OUT / "home.json").write_text(json.dumps(ds.compute_home(GSEED)), encoding="utf-8")
+        (OUT / "home.json").write_text(json.dumps(ds.compute_home()), encoding="utf-8")
         # Auto-Brewer leaderboard — a pure reshape of the already-baked
         # analysis/autobrew/ sweep (no bulk, no network). Skip (don't abort the
         # whole content bake) if the sweep was never run.
@@ -312,7 +310,7 @@ def bake(args, pool):
     if do_grids:
         manifest.update(dict(
             clocks=True,
-            gauntlet=dict(pod=GAUNTLET_POD, strict=[0, 1], a=GAUNTLET_A, trials=GAUNTLET_TRIALS),
+            gauntlet=dict(pod=GAUNTLET_POD, strict=[0, 1], a=GAUNTLET_A),
             locks=dict(pod=LOCKS_POD, strict=[k_strict(s) for s in LOCKS_STRICT],
                        a=LOCKS_A, r=LOCKS_R, trials=LOCKS_TRIALS),
             championship=dict(t_grind=CHAMP_TGRIND, swapped=[0, 1],

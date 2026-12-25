@@ -13,7 +13,7 @@ export interface GauntletRow {
   win: number; grind: number; band: number[]; measured: boolean;
 }
 export interface GauntletData {
-  params: { a: number; pod: string; strict: boolean; trials: number; which: string; a_sweep: number[] };
+  params: { a: number; pod: string; strict: boolean; which: string; a_sweep: number[] };
   rows: GauntletRow[];
 }
 
@@ -42,7 +42,7 @@ export interface ChampData {
 
 export interface Manifest {
   generated: string;
-  gauntlet: { pod: string[]; strict: number[]; a: number[]; trials: number };
+  gauntlet: { pod: string[]; strict: number[]; a: number[] };
   locks: { pod: string[]; strict: number[]; a: number[]; r: number[]; trials: number };
   championship: { t_grind: number[]; swapped: number[]; trials: number; season_trials: number; draws?: number };
   matchup?: { strict: number[]; trials: number };
@@ -97,9 +97,9 @@ export async function getClocks(): Promise<ClocksData> {
   return mode.static ? bundle<ClocksData>("clocks") : getJSON<ClocksData>("/api/clocks");
 }
 
-export async function getGauntlet(p: { a: number; pod: string; strict: boolean; trials: number }): Promise<GauntletData> {
+export async function getGauntlet(p: { a: number; pod: string; strict: boolean }): Promise<GauntletData> {
   if (!mode.static) {
-    return getJSON(`/api/gauntlet?a=${p.a}&pod=${p.pod}&strict=${p.strict ? 1 : 0}&trials=${p.trials}`);
+    return getJSON(`/api/gauntlet?a=${p.a}&pod=${p.pod}&strict=${p.strict ? 1 : 0}`);
   }
   const m = mode.manifest!.gauntlet;
   const key = `${p.pod}|${p.strict ? 1 : 0}|${nearest(p.a, m.a).toFixed(2)}`;

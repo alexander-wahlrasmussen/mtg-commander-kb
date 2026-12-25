@@ -103,9 +103,8 @@ def compute_clocks():
     return dict(horizon=pg.HORIZON, decks=decks)
 
 
-def compute_gauntlet(a, pod, strict, trials, seed):
-    """Mirror of pod_gauntlet.run_default, parameterised for the slider UI."""
-    rng = random.Random(seed)
+def compute_gauntlet(a, pod, strict):
+    """Mirror of pod_gauntlet.run, parameterised for the slider UI. Exact, so no trials."""
     kargs = SimpleNamespace(pod_fast=(pod == "fast"), pod_slow=(pod == "slow"))
     kdist = pg.pod_kdist(kargs)
     which = "table" if strict else "decap"
@@ -114,18 +113,16 @@ def compute_gauntlet(a, pod, strict, trials, seed):
     for slug, c in C.items():
         F = pg.build_cdf(c["grid"], c[which])
         pr = pg.pure_race(F, kdist)
-        win, _lose, grind = pg.simulate(slug, F, a, kdist, trials, rng)
+        win, _lose, grind = pg.race_exact(slug, F, a, kdist)
         Db = pg.disruption(slug, a, 7)
-        band = [pg.simulate(slug, F, aa, kdist, max(1, trials // 2), rng)[0]
-                for aa in pg.A_SWEEP]
+        band = [round(pg.race_exact(slug, F, aa, kdist)[0], 5) for aa in pg.A_SWEEP]
         rows.append(dict(slug=slug, name=c["name"], score=c.get("score"),
                          decap_med=c["med"][0], table_med=c["med"][1],
-                         pure=pr, disruption=Db, win=win, grind=grind,
+                         pure=pr, disruption=Db, win=round(win, 5), grind=round(grind, 5),
                          band=band, measured=(slug in pg.MEASURED)))
     rows.sort(key=lambda r: -r["win"])
     return dict(
-        params=dict(a=a, pod=pod, strict=strict, trials=trials,
-                    which=which,
+        params=dict(a=a, pod=pod, strict=strict, which=which,
                     kdist={str(k): v for k, v in sorted(kdist.items())},
                     a_sweep=pg.A_SWEEP),
         rows=rows)
@@ -324,9 +321,9 @@ def compute_doctor(vitals=False, rows=None):
         rows=rows)
 
 
-def compute_home(seed):
+def compute_home():
     """Dashboard hub — roster KPIs + a default gauntlet & championship result."""
-    g = compute_gauntlet(a=pg.A_BASE, pod="base", strict=False, trials=8000, seed=seed)
+    g = compute_gauntlet(a=pg.A_BASE, pod="base", strict=False)
     c = compute_championship(trials=8000, season_trials=20000,
                              t_grind=sm.T_GRIND, swapped=False, seed=sm.SEED,
                              draw_seed=0, n_draws=1)
@@ -383,9 +380,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(compute_gauntlet(
                     a=_qfloat(qs, "a", pg.A_BASE),
                     pod=qs.get("pod", ["base"])[0],
-                    strict=_qbool(qs, "strict"),
-                    trials=max(200, min(80000, _qint(qs, "trials", 12000))),
-                    seed=_qint(qs, "seed", 20260614)))
+                    strict=_qbool(qs, "strict")))
             if path == "/api/lock_sweep":
                 return self._json(compute_lock_sweep(
                     a=_qfloat(qs, "a", pg.A_BASE),
@@ -421,7 +416,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/roster":
                 return self._json(compute_roster())
             if path == "/api/home":
-                return self._json(compute_home(seed=_qint(qs, "seed", 20260614)))
+                return self._json(compute_home())
             if path == "/api/wishlist":
                 return self._json(compute_wishlist())
             if path == "/api/collection":

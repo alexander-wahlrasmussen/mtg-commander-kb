@@ -73,8 +73,11 @@ Usage
     python scripts/deck_doctor.py --diff OLD.txt NEW.txt  # swap inspector (did it stay legal?)
 """
 import argparse
+import hashlib
 import json
 import math
+import os
+import random
 import re
 import subprocess
 import sys
@@ -512,6 +515,69 @@ def _data_date():
 
 
 # ---------------------------------------------------------------------------
+# Vitals simulations (--vitals), cached per deck
+# ---------------------------------------------------------------------------
+
+VITALS_CACHE = ORACLE.parent / "vitals-cache"      # one small file per deck; gitignored
+VITALS_TURNS = 10
+VITALS_NEEDS = (("ramp", 3), ("draw", 6))          # BDD count-by-turn: (class, by turn)
+
+
+def _simulate_vitals(library, identity, sources, plan, draws, trials):
+    """The Monte Carlo behind the consistency section, as a JSON-able dict. One rng runs
+    through the hand sim and both need sims, so they are computed (and cached) together."""
+    rng = random.Random(12345)                     # fixed seed = reproducible
+    keepable = ds.simulate(library, identity, VITALS_TURNS, trials, rng)["keepable_pct"]
+    need = {}
+    for klass, by in VITALS_NEEDS:
+        res = ds.simulate_need(library, sources[klass], VITALS_TURNS, trials, rng)
+        need[klass] = dict(n_sources=res["n_sources"], in_hand=res["in_hand_by_turn"].get(by, 0.0))
+    flow = ds.simulate_flow(library, VITALS_TURNS, trials, random.Random(999),
+                            plan_set=plan, spend="one", draw_profiles=draws)
+    return dict(keepable=keepable, need=need, flow=dict(
+        mean_dead=flow["mean_dead_turns"], hellbent8=flow["hellbent_by_turn"][8],
+        starved4=flow["starved_by_turn"][4], flooded8=flow["flooded_by_turn"][8]))
+
+
+def _vitals_key(library, identity, sources, plan, draws, trials):
+    """Hash of everything _simulate_vitals reads: its arguments (the library in decklist
+    order, with each card's sim record), deck_sim's keep-rule switches, and the source of
+    both files. Anything that could move a number changes the key."""
+    parts = (library, identity, sorted((k, sorted(v)) for k, v in sources.items()),
+             None if plan is None else sorted(plan), sorted(draws.items()), trials,
+             ds.SMART_KEEP, ds.PLAN_KEEP, ds.LONDON_MULLS, ds._KEEP_SPEC, sys.version)
+    h = hashlib.sha256(repr(parts).encode("utf-8"))
+    for f in (__file__, ds.__file__):
+        h.update(Path(f).read_bytes())
+    return h.hexdigest()
+
+
+def deck_vitals(library, identity, slug, stem, trials):
+    """The vitals sims for one deck, re-run only when their inputs change. The cache file is
+    named by registry slug, so a new decklist replaces its old entry (candidates: file stem)."""
+    sources = {k: ds.need_source_set(library, k) for k, _ in VITALS_NEEDS}
+    plan = ds.plan_card_set(slug)
+    draws = ds.draw_map(library)
+    key = _vitals_key(library, identity, sources, plan, draws, trials)
+    path = VITALS_CACHE / f"{slug or stem}.json"
+    try:
+        hit = json.loads(path.read_text(encoding="utf-8"))
+        if hit["key"] == key:
+            return hit["vitals"]
+    except (OSError, ValueError, KeyError, TypeError):     # absent or unreadable -> run it
+        pass
+    out = _simulate_vitals(library, identity, sources, plan, draws, trials)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    try:
+        path.parent.mkdir(exist_ok=True)
+        tmp.write_text(json.dumps(dict(key=key, vitals=out)), encoding="utf-8")
+        os.replace(tmp, path)                      # atomic: the bake runs decks in parallel
+    except OSError:                                # read-only dir, or open elsewhere
+        tmp.unlink(missing_ok=True)
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
 
@@ -778,45 +844,40 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
         if not oracle:
             rpt.line(WARN, "skipped (no oracle data)")
         else:
-            import random as _random
-            rng = _random.Random(12345)            # fixed seed = reproducible
             identity = set()
             for _, r in library:
                 identity.update(r.get("color_identity", ()))
             cmd_idx = index.get(commander.lower()) if commander else None
             if cmd_idx:
                 identity.update(cmd_idx.get("color_identity", ()))
-            stats = ds.simulate(library, sorted(identity), 10, trials_sim, rng)
-            kp = stats["keepable_pct"]
+            try:
+                vit = deck_vitals(library, sorted(identity), slug, path.stem, trials_sim)
+            except Exception as e:                  # tagger is best-effort
+                rpt.line(WARN, f"ramp/draw tagging and smoothness unavailable: "
+                               f"{type(e).__name__}: {str(e)[:80]}")
+                vit = dict(keepable=ds.simulate(library, sorted(identity), VITALS_TURNS, trials_sim,
+                                                random.Random(12345))["keepable_pct"])
+            kp = vit["keepable"]
             sev = OK if kp >= 75 else (WARN if kp >= 65 else ERROR)
             rpt.line(sev, f"keepable opening hand: {kp:.0f}%  "
                           f"({trials_sim} trials; land-count heuristic)")
             rpt.facts["keepable"] = round(kp)
             # BDD count-by-turn for the two load-bearing classes
-            try:
-                for klass, by in (("ramp", 3), ("draw", 6)):
-                    srcs = ds.need_source_set(library, klass)
-                    need = ds.simulate_need(library, srcs, 10, trials_sim, rng)
+            if "need" in vit:
+                for klass, by in VITALS_NEEDS:
+                    need = vit["need"][klass]
                     tgt, lbl = ds.rule_of_thumb(by)
-                    ih = need["in_hand_by_turn"].get(by, 0.0)
                     verdict = "meets" if need["n_sources"] >= tgt else "below"
                     rpt.line(INFO, f"{klass}: {need['n_sources']} sources "
                                    f"(BDD ~{tgt} by T{by}: {verdict}) — "
-                                   f"{ih:.0f}% in hand by T{by}")
-            except Exception as e:                  # tagger is best-effort
-                rpt.line(WARN, f"ramp/draw tagging unavailable: "
-                               f"{type(e).__name__}: {str(e)[:80]}")
+                                   f"{need['in_hand']:.0f}% in hand by T{by}")
             # smoothness / flow: unlike keepable% (which never spends a card), this
             # SPENDS mana + draws, so it sees the gas problem the consistency pass
             # hides — dead turns + hellbent (paced 'one' spend, draw-aware).
-            try:
-                plan = ds.plan_card_set(slug)
-                flow = ds.simulate_flow(library, 10, trials_sim, _random.Random(999),
-                                        plan_set=plan, spend="one",
-                                        draw_profiles=ds.draw_map(library))
-                md = flow["mean_dead_turns"]
-                hb = flow["hellbent_by_turn"][8]
-                lead = "starved" if flow["starved_by_turn"][4] >= flow["flooded_by_turn"][8] else "flooded"
+            if "flow" in vit:
+                flow = vit["flow"]
+                md, hb = flow["mean_dead"], flow["hellbent8"]
+                lead = "starved" if flow["starved4"] >= flow["flooded8"] else "flooded"
                 # INFO-only (like fp%/frg%): a goldfish can't tell a race deck that
                 # empties BECAUSE it's winning from a grind deck that runs out of gas,
                 # so this surfaces the number without flipping the verdict.
@@ -826,8 +887,6 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
                          "but a RACE deck emptying by T8 is fine (goldfish can't see the win)")
                 rpt.facts["mean_dead"] = round(md, 2)
                 rpt.facts["hellbent8"] = round(hb)
-            except Exception as e:                  # flow/tagger is best-effort
-                rpt.line(WARN, f"smoothness unavailable: {type(e).__name__}: {str(e)[:80]}")
             rpt.note("consistency, not power: keepable% informs HOW to build "
                      "(redundancy/bottleneck), it doesn't grade the deck")
 

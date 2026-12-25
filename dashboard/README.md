@@ -70,7 +70,7 @@ the same reason.
 
 | Tab | Engine | Knobs (= CLI flags) |
 |---|---|---|
-| **Gauntlet** | `pod_gauntlet.run_default` | Abolisher P(out) `--a`, pod speed `--pod-fast/slow`, decap↔table `--strict`, trials |
+| **Gauntlet** | `pod_gauntlet.race_exact` (closed form, no trials) | Abolisher P(out) `--a`, pod speed `--pod-fast/slow`, decap↔table `--strict` |
 | **Clocks** | harvested CDFs (`pod_gauntlet.merged_clocks`) | curve decap↔table, deck overlay |
 | **Locks** | `pod_gauntlet.lock_sweep_rows` | Abolisher `--a`, lock-removal `--r`, decap↔table, pod speed, trials |
 | **Matchups** | `pod_gauntlet.simulate_vs` × the MEASURED stable (per-opponent kdists) | decap↔table, trials. Read the per-opponent spread — the blend hides H&K |

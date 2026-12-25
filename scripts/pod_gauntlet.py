@@ -19,7 +19,7 @@ Hidetsugu/Kairi/Kenrith/Kinnan combo decks. Wins T6-7, typically behind Grand
 Abolisher. We model their first combo-attempt turn K as a distribution (K_DIST)
 and let them RETRY each later turn (disrupted attempts buy us a turn).
 
-THE RACE (Monte Carlo, per deck):
+THE RACE (per deck; the headline view solves it exactly, see race_exact):
   sample K  (their first combo turn) and  T_kill  (our decap turn, from the CDF)
   we are EARLIER in turn order, so our turn t precedes their turn t.
     * if T_kill <= K           -> WIN  (threat removed before their first attempt)
@@ -599,9 +599,26 @@ def k_sampler(kdist):
     return ks, cum, cum[-1] + 0.0, len(ks) - 1
 
 
+def race_exact(slug, F, a, kdist, swapped=False):
+    """(win, lose, grind) of the race simulate() plays out, as a closed form: no trials, no
+    noise. Given K, we win if T_kill <= K, or if T_kill = t > K and every attempt before our
+    turn t was disrupted: D ** (t - K). Undecided = never killed, all H-K+1 attempts disrupted."""
+    win = grind = 0.0
+    for K, p in kdist.items():
+        D = disruption(slug, a, K, swapped)
+        win += p * (F[K] + sum((F[t] - F[t - 1]) * D ** (t - K)
+                               for t in range(K + 1, HORIZON + 1)))
+        grind += p * (1 - F[HORIZON]) * D ** (HORIZON - K + 1)
+    total = sum(kdist.values())
+    win, grind = win / total, grind / total
+    return win, 1 - win - grind, grind
+
+
 def simulate(slug, F, a, kdist, trials, rng, swapped=False):
     """Monte Carlo P(win) with the disruption overlay. Returns (win, lose,
-    grind) fractions; grind = undecided at horizon (counted as a loss in win)."""
+    grind) fractions; grind = undecided at horizon (counted as a loss in win).
+    race_exact() is the same model without the sampling noise. The lock views still use this
+    one: they subtract it from lock_race() played on the same seed."""
     ks, cum, total, hi = k_sampler(kdist)
     leak = {K: 1 - disruption(slug, a, K, swapped) for K in ks}    # P(their combo resolves)
     rand, never = rng.random, HORIZON + 1
@@ -894,7 +911,6 @@ def refresh(trials, out_path=None, jobs=1):
 
 # --- report ----------------------------------------------------------------
 def run(args):
-    rng = random.Random(args.seed)
     kdist = pod_kdist(args)
     C = merged_clocks()
     cdfs = {s: build_cdf(c["grid"], c["decap"]) for s, c in C.items()}
@@ -904,9 +920,9 @@ def run(args):
     for slug, c in C.items():
         F = (tdfs if args.strict else cdfs)[slug]
         pr = pure_race(F, kdist)
-        win, _, grind = simulate(slug, F, args.a, kdist, args.trials, rng)
+        win = race_exact(slug, F, args.a, kdist)[0]
         Db = disruption(slug, args.a, 7)
-        band = [simulate(slug, F, a, kdist, args.trials // 2, rng)[0] for a in A_SWEEP]
+        band = [race_exact(slug, F, a, kdist)[0] for a in A_SWEEP]
         rows.append((slug, c, pr, win, Db, band))
     rows.sort(key=lambda r: -r[3])
 
@@ -914,8 +930,8 @@ def run(args):
     print(f"\n{'='*92}\nTHE POD GAUNTLET — P(beat the T6-7 combo pod)   [{clk}]")
     kd = " ".join(f"T{k}:{int(p*100)}%" for k, p in sorted(kdist.items()))
     print(f"  opponent combo turn K = {{{kd}}}   ·   Abolisher P(out)={args.a}   ·   "
-          f"trials={args.trials}, seed={args.seed}")
-    print(f"  PURE RACE = P(decap<=K), disruption ignored (fully simulated).  "
+          f"exact (no trials)")
+    print(f"  PURE RACE = P(decap<=K), disruption ignored.  "
           f"P(WIN) folds in disruption (measured*/bucketed).\n")
     print(f"  {'deck':24}{'sc':>3}{'decap':>7}{'pure':>7}{'D@.3':>6}{'P(WIN)':>8}   P(win) vs P(Abolisher out)")
     print(f"  {'':24}{'':>3}{'med':>7}{'race':>7}{'':>6}{'':>8}   " +
@@ -937,15 +953,13 @@ def run(args):
 
 def run_swapped(args):
     """Current vs after-the-pending-swaps P(win), per Build_And_Swap_Tracker §2."""
-    rng = random.Random(args.seed)
     kdist = pod_kdist(args)
     which = "table" if args.strict else "decap"
     rows = []
     C = merged_clocks()
     for slug, c in C.items():
-        cur = simulate(slug, cdf_for(slug, which, False, C), args.a, kdist, args.trials, rng)[0]
-        sw = simulate(slug, cdf_for(slug, which, True, C), args.a, kdist, args.trials, rng,
-                      swapped=True)[0]
+        cur = race_exact(slug, cdf_for(slug, which, False, C), args.a, kdist)[0]
+        sw = race_exact(slug, cdf_for(slug, which, True, C), args.a, kdist, swapped=True)[0]
         rows.append((slug, c, cur, sw, SWAPS.get(slug)))
     rows.sort(key=lambda r: -r[3])
 

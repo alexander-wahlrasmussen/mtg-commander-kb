@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Slider, SegmentedControl, Badge, Card, BarChart, LineChart, StatTable } from "../../components";
 import type { Column } from "../../components";
-import { getGauntlet, mode } from "../data";
+import { getGauntlet } from "../data";
 import type { GauntletData, GauntletRow } from "../data";
-import { useDebouncedData, kfmt } from "../hooks";
+import { useDebouncedData } from "../hooks";
 import L from "../App.module.css";
 import { LoadFailed } from "../pagekit";
 import s from "../pages.module.css";
@@ -32,12 +32,11 @@ export function Gauntlet() {
   const [a, setA] = useState(0.3);
   const [pod, setPod] = useState("base");
   const [strict, setStrict] = useState("decap");
-  const [trials, setTrials] = useState(12000);
 
   const { data, status, error } = useDebouncedData<GauntletData>(
-    () => getGauntlet({ a, pod, strict: strict === "table", trials }),
-    [a, pod, strict, trials],
-    (d) => `${d.rows.length} decks · ${kfmt(d.params.trials)} trials`,
+    () => getGauntlet({ a, pod, strict: strict === "table" }),
+    [a, pod, strict],
+    (d) => `${d.rows.length} decks`,
   );
 
   return (
@@ -46,7 +45,6 @@ export function Gauntlet() {
         <Slider label="Abolisher P(out)" value={a} min={0} max={1} step={0.05} display={a.toFixed(2)} onChange={setA} />
         <SegmentedControl aria-label="pod speed" options={podOpts} value={pod} onChange={setPod} />
         <SegmentedControl aria-label="win condition" options={strictOpts} value={strict} onChange={setStrict} />
-        {!mode.static && <Slider label="Trials" value={trials} min={2000} max={60000} step={2000} display={kfmt(trials)} onChange={setTrials} />}
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>
         </div>
