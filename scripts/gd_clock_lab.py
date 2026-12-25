@@ -168,10 +168,15 @@ def goldfish_kill(library, commander, index, powmap, rng, cfg=None):
     extra_ramp = cfg.get("extra_ramp", 0)    # +N mana/turn (more-ramp lever)
     crater = cfg.get("craterhoof", False)    # creature finisher present (library swap)
 
+    routes = cfg.get("routes")               # mode_routes: None = published model
+    turns = cfg.get("turns", TURNS)
+
     def pw(nm):
         return powmap.get(nm.lower(), 1)
 
     g = slc.Goldfish(library, rng, rocks=ROCKS)
+    if routes is not None:
+        return _goldfish_routes(g, commander, index, pw, turns, routes, cfg)
     tbl = slc.Table()
     board = ncre = 0
     yard_fat = []
@@ -306,6 +311,260 @@ def goldfish_kill(library, commander, index, powmap, rng, cfg=None):
     return tbl.decap, tbl.table
 
 
+HOOF, FINALE = "Craterhoof Behemoth", "Finale of Devastation"
+RAZ, POD, DEFENSE = "Razaketh, the Foulblooded", "Birthing Pod", "Defense of the Heart"
+# Reanimation that lets Craterhoof attack the turn it returns. Victimize returns it TAPPED and
+# Living Death sacrifices the board it should pump, so neither counts as a Craterhoof route.
+FLYERS = {"Atraxa, Grand Unifier", "Razaketh, the Foulblooded", "Vilis, Broker of Blood",
+          "Restoration Angel", "Glen Elendra Archmage", "Karmic Guide", "Reveillark"}
+HOOF_REANIM = [("Reanimate", 1), ("Animate Dead", 2), ("Persist", 2), ("Necromancy", 3),
+               ("Dread Return", 4)]
+
+
+def _goldfish_routes(g, commander, index, pw, turns, routes, cfg):
+    """goldfish_kill's turn loop, but every kill is credited to what CAUSED it.
+
+    Craterhoof / Finale are spent only when they kill a player that a plain attack would not
+    have killed that turn, and only once. `routes` switches features on:
+      find     search for Craterhoof: Eladamri's Call, Chord (X=8, convoke), Birthing Pod (an MV 7
+               body), Finale X=8, Fauna Shaman, Sidisi, Razaketh, Grisly Salvage, and Buried
+               Alive plus a reanimation spell
+      bodies   Solemn, Springbloom, Birds and Bloom Tender count as creatures
+      defense  first turn an opponent controls 3+ creatures, so Defense of the Heart triggers
+               (None = never: goldfish opponents have no board)
+      hold     keep Craterhoof until it kills everyone still alive (default: until it kills one)
+      blockers each opponent has this many untapped blockers from T4
+    Appends one [(turn, route), ...] list per trial (one entry per opponent killed) to
+    cfg["kills"]. Not modelled: colours, life paid, Pod chains below MV 7, flicker."""
+    find, count_bodies = "find" in routes, "bodies" in routes
+    defense_from, blockers = routes.get("defense"), routes.get("blockers", 0)
+    tbl, kills = slc.Table(), []
+    team = []                       # (name, power) of creatures able to attack next turn
+    idle = 0                        # Birds / Bloom Tender: tapped for mana, still counted by X
+    yard_fat = []
+    hoof_yard = hoof_used = atraxa = bloom = fanatic = pod = defense = shaman_ready = False
+
+    def in_library(nm):
+        return any(c[0] == nm for c in g.deck[g.ptr:])
+
+    def pull(nm):                   # library -> nowhere (the caller puts it somewhere)
+        if g.fetch(nm):
+            g.hand.pop()
+            return True
+        return False
+
+    def smallest(exclude=()):
+        c = [b for b in team if b[0] not in exclude]
+        return min(c, key=lambda b: b[1]) if c else None
+
+    def swing(attackers, trample=False):
+        """[damage per opponent killed or hit] for the best simple split of `attackers`.
+
+        Biggest first at one living opponent until they are dead, the rest at the next. Each
+        opponent has `walls` blockers: they stop the biggest attackers that neither fly nor
+        trample; against trample each absorbs 2 damage instead."""
+        walls = blockers if T >= 4 else 0
+        pool = sorted(attackers, key=lambda b: -b[1])
+        hits = []
+        for i, d in enumerate(tbl.dmg):
+            if d >= tbl.life or not pool:
+                continue
+            need, dealt, w = tbl.life - d, (-2 * walls if trample else 0), (0 if trample else walls)
+            while pool and dealt < need:
+                nm, p = pool.pop(0)
+                if w and nm not in FLYERS:
+                    w -= 1
+                else:
+                    dealt += p
+            hits.append((i, max(0, dealt)))
+        return hits
+
+    def kills_one(hits):
+        return any(tbl.dmg[i] + d >= tbl.life for i, d in hits)
+
+    def worth_it(hits):             # when to spend the one Craterhoof
+        if not routes.get("hold"):
+            return kills_one(hits)
+        after = dict(hits)
+        return all(d + after.get(i, 0) >= tbl.life for i, d in enumerate(tbl.dmg))
+
+    def attack(T, hits, route):
+        for i, d in hits:
+            alive = tbl.dmg[i] < tbl.life
+            tbl.dmg[i] += d
+            if alive and tbl.dmg[i] >= tbl.life:
+                kills.append((T, route))
+        tbl._update(T)
+
+    def overrun(attackers, others=0, hoof_power=5):
+        """Craterhoof attacks beside `attackers`; `others` are creatures that only add to X."""
+        x = len(attackers) + 1 + others + idle
+        return swing([(nm, p + x) for nm, p in attackers + [(HOOF, hoof_power)]], trample=True)
+
+    def hoof_options():
+        """(route, hits, mana, sacrificed/spent) for every way to land Craterhoof now."""
+        out = []
+        if g.has(HOOF) and g.avail >= 8:
+            out.append(("cast", overrun(team), 8, None))
+        if not find:
+            return out
+        lib = in_library(HOOF)
+        if lib and g.has("Eladamri's Call") and g.avail >= 10:
+            out.append(("Eladamri's Call", overrun(team), 10, "Eladamri's Call"))
+        if (lib or hoof_yard) and g.has(FINALE) and g.avail >= 10:
+            out.append(("Finale X=8", overrun(team), 10, FINALE))
+        if lib and g.has("Chord of Calling"):
+            tap = max(0, 11 - g.avail)              # convoke: tapped creatures do not attack
+            if tap <= len(team):
+                rest = sorted(team, key=lambda b: b[1])[tap:]
+                out.append(("Chord", overrun(rest, others=tap), 11 - tap, "Chord of Calling"))
+        if lib and pod and g.avail >= 1:            # {1}{G/P}, 2 life for the Phyrexian mana
+            seven = [b for b in team if b[0] in (commander, "Elesh Norn, Mother of Machines")]
+            if seven:
+                b = min(seven, key=lambda b: b[1])
+                rest = list(team); rest.remove(b)
+                out.append(("Pod", overrun(rest), 1, b))
+        if hoof_yard:
+            for rn, cost in HOOF_REANIM:
+                if g.has(rn) and g.avail >= cost:
+                    p = 4 if rn == "Persist" else 5
+                    out.append(("reanimate", overrun(team, hoof_power=p), cost, rn))
+                    break
+        return out
+
+    for T in range(1, turns + 1):
+        g.begin_turn(T)
+        birds = g.has("Birds of Paradise")
+        # Defense of the Heart: upkeep trigger, so Craterhoof's pump lasts through this combat
+        hoof_now = False
+        if defense and defense_from and T >= defense_from:
+            defense = False
+            if (not hoof_used and in_library(HOOF)
+                    and not kills_one(swing(team)) and worth_it(overrun(team, others=1))):
+                pull(HOOF); hoof_now = hoof_used = True
+                attack_team = list(team)
+                team += [(HOOF, 5), (RAZ, 8)]
+                attack(T, overrun(attack_team, others=1), "Craterhoof: Defense")
+            else:
+                team += [(RAZ, 8), (FAT[1], 8)]
+                attack_team = team[:-2]
+                if attack_team:
+                    attack(T, swing(attack_team), "combat")
+                hoof_now = True                     # combat already resolved this turn
+        g.deploy_rocks()
+        if count_bodies and birds and not g.has("Birds of Paradise"):
+            idle += 1
+        for rs, cost in RAMP.items():
+            while g.has(rs) and g.avail >= cost:
+                g.cast(rs, cost); g.lands += 1; g.avail += 1
+                if count_bodies and rs in ("Solemn Simulacrum", "Springbloom Druid"):
+                    team.append((rs + " (new)", pw(rs)))
+        if not bloom and g.has("Bloom Tender") and g.avail >= 2:
+            g.cast("Bloom Tender", 2); bloom = True
+            idle += count_bodies
+        if bloom:
+            g.avail += 4 if atraxa else 2
+        new = [b for b in team if b[0].endswith(" (new)")]   # summoning sick this turn
+        team = [b for b in team if not b[0].endswith(" (new)")]
+        if not fanatic and g.has("Fanatic of Rhonas") and g.avail >= 2:
+            g.cast("Fanatic of Rhonas", 2); fanatic = True
+            team.append(("Fanatic of Rhonas", 1))
+        if fanatic:
+            g.avail += 4 if any(p >= 4 for _, p in team) else 1
+
+        # --- attack: plain combat if it kills, else a finisher if THAT kills, else combat ---
+        if not hoof_now:
+            plain = swing(team)
+            done = plain_kills = kills_one(plain)
+            if not done and not hoof_used:
+                opts = [o for o in hoof_options() if worth_it(o[1])]
+                if opts and team:
+                    route, hits, mana, spent = min(opts, key=lambda o: o[2])
+                    g.avail -= mana
+                    if route == "cast":
+                        g.cast(HOOF, 0)
+                    else:
+                        if route == "Pod":
+                            team.remove(spent)
+                            if spent[0] == commander:
+                                atraxa = False
+                        else:
+                            g.cast(spent, 0)
+                        if route == "reanimate" or not pull(HOOF):
+                            hoof_yard = False
+                    hoof_used = done = True
+                    attack(T, hits, "Craterhoof: " + route)
+                    team.append((HOOF, 5))
+            if not done and g.has(FINALE) and g.avail >= 12 and team:
+                x = g.avail - 2
+                hits = swing([(nm, p + x) for nm, p in team + [(RAZ, 8)]])   # no trample
+                if kills_one(hits):
+                    g.cast(FINALE, 0); g.avail = 0; done = True
+                    attack(T, hits, "Finale X>=10")
+                    team.append((RAZ, 8))
+            if plain_kills or not done:
+                attack(T, plain, "combat")
+        if tbl.done:
+            break
+        team += [(n.replace(" (new)", ""), p) for n, p in new]
+
+        # --- develop (same order as the published model) ---
+        if g.has("Buried Alive") and g.avail >= 3:
+            g.cast("Buried Alive", 3); yard_fat += [8, 8]
+            if find and not hoof_used and pull(HOOF):
+                hoof_yard = True
+        if g.has("Grisly Salvage") and g.avail >= 2:
+            g.cast("Grisly Salvage", 2)
+            for nm in g.mill(5):
+                rec = index.get(nm.lower())
+                if nm == HOOF and find:
+                    g.hand.append(g.take_yard(nm))
+                elif rec and "creature" in rec["type_line"].lower():
+                    yard_fat.append(pw(nm))
+        for rn, cost in REANIM:
+            while yard_fat and g.has(rn) and g.avail >= cost:
+                g.cast(rn, cost)
+                p = max(yard_fat); yard_fat.remove(p)
+                team.append(((RAZ if not any(b[0] == RAZ for b in team) else FAT[1]) if p == 8 else "reanimated", p))
+        if not atraxa and g.avail >= 7:
+            team.append((commander, pw(commander))); atraxa = True
+            g.avail -= 7
+            g.draw(5)
+        if find and not pod and g.has(POD) and g.avail >= 3:
+            g.cast(POD, 3); pod = True
+        if defense_from and not defense and g.has(DEFENSE) and g.avail >= 4:
+            g.cast(DEFENSE, 4); defense = True
+        more = True
+        while more:
+            more = False
+            cands = sorted(((r["cmc"], nm) for nm, r in g.hand
+                            if "creature" in r["type_line"].lower() and nm != HOOF))
+            for cmc, nm in cands:
+                if g.avail >= cmc:
+                    g.cast(nm, cmc); team.append((nm, pw(nm))); more = True
+                    if (find and nm == "Sidisi, Undead Vizier" and in_library(HOOF)
+                            and smallest((nm, commander, RAZ))):
+                        team.remove(smallest((nm, commander, RAZ))); g.fetch(HOOF)
+                    break
+
+        # --- leftover mana: put Craterhoof in hand for a later turn ---
+        if find and not hoof_used and in_library(HOOF):
+            fodder = next((nm for nm, r in g.hand if "creature" in r["type_line"].lower()), None)
+            if g.has("Eladamri's Call") and g.avail >= 2:
+                g.cast("Eladamri's Call", 2); g.fetch(HOOF)
+            elif shaman_ready and g.avail >= 1 and fodder:
+                g.discard(fodder); g.avail -= 1; g.fetch(HOOF)
+                if pw(fodder) >= 5:
+                    yard_fat.append(pw(fodder))
+            elif (any(b[0] == RAZ for b in team) and len(team) >= 4
+                    and g.lands + g.rock_out >= 7 and smallest((RAZ, commander))):
+                team.remove(smallest((RAZ, commander))); g.fetch(HOOF)
+        shaman_ready = any(b[0] == "Fauna Shaman" for b in team)
+
+    cfg["kills"].append(kills)
+    return tbl.decap, tbl.table
+
+
 def _run(library, commander, index, powmap, trials, cfg):
     rng = random.Random(SEED)
     return [goldfish_kill(library, commander, index, powmap, rng, cfg) for _ in range(trials)]
@@ -346,6 +605,59 @@ def mode_levers(index, aliases, trials):
               + f"   {slc.median(res, 0):>5}   {nd:4.0f}%")
     print("\n  Read: baseline vs +select/+repeat = the Atraxa under-model cost; the indented")
     print("  rows are levers ON the full Atraxa model (hand-cap delta = value of no-max-hand).")
+
+
+ROUTES_LADDER = [
+    ("Craterhoof / Finale drawn only", {}),
+    ("+ every way to find Craterhoof", {"find": 1}),
+    ("+ ramp creatures count as bodies", {"find": 1, "bodies": 1}),
+    ("+ Defense of the Heart live from T5", {"find": 1, "bodies": 1, "defense": 5}),
+    ("  ^ but Craterhoof held for the last kill", {"find": 1, "bodies": 1, "defense": 5, "hold": 1}),
+    ("  ^ and 1 blocker each", {"find": 1, "bodies": 1, "defense": 5, "blockers": 1}),
+    ("  ^ and 2 blockers each", {"find": 1, "bodies": 1, "defense": 5, "blockers": 2}),
+    ("  ^ 2 blockers, Craterhoof held", {"find": 1, "bodies": 1, "defense": 5, "blockers": 2, "hold": 1}),
+]
+ROUTES_TURNS = 20                 # long horizon: the table clock runs past TURNS
+
+
+def routes_shares(kills):
+    """(first-kill %, all-kills %, table-wins-with-one %) by family. The LAST kill is left out on
+    purpose: it swings from combat to Craterhoof with how long the pilot holds Craterhoof."""
+    fam = lambda r: r.split(":")[0].split(" X")[0]
+    first = [k[0][1] for k in kills if k]
+    full = [k for k in kills if len(k) == 3]
+    every = [r for k in full for _, r in k]
+    share = lambda hits, n: 100.0 * hits / max(1, n)
+    out = {}
+    for f in ("combat", "Craterhoof", "Finale"):
+        out[f] = (share(sum(fam(r) == f for r in first), len(first)),
+                  share(sum(fam(r) == f for r in every), len(every)),
+                  share(sum(any(fam(r) == f for _, r in k) for k in full), len(full)))
+    return out, first
+
+
+def mode_routes(index, aliases, trials):
+    print(f"\n### ROUTES — what actually makes the kill?   trials={trials} seed={SEED}")
+    print("    A finisher is credited only when a plain attack would NOT have killed that turn.")
+    print(f"    Horizon T{ROUTES_TURNS}; opponents never block unless a row says so. LIVE list.\n")
+    library, commander = slc.load_parsed(LIVE, index, aliases)
+    powmap = _powmap(library, commander)
+    for tag, routes in ROUTES_LADDER:
+        cfg = {"routes": routes, "turns": ROUTES_TURNS, "kills": []}
+        res = _run(library, commander, index, powmap, trials, cfg)
+        shares, first = routes_shares(cfg["kills"])
+        c = slc.cum(res, 0, SHOW)
+        print(f"  {tag}\n    decap {slc.median(res, 0)} · table {slc.median(res, 1)}"
+              f"   (decap by T8 {c[8]:.0f}% · T10 {c[10]:.0f}%)")
+        print("    " + "".ljust(14) + "first kill   all kills   table wins with one")
+        for f, (a, b, c) in shares.items():
+            print("    " + f.ljust(14) + f"{a:9.0f}% {b:10.0f}% {c:14.0f}%")
+        by = {}
+        for r in first:
+            if r.startswith("Craterhoof"):
+                by[r[12:]] = by.get(r[12:], 0) + 1
+        print("    Craterhoof first kills by route: " + (", ".join(
+            f"{k} {100 * v / len(first):.1f}%" for k, v in sorted(by.items(), key=lambda x: -x[1])) or "none") + "\n")
 
 
 RAMP_CUTS = ["Carpet of Flowers", "Veil of Summer", "Flawless Maneuver",
@@ -509,4 +821,5 @@ def mode_video(index, aliases, trials):
 
 if __name__ == "__main__":
     slc.run_cli(__doc__, {"clock": mode_clock, "levers": mode_levers, "ramp": mode_ramp,
-                          "userpkg": mode_userpkg, "video": mode_video}, default_trials=40000)
+                          "userpkg": mode_userpkg, "video": mode_video,
+                          "routes": mode_routes}, default_trials=40000)

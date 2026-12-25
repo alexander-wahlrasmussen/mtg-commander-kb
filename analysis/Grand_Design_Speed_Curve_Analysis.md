@@ -218,3 +218,85 @@ decks (cheap kill, early/continuous filtering that accelerates the binding resou
 *mana*-gated decks with an expensive kill (GD, Calamity-V1) it's a red herring; the levers are
 ramp + a cheaper finisher. GD's published T10 clock STANDS (selection doesn't change it). Lab:
 `gd_clock_lab.py --mode levers`.
+
+---
+
+## Addendum 2026-12-25: what makes the kill, now that Craterhoof is in
+
+The "96% of decaps are combat" figure above was measured on the list without Craterhoof. `scripts/gd_clock_lab.py --mode routes` credits every kill on the current list to its cause; a finisher counts only when a plain attack would not have killed that turn.
+
+**Result:** plain attacks make 66–75% of all kills in every version that can search for Craterhoof. Craterhoof makes at least one kill in 55–83% of table wins, and takes the first kill more often than attacks do once opponents have a blocker each.
+
+**Do not quote a last-kill share:** it moves from 84% combat to 42% depending on whether the pilot holds Craterhoof, so it measures the policy and not the deck.
+
+The published clock (`--mode clock`) is unchanged: decap T9, table after T12.
+
+```
+### ROUTES — what actually makes the kill?   trials=40000 seed=12345
+    A finisher is credited only when a plain attack would NOT have killed that turn.
+    Horizon T20; opponents never block unless a row says so. LIVE list.
+
+  Craterhoof / Finale drawn only
+    decap T9 · table T13   (decap by T8 32% · T10 78%)
+                  first kill   all kills   table wins with one
+    combat               83%         85%             99%
+    Craterhoof           13%          8%             23%
+    Finale                4%          7%             17%
+    Craterhoof first kills by route: cast 12.8%
+
+  + every way to find Craterhoof
+    decap T9 · table T13   (decap by T8 39% · T10 81%)
+                  first kill   all kills   table wins with one
+    combat               56%         71%             98%
+    Craterhoof           43%         26%             77%
+    Finale                2%          3%              8%
+    Craterhoof first kills by route: cast 28.7%, Finale X=8 4.6%, Chord 4.1%, Pod 3.1%, reanimate 1.5%, Eladamri's Call 0.8%
+
+  + ramp creatures count as bodies
+    decap T9 · table T12   (decap by T8 43% · T10 83%)
+                  first kill   all kills   table wins with one
+    combat               55%         70%             98%
+    Craterhoof           44%         27%             78%
+    Finale                1%          3%              7%
+    Craterhoof first kills by route: cast 28.7%, Finale X=8 4.7%, Chord 4.2%, Pod 4.0%, reanimate 1.7%, Eladamri's Call 0.8%
+
+  + Defense of the Heart live from T5
+    decap T9 · table T12   (decap by T8 49% · T10 86%)
+                  first kill   all kills   table wins with one
+    combat               58%         71%             99%
+    Craterhoof           41%         26%             75%
+    Finale                1%          3%              6%
+    Craterhoof first kills by route: cast 25.9%, Finale X=8 4.1%, Chord 3.7%, Pod 3.5%, Defense 2.0%, reanimate 1.6%, Eladamri's Call 0.7%
+
+    ^ but Craterhoof held for the last kill
+    decap T9 · table T12   (decap by T8 37% · T10 81%)
+                  first kill   all kills   table wins with one
+    combat               96%         75%             99%
+    Craterhoof            0%         20%             55%
+    Finale                4%          5%             10%
+    Craterhoof first kills by route: none
+
+    ^ and 1 blocker each
+    decap T9 · table T13   (decap by T8 39% · T10 77%)
+                  first kill   all kills   table wins with one
+    combat               43%         68%             98%
+    Craterhoof           55%         29%             81%
+    Finale                1%          4%              9%
+    Craterhoof first kills by route: cast 35.8%, Finale X=8 5.3%, Chord 4.7%, Pod 4.5%, Defense 2.3%, reanimate 1.8%, Eladamri's Call 0.9%
+
+    ^ and 2 blockers each
+    decap T9 · table T14   (decap by T8 37% · T10 74%)
+                  first kill   all kills   table wins with one
+    combat               40%         67%             99%
+    Craterhoof           58%         29%             83%
+    Finale                1%          4%             11%
+    Craterhoof first kills by route: cast 38.9%, Finale X=8 5.5%, Chord 4.7%, Pod 4.3%, Defense 2.2%, reanimate 1.9%, Eladamri's Call 0.9%
+
+    ^ 2 blockers, Craterhoof held
+    decap T10 · table T13   (decap by T8 20% · T10 57%)
+                  first kill   all kills   table wins with one
+    combat               92%         66%             99%
+    Craterhoof            0%         28%             69%
+    Finale                8%          6%             15%
+    Craterhoof first kills by route: cast 0.0%
+```
