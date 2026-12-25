@@ -49,6 +49,7 @@ DECK_DIR = ROOT / "decks"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brackets  # noqa: E402  (WotC bracket limits, pure data)
+import card_lookup  # noqa: E402  (shared parsed bulk)
 
 # Per-deck registry (identity, CC, win lines) — the single source of truth.
 _rspec = importlib.util.spec_from_file_location(
@@ -159,7 +160,7 @@ def load_oracle():
     """name.lower() -> card dict, incl. individual face names for DFC/split/adventure."""
     if not ORACLE_CARDS.exists():
         sys.exit(f"ERROR: {ORACLE_CARDS} not found — run scripts/update_scryfall_data.py")
-    cards = json.load(ORACLE_CARDS.open(encoding="utf-8"))
+    cards = card_lookup.load_cards()
     real = [c for c in cards if c.get("layout") not in ("art_series", "token", "double_faced_token")]
     idx = {}
     for c in real:  # full names first: "Reanimate" is the sorcery, not a prepare card's half

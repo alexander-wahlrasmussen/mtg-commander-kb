@@ -131,10 +131,12 @@ def compute_gauntlet(a, pod, strict, trials, seed):
         rows=rows)
 
 
-def compute_lock_sweep(a, r, strict, trials, pod, seed):
-    """Deck × lock P(win)-lift matrix via pod_gauntlet.lock_sweep_rows (shared with the CLI)."""
+def compute_lock_sweep(a, r, strict, trials, pod, seed, slugs=None):
+    """Deck × lock P(win)-lift matrix via pod_gauntlet.lock_sweep_rows (shared with the CLI).
+    `slugs` limits it to those decks (the bake splits the roster across processes)."""
     rows, meta = pg.lock_sweep_rows(a, r, strict, trials, seed,
-                                    pod_fast=(pod == "fast"), pod_slow=(pod == "slow"))
+                                    pod_fast=(pod == "fast"), pod_slow=(pod == "slow"),
+                                    slugs=slugs)
     return dict(
         params=dict(a=a, r=r, strict=strict, trials=meta["trials"], pod=pod, which=meta["which"]),
         locks=meta["locks"], abbr=meta["abbr"], rows=rows)
@@ -291,22 +293,27 @@ def compute_matchup(strict, trials, seed):
                 opponents=opponents, rows=rows)
 
 
-def compute_doctor(vitals=False):
+def doctor_row(slug, vitals=False):
+    """One deck's row on the Doctor board (see compute_doctor)."""
+    res = dd.doctor(slug, quiet=True, check_build=False, interaction=True,
+                    footprint=True, fragility=True, vitals=vitals)
+    return dict(
+        slug=slug, name=res["title"], tag=res["tag"],
+        errors=res["errors"], warns=res["warns"], facts=res["facts"],
+        notes=[dict(sev=sev, sec=sec, msg=msg)
+               for sev, sec, msg in res["log"] if sev != dd.OK])
+
+
+def compute_doctor(vitals=False, rows=None):
     """Deck Doctor triage board — the --all batch as JSON. One row per roster deck
     from the SAME quiet doctor the CLI table uses (no second code path), plus the
     non-OK check messages so the board can explain a red cell. check_build stays
     OFF: the payload must carry NO ownership/collection data (the static bake is
     publicly hosted). vitals adds the MC smoothness facts (keepable/dead/hellbent)
-    — bake-time or ?vitals=1 only; too slow for the live default."""
-    rows = []
-    for slug in kb.DECKS:
-        res = dd.doctor(slug, quiet=True, check_build=False, interaction=True,
-                        footprint=True, fragility=True, vitals=vitals)
-        rows.append(dict(
-            slug=slug, name=res["title"], tag=res["tag"],
-            errors=res["errors"], warns=res["warns"], facts=res["facts"],
-            notes=[dict(sev=sev, sec=sec, msg=msg)
-                   for sev, sec, msg in res["log"] if sev != dd.OK]))
+    — bake-time or ?vitals=1 only; too slow for the live default. `rows` = doctor_row
+    results already computed, in kb.DECKS order (the bake runs them in parallel)."""
+    if rows is None:
+        rows = [doctor_row(slug, vitals) for slug in kb.DECKS]
     order = {"FAIL": 0, "WARN": 1}
     rows.sort(key=lambda r: order.get(r["tag"], 2))   # stable: registry order within
     return dict(

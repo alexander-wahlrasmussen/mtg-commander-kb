@@ -38,8 +38,10 @@ Combo profiles: scripts/sim_profiles.json
 """
 
 import argparse
+import hashlib
 import json
 import os
+import pickle
 import random
 import re
 import sys
@@ -75,13 +77,42 @@ DISPLAY = {**deck_registry.active_display(), **deck_registry.EXTRA_DISPLAY}
 # Card data
 # ---------------------------------------------------------------------------
 
+def _index_cache_key():
+    """What the on-disk index cache was built from: the bulk file's size + mtime, and this
+    file's own source. A Scryfall refresh or any edit here rebuilds it."""
+    st = ORACLE.stat()
+    return (st.st_size, st.st_mtime_ns,
+            hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
+
+
 @lru_cache(maxsize=1)
 def load_oracle_index():
-    # Cached: parses the 176 MB Scryfall bulk into a read-only name->record index.
-    # Callers never mutate the records, so sharing one copy across every deck in a
-    # batch run (deck_doctor --all, pod_gauntlet) turns N reads into one.
+    # Cached twice. In memory: callers never mutate the records, so one copy is shared
+    # across every deck in a batch run (deck_doctor --all, pod_gauntlet). On disk: each lab
+    # is its own process and needs ~3 MB of the 220 MB bulk, so the built index is kept
+    # beside it (gitignored) and loads in ~0.05s instead of ~2s.
     if not ORACLE.exists():
         sys.exit(f"ERROR: {ORACLE} not found — run scripts/update_scryfall_data.py first")
+    cache, key = ORACLE.with_name("oracle-index.cache"), _index_cache_key()
+    try:
+        with cache.open("rb") as f:
+            if pickle.load(f) == key:
+                return pickle.load(f)
+    except Exception:                       # absent, truncated or unreadable -> rebuild
+        pass
+    index = _build_oracle_index()
+    tmp = cache.with_name(f"{cache.name}.{os.getpid()}.tmp")
+    try:
+        with tmp.open("wb") as f:
+            pickle.dump(key, f)
+            pickle.dump(index, f)
+        os.replace(tmp, cache)              # atomic: parallel labs never see half a file
+    except OSError:                         # read-only dir, or Windows has it open elsewhere
+        tmp.unlink(missing_ok=True)
+    return index
+
+
+def _build_oracle_index():
     print("Loading card data (large file, a few seconds)...", file=sys.stderr)
     with ORACLE.open(encoding="utf-8") as f:
         cards = json.load(f)
@@ -102,6 +133,8 @@ def load_oracle_index():
             "color_identity": tuple(c.get("color_identity", [])),
             "produced_mana": tuple(c.get("produced_mana", [])),
         }
+        # Precomputed for the sim loops, which ask per card, per turn, per trial.
+        record["land"], record["pure_land"] = is_land(record), is_pure_land(record)
         names = [(c.get("name", ""), True)]
         for fc in faces:
             if fc.get("name"):
@@ -148,6 +181,9 @@ def load_reskin_aliases():
 
 def is_land(record):
     """True if the card can ever be played as a land (incl. MDFC land backs)."""
+    flag = record.get("land")           # set by load_oracle_index; hand-built records lack it
+    if flag is not None:
+        return flag
     if "land" in record["type_line"].lower():
         return True
     return any("land" in ft.lower() for ft in record["face_types"])
@@ -155,10 +191,26 @@ def is_land(record):
 
 def is_pure_land(record):
     """True only if every face is a land (always enters as a land, no choice)."""
+    flag = record.get("pure_land")
+    if flag is not None:
+        return flag
     fts = [ft.lower() for ft in record["face_types"] if ft]
     if not fts:
         return "land" in record["type_line"].lower()
     return all("land" in ft for ft in fts)
+
+
+def land_drop_index(hand):
+    """Index of the land to play this turn, or None: the first pure land, else the first
+    flex land (so flex lands stay castable). One pass over the hand."""
+    flex = None
+    for i, (_, r) in enumerate(hand):
+        if is_land(r):
+            if is_pure_land(r):
+                return i
+            if flex is None:
+                flex = i
+    return flex
 
 
 # ---------------------------------------------------------------------------
@@ -371,18 +423,40 @@ def _bottom_hand(hand, n):
     return [c for i, c in enumerate(hand) if i not in drop]
 
 
+@lru_cache(maxsize=None)
+def _shuffle_steps(n):
+    """(index, random bits to draw) for each step of an n-card shuffle, last card first."""
+    return [(i, (i + 1).bit_length()) for i in range(n - 1, 0, -1)]
+
+
+def shuffle(deck, rng):
+    """rng.shuffle(deck), inlined: the same Fisher-Yates over the same getrandbits stream,
+    without two Python calls per card. Every lab shuffles once or more per trial, so this
+    is a large share of their time. Same seed -> same order as Random.shuffle, pinned by
+    tests/test_sim_speed_equivalence.py. A stand-in rng uses its own shuffle."""
+    if type(rng) is not random.Random:
+        rng.shuffle(deck)
+        return
+    getrandbits = rng.getrandbits
+    for i, k in _shuffle_steps(len(deck)):
+        j = getrandbits(k)
+        while j > i:
+            j = getrandbits(k)
+        deck[i], deck[j] = deck[j], deck[i]
+
+
 def opening_hand(deck, rng):
     """Shuffle, draw 7, mulligan up to twice on an unkeepable hand — FREE (fresh 7, no
     card penalty; the documented default). With DECK_SIM_LONDON_MULLS=N: London variant —
     up to N mulligans, and the final keep bottoms one card per mulligan taken
     (_bottom_hand), so the hand is 7−m cards. Both paths consume one rng.shuffle per
     mulligan, so a fixed seed pairs the arms."""
-    rng.shuffle(deck)
+    shuffle(deck, rng)
     hand = deck[:7]
     mulls = 0
     max_mulls = LONDON_MULLS or 2
     while not keep_hand(hand) and mulls < max_mulls:
-        rng.shuffle(deck)
+        shuffle(deck, rng)
         hand = deck[:7]
         mulls += 1
     kept = keep_hand(hand)
@@ -484,9 +558,7 @@ def simulate(library, identity, turns, trials, rng):
                 hand.append(deck[ptr])
                 ptr += 1
             # Play a land, preferring pure lands so flex lands stay castable.
-            li = next((i for i, (_, r) in enumerate(hand) if is_pure_land(r)), None)
-            if li is None:
-                li = next((i for i, (_, r) in enumerate(hand) if is_land(r)), None)
+            li = land_drop_index(hand)
             if li is not None:
                 in_play.append(hand.pop(li))
 
@@ -667,9 +739,7 @@ def simulate_flow(library, turns, trials, rng, plan_set=None, spend="greedy",
                     hand.append(deck[ptr])
                     ptr += 1
             # Land drop, preferring pure lands so flex lands stay spendable.
-            li = next((i for i, (_, r) in enumerate(hand) if is_pure_land(r)), None)
-            if li is None:
-                li = next((i for i, (_, r) in enumerate(hand) if is_land(r)), None)
+            li = land_drop_index(hand)
             if li is not None:
                 in_play.append(hand.pop(li))
             budget = len(in_play)   # lands-only mana floor
@@ -856,9 +926,7 @@ def simulate_need(library, source_names, turns, trials, rng):
             if t > 1 and ptr < n:
                 hand.append(deck[ptr])
                 ptr += 1
-            li = next((i for i, (_, r) in enumerate(hand) if is_pure_land(r)), None)
-            if li is None:
-                li = next((i for i, (_, r) in enumerate(hand) if is_land(r)), None)
+            li = land_drop_index(hand)
             if li is not None:
                 in_play.append(hand.pop(li))
             mana = len(in_play)

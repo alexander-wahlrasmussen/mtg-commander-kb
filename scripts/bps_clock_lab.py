@@ -165,6 +165,7 @@ class Base:
         self.cast_nc = False      # a noncreature spell was cast this turn
         self.pending_kill = None
         self.yard_types = set()
+        self._lib = None          # (undrawn count, names) — see lib()
 
     # ---------------------------------------------------------------- helpers
     def cmc(self, n):
@@ -174,7 +175,13 @@ class Base:
         return self.rec[n]["type_line"].split("//")[0] if n in self.rec else ""
 
     def lib(self):
-        return {n for n, _ in self.g.deck[self.g.ptr:]}
+        """Names still in the undrawn library. Cached on the undrawn count: cards only ever
+        leave it here (draw, fetch, pop) or change places inside it, so the same count means
+        the same names. A line that puts a card BACK must clear self._lib."""
+        left = len(self.g.deck) - self.g.ptr
+        if self._lib is None or self._lib[0] != left:
+            self._lib = (left, frozenset(n for n, _ in self.g.deck[self.g.ptr:]))
+        return self._lib[1]
 
     def hand(self):
         return [n for n, _ in self.g.hand]

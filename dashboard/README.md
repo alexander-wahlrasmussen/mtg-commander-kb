@@ -49,6 +49,7 @@ Bake a grid of scenarios to JSON, then host the static React build anywhere — 
 
 ```bash
 python scripts/dashboard_export.py    # writes ui/public/data/*.json
+python scripts/dashboard_export.py --content   # deck pages only, after a Summary edit
 cd ui && npm run build && npm run preview   # or deploy ui/dist to any static host
 ```
 

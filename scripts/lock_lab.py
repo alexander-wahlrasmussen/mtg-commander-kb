@@ -212,6 +212,7 @@ def measure(lib, pkg, trials, rng, use_tutors=False):
     hl_hits = [0] * (MAXT + 1)
     tau_sum = [0.0] * (MAXT + 1)
     online = []
+    hl_order = sorted(hl_names, key=lambda p: hl_names[p])      # cheapest first
 
     for _ in range(trials):
         g = core.Goldfish(lib, rng, rocks=present_rocks)
@@ -220,19 +221,23 @@ def measure(lib, pkg, trials, rng, use_tutors=False):
         live_mt = set()
         per_turn_tau = [0.0] * (MAXT + 1)
         for T in range(1, MAXT + 1):
+            if hl_live is not None and not mt:
+                break                   # lock is down, no taxes to stack: nothing left to
+                                        # record, and turns draw no rng (only the shuffle does)
             g.begin_turn(T)
             g.deploy_rocks()
             # with-tutors ceiling: fetch the cheapest undrawn hard-lock if we hold a tutor
-            if use_tutors and hl_live is None and hl_names:
-                tut = next((t for t in TUTORS if g.has(t)), None)
-                undrawn = [p for p in hl_names if not g.has(p)]
-                if tut and undrawn and g.avail >= TUTOR_COST:
+            if use_tutors and hl_live is None and hl_names and g.avail >= TUTOR_COST:
+                held = {nm for nm, _ in g.hand}
+                tut = next((t for t in TUTORS if t in held), None)
+                undrawn = [p for p in hl_order if p not in held]
+                if tut and undrawn:
                     g.cast(tut, TUTOR_COST)
-                    for p in sorted(undrawn, key=lambda p: hl_names[p]):
+                    for p in undrawn:
                         if g.fetch(p):
                             break
             # cast affordable hard-locks (cheapest first) -> record first live turn
-            for nm in sorted(hl_names, key=lambda p: hl_names[p]):
+            for nm in hl_order:
                 if hl_live is None and g.has(nm) and g.avail >= hl_names[nm]:
                     g.cast(nm, hl_names[nm])
                     hl_live = T

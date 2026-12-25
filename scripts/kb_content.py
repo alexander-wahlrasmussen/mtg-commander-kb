@@ -33,6 +33,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
 
 for _s in (sys.stdout, sys.stderr):
     if hasattr(_s, "reconfigure"):
@@ -81,7 +83,7 @@ def _cards_index():
     gitignored Scryfall bulk; run scripts/update_scryfall_data.py to fetch it).
     Without it, per-card colour/role/rarity enrichment is skipped — deck pips fall
     back to the Deck_Index colour label (see _label_pips)."""
-    cl = _load("card_lookup")
+    import card_lookup as cl          # imported, not _load-ed: shares the one parsed bulk
     if not cl.DATA_FILE.exists():
         return {}
     cards = cl.load_cards()

@@ -21,6 +21,7 @@ import argparse
 import json
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 COLLECTION = Path(__file__).parent.parent / "collection"
@@ -36,7 +37,10 @@ MULTI_FACE_LAYOUTS = {"transform", "modal_dfc", "split", "adventure", "flip",
 JUNK_LAYOUTS = {"art_series", "double_faced_token", "token"}
 
 
+@lru_cache(maxsize=1)
 def load_cards():
+    """The parsed Scryfall bulk. Shared by every index built in this process (deck_doctor,
+    framework_bakeoff, kb_content), so treat the list and its records as read-only."""
     if not DATA_FILE.exists():
         sys.exit(f"ERROR: {DATA_FILE} not found — run scripts/update_scryfall_data.py first")
     with DATA_FILE.open(encoding="utf-8") as f:

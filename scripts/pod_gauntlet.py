@@ -65,6 +65,9 @@ import random
 import re
 import subprocess
 import sys
+from bisect import bisect, bisect_left
+from concurrent.futures import ThreadPoolExecutor
+from itertools import accumulate
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -582,33 +585,41 @@ def pure_race(F, kdist):
 
 
 def sample_kill(F, rng):
-    """Inverse-CDF sample of our decap turn; HORIZON+1 == 'never in horizon'."""
-    u = rng.random()
-    for t in range(1, HORIZON + 1):
-        if u <= F[t]:
-            return t
-    return HORIZON + 1
+    """Inverse-CDF sample of our decap turn; HORIZON+1 == 'never in horizon'.
+    F is non-decreasing (build_cdf enforces it), so the first t with u <= F[t] is a bisect."""
+    return bisect_left(F, rng.random(), 1, HORIZON + 1)
+
+
+def k_sampler(kdist):
+    """(turns, cumulative weights, total, last index) for the inlined K draw
+    `ks[bisect(cum, random() * total, 0, hi)]`: rng.choices(ks, weights=kp)[0] without
+    rebuilding the weight table every trial. Same rng use, same K (test_sim_speed_equivalence)."""
+    ks = list(kdist)
+    cum = list(accumulate(kdist.values()))
+    return ks, cum, cum[-1] + 0.0, len(ks) - 1
 
 
 def simulate(slug, F, a, kdist, trials, rng, swapped=False):
     """Monte Carlo P(win) with the disruption overlay. Returns (win, lose,
     grind) fractions; grind = undecided at horizon (counted as a loss in win)."""
-    ks, kp = zip(*kdist.items())
+    ks, cum, total, hi = k_sampler(kdist)
+    leak = {K: 1 - disruption(slug, a, K, swapped) for K in ks}    # P(their combo resolves)
+    rand, never = rng.random, HORIZON + 1
     win = grind = 0
     for _ in range(trials):
-        K = rng.choices(ks, weights=kp)[0]
-        tkill = sample_kill(F, rng)
+        K = ks[bisect(cum, rand() * total, 0, hi)]
+        tkill = bisect_left(F, rand(), 1, never)                   # sample_kill, inlined
         if tkill <= K:
             win += 1
             continue
-        D = disruption(slug, a, K, swapped)
+        pcombo = leak[K]
         decided = False
         for t in range(K, HORIZON + 1):
             if tkill == t:                    # our turn t precedes their turn t
                 win += 1
                 decided = True
                 break
-            if rng.random() < (1 - D):        # their combo resolves
+            if rand() < pcombo:               # their combo resolves
                 decided = True
                 break
         if not decided:
@@ -630,17 +641,20 @@ def simulate_vs(slug, F, opp, kdist, trials, rng, tax=None):
         Pushes their combo turn K out by tau(K) / POD_MANA_GROWTH turns (unbiased: floor +
         Bernoulli of the fraction). tax=None reproduces the published numbers exactly."""
     kdist = opp.get("kdist") or kdist          # measured profile: per-opponent K; else the global
-    ks, kp = zip(*kdist.items())
+    ks, cum, total, hi = k_sampler(kdist)
     # PROTECT = our counter-war capability; it eases the SAME counter wall on both fronts —
     # our disruption of their combo (a) and our kill landing (answer). For Acererak (no counters)
     # the taxes are ~0 so this barely moves; vs H&K it's the whole counter-heavy-deck correction.
     a = opp["disruption_a"] * (1 - PROTECT.get(slug, 0.0))
     trng = random.Random(20261205)
+    leak = {K: 1 - disruption(slug, a, K) for K in ks}             # P(their combo resolves)
+    answer0 = opp["answer"] * (1 - PROTECT.get(slug, 0.0))         # our protect-own reduces their answer
+    rand, never = rng.random, HORIZON + 1
     win = grind = 0
     for _ in range(trials):
-        K = rng.choices(ks, weights=kp)[0]
-        tkill = sample_kill(F, rng)
-        D = disruption(slug, a, K)
+        K = ks[bisect(cum, rand() * total, 0, hi)]
+        tkill = bisect_left(F, rand(), 1, never)                   # sample_kill, inlined
+        pcombo = leak[K]
         if tax:
             # tau is a MEAN live tax (most games have no piece out), so rounding it (lock_race's
             # rule) zeroes a rare-but-large shift. Unbiased instead: floor + Bernoulli(fraction),
@@ -648,17 +662,17 @@ def simulate_vs(slug, F, opp, kdist, trials, rng, tax=None):
             tgrid, tau = tax
             d = tau[min(range(len(tgrid)), key=lambda i: abs(tgrid[i] - K))] / POD_MANA_GROWTH
             K += int(d) + (trng.random() < d - int(d))
-        answer = opp["answer"] * (1 - PROTECT.get(slug, 0.0))   # our protect-own reduces their answer
+        answer = answer0
         ready = tkill                              # earliest turn our kill is online
         decided = False
         for t in range(1, HORIZON + 1):
             if t >= ready:                         # our turn t (we precede their turn t)
-                if rng.random() >= answer:         # our kill resolves
+                if rand() >= answer:               # our kill resolves
                     win += 1; decided = True; break
                 ready = t + 1                      # answered -> reload next turn
                 answer *= ANSWER_DECAY             # their interaction is finite
             if t >= K:                             # their combo attempt this turn
-                if rng.random() < (1 - D):         # resolves -> we lose
+                if rand() < pcombo:                # resolves -> we lose
                     decided = True; break
         if not decided:
             grind += 1
@@ -761,15 +775,18 @@ def lock_race(slug, F, ld, a, r, kdist, trials, rng, g_mana=POD_MANA_GROWTH, use
     e = (ld or {}).get("e", 0.0) or 0.0
     tau_curve = (ld or {}).get("tau")
     hl_cdf = build_cdf(grid, hl) if (grid and hl and e > 0) else None
-    ks, kp = zip(*kdist.items())
-    win = 0
-    for _ in range(trials):
-        K0 = rng.choices(ks, weights=kp)[0]
-        Delta = 0                              # mana-tax: push the combo turn out by tau/g
+    ks, cum, total, hi = k_sampler(kdist)
+    shifted = {}                               # mana-tax: push the combo turn out by tau/g
+    for K0 in ks:
+        Delta = 0
         if tau_curve and grid:
             tau_at = tau_curve[min(range(len(grid)), key=lambda i: abs(grid[i] - K0))]
             Delta = int(round(tau_at / g_mana))
-        K = K0 + Delta
+        shifted[K0] = K0 + Delta
+    win = 0
+    for _ in range(trials):
+        K0 = ks[bisect(cum, rng.random() * total, 0, hi)]
+        K = shifted[K0]
         tkill = sample_kill(F, rng)
         if tkill <= K:
             win += 1
@@ -811,9 +828,26 @@ def parse_row(lines, selector, grid):
     return None
 
 
-def refresh(trials, out_path=None):
+LAB_TIMEOUT = 1200          # s; generous, because parallel labs share the cores
+
+
+def _run_lab(lab, trials):
+    """One clock lab's stdout lines, or the exception that stopped it."""
+    script, mode = lab
+    try:
+        out = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / f"{script}.py"),
+             "--mode", mode, "--trials", str(trials)],
+            capture_output=True, text=True, timeout=LAB_TIMEOUT, cwd=str(ROOT))
+        return out.stdout.splitlines()
+    except Exception as e:                                      # noqa: BLE001
+        return e
+
+
+def refresh(trials, out_path=None, jobs=1):
     out_path = Path(out_path).resolve() if out_path else CLOCKS_JSON
-    print(f"# refresh — re-running the clock labs @ {trials} trials -> {out_path.name}\n")
+    print(f"# refresh — re-running the clock labs @ {trials} trials, {jobs} at a time "
+          f"-> {out_path.name}\n", flush=True)
     prior = {}
     if CLOCKS_JSON.exists():
         try:
@@ -821,20 +855,19 @@ def refresh(trials, out_path=None):
         except (ValueError, OSError):
             prior = {}
     updated = {}
+    # Each lab is its own seeded process, so they run side by side; results are read back
+    # (and printed) in roster order.
+    pool = ThreadPoolExecutor(max(1, jobs))
+    runs = {slug: pool.submit(_run_lab, c["lab"], trials)
+            for slug, c in CLOCKS.items() if c["lab"]}
     for slug, c in CLOCKS.items():
         if not c["lab"]:
             print(f"  {slug:22} SKIP (no single-deck clock mode; keep baked)")
             updated[slug] = c
             continue
-        script, mode = c["lab"]
-        try:
-            out = subprocess.run(
-                [sys.executable, str(ROOT / "scripts" / f"{script}.py"),
-                 "--mode", mode, "--trials", str(trials)],
-                capture_output=True, text=True, timeout=300, cwd=str(ROOT))
-            lines = out.stdout.splitlines()
-        except Exception as e:                                  # noqa: BLE001
-            print(f"  {slug:22} ERROR running {script}: {e}; keep baked")
+        lines = runs[slug].result()
+        if isinstance(lines, Exception):
+            print(f"  {slug:22} ERROR running {c['lab'][0]}: {lines}; keep baked")
             updated[slug] = c
             continue
         dsel, tsel = c["sel"]
@@ -849,7 +882,8 @@ def refresh(trials, out_path=None):
         flag = f"  <-- decap changed from {base}" if dec != base else ""
         nc["decap"], nc["table"] = dec, tab
         updated[slug] = nc
-        print(f"  {slug:22} decap {dec}{flag}")
+        print(f"  {slug:22} decap {dec}{flag}", flush=True)
+    pool.shutdown()
     out_path.write_text(json.dumps(
         {s: {k: v for k, v in c.items() if k in
              ("name", "grid", "decap", "table", "med", "never", "src")}
@@ -1238,21 +1272,42 @@ def _lock_lab():
     return _LOCK_LAB
 
 
-def lock_sweep_rows(a, r, strict, trials, seed, pod_fast=False, pod_slow=False):
+_LOCK_AVAIL = {}      # (slug, library names, trials) -> lock_lab.measure curves
+
+
+def _lock_availability(LL, slug, lib, pkg, trials):
+    """LL.measure for the sweep, memoised. How soon a lock lands depends on the library and
+    the trial count, never on the sweep's a / r / pod / clock knobs, so a grid over those
+    measures each deck x lock once. Keyed on the card names, so an edited list re-measures."""
+    key = (slug, tuple(n for n, _ in lib), trials)
+    if key not in _LOCK_AVAIL:
+        av, tau, _ = LL.measure(lib, pkg, trials, random.Random(LL.SEED), use_tutors=True)
+        _LOCK_AVAIL[key] = (av, tau)
+    return _LOCK_AVAIL[key]
+
+
+def lock_sweep_slugs():
+    """The decks lock_sweep_rows covers, in its order."""
+    LL = _lock_lab()[0]
+    C = {**merged_clocks(), **BUILD_CLOCKS}
+    return [s for s in LL.DECKS if s in C and (ROOT / LL.DECKS[s]).is_file()]
+
+
+def lock_sweep_rows(a, r, strict, trials, seed, pod_fast=False, pod_slow=False, slugs=None):
     """Structured deck × lock P(win)-lift matrix — the single source of truth shared by the
     CLI table (run_lock_sweep) and the dashboard endpoint. Returns (rows, meta):
       rows = [{slug, name, cur, cells:[{piece, lift, owned}]}]  sorted by cur desc
       meta = {which, trials, a, r, locks, abbr}
-    Tutored-availability ceiling, baseline r; cells are P(win) lift in POINTS."""
+    Tutored-availability ceiling, baseline r; cells are P(win) lift in POINTS.
+    `slugs` limits the run to those decks (each deck is seeded on its own, so the bake can
+    split the roster across processes and get the same rows)."""
     LL, index, aliases = _lock_lab()
     t = min(trials, 8000)                      # O(decks x locks) measurement; cap for runtime
     C = {**merged_clocks(), **BUILD_CLOCKS}
     kdist = pod_kdist(SimpleNamespace(pod_fast=pod_fast, pod_slow=pod_slow))
     which = "table" if strict else "decap"
     rows = []
-    for slug in [s for s in LL.DECKS if s in C]:
-        if not (ROOT / LL.DECKS[slug]).is_file():    # tolerate stale/missing deck paths
-            continue
+    for slug in (lock_sweep_slugs() if slugs is None else slugs):
         base = LL.load(slug, index, aliases)
         have = {n for n, _ in base}
         c = C[slug]
@@ -1263,7 +1318,7 @@ def lock_sweep_rows(a, r, strict, trials, seed, pod_fast=False, pod_slow=False):
             rec = index.get(piece.lower())
             lib = base if piece in have else base + [(piece, rec)]
             pkg = LL.inventory(lib)
-            av, tau, _ = LL.measure(lib, pkg, t, random.Random(LL.SEED), use_tutors=True)
+            av, tau = _lock_availability(LL, slug, lib, pkg, t)
             ld = dict(grid=LL.GRID, hl_drawn=[av[x] for x in LL.GRID],
                       hl_tut=[av[x] for x in LL.GRID], tau=[tau[x] for x in LL.GRID],
                       e=LL.combined_e(pkg), tau_total=LL.total_tau(pkg))
@@ -1327,6 +1382,8 @@ def main():
                          "e.g. GD's Elesh Norn vs Acererak's ETB loop")
     ap.add_argument("--refresh", action="store_true",
                     help="re-run the clock labs, reparse curves, write the JSON")
+    ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1),
+                    help="refresh: labs to run at once (default: %(default)s)")
     ap.add_argument("--out", metavar="PATH",
                     help="refresh: write to PATH instead of the canonical clocks JSON "
                          "(e.g. a scratch file for the plan-keep harvest, leaving the snapshot intact)")
@@ -1351,7 +1408,7 @@ def main():
     if args.measured:
         set_profile(True)
     if args.refresh:
-        refresh(args.trials, args.out)   # default 40k -> canonical; --out for scratch harvests
+        refresh(args.trials, args.out, args.jobs)   # default 40k -> canonical; --out for scratch harvests
         return
     if args.lock_sweep:
         run_lock_sweep(args)

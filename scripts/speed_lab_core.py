@@ -231,7 +231,10 @@ class Goldfish:
         return out
 
     def in_hand(self, nm):
-        return next((i for i, (h, _) in enumerate(self.hand) if h == nm), None)
+        for i, (h, _) in enumerate(self.hand):
+            if h == nm:
+                return i
+        return None
 
     def has(self, nm):
         return self.in_hand(nm) is not None
@@ -267,9 +270,7 @@ class Goldfish:
         if T > 1:
             self.draw()
         played = None
-        li = next((i for i, (_, r) in enumerate(self.hand) if ds.is_pure_land(r)), None)
-        if li is None:
-            li = next((i for i, (_, r) in enumerate(self.hand) if ds.is_land(r)), None)
+        li = ds.land_drop_index(self.hand)
         if li is not None:
             played = self.hand[li][0]
             self.hand.pop(li)
@@ -283,8 +284,10 @@ class Goldfish:
         changed = True
         while changed:
             changed = False
-            cand = sorted(((i, self.rocks[nm]) for i, (nm, _) in enumerate(self.hand)
-                           if nm in self.rocks), key=lambda x: x[1][0])
+            cand = [(i, self.rocks[nm]) for i, (nm, _) in enumerate(self.hand)
+                    if nm in self.rocks]
+            if len(cand) > 1:
+                cand.sort(key=lambda x: x[1][0])
             for i, (cost, out) in cand:
                 if self.avail >= cost:
                     self.hand.pop(i)
