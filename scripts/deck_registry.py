@@ -191,7 +191,7 @@ DECKS = {
         "commander": "Atraxa, Grand Unifier", "lab": ("gd_clock_lab", "clock"),
         "cc": 18, "cc_axes": (5, 5, 5, 3),   # Interaction 4->3: 2026-06-23 ramp swap cut 5 interaction/protection pieces
         "win_line": {"pieces": ["Craterhoof Behemoth"], "override": 8, "fuzzy": True,
-                     "line": "Craterhoof overrun (tutorable; reanimate/Pod/Defense cheat it in); Finale X>=10 backup"},
+                     "line": "Atraxa and reanimated fliers attack; Craterhoof overrun (tutorable) as the knockout; Finale X>=10 backup"},
         "bottleneck": "MANA", "min_lands": 2, "max_lands": 5, "hi_curve": True,
         "mixed": "ramp-gated; Craterhoof now tutorable (Finale was the single point of failure, fixed 2026-06-23)",
     },
@@ -638,6 +638,10 @@ KILL_TREES = {
         "root": "Atraxa cast — ETB reveals top 10, take one of each card type (nets 5–7 cards)<br/>fuels reanimation + flicker + Birthing Pod creature chain",
         "background": None,
         "lines": [
+            # First = most kills (gd_clock_lab --mode routes, 2026-12-25): plain attacks make 66-75%
+            # of all kills in every variant; Craterhoof makes one in 55-83% of table wins.
+            ("combat", "Atraxa swinging (7/7 flying, vigilance, deathtouch, lifelink)<br/>+ a developed or reanimated board",
+             "attack every turn — two of every three kills; or 21 commander damage", "decap T9 / table T12+", "combat"),
             ("crater", "Craterhoof Behemoth + a board<br/>(hardcast 8, or Pod / Defense / reanimate / Finale X≥8 cheat it in)",
              "ETB haste: creatures gain TRAMPLE + +X/+X → overrun (reliably decaps; table slower)", "decap T9", "combat"),
             ("defense", "Defense of the Heart resolves<br/>(any opponent has 3+ creatures at your upkeep)",
@@ -646,8 +650,6 @@ KILL_TREES = {
              "sac fodder, pay 2 life: tutor any card → grab Craterhoof / Finale → kill next turn", "decap T10–11", "enabler"),
             ("finale", "Finale of Devastation X≥10 (12 mana, untutorable sorcery)<br/>+ a creature in play",
              "+X/+X & haste to all — but no trample, so it FOCUS-FIRES one opponent", "decap T11 (~9% of games)", "combat"),
-            ("combat", "Atraxa swinging (7/7 flying, vigilance, deathtouch, lifelink)<br/>+ a developed board (fallback)",
-             "incremental combat — 96% of the deck's decaps; or 21 commander damage", "decap T10 / table T12+", "combat"),
         ],
         "stall": "build the engine (reanimate a bomb T3–4, cast Atraxa T6–7, or start a Pod chain) —<br/>the deck grinds at sorcery speed; protect the kill turn behind a counter or Teferi (protection is thin)",
         "src": "gd_clock_lab.py + The_Grand_Design_Summary.md",
@@ -892,10 +894,14 @@ KILL_TREE_POD = {
     "grand_design": {
         "note": "Atraxa usually takes five to seven cards each time she enters.",
         "lines": [
-            "Craterhoof Behemoth arrives with haste and gives your creatures trample and a big pump: one attack kills a player. Cast it, or put it in play with Birthing Pod, Defense of the Heart, reanimation or Finale of Devastation.",
-            "Defense of the Heart: if an opponent has three or more creatures at your upkeep, put two creatures from your library onto the battlefield, Craterhoof among them for an immediate kill.",
+            "Atraxa is a 7/7 flier, and reanimation spells put 8/8 fliers like Razaketh and Vilis beside her for as little as one mana. They attack every turn and kill one player after another.",
+            "Craterhoof Behemoth arrives with haste and gives your creatures trample and a big pump, enough to kill a player the board couldn't. Cast it, or put it in play with Birthing Pod, Defense of the Heart, reanimation or Finale of Devastation.",
+            "Defense of the Heart: if an opponent has three or more creatures at your upkeep, put two creatures from your library onto the battlefield, Craterhoof among them to attack that same turn.",
         ],
-        "titles": ["Craterhoof Behemoth", "Defense of the Heart"],
+        "titles": ["Atraxa and reanimated giants", "Craterhoof Behemoth", "Defense of the Heart"],
+        "clocks": ["kills one player around T9, the table on T12 or later · about 2 kills in 3",
+                   "kills one player around T9 · used in most of its wins",
+                   "kills one player the turn it triggers, if your board is big enough"],
     },
     "lightning_war": {
         "note": "Azula only has to attack for spells to be copied; she doesn't have to deal damage.",

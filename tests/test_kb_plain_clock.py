@@ -54,6 +54,7 @@ def test_main_line_is_the_route_that_wins_most():
     assert first["radiation_sickness"] == "combat"
     assert first["creative_destruction"] == "drain"
     assert first["bumbleflower"] == "jolrael"
+    assert first["grand_design"] == "combat"        # gd_clock_lab --mode routes, 2026-12-25
     for sp in reg.KILL_TREES.values():
         shares = [int(m.group(1)) if (m := kb._LAB_SHARE.search(l[3])) else None for l in sp["lines"]]
         if shares[0] is not None:
