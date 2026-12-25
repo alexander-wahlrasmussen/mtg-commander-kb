@@ -32,7 +32,7 @@ standing upgrade swap, with sourcing for each card.*
 > **2026-12-20 — Gold Standard, Foreign Aid, Collateral Damage PROMOTED** (Magda / Dack Fayden / The Great Goblin) —
 > three NEW seats, no retirement, roster 17 → 20. Lists moved unchanged out of `considering/`: `gold-standard-20261220.txt`,
 > `foreign-aid-20261220.txt`, `collateral-damage-20261220.txt` (clocks re-run on the new files: T6/T6, T5/T5, T7/T7).
-> Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. **Still owed:** Magda + Kiki-Jiki (in the post), a 3rd
+> Bought via `analysis/Buy_List_Magda_Dack_Goblin_2026-12-06.txt`. Magda + Kiki-Jiki arrived 2026-12-25. **Still owed:** a 3rd
 > Imperial Recruiter (Collateral Damage, Exile's Return and Replication Crisis each run one), and Springheart Nantuko's
 > pull from Zero-Sum Game for Croak. Pull sheet: `Assembly_Guide_2026-12-18.md` (local, uncommitted).
 > **2026-12-20 — Gold Standard: −Flare of Duplication +Redirect Lightning** → `decks/gold-standard-20261220-212549.txt`.

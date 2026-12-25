@@ -56,7 +56,7 @@ Small creatures die for value, Meren brings one back every turn, and the same cr
 
 ## What it costs
 
-**Nothing.** Every card is owned. Hermit Druid is missing from the 2026-12-18 Moxfield export, but the user has it in hand. Buried Alive came out of Curse of the Scarab, whose final list no longer runs it.
+**Nothing.** Every card is owned. Hermit Druid is recorded since the 2026-12-25 Moxfield export. Buried Alive came out of Curse of the Scarab, whose final list no longer runs it.
 
 **Worth buying: Final Parting (€0.21)**, Scryfall 2026-11-23, for Dark Matter Manipulator: 73% by T8 instead of 70%. The one owned copy is in Forced Liquidation.
 
