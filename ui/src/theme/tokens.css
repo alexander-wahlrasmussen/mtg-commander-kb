@@ -1,84 +1,73 @@
-@import "./fonts.css";   /* self-hosted IBM Plex Mono (base64 @font-face) */
-@import "./archive.css"; /* the pod pages' world */
+@import "./fonts.css";
 /* ============================================================================
-   Pod Gauntlet: base tokens. These are the LAB's plain owner-tool theme (system
-   sans, neutral paper, one teal accent, mono figures). The pod pages switch to
-   the Archive world in archive.css via <html data-world="archive">, which
-   remaps the same names.
+   The Pod Gauntlet: tokens.
+
+   One idea: every deck is a box on the shelf, wrapped in its commander's
+   painting and dyed one colour from it. A dye is two numbers, a hue (--h) and
+   a strength (--c); every surface colour below is derived from them at a fixed
+   lightness, so text contrast holds whatever the hue. Set data-dye plus --h/--c
+   on any element (a box, or <html> for a whole deck page) to dye it.
+   The hand-picked dyes are in app/podKit.tsx.
    ========================================================================== */
+:root { --h: 168; --c: 0.045; color-scheme: dark; }
+
+:root, [data-dye] {
+  --ground:   oklch(0.185 calc(var(--c) * 0.3) var(--h));   /* the page */
+  --raised:   oklch(0.228 calc(var(--c) * 0.36) var(--h));  /* panels, wells */
+  --raised-2: oklch(0.275 calc(var(--c) * 0.42) var(--h));  /* hover, selected */
+  --dye:      oklch(0.37 calc(var(--c) * 0.92) var(--h));   /* box labels, the deck head */
+  --dye-2:    oklch(0.43 var(--c) var(--h));                /* a dyed surface, hovered */
+  --mark:     oklch(0.70 calc(var(--c) * 1.1) var(--h));    /* bars and meters */
+  --tone:     oklch(0.85 calc(var(--c) * 0.85) var(--h));   /* links, small accents */
+}
+
 :root {
-  /* ---- primitives: plain light ---- */
-  --disp:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* @kind font */
-  --serif: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* @kind font: body */
-  --mono:  "IBM Plex Mono", ui-monospace, "Consolas", monospace;     /* @kind font: figures */
-  --paper:  #f6f6f4;
-  --paper2: #ffffff;
-  --ink:    #18181b;
-  --ink2:   #4b4b52;
-  --ink3:   #63636b;
-  --hair:   rgba(24, 24, 27, 0.16);
-  --hair2:  rgba(24, 24, 27, 0.06);
-  --acc:    #0b6478;
-  --spot:   #0b6478;
-  --spot2:  #08505f;
-  --gold:   #8a5a11;
-  --good:   #3f6b1e;
-  --warn:   #a3331a;
+  /* text: bone, not white. On --ground 15:1, 10:1, 7:1. On --dye use text or text-2. */
+  --text:   oklch(0.955 0.009 90);
+  --text-2: oklch(0.835 0.012 90);
+  --text-3: oklch(0.725 0.012 90);
+  --line:   oklch(0.95 0.01 90 / 0.11);
+  --line-2: oklch(0.95 0.01 90 / 0.24);
+  --good:   oklch(0.80 0.13 145);
+  --warn:   oklch(0.84 0.13 80);
+  --bad:    oklch(0.75 0.14 28);
 
-  /* ---- remap: the tokens the components consume ---- */
-  --bg:        var(--paper);
-  --bg-2:      var(--paper2);
-  --bg-3:      var(--paper2);
-  --panel:     var(--paper);
-  --panel-2:   var(--paper);
-  --line:      var(--hair);
-  --line-2:    var(--hair);
-  --text:      var(--ink);
-  --muted:     var(--ink2);
-  --faint:     var(--ink3);
+  --title: "Source Serif 4", Georgia, "Times New Roman", serif;  /* @kind font: names, titles, figures, prose */
+  --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* @kind font: controls, lists, tables */
 
-  --accent:     var(--acc);
-  --accent-2:   var(--gold);
-  --accent-ink: var(--paper2);
-  --accent-soft:#0b647822;
-  --silver:     #cdd6e2;
-  --bronze:     #db9a5c;
-
-  /* type scale (1.22) */
-  --fs-xs:  11.5px;
-  --fs-sm:  13px;
-  --fs-base:14.5px;
-  --fs-md:  16px;
-  --fs-lg:  19px;
-  --fs-xl:  23px;
-  --fs-2xl: 30px;
-  --font: var(--serif);
-
-  /* spacing rhythm */
+  --radius: 10px;
+  --radius-sm: 7px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);   /* @kind other */
+  --tap: 48px;
+  --gutter: 20px;
+  --measure: 66ch;
   --s1: 4px;  --s2: 8px;  --s3: 12px;  --s4: 16px;  --s5: 24px;  --s6: 32px;
 
-  /* shape / depth / motion */
-  --radius:    0px;
-  --radius-sm: 0px;
-  --shadow:    none;
-  --shadow-lg: none;
-  --ease:      cubic-bezier(.2, .7, .2, 1)   /* @kind other */;
+  /* Lab type: denser than the pod pages, never under 13px */
+  --fs-xs: 13px; --fs-sm: 14px; --fs-base: 15px; --fs-md: 16px; --fs-lg: 19px; --fs-xl: 24px; --fs-2xl: 32px;
 }
+/* undyed, the accent is a clearer sage than the neutral's own hue would give */
+:root:not([data-dye]) { --tone: oklch(0.85 0.085 168); --mark: oklch(0.70 0.10 168); }
 
 * { box-sizing: border-box; }
 html, body, #root { margin: 0; min-height: 100%; }
+html { scrollbar-color: var(--dye-2) var(--ground); accent-color: var(--tone); caret-color: var(--tone); }
 body {
-  background: var(--paper);
+  background: var(--ground);
   color: var(--text);
-  font-family: var(--font);
+  font-family: var(--ui);
   font-size: var(--fs-base);
   line-height: 1.5;
+  font-variant-numeric: tabular-nums lining-nums;
   -webkit-font-smoothing: antialiased;
 }
-h1, h2, h3 { letter-spacing: -.2px; }
-::selection { background: var(--accent-soft); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-world="pod"] body { font-size: 18px; line-height: 1.6; }
+a { color: var(--tone); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
+code { font-size: 0.93em; }
+::selection { background: var(--dye-2); color: var(--text); }
+:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; border-radius: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+@media (min-width: 760px) { :root { --gutter: 36px; } }

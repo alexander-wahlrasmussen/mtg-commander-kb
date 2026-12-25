@@ -18,7 +18,7 @@ import { Collection } from "./panels/Collection";
 import { Wishlist } from "./panels/Wishlist";
 import { DeckPage } from "./panels/DeckPage";
 import styles from "./App.module.css";
-import a from "./archive.module.css";
+import a from "./pod.module.css";
 import { GauntletMark } from "../components/GauntletMark";
 
 // Main sections. The pod comes for the decks; the lab is the owner's bench. "Decks" is the
@@ -53,20 +53,16 @@ const LAB_PAGES = [
 // so they only exist when the live local server is answering.
 const PRIVATE_TABS = new Set(["collection", "wishlist"]);
 
+// Lab pages that render their own title
+const OWN_HEADING = new Set(["tiers", "autobrew", "doctor", "collection", "wishlist"]);
+
 const SUBTITLES: Record<string, string> = {
-  home: "every deck, and how it plays",
-  lab: "the owner's bench — results across the whole roster",
-  gauntlet: "P(beat the pod) — the race lab",
-  clocks: "harvested decap / table kill-curves",
-  locks: "deck × lock win-probability lift",
-  matchups: "deck × his measured stable — read the spread, not the blend",
-  championship: "the 16-deck bracket",
-  tiers: "the v2 power ranking — three outcome oracles, score ⊥ winning",
-  autobrew: "the owned-pool commander sweep — SCREEN-grade, machine proposes / human vets",
-  decks: "every deck's kill turns, side by side",
-  doctor: "the roster pre-flight — red means fix it before it hits a table",
-  collection: "the card browser",
-  wishlist: "the build & swap tracker",
+  lab: "Results across the whole roster.",
+  gauntlet: "How often each deck beats the pod's turn 6 to 7 combo decks.",
+  clocks: "How likely each deck is to have killed one player, or the table, by a given turn.",
+  locks: "How much each lock piece adds to each deck's chance of winning.",
+  matchups: "Every deck against each deck in the opponent's stable.",
+  championship: "The 16-deck bracket, simulated.",
 };
 
 export function App() {
@@ -114,85 +110,77 @@ export function App() {
     if (!section) window.scrollTo(0, 0);
   }, [tab, deck, section]);
 
-  // the pod pages live in the Archive world; the Lab is a plain owner tool
+  // the pod pages are set larger (read at the table); the Lab is denser
   useEffect(() => {
-    document.documentElement.dataset.world = inLab ? "lab" : "archive";
+    document.documentElement.dataset.world = inLab ? "lab" : "pod";
   }, [inLab]);
 
-  if (!ready) return <div className={styles.boot}>loading…</div>;
+  if (!ready) return <div className={a.loading}>Loading…</div>;
 
   const labPages = mode.static ? LAB_PAGES.filter((t) => !PRIVATE_TABS.has(t.id)) : LAB_PAGES;
   const mainActive = deck ? "home" : inLab ? "lab" : tab;
 
-  const subtitle = inLab && mode.static
-    ? `static build · precomputed ${mode.manifest?.generated ?? ""}`
-    : SUBTITLES[tab] ?? "";
-
-  if (!inLab) {
-    return (
-      <>
-        <ProgressBar active={busy} />
-        <header ref={headerRef} data-shell="" className={deck ? `${a.bar} ${a.barDeck}` : a.bar}>
-          <a className={a.brand} href={tabHref("home")}>
-            <GauntletMark />
-            The Pod Gauntlet
-          </a>
-          <nav className={a.barNav} aria-label="Sections">
-            {POD_TABS.map((t) => (
-              <a key={t.id} href={tabHref(t.id)} aria-current={mainActive === t.id ? "page" : undefined}>{t.label}</a>
-            ))}
-          </nav>
-        </header>
-        <main className={a.main}>
-          {deck ? <DeckPage key={deck} slug={deck} section={section} /> : tab === "decks" ? <Decks /> : <Home />}
-        </main>
-        <footer className={a.foot}>
-          Kill turns and rulings come from this collection's own decklists and
-          simulations. The owner's tools are in the <a href={tabHref("lab")}>Lab</a>.
-        </footer>
-      </>
-    );
-  }
+  // pages that bring their own heading (pagekit Masthead) don't get the shell's
+  const ownHeading = OWN_HEADING.has(tab);
 
   return (
     <>
       <ProgressBar active={busy} />
-      <header ref={headerRef} data-shell="" className={styles.topbar}>
-        <div className={styles.topRow}>
-          <a className={styles.brand} href={tabHref("home")}>
-            <GauntletMark className={styles.logo} />
-            <span>
-              <span className={styles.h1}>The Pod Gauntlet</span>
-              {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
-            </span>
+      <header ref={headerRef} data-shell="" className={`${a.bar} ${deck ? a.barDeck : inLab ? a.barLab : ""}`}>
+        <div className={a.barRow}>
+          <a className={a.brand} href={tabHref("home")} aria-label="The Pod Gauntlet, all decks">
+            <GauntletMark />
+            <span>The Pod Gauntlet</span>
           </a>
-          <TabBar tabs={MAIN_TABS} active={mainActive} hrefFor={tabHref} label="Sections" />
+          <nav className={a.barNav} aria-label="Sections">
+            {(inLab ? MAIN_TABS : POD_TABS).map((t) => (
+              <a key={t.id} href={tabHref(t.id)} aria-current={mainActive === t.id ? "page" : undefined}>{t.label}</a>
+            ))}
+          </nav>
         </div>
-        <div className={styles.subRow}>
-          <TabBar tabs={labPages} active={tab} hrefFor={tabHref} variant="sub" label="Lab pages" />
-        </div>
+        {inLab && <TabBar tabs={labPages} active={tab} hrefFor={tabHref} variant="sub" label="Lab pages" />}
       </header>
 
-      <main className={styles.main}>
-        {tab === "lab" && <LabOverview />}
-        {tab === "gauntlet" && <Gauntlet />}
-        {tab === "clocks" && <Clocks />}
-        {tab === "locks" && <Locks />}
-        {tab === "matchups" && <Matchups />}
-        {tab === "championship" && <Championship />}
-        {tab === "tiers" && <TierList />}
-        {tab === "autobrew" && <AutoBrewer />}
-        {tab === "doctor" && <Doctor />}
-        {tab === "collection" && !mode.static && <Collection />}
-        {tab === "wishlist" && !mode.static && <Wishlist />}
-      </main>
+      {inLab ? (
+        <main className={styles.main}>
+          {!ownHeading && (
+            <div className={styles.heading}>
+              <h1 className={styles.h1}>{tab === "lab" ? "The Lab" : LAB_PAGES.find((t) => t.id === tab)?.label}</h1>
+              {SUBTITLES[tab] && <p className={styles.subtitle}>{SUBTITLES[tab]}</p>}
+            </div>
+          )}
+          {tab === "lab" && <LabOverview />}
+          {tab === "gauntlet" && <Gauntlet />}
+          {tab === "clocks" && <Clocks />}
+          {tab === "locks" && <Locks />}
+          {tab === "matchups" && <Matchups />}
+          {tab === "championship" && <Championship />}
+          {tab === "tiers" && <TierList />}
+          {tab === "autobrew" && <AutoBrewer />}
+          {tab === "doctor" && <Doctor />}
+          {tab === "collection" && !mode.static && <Collection />}
+          {tab === "wishlist" && !mode.static && <Wishlist />}
+        </main>
+      ) : (
+        <main className={deck ? a.mainDeck : a.main}>
+          {deck ? <DeckPage key={deck} slug={deck} section={section} /> : tab === "decks" ? <Decks /> : <Home />}
+        </main>
+      )}
 
-      <footer className={styles.discipline}>
-        <strong>Read shapes, not decimals.</strong> Clock curves are unblocked goldfish ceilings;
+      {inLab ? (
+        <footer className={styles.discipline}>
+          <strong>Read shapes, not decimals.</strong> Clock curves are unblocked goldfish ceilings;
           disruption is availability, not effectiveness; the durability tiebreak and T_grind are
           judgment. Roster, clocks and scores are read from the knowledge base; the sim tabs run the
-        live lab stack.
-      </footer>
+          live lab stack.
+          {mode.static && mode.manifest?.generated && <> Static build, precomputed {mode.manifest.generated}.</>}
+        </footer>
+      ) : (
+        <footer className={a.foot}>
+          Kill turns and rulings come from this collection's own decklists and
+          simulations. The owner's tools are in the <a href={tabHref("lab")}>Lab</a>.
+        </footer>
+      )}
     </>
   );
 }

@@ -5,22 +5,29 @@ primary_target: "ui/src/app/panels/DeckPage.tsx"
 related_targets: ["ui/src/app/panels/Home.tsx","ui/src/app/panels/Decks.tsx","ui/src/app/App.tsx"]
 ---
 
-# Pod pages: Home, Compare and every deck page
+# The whole dashboard: Decks, Compare, every deck page, and the Lab
 
-Mode: Operate (read at the table, on a phone, mid-game). The Lab is a separate, plain owner tool and is out of this world.
+Mode: Operate (deck pages are read at the table, on a phone, mid-game; the Lab at a desk).
+Replaces "The Archive" (2026-12-06), which the user called "fairly ugly" on 2026-12-24.
 
 ## Direction contract
 
-THESIS: Each deck is a volume in the pod's archive: one framed, legible page that tells you how it wins and how to beat it. It refuses the deckbuilder-site default of card-image grids and stat sidebars, and the old newsprint broadsheet.
+THESIS: Every deck is a box on the shelf, wrapped in its commander's painting and dyed one colour taken from it. Magic's own art does the decorating, so the interface doesn't have to. It refuses fantasy-UI costume (gold double rules, small-caps lettering, ornaments) and the grey-with-one-accent dashboard.
 
-OWN-WORLD: Ink-dark ground (#14111a) with vellum text (#ede5d0); antique gold (#d2ae66) for frames, rules, figures and small marks (links, GC badge), never for running text. Marcellus SC for headings at 20px and up, Source Serif 4 for everything read, at 18px with 1.6 line height. Thin gold double-rule frames with small corner marks. Each deck's colour identity tints the field inside its frame. "How it wins" sits on lifted vellum-tinted panels (day), "How to beat it" on a deeper ink panel (night). No italics for anything a player must read. Every control (nav, buttons, sort, select) is at least 48px tall; card-name rows in the decklist are 38px so the 100-card list stays scannable.
+OWN-WORLD: A dark felt-green neutral shell. Each deck has a hand-picked dye (hue and strength from its painting) that colours its box label on Decks, its thumbnail row on Compare, and the entire deck page: ground, header, panels, chart bars. Lightness is fixed per role, so contrast holds whatever the hue. Source Serif 4, heavy and tight, for names, titles, turn figures and prose; the device's own sans for controls, lists, tables and labels. Real mana symbols. Soft 10px corners, no borders where tone can separate.
 
-STORY: A pod member opens a deck mid-game and within a glance knows its kill turns, how it wins and how to stop it; they jump straight to the decklist or rulings and read them at arm's length in dim light.
+STORY: A pod member spots the deck by its painting, opens it, and at a glance has its kill turns, how it wins and how to stop it. The owner reads the Lab in the same material, quieter.
 
-FIRST VIEWPORT: Phone 390 wide: a slim header with the logo and Decks/Compare; the deck's framed head (name in Marcellus 36px, commander, colour pips and identity, archetype, bracket and Game Changers), tinted by its colours; two framed kill-turn figures (T8 kills one player / T9 kills the table) at 46px; then sticky section tabs, with How it wins starting above the fold.
+FIRST VIEWPORT: Deck page, desktop: a full-width band in the deck's dye; name at 64px serif on the left with commander, mana symbols, bracket and Game Changers, and the two kill turns as large figures at its foot; the painting fills the right half to the band's edges. Phone: painting across the top, then the same text; section tabs and How it wins start above the fold. Decks, desktop: four boxes across, painting above, dyed label below; phone: one box per row, painting left, label right.
 
-FORM: seed: none (pinned). "we try and make secrets of strixhaven or edge of eternities in aesthetics" then, approving the recommended Strixhaven sketch (.impeccable/mocks/decision/strixhaven.html): "Yeah let's also make sure to increase the legibility a bit as people will for sure read it mid game (myself as well)." Built from the locked Strixhaven "Archive" sketch with the per-deck colour tint (from Eternities) and the day/night split (from Lorwyn); the drop cap and "Lesson" labels are cut.
+FORM: Position 5 on the grounded list (deck boxes on a shelf). seed:32b462b5b1588cfc. The user delegated the choice ("Why don't you give it a spin and add some taste?"), so no decision page was shown.
 
-Signature: the colour-tinted frame. It is one form at three scales: the deck head, the deck rows on Home, and the favicon/logo. Motion: the deck head's four gold corner marks settle inward once on arrival (600ms, exponential ease-out); nothing else moves; reduced motion removes it.
+Signature: the dye. Opening a deck re-colours the whole interface to its painting. Motion: the painting uncovers once on arrival (700ms, exponential ease-out); hover only brightens a box; reduced motion removes both.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Constraints
+
+- Legibility floors (user, 2026-12-06): pod-page text 18px, nothing a player reads under 15px, controls at least 48px, no italics for content.
+- Art is hot-linked from Scryfall, never committed; each page that shows it names the artists.
+- Ownership data never appears on the public build.

@@ -9,7 +9,7 @@ export const Default: Story = {
   args: {
     name: "The Genome Project",
     seed: 1,
-    note: "Runner-up: Zero-Sum Game (#5). ✨ Cinderella: The Exile's Return (#4).",
+    note: "Runner-up: Zero-Sum Game (#5). Best run by a low seed: The Exile's Return (#4).",
   },
 };
 
@@ -17,6 +17,6 @@ export const Upset: Story = {
   args: {
     name: "Eldrazi Stampede Chaos",
     seed: 13,
-    note: "Runner-up: The Genome Project (#1). ⚡ UPSET — the #13 seed took the crown.",
+    note: "Runner-up: The Genome Project (#1). An upset: the #13 seed won it all.",
   },
 };

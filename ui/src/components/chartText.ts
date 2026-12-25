@@ -1,10 +1,10 @@
-// Label fitting for the SVG charts. Chart labels are set in the mono face,
-// so a character's advance is a fixed fraction of the font size.
-const MONO_ADVANCE = 0.6;
+// Label fitting for the SVG charts. The interface face is proportional, so this is an
+// estimate on the wide side: a label is shortened a little early, never run over.
+const ADVANCE = 0.56;
 
-export const charPx = (fontPx: number) => fontPx * MONO_ADVANCE;
+export const charPx = (fontPx: number) => fontPx * ADVANCE;
 
-/** Width of `text` in px at `fontPx` in the mono face. */
+/** Approximate width of `text` in px at `fontPx`. */
 export const textPx = (text: string, fontPx: number) => text.length * charPx(fontPx);
 
 /** Shorten `text` with an end ellipsis so it fits `maxPx`. The full text
@@ -17,7 +17,7 @@ export function fitLabel(text: string, maxPx: number, fontPx: number) {
 
 /** A row-label gutter that grows with the chart: wide enough for the longest
  *  label when there is room, never more than `share` of the width. */
-export function labelGutter(labels: string[], width: number, fontPx: number, min = 96, max = 200, share = 0.34) {
+export function labelGutter(labels: string[], width: number, fontPx: number, min = 96, max = 230, share = 0.36) {
   const want = Math.max(0, ...labels.map((l) => textPx(l, fontPx))) + 14;
-  return Math.round(Math.max(min, Math.min(max, want, width * share)));
+  return Math.ceil(Math.max(min, Math.min(max, want, width * share)));
 }

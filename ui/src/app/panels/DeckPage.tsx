@@ -1,16 +1,17 @@
-// A deck's page in the Archive: one framed volume per deck, ordered for the pod
-// (people learning to play the deck, or play against it):
+// A deck's page: the box taken off the shelf. Its commander's painting leads and its dye
+// colours the whole interface. Ordered for the pod (people learning to play the deck, or
+// play against it):
 //   head (name, commander, colours, kill turns) → How it wins → How to beat it →
 //   Decklist → Rulings → Mulligan (+ trainer) → Lab notes (folded, for the owner).
 // Every section has its own address. All deck content comes from the data layer.
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import { LoadFailed } from "../pagekit";
 import { deckHref, replaceHash } from "../router";
-import a from "../archive.module.css";
-import { Frame, ManaPips, splitTurn } from "../archiveKit";
+import a from "../pod.module.css";
+import { ArtCredit, dyePage, ManaPips, Painting, splitTurn } from "../podKit";
 
 /** Trusted KB strings carry `<br/>` line breaks: render them as real breaks. */
 function brk(text: string) {
@@ -78,17 +79,11 @@ function CardPreview({ p }: { p: PreviewState }) {
 const TAG_LABEL: Record<string, string> = { decap: "Combat", table: "Whole table", combo: "Combo", enabler: "Setup" };
 const tagLabel = (t: string) => TAG_LABEL[t] ?? (t ? t[0].toUpperCase() + t.slice(1) : "");
 
-const Ornament = () => (
-  <svg className={a.ornament} viewBox="0 0 150 9" aria-hidden="true">
-    <path d="M0 4.5h62M88 4.5h62M66 4.5h3M81 4.5h3" /><path d="M75 .5l4 4-4 4-4-4z" />
-  </svg>
-);
-
 function Section({ id, title, aside, tone, children }: {
-  id: string; title: string; aside?: string; tone?: "day" | "night"; children: React.ReactNode;
+  id: string; title: string; aside?: string; tone?: "wins" | "beat"; children: React.ReactNode;
 }) {
   return (
-    <section id={id} className={`${a.section} ${tone ? `${a.panel} ${a[tone]}` : ""}`} aria-labelledby={`${id}-h`}>
+    <section id={id} className={`${a.section} ${tone ? a[tone] : ""}`} aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`} className={a.h2}>{title}</h2>
       {aside && <p className={a.h2Aside}>{aside}</p>}
       {children}
@@ -100,38 +95,35 @@ function Section({ id, title, aside, tone, children }: {
 function Head({ d }: { d: DeckPageData }) {
   const figs = d.clock.headline.filter((c) => splitTurn(c.value));
   return (
-    <>
-      <Frame as="header" pips={d.pips} className={a.head}>
+    <header className={a.head}>
+      <div className={a.headArt}><Painting slug={d.slug} art={d.art} eager /></div>
+      <div className={a.headText}>
         <h1 className={a.title}>{d.name}</h1>
-        <Ornament />
         <p className={a.commander}>Commander <b>{d.commander}</b></p>
-        <div className={a.identity}>
-          <ManaPips letters={d.pips} large />
-          <span>{d.colors}</span>
-        </div>
+        {d.archetype && <p className={a.plays}>{d.archetype}</p>}
         <ul className={a.facts}>
-          {d.archetype && <li className={a.factLead}>{d.archetype}</li>}
+          <li><ManaPips letters={d.pips} large /> <b>{d.colors}</b></li>
           <li>Bracket <b>{d.bracket}</b></li>
           <li>Game Changers <b>{d.gc.length} of {d.gcMax ?? 3}</b></li>
         </ul>
-      </Frame>
       {figs.length > 0 && (
         <>
           <div className={a.clock} role="group" aria-label="Kill turns">
             {figs.map((c) => {
               const t = splitTurn(c.value)!;
               return (
-                <Frame key={c.kind} className={a.fig}>
+                <div key={c.kind} className={a.fig}>
                   <span className={a.figNum}><small>{t.lead}T</small>{t.n}</span>
                   <span className={a.figCap}>{c.label.replace(/^Kills/, "kills")}</span>
-                </Frame>
+                </div>
               );
             })}
           </div>
           <p className={a.clockNote}>Median turn in simulated games, with no one interfering. Each way to win below has its own turn, counted only in the games it wins, so it can be faster or slower than these.</p>
         </>
       )}
-    </>
+      </div>
+    </header>
   );
 }
 
@@ -157,7 +149,7 @@ function HowItWins({ d }: { d: DeckPageData }) {
   // only what the idea doesn't already say: the first thing read mid-game must not be read twice
   const note = d.killTree?.pod?.note;
   return (
-    <Section id="kills" title="How it wins" tone="day">
+    <Section id="kills" title="How it wins" tone="wins">
       {d.idea && <p className={a.lead}>{d.idea}</p>}
       {note && <p className={a.engine}><b>Worth knowing.</b> {brk(note)}</p>}
       <ol className={a.lines}>
@@ -183,8 +175,8 @@ function HowItWins({ d }: { d: DeckPageData }) {
 function HowToBeat({ d }: { d: DeckPageData }) {
   if (!d.beat?.length) return null;
   return (
-    <Section id="beat" title="How to beat it" aside="when it's across the table" tone="night">
-      <ul className={a.beat}>
+    <Section id="beat" title="How to beat it" aside="when it's across the table" tone="beat">
+      <ul className={a.beatList}>
         {d.beat.map((b, i) => <li key={i}>{b}</li>)}
       </ul>
     </Section>
@@ -225,7 +217,7 @@ function Decklist({ d, bind }: { d: DeckPageData; bind: Bind }) {
             {dl.curve.map((b) => (
               <div key={b.cmc} className={a.curveCol}>
                 <span className={a.curveN}>{b.n || ""}</span>
-                <i style={{ height: `${(b.n / curveMax) * 70}%` }} />
+                <i style={{ height: `${(b.n / curveMax) * 66}%` }} />
                 <span className={a.curveCmc}>{b.cmc}</span>
               </div>
             ))}
@@ -283,19 +275,27 @@ function plainReason(r: string): string {
 }
 const HAND_TAG: Record<string, string> = { DIG: "draw", KEY: "key piece", TUTOR: "tutor", RAMP: "ramp" };
 
-function Hand({ cards, bind }: { cards: MullHand["cards"]; bind: Bind }) {
+/** An opening hand as the seven real cards, each named beneath with its job in the deck.
+ *  Without card images it falls back to the name and cost. */
+function Hand({ cards, images, bind }: { cards: MullHand["cards"]; images: DeckPageData["images"]; bind: Bind }) {
   return (
-    <div className={a.hand}>
-      {cards.map((c, i) => (
-        <div key={i} className={a.handCard} {...bind(c.n)}>
-          <span className={a.handCmc}>{c.land ? "Land" : c.cmc != null ? `${c.cmc} mana` : ""}</span>
-          <span className={a.handName}>{c.n}</span>
-          <span className={a.handTags}>
-            {c.tags.filter((t) => t !== "LAND").map((t) => <span key={t}>{HAND_TAG[t] ?? t.toLowerCase()}</span>)}
-          </span>
-        </div>
-      ))}
-    </div>
+    <ul className={a.hand}>
+      {cards.map((c, i) => {
+        const src = images?.[c.n];
+        const jobs = c.tags.filter((t) => t !== "LAND").map((t) => HAND_TAG[t] ?? t.toLowerCase());
+        return (
+          <li key={i}>
+            <div className={a.handCard} {...bind(c.n)}>
+              {src
+                ? <img key={src} className={a.handImg} src={src} alt="" width={488} height={680} loading="lazy" decoding="async" />
+                : <span className={a.handBlank}>{c.land ? "Land" : c.cmc != null ? `${c.cmc} mana` : ""}</span>}
+              <span className={a.handName}>{c.n}</span>
+              {jobs.length > 0 && <span className={a.handTags}>{jobs.join(", ")}</span>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -323,7 +323,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
   const next = () => { setGuess(null); setPos((p) => p + 1); };
 
   return (
-    <Frame className={a.trainer}>
+    <div className={a.trainer}>
       <h3 className={a.trainerTitle}>Keep or mulligan?</h3>
       <p className={a.trainerHelp}>
         Decide on each hand, then see what the simulator does. It keeps a hand with{" "}
@@ -331,7 +331,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
         <b>{[m.bottleneck, ...m.also].map((ax) => plainAxis(ax, m.axisGloss[ax])).join(", or ")}</b>.
         That's a simpler rule than the advice above; when they disagree, go with the advice.
       </p>
-      <Hand cards={hand.cards} bind={bind} />
+      <Hand cards={hand.cards} images={d.images} bind={bind} />
       <p className={a.handLands}>{hand.lands} lands in hand</p>
       {guess === null ? (
         <div className={a.choices}>
@@ -339,7 +339,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
           <button type="button" className={a.btn} onClick={() => answer(false)}>Mulligan</button>
         </div>
       ) : (
-        <div className={a.verdict} aria-live="polite">
+        <div aria-live="polite">
           <div className={a.verdictHead}>
             <span className={a.verdictSim}>Simulator: {hand.keep ? "keep" : "mulligan"}</span>
             <span className={guess === hand.keep ? a.agree : a.disagree}>
@@ -355,7 +355,7 @@ function MulliganTrainer({ d, bind }: { d: DeckPageData; bind: Bind }) {
       {score.seen > 0 && (
         <p className={a.score}>You agreed on {score.agree} of {score.seen} ({Math.round((100 * score.agree) / score.seen)}%)</p>
       )}
-    </Frame>
+    </div>
   );
 }
 
@@ -421,8 +421,10 @@ function KillCurve({ kt }: { kt: KillTree }) {
   );
 }
 
-// composition swatches that hold on the dark ground; the win bucket is gold
-const COMP = ["#8fb0d8", "#b59a6a", "#9a88b8", "#6f9a8b", "#a3896b", "#7d8fa3", "#9c8f78", "#7d9a6c", "#b08a9b", "#857e70", "#6d8fb0", "#a9a28a"];
+// The composition bar is one ramp of the deck's own dye, light to dark in list order, with
+// the win bucket in bone: the legend names every step, so hue doesn't have to.
+const compFill = (i: number, n: number, win?: boolean) =>
+  win ? "var(--text)" : `oklch(${(0.74 - 0.4 * (i / Math.max(1, n - 1))).toFixed(3)} calc(var(--c) * 1.05) var(--h))`;
 
 function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; setOpen: (o: boolean) => void; bind: Bind }) {
   const kt = d.killTree;
@@ -442,7 +444,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
         {d.vitals.length > 0 && (
           <div className={a.vitals}>
             {d.vitals.map((v, i) => (
-              <div key={i} className={a.vital}>
+              <div key={i}>
                 <div className={a.vitalLabel}>{v.label}</div>
                 <div className={a.vitalValue} data-accent={v.accent || undefined}>{v.value}</div>
                 <div className={a.vitalSub}>{v.sub}</div>
@@ -469,7 +471,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
             {ladder.map((l, i) => (
               <li key={i}>
                 <span className={a.ladderNeed}>{brk(l.need)}</span>
-                <span className={a.ladderKill}>{brk(l.kill)}</span>
+                <span>{brk(l.kill)}</span>
                 <span className={a.ladderMeta}>
                   <b>{tagLabel(l.tag)}{l.primary ? ", main line" : ""}</b>
                   {l.clock && <span>{l.clock}</span>}
@@ -484,13 +486,13 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
           <h3 className={a.labH}>Composition</h3>
           <div className={a.compBar} role="img" aria-label={d.composition.map((b) => `${b.name} ${b.count}`).join(", ")}>
             {d.composition.map((b, i) => (
-              <i key={i} style={{ width: `${(b.count / compTotal) * 100}%`, background: b.win ? "var(--a-gold)" : COMP[i % COMP.length] }} />
+              <i key={i} style={{ width: `${(b.count / compTotal) * 100}%`, background: compFill(i, d.composition.length, b.win) }} />
             ))}
           </div>
           <ul className={a.compLegend}>
             {d.composition.map((b, i) => (
               <li key={i}>
-                <i className={a.swatch} style={{ background: b.win ? "var(--a-gold)" : COMP[i % COMP.length] }} />
+                <i className={a.swatch} style={{ background: compFill(i, d.composition.length, b.win) }} />
                 <span>{b.name}</span>
                 <b>{b.count}</b>
               </li>
@@ -515,7 +517,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
 
         {d.gc.length > 0 && (
           <div>
-            <h3 className={a.labH}>Game Changers · {d.gc.length} of 3</h3>
+            <h3 className={a.labH}>Game Changers · {d.gc.length} of {d.gcMax ?? 3}</h3>
             <ul className={a.gcList}>
               {d.gc.map((g) => <li key={g}><span className={a.gc}>GC</span><span {...bind(g)}>{g}</span></li>)}
             </ul>
@@ -525,7 +527,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
         {sample && (
           <div>
             <h3 className={a.labH}>A hand the simulator keeps</h3>
-            <Hand cards={sample.cards} bind={bind} />
+            <Hand cards={sample.cards} images={d.images} bind={bind} />
             <p className={a.small}>{sample.lands} lands. {sample.reasons.map(plainReason).join(" ")}</p>
           </div>
         )}
@@ -560,6 +562,9 @@ function scrollToSection(id: string) {
 export function DeckPage({ slug, section }: { slug: string; section: string | null }) {
   const { data: d, error } = usePageData<DeckPageData>(() => getDeck(slug), [slug]);
   const { bind, preview } = useCardPreview(d?.images);
+  // the deck's dye takes over the whole interface while its page is open
+  const pipKey = d?.pips.join("");
+  useLayoutEffect(() => dyePage(slug, pipKey?.split("")), [slug, pipKey]);
   // Lab notes start folded; a link to anything inside them opens them
   const [labOpen, setLabOpen] = useState(() => !!section && LAB_IDS.has(section));
   useEffect(() => {
@@ -597,7 +602,7 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
     nav.scrollTo({ left: cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2 });
   }, [d, active]);
 
-  if (error) return <LoadFailed what="deck" error={error} />;
+  if (error) return <div className={a.body}><LoadFailed what="deck" error={error} /></div>;
   if (!d) return <div className={a.loading}>Opening the deck…</div>;
 
   return (
@@ -618,8 +623,11 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
         ))}
       </nav>
 
-      <HowItWins d={d} />
-      <HowToBeat d={d} />
+      <div className={a.body}>
+      <div className={d.beat?.length ? a.play : undefined}>
+        <HowItWins d={d} />
+        <HowToBeat d={d} />
+      </div>
       <Decklist d={d} bind={bind} />
 
       {d.rulings.length > 0 && (
@@ -644,6 +652,8 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
       </Section>
 
       <LabNotes d={d} open={labOpen} setOpen={setLabOpen} bind={bind} />
+      <ArtCredit arts={[d.art]} />
+      </div>
     </article>
   );
 }

@@ -1,0 +1,102 @@
+// Shared pieces of the shelf: each deck's dye, its commander's painting, the mana
+// symbols, and the turn figures.
+import { useState } from "react";
+import type { CSSProperties } from "react";
+import type { Art } from "./data";
+import a from "./pod.module.css";
+
+const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
+
+/** Each deck's dye, picked by eye from its commander's painting: OKLCH hue, strength,
+ *  and where the face sits across the painting (%), for narrow crops. A deck that isn't
+ *  here still works: its dye falls back to its colour identity. Neighbours in the
+ *  alphabet should differ, since that is the order of the shelf. */
+const DYE: Record<string, [h: number, c: number, faceX?: number]> = {
+  collateral_damage: [52, 0.075, 42],
+  creative_destruction: [318, 0.105, 30],
+  croak_and_dagger: [155, 0.07, 58],
+  crystal_sickness: [252, 0.06, 55],
+  curse_of_the_scarab: [92, 0.05, 42],
+  dark_lords_army: [40, 0.115, 50],
+  eldrazi_stampede: [292, 0.04, 52],
+  exiles_return: [26, 0.12, 42],
+  forced_liquidation: [212, 0.075, 34],
+  foreign_aid: [78, 0.085, 62],
+  genome_project: [274, 0.095, 52],
+  gold_standard: [108, 0.07, 42],
+  grand_design: [300, 0.11, 48],
+  lightning_war: [240, 0.11, 56],
+  lorehold_spirits: [68, 0.06, 50],
+  mass_production: [354, 0.09, 56],
+  bumbleflower: [132, 0.065, 54],
+  radiation_sickness: [190, 0.06, 46],
+  replication_crisis: [230, 0.09, 62],
+  zero_sum_game: [12, 0.085, 36],
+};
+const PIP_DYE: Record<string, [number, number]> = {
+  W: [85, 0.06], U: [245, 0.1], B: [305, 0.05], R: [30, 0.12], G: [148, 0.08], C: [80, 0.02],
+};
+
+const dyeOf = (slug: string, pips: string[] = []) => DYE[slug] ?? PIP_DYE[pips[0]] ?? PIP_DYE.C;
+
+/** Props that dye an element, and everything inside it, in a deck's colour. */
+export function dyeProps(slug: string, pips?: string[]): { "data-dye": string; style: CSSProperties } {
+  const [h, c] = dyeOf(slug, pips);
+  return { "data-dye": "", style: { "--h": h, "--c": c } as CSSProperties };
+}
+
+/** Dye the whole interface (header, page, scrollbar, the phone's browser bar) for as long
+ *  as a deck page is open. Returns the undo. */
+export function dyePage(slug: string, pips?: string[]) {
+  const root = document.documentElement;
+  const [h, c] = dyeOf(slug, pips);
+  const bar = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const was = bar?.content;
+  root.dataset.dye = "";
+  root.style.setProperty("--h", String(h));
+  root.style.setProperty("--c", String(c));
+  if (bar) bar.content = `oklch(0.185 ${(c * 0.3).toFixed(3)} ${h})`;
+  return () => {
+    delete root.dataset.dye;
+    root.style.removeProperty("--h");
+    root.style.removeProperty("--c");
+    if (bar && was) bar.content = was;
+  };
+}
+
+/** The commander's painting, filling its parent. Decorative: the commander is always named
+ *  beside it. If it can't load, the box shows its dye. */
+export function Painting({ slug, art, eager }: { slug: string; art?: Art | null; eager?: boolean }) {
+  const [failed, setFailed] = useState(false);
+  if (!art || failed) return null;
+  return (
+    <img className={a.painting} src={art.src} alt="" width={626} height={457}
+         loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)}
+         style={{ objectPosition: `${DYE[slug]?.[2] ?? 50}% 20%` }} />
+  );
+}
+
+/** Who painted what is on screen. */
+export function ArtCredit({ arts }: { arts: (Art | null | undefined)[] }) {
+  const names = [...new Set(arts.flatMap((x) => (x ? [x.artist] : [])))].sort((x, y) => x.localeCompare(y));
+  if (!names.length) return null;
+  return <p className={a.credit}>Commander art by {names.join(", ")}, via Scryfall. © Wizards of the Coast.</p>;
+}
+
+/** Colour identity as Magic's own mana symbols. */
+export function ManaPips({ letters, large }: { letters: string[]; large?: boolean }) {
+  return (
+    <span className={`${a.pips} ${large ? a.pipsLarge : ""}`} role="img"
+          aria-label={letters.map((l) => COLOUR_WORD[l] ?? l).join(", ")}>
+      {letters.map((l, i) => (
+        <img key={i} data-c={l} src={`https://svgs.scryfall.io/card-symbols/${l}.svg`} alt="" width={20} height={20} />
+      ))}
+    </span>
+  );
+}
+
+/** "T8" -> 8 (the figure), keeping any lead like ">" for ">T12". */
+export function splitTurn(t: string | null | undefined): { lead: string; n: string } | null {
+  const m = t?.match(/^(>?)T(\d+)/);
+  return m ? { lead: m[1], n: m[2] } : null;
+}

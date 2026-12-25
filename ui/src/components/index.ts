@@ -30,3 +30,4 @@ export { LineChart } from "./LineChart";
 export type { LineChartProps, LineSeries, LinePoint } from "./LineChart";
 export { Heatmap } from "./Heatmap";
 export type { HeatmapProps, HeatRow, HeatCell } from "./Heatmap";
+export { CATEGORICAL, useColourSlots } from "./palette";

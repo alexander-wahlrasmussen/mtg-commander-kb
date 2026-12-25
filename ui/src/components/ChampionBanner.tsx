@@ -5,15 +5,18 @@ export interface ChampionBannerProps {
   name: string;
   seed?: number;
   note?: ReactNode;
+  /** The commander's painting; dye the banner by dyeing an element around it. */
+  art?: ReactNode;
 }
 
-/** The gold celebratory banner crowning the tournament champion. */
-export function ChampionBanner({ name, seed, note }: ChampionBannerProps) {
+/** The tournament champion, as a deck box laid on its side. */
+export function ChampionBanner({ name, seed, note, art }: ChampionBannerProps) {
   return (
     <div className={styles.banner}>
-      <div>
+      {art && <div className={styles.art}>{art}</div>}
+      <div className={styles.words}>
         <h2 className={styles.name}>{name}</h2>
-        <p className={styles.sub}>Champion{seed != null ? ` · seed #${seed}` : ""}</p>
+        <p className={styles.sub}>Champion{seed != null ? `, seeded #${seed}` : ""}</p>
         {note && <p className={styles.note}>{note}</p>}
       </div>
     </div>

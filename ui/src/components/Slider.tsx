@@ -1,3 +1,4 @@
+import { useId } from "react";
 import styles from "./Slider.module.css";
 
 export interface SliderProps {
@@ -24,12 +25,14 @@ export function Slider({
   onChange,
   frozen = false,
 }: SliderProps) {
+  const id = useId();
   return (
     <div className={styles.ctrl}>
-      <label className={styles.label}>
-        {label} <output className={styles.out}>{display ?? value}</output>
+      <label className={styles.label} htmlFor={id}>
+        {label} <output className={styles.out} htmlFor={id}>{display ?? value}</output>
       </label>
       <input
+        id={id}
         type="range"
         className={styles.range}
         min={min}

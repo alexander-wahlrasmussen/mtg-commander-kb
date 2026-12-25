@@ -1,319 +1,257 @@
 ---
 name: The Pod Gauntlet
-description: A framed reference volume for every deck in the pod, read on a phone mid-game; plus the owner's plain Lab.
+description: A shelf of deck boxes, each wrapped in its commander's painting and dyed one colour from it; read on a phone mid-game.
 colors:
-  ink-ground: "#14111a"
-  ink-raised: "#1c1822"
-  day-vellum-panel: "#251f1c"
-  night-ink: "#0e0c15"
-  night-panel-top: "#171530"
-  night-panel-bottom: "#110f22"
-  night-line: "#b0a6d6"
-  night-mark: "#b3a8dc"
-  vellum: "#ede5d0"
-  vellum-2: "#cdc3ac"
-  vellum-3: "#a99f8c"
-  antique-gold: "#d2ae66"
-  verdict-green: "#a6c98f"
-  verdict-ember: "#eb977b"
-  decap-blue: "#8fb0d8"
-  mana-w: "#e8d9a6"
-  mana-u: "#4479bd"
-  mana-b: "#6a5184"
-  mana-r: "#c9563b"
-  mana-g: "#57934f"
-  mana-c: "#8e8574"
-  pip-w: "#ece0bd"
-  pip-u: "#3f74b5"
-  pip-b: "#3d3049"
-  pip-r: "#c0513a"
-  pip-g: "#4e8a4a"
-  pip-c: "#9a917f"
-  lab-paper: "#f6f6f4"
-  lab-surface: "#ffffff"
-  lab-ink: "#18181b"
-  lab-ink-2: "#4b4b52"
-  lab-ink-3: "#63636b"
-  lab-teal: "#0b6478"
+  ground: "#0d1511"
+  raised: "#151f1b"
+  raised-2: "#1f2b26"
+  dye: "#29473b"
+  dye-2: "#36584b"
+  mark: "#58b292"
+  tone: "#95e0c3"
+  text: "#f2f0e9"
+  text-2: "#ccc9c0"
+  text-3: "#a9a69e"
+  good: "#86d489"
+  warn: "#f7c15f"
+  bad: "#fa897b"
+  chart-blue: "#338ced"
+  chart-orange: "#e76624"
+  chart-teal: "#00a888"
+  chart-amber: "#d28e05"
+  chart-pink: "#e24d8b"
+  chart-green: "#0aac23"
+  chart-violet: "#9887ef"
+  chart-coral: "#eb6263"
 typography:
   display:
-    fontFamily: "Marcellus SC, Source Serif 4, Georgia, serif"
-    fontSize: "36px"
-    fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "0.04em"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "38px"
+    fontWeight: 750
+    lineHeight: 1.02
   page-title:
-    fontFamily: "Marcellus SC, Source Serif 4, Georgia, serif"
-    fontSize: "32px"
-    fontWeight: 400
-    lineHeight: 1.12
-    letterSpacing: "0.03em"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "36px"
+    fontWeight: 750
+    lineHeight: 1.06
   headline:
-    fontFamily: "Marcellus SC, Source Serif 4, Georgia, serif"
-    fontSize: "24px"
-    fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "0.05em"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "28px"
+    fontWeight: 750
+    lineHeight: 1.1
   title:
-    fontFamily: "Marcellus SC, Source Serif 4, Georgia, serif"
-    fontSize: "20px"
-    fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "0.05em"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "21px"
+    fontWeight: 700
+    lineHeight: 1.25
   figure:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "46px"
-    fontWeight: 500
-    lineHeight: 1
-    fontFeature: "lnum, tnum"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "58px"
+    fontWeight: 750
+    lineHeight: 0.86
   lead:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "20px"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
+    fontSize: "21px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.5
   body:
-    fontFamily: "Source Serif 4, Georgia, Times New Roman, serif"
+    fontFamily: '"Source Serif 4", Georgia, "Times New Roman", serif'
     fontSize: "18px"
     fontWeight: 400
     lineHeight: 1.6
   control:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontSize: "16px"
+    fontWeight: 500
+    lineHeight: 1
+  list:
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.3
-  small:
-    fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.4
   meta:
-    fontFamily: "Source Serif 4, Georgia, serif"
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
     fontSize: "15px"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: 1.45
   lab-body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, Roboto, sans-serif"
-    fontSize: "14.5px"
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
-  lab-figure:
-    fontFamily: "IBM Plex Mono, ui-monospace, Consolas, monospace"
-    fontSize: "14.5px"
+  lab-small:
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
+    fontSize: "13px"
     fontWeight: 400
+    lineHeight: 1.45
 rounded:
-  none: "0px"
-  card-image: "12px"
+  sm: "7px"
+  md: "10px"
+  pill: "99px"
 spacing:
-  frame-inset: "5px"
-  row: "38px"
-  tap: "48px"
+  xs: "4px"
+  sm: "8px"
+  md: "12px"
+  lg: "16px"
+  xl: "24px"
+  xxl: "32px"
   gutter: "20px"
-  measure: "68ch"
+  tap: "48px"
 components:
-  frame:
-    backgroundColor: "{colors.ink-raised}"
-    rounded: "{rounded.none}"
+  deck-box:
+    backgroundColor: "{colors.dye}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
+  deck-box-hover:
+    backgroundColor: "{colors.dye-2}"
   deck-head:
-    backgroundColor: "{colors.ink-raised}"
-    textColor: "{colors.vellum}"
+    backgroundColor: "{colors.dye}"
+    textColor: "{colors.text}"
     typography: "{typography.display}"
-    padding: "26px 22px 22px"
-  kill-figure:
-    backgroundColor: "{colors.ink-raised}"
-    textColor: "{colors.vellum}"
-    typography: "{typography.figure}"
-    padding: "12px 14px"
-  panel-day:
-    backgroundColor: "{colors.day-vellum-panel}"
-    textColor: "{colors.vellum}"
-    typography: "{typography.body}"
-    padding: "20px 16px 18px"
-  panel-night:
-    backgroundColor: "{colors.night-panel-top}"
-    textColor: "{colors.vellum}"
-    typography: "{typography.body}"
-    padding: "20px 16px 18px"
+  beat-panel:
+    backgroundColor: "{colors.dye}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.md}"
   button:
-    backgroundColor: "{colors.ink-ground}"
-    textColor: "{colors.vellum}"
+    backgroundColor: "{colors.raised-2}"
+    textColor: "{colors.text}"
     typography: "{typography.control}"
-    rounded: "{rounded.none}"
-    padding: "0 18px"
+    rounded: "{rounded.sm}"
     height: "{spacing.tap}"
-  segment:
-    textColor: "{colors.vellum-2}"
+  button-primary:
+    backgroundColor: "{colors.text}"
+    textColor: "{colors.ground}"
     typography: "{typography.control}"
-    padding: "0 16px"
+    rounded: "{rounded.sm}"
     height: "{spacing.tap}"
-  section-tab:
-    textColor: "{colors.vellum-2}"
-    typography: "{typography.control}"
-    padding: "0 11px"
-    height: "52px"
-  decklist-row:
-    textColor: "{colors.vellum}"
-    height: "{spacing.row}"
   gc-badge:
-    textColor: "{colors.antique-gold}"
+    backgroundColor: "{colors.dye}"
+    textColor: "{colors.text}"
     typography: "{typography.meta}"
-    padding: "0 6px"
-  pip:
-    size: "13px"
-    rounded: "50%"
-  pip-large:
-    size: "16px"
-    rounded: "50%"
+    rounded: "{rounded.pill}"
+  decklist-row:
+    textColor: "{colors.text}"
+    typography: "{typography.list}"
+    height: "38px"
 ---
 
 # Design System: The Pod Gauntlet
 
 ## Overview
 
-**Creative North Star: "The Archive"**
+**Creative North Star: "The Shelf"**
 
-Every deck is a volume in the pod's archive. Each one gets a single framed page that says how it wins and how to beat it, read at arm's length, on a phone, in a dim room, in the middle of a game. The world is ink-dark ground, vellum text and antique gold linework. Gold draws the structure (frames, rules, corner marks, figures) and never sets the reading. The only colour that varies by deck is its colour identity, which glows inside its frame as a tint.
+Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from that painting. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.
 
-Legibility is the main constraint and the world gives way to it. Body text is 18px at 1.6 line height, nothing a player reads is under 15px, the display face appears only at 20px and up, and content is never italic. Every control is a 48px target. Density comes from structure (sections, rules, sticky tabs), never from smaller type.
+It is read at arm's length, on a phone, in a dim room, in the middle of a game. Legibility comes first and the look gives way to it.
 
-The system has two surfaces. **The Archive** covers the pod pages: Home (the roster), Compare (a sortable table) and every deck page, under `html[data-world="archive"]`. **The Lab** is the owner's bench under `html[data-world="lab"]`. It is deliberately plain, with system sans, neutral paper, one teal accent and IBM Plex Mono figures. It sits outside the world and none of the Archive's rules apply to it. The shell switches the attribute by route. Archive tokens remap the Lab's legacy variable names (`--paper`, `--ink`, `--acc`, ...), so shared pieces such as load errors and the progress bar pick up whichever world is active.
+There are two surfaces, set by `data-world` on `<html>`. **Pod pages** (`pod`) are Home, Compare and every deck page. **The Lab** (`lab`) is the owner's bench: same tokens and type, undyed, denser.
 
 **Key Characteristics:**
-- Ink-dark ground, vellum text, antique gold only as linework and figures.
-- One signature form: the tinted gold double-rule frame, used at three scales.
-- The deck's colour identity tints the field inside its frame.
-- "How it wins" sits on a warm day panel; "How to beat it" sits on an indigo night panel.
-- Square corners everywhere; depth comes from rules and tone, not shadows.
-- One authored motion: the deck head's corner marks settle into place.
+- The commander's painting is the only picture, and it is always large enough to recognise.
+- One dye per deck: a hue and a strength. Every surface tone derives from it at a fixed lightness.
+- Heavy Source Serif 4 for names, titles, turn figures and prose; the system sans for controls, lists and tables.
+- Real mana symbols, never coloured dots.
+- No gold, frames, ornament, kickers or tracked capitals.
+- The Lab shares the same world, undyed and in denser type.
 
 ## Colors
 
-A low-light palette: warm-black ink, parchment-coloured text, one antique gold, and the five mana colours kept for identity.
+Dark, because the room is. The frontmatter hexes are the undyed sage; on a dyed element the same tokens take the deck's hue. The source of truth is `ui/src/theme/tokens.css`, in OKLCH.
 
 ### Primary
-- **Antique Gold** (antique-gold): frame outer rules (at 55% alpha), inner rules and hairlines (at 26%), corner marks, the gold ornament rule, the active-tab underline, focus rings, kill-turn "T" prefixes, quantities and CMC figures, curve bars, links, and the Game Changer badge. It holds 8.9:1 on the ground, but it never sets a paragraph.
-
-### Secondary
-- **Night Lavender** (night-line at 42% alpha for the outer rule, 20% for the inner; night-mark for the diamond bullets): the night panel's linework, standing in for gold so "How to beat it" reads as the opposing side.
-- **Mana tints** (mana-w/u/b/r/g/c): the deck's colours, mixed at 28% (55% on Home seals, 32% at the frame's two ends) into a 105° gradient inside a tinted frame. A mono deck tints one colour; five colours fill all five stops.
-- **Pip fills** (pip-w/u/b/r/g/c): solid colour-identity dots, each ringed in gold. Black gets a darker inner ring so it stays visible on ink.
-
-### Tertiary
-- **Verdict Green / Verdict Ember** (verdict-green, verdict-ember): the mulligan trainer's agree/disagree verdicts, and nothing else.
-- **Decap Blue** (decap-blue): the decap series in the lab-notes chart, paired with gold for the table series.
+- **Dye** (dye, dye-2 on hover): box labels, the deck head, the "How to beat it" panel, the selected segment.
+- **Mark** (mark): bars and meters. **Tone** (tone): links, the current-tab underline, focus rings.
 
 ### Neutral
-- **Ink Ground** (ink-ground): the page, with a faint oxblood glow (rgba(98,58,52,0.42)) radiating from the top edge.
-- **Ink Raised** (ink-raised): the field of every frame.
-- **Day Vellum Panel** (day-vellum-panel): the warm panel behind "How it wins".
-- **Night Panel** (night-panel-top → night-panel-bottom, vertical gradient): the panel behind "How to beat it". Night Ink (night-ink) backs card-image previews.
-- **Vellum / Vellum 2 / Vellum 3** (14.6:1, 10.6:1 and 6.9:1 on ground): primary text, secondary text, and least-emphasis text such as notes and captions. All three are body-legible. Plain rules are vellum at 12% alpha, and decklist row dividers drop to 5%.
-- **Lab** (lab-paper, lab-surface, lab-ink 1–3, lab-teal): the Lab's plain light theme. It is never mixed into Archive pages.
+- **Ground, Raised, Raised 2**: page, panels, hover or selected.
+- **Text, Text 2, Text 3**: bone rather than white, about 15:1, 10:1 and 7:1 on the ground.
+- **Lines**: bone at 11% for dividers, 24% under headers.
+
+### Status and charts
+- **Good, Warn, Bad**: verdicts and states only, always with a word.
+- **Chart hues** (chart-*): eight, in fixed order, checked for colour-blind separation on the raised tone. Heatmaps run red to grey to blue.
 
 ### Named Rules
-**The Gold Is Linework Rule.** Gold draws frames, rules, marks and figures, and marks links and short tags. It never sets running text. If a sentence is gold, it is wrong.
+**The Dye Rule.** A dye is two numbers, --h and --c. Set data-dye with them on an element and use the derived tokens. Never write a deck's colour as a literal, and never change a surface's lightness: fixed lightness is what keeps text readable at every hue.
 
-**The Identity Tint Rule.** The only colour that varies between decks is the deck's own colour identity, inside its frame. No deck gets an invented brand colour.
+**The Painting Rule.** Text never sits on a painting. The painting gets its own area and the words sit on the dye beside or below it. Any page that shows art credits the artists.
+
+**The Entity Colour Rule.** In charts a colour belongs to a deck and stays with it when others are added or removed. Eight hues at most, never cycled; further lines stay grey until picked.
 
 ## Typography
 
-**Display Font:** Marcellus SC (with Source Serif 4, Georgia fallback)
-**Body Font:** Source Serif 4, variable 200–900 (with Georgia, Times New Roman)
-**Label/Mono Font:** IBM Plex Mono, used in the Lab only
+**Display and prose:** Source Serif 4, variable, self-hosted. **Controls and data:** the system sans.
 
-**Character:** Marcellus SC carries the inscription: deck names and section heads in carved small caps, lightly tracked (0.03–0.05em). Source Serif 4 handles all the reading, with optical sizing on. Figures use lining, tabular numerals. Both faces are self-hosted under the OFL. Plex Mono is inlined as base64 for the Lab.
+The serif at 700 to 750, slightly tightened, gives names the weight of print on a box. The same face at 400 sets the reading. Figures are lining and tabular.
 
 ### Hierarchy
-- **Display** (Marcellus 400, 36px, 48px from 760px, 1.08): deck names in the deck head.
-- **Page title** (Marcellus 400, 32px, 40px from 760px, 1.12): Home and Compare headings.
-- **Headline** (Marcellus 400, 24px, 1.2, 0.05em): section heads, followed by a gold rule that fades out to the right.
-- **Title** (Marcellus 400, 20px, 0.04–0.05em): kill-line names, decklist group names, trainer and lab-notes heads. Deck names in roster rows are 22–24px and in Compare rows 21px.
-- **Figure** (Source Serif 500, 46px, 54px from 760px, 1, tabular lining): the two kill turns, with a 24px gold "T".
-- **Lead** (20px, 1.55): the opening paragraph of a section.
-- **Body** (18px, 1.6, max 68ch): all running text.
-- **Control** (17px): nav, tabs, buttons, select, table cells, decklist rows (17.5px).
-- **Small** (16px) / **Meta** (15px): secondary facts, captions, notes. 15px is the floor.
+- **Display** (38px, larger from 760px): the deck's name on its page.
+- **Page title** (36px, larger from 760px): Home and Compare.
+- **Figure** (58px): the two kill turns, with a smaller, quieter "T".
+- **Headline** (28px) and **Title** (19 to 22px): sections, kill lines, card groups.
+- **Lead** (21px) and **Body** (18px at 1.6, capped at 66ch): prose.
+- **Control** (16px), **List** (17px), **Meta** (15px): the system sans.
+- **Lab**: 13 to 16px, headings to 32px.
 
 ### Named Rules
-**The Fifteen Floor Rule.** Nothing a player reads on a pod page is smaller than 15px. Body is 18px at 1.6.
+**The Fifteen Floor Rule.** Nothing a player reads on a pod page is under 15px, and running prose is 18px or more. The Lab may go to 13px.
 
-**The Twenty-Up Rule.** Marcellus SC appears only at 20px and above. Anything smaller is set in Source Serif.
-
-**The Upright Rule.** No italics for anything a player must read. Emphasis is weight 600 in a brighter vellum, or gold for figures.
+**The Upright Rule.** No italics for content. Emphasis is weight, or a brighter text tone.
 
 ## Layout
 
-The layout is phone-first, with desktop from 760px. Page content sits in a 1080px column with a 20px gutter on phones. The deck page narrows to 860px and running text caps at 68ch. The header is 56px (64px on desktop) and sticky. On phones, a deck page lets the header scroll away and pins only its section tabs (52px targets, horizontally scrollable, no visible scrollbar). On desktop the tabs pin under the header. Sections space 26px apart, and their scroll margin clears the pinned bars.
+Phone first. Content sits in a 1320px column with a 20px gutter (36px from 760px), and the logo, deck title and body share the same left edge. The shelf goes from full-width rows with the painting on the left (phones) to three columns at 860px and four at 1140px. On a phone the deck head puts the painting on top; on desktop it bleeds off the right edge.
 
-Every control is at least 48px tall. Decklist rows are 38px so all 100 cards stay scannable, in one column on phones and two columns from 760px. Compare collapses to labelled stacked rows under 760px, with a sort select in place of header buttons. The mulligan hand grid steps 2 → 4 → 7 columns at 560px and 860px. Kill-turn figures always sit side by side.
+On phones the site header scrolls away on deck pages and only the section tabs stay. Compare becomes labelled stacked rows under 900px, with a sort menu. Lab tables scroll sideways inside themselves; the page never does.
 
 ## Elevation & Depth
 
-The pod pages are flat. Depth comes from tone (ground → raised → day/night panels), from the double rule, and from a faint top-edge glow on the page. The one shadow belongs to the floating card-image preview, because it genuinely lifts above the page.
+**The Flat Rule.** Surfaces separate by tone and hairlines. Only the floating card preview casts a shadow.
 
-### Shadow Vocabulary
-- **Card preview lift** (`box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6)`): the hover/tap card-image preview only.
-- **Pip ring** (`box-shadow: 0 0 0 1.5px rgba(210,174,102,0.55)`): this is a ring drawn with box-shadow, not elevation.
-
-### Named Rules
-**The Rule-Not-Shadow Rule.** Surfaces separate by rules and tone. A shadow means something is floating above the page, and only the card preview floats.
+- **Card preview** is the one floating element, so it has the one deep shadow.
 
 ## Shapes
 
-Every corner is square (0px): frames, panels, buttons, selects, segments. The only rounded shapes are the 12px card-image preview, which matches a real card, and the circular mana pips. The signature silhouette is the double rule: a 1px outer rule at gold-55%, a 1px inner rule inset 5px at gold-26% (3px on small seals), and four small gold corner marks (16px, or 10px on seals) that sit 3px outside the corners. Diamonds recur as the ornament's centre, the logo's heart and the night-panel bullets.
+10px corners on boxes, panels and cards; 7px on controls; pills for tags. The Pod Gauntlet mark is four deck boxes around a table, one of them dyed.
 
 ## Components
 
-### Frame (signature)
-A gold double-rule frame whose field is tinted by the deck's colours. It is one form at three scales:
-- **Deck head** (26/22px padding, 34/40px from 760px): name, ornament rule, commander, pips and identity, facts separated by gold middots.
-- **Home seal** (52×64px): a tinted frame at 55% strength holding the deck's pips.
-- **Logo and favicon** (`GauntletMark`, `favicon.svg`): a double-framed volume with a five-colour field and a gold diamond.
+### Deck box (signature)
+Painting above (beside, on phones), dye below with name, commander, plan, the two kill turns and mana symbols. The whole box is the link. Hover lifts the dye to dye-2 and scales the painting slightly.
 
-Untinted frames hold the kill-turn figures and the mulligan trainer.
+### Deck head
+Full-bleed dye with the painting on the right. Name, commander, plan, colours, bracket, Game Changers "n of limit", then the two kill turns with a line saying what they measure.
 
-**Motion:** on arrival, the deck head's four corner marks settle 5px inward from 20% opacity (600ms, cubic-bezier(0.16, 1, 0.3, 1)). This is the world's one authored motion. `prefers-reduced-motion` removes it. Elsewhere, only 200ms colour/background state transitions run.
+### How to beat it
+The one dyed panel in the body, so the opponent's side is found at a glance.
 
-### Day and Night Panels
-- **Day** ("How it wins"): the warm vellum panel with a single gold-26% rule. Kill lines inside it are divided by vellum hairlines, each with a 20px Marcellus name, an optional gold "main line" marker beside the name, and a clock line.
-- **Night** ("How to beat it"): an indigo gradient panel with a lavender double rule (inset 5px). The section-head rule turns lavender, and bullets become small rotated lavender diamonds.
-
-### Buttons
-- **Shape:** square (0px), at least 48px tall, 18px side padding, 17px Source Serif.
-- **Default:** transparent with a gold-55% border and vellum text.
-- **Primary:** gold at 20% fill, weight 600.
-- **Hover:** gold at 10% fill (hover-capable devices only). **Focus:** 2px gold outline, 3px offset.
-
-### Segmented control
-A gold-55% bordered group of 48px buttons divided by gold-26% rules. The pressed segment gets a gold-16% fill, vellum text and weight 600.
-
-### Navigation
-- **Header:** brand mark and wordmark (17px/600) on the left, Decks / Compare on the right. Links are 17px vellum-2. The current link turns vellum with a 2px gold underline.
-- **Section tabs:** the same treatment at 52px targets, with the current tab at weight 600. The focus outline is inset.
-
-### Mana Pips
-13px dots (16px large, 9px in seals) with a 1.5px gold ring and 5px gaps. Each has an aria-label naming the colours. Fills use the pip palette, not the tint palette.
+### Buttons and segments
+At least 48px tall on pod pages. The primary button is bone on dark and appears once per view. The chosen segment is filled with the dye.
 
 ### Decklist
-38px rows at 17.5px. Quantity is a gold figure. Card names that preview on tap carry a dotted gold underline. Group heads are 20px Marcellus with a tabular count. The Game Changer badge is a 15px/600 gold "GC" in a gold-55% box. The mana curve uses gold-gradient bars with 15px counts.
+38px rows in columns by role or type, with a mana curve. Card names show the card on hover, tap or keyboard focus. Game Changers carry a "GC" pill.
 
-### Compare table
-Header sort buttons are 48px, with a chevron mark that turns gold when active. Kill-turn cells are 19px gold/600. Deck names are 21px Marcellus. Hovering a row applies a gold-5% wash.
+### Charts
+Hand-drawn SVG. Lines have a crosshair tooltip. More than eight series draw in grey and the reader picks which to colour. On phones, bar labels sit above their bars.
+
+### Motion
+State changes only: 200 to 250ms colour, 600ms painting scale. `prefers-reduced-motion` removes them.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** set every pod-page paragraph in Source Serif 4 at 18px/1.6 in vellum, capped at 68ch.
-- **Do** frame a deck's identity with the tinted double-rule frame, built from `Frame` with the deck's pips, and keep it at one of its three scales.
-- **Do** make every control at least 48px tall, and keep decklist rows at 38px.
-- **Do** put "how it wins" content on the day panel and "how to beat it" content on the night panel.
-- **Do** use gold for rules, marks, figures, links and short tags, and vellum for everything read.
-- **Do** honour `prefers-reduced-motion` for any new motion. The corner-mark settle should stay the only authored motion.
+- **Do** build a deck's surfaces from dyeProps(slug, pips), or dyePage while its page is open.
+- **Do** pick a new deck's dye by eye from its painting, add it to DYE in podKit.tsx, and keep alphabetical neighbours apart. Without one it falls back to its colour identity.
+- **Do** put text only in text or text-2 on a dye; text-3 is for the ground and raised tones.
+- **Do** keep every pod-page control at least 48px tall and decklist rows at 38px.
+- **Do** hot-link art and mana symbols from Scryfall and credit the artist.
+- **Do** say in words what a colour says: verdicts and states carry a label.
 
 ### Don't:
-- **Don't** set anything a player reads below 15px, or Marcellus SC below 20px.
-- **Don't** italicise content.
-- **Don't** set paragraphs or sentences in gold.
-- **Don't** put a kicker or eyebrow label (a small tag line) above a heading. Headings stand alone, followed only by their gold rule.
-- **Don't** round frames, panels or controls, and don't add shadows to surfaces.
-- **Don't** bring Archive styling into the Lab, or Lab styling (system sans, teal, mono) into pod pages.
-- **Don't** give a deck any colour except its own colour identity.
+- **Don't** put text over a painting or add a gradient to make it fit.
+- **Don't** add gold, double rules, corner marks, small capitals or a label above a heading.
+- **Don't** set anything a player reads below 15px, or italicise content.
+- **Don't** use a deck's dye for a chart series, or a chart hue for a surface.
+- **Don't** use emojis or invented glyphs as icons.
+- **Don't** show ownership or collection data in the public build.

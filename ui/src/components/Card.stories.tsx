@@ -9,7 +9,7 @@ export const Default: Story = {
   args: {
     title: "P(beat the T6-7 pod)",
     hint: "· DECAP clock",
-    children: <p style={{ margin: 0, color: "var(--muted)" }}>Card body content goes here.</p>,
+    children: <p style={{ margin: 0, color: "var(--text-2)" }}>Card body content goes here.</p>,
   },
 };
 

@@ -18,8 +18,8 @@ export const Default: Story = {
   args: {
     rows,
     series: [
-      { key: "win", label: "P(WIN)", color: "#fe8019" },
-      { key: "pure", label: "PURE RACE", color: "#fabd2f" },
+      { key: "win", label: "Wins, with disruption", color: "var(--mark)" },
+      { key: "pure", label: "Pure race", color: "var(--text-3)" },
     ],
     height: 360,
   },

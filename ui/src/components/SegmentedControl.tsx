@@ -14,7 +14,7 @@ export interface SegmentedControlProps<T extends string = string> {
   "aria-label"?: string;
 }
 
-/** A pill-style segmented toggle for small mutually-exclusive choices. */
+/** A segmented toggle for small mutually-exclusive choices. */
 export function SegmentedControl<T extends string = string>({
   options,
   value,
@@ -31,6 +31,7 @@ export function SegmentedControl<T extends string = string>({
             key={o.value}
             type="button"
             className={value === o.value ? styles.on : undefined}
+            aria-pressed={value === o.value}
             style={hidden ? { display: "none" } : undefined}
             disabled={hidden}
             onClick={() => onChange(o.value)}

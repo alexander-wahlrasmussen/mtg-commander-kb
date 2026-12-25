@@ -1,23 +1,24 @@
-// Home: the pod's front door. Every active deck as a volume in the archive, its
-// colours glowing in a small framed seal, one tap from its deck page.
+// Home: the shelf. Every active deck as a box wrapped in its commander's painting, its
+// label dyed to match, one tap from its deck page.
 import { getRoster } from "../data";
 import type { RosterData } from "../data";
 import { usePageData } from "../hooks";
 import { LoadFailed } from "../pagekit";
 import { deckHref, tabHref } from "../router";
-import a from "../archive.module.css";
-import { Frame, ManaPips, splitTurn } from "../archiveKit";
+import a from "../pod.module.css";
+import { ArtCredit, dyeProps, ManaPips, Painting, splitTurn } from "../podKit";
 
 /** Sort key: alphabetical, ignoring a leading "The". */
 const byName = (n: string) => n.replace(/^the\s+/i, "").toLowerCase();
 
-/** "T8 / T9": the two kill turns, figures in gold. */
+/** The two kill turns, each with what it means. */
 function Turns({ decap, table }: { decap: string | null; table: string | null }) {
-  const d = splitTurn(decap), t = splitTurn(table);
-  if (!d && !t) return null;
+  if (!splitTurn(decap) && !splitTurn(table)) return null;
   return (
-    <span className={a.entryClock} aria-label={`kills one player ${decap ?? "unknown"}, kills the table ${table ?? "unknown"}`}>
-      {d && <>{d.lead}T<b>{d.n}</b></>}{d && t && " / "}{t && <>{t.lead}T<b>{t.n}</b></>}
+    <span className={a.boxTurns} role="img"
+          aria-label={`kills one player ${decap ?? "unknown"}, kills the table ${table ?? "unknown"}`}>
+      {splitTurn(decap) && <span><b>{decap}</b> player</span>}
+      {splitTurn(table) && <span><b>{table}</b> table</span>}
     </span>
   );
 }
@@ -25,7 +26,7 @@ function Turns({ decap, table }: { decap: string | null; table: string | null })
 export function Home() {
   const { data, error } = usePageData<RosterData>(getRoster);
   if (error) return <LoadFailed what="deck list" error={error} />;
-  if (!data) return <div className={a.loading}>Opening the archive…</div>;
+  if (!data) return <div className={a.loading}>Loading the decks…</div>;
 
   const decks = [...data.decks].sort((x, y) => byName(x.name).localeCompare(byName(y.name)));
 
@@ -40,25 +41,25 @@ export function Home() {
         </p>
       </header>
 
-      <ul className={a.roster}>
-        {decks.map((d) => (
+      <ul className={a.shelf}>
+        {decks.map((d, i) => (
           <li key={d.slug}>
-            <a className={a.entry} href={deckHref(d.slug)}>
-              <Frame pips={d.pips} className={a.seal}><ManaPips letters={d.pips} /></Frame>
-              <span className={a.entryBody}>
-                <span className={a.entryTop}>
-                  <span className={a.entryName}>{d.name}</span>
+            <a className={a.box} href={deckHref(d.slug)} {...dyeProps(d.slug, d.pips)}>
+              <span className={a.boxArt}><Painting slug={d.slug} art={d.art} eager={i < 8} /></span>
+              <span className={a.boxLabel}>
+                <span className={a.boxName}>{d.name}</span>
+                <span className={a.boxCmdr}>{d.commander}</span>
+                {d.archetype && <span className={a.boxPlays}>{d.archetype}</span>}
+                <span className={a.boxFoot}>
                   <Turns decap={d.decap} table={d.table} />
+                  <ManaPips letters={d.pips} />
                 </span>
-                <span className={a.entryMeta}>
-                  {d.commander}{d.archetype && <> · {d.archetype}</>}
-                </span>
-                {d.idea && <span className={a.entryIdea}>{d.idea}</span>}
               </span>
             </a>
           </li>
         ))}
       </ul>
+      <ArtCredit arts={decks.map((d) => d.art)} />
     </div>
   );
 }

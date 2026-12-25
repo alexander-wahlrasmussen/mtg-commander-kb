@@ -2,8 +2,8 @@ import { useElementWidth } from "./useElementWidth";
 import styles from "./Chart.module.css";
 import { fitLabel, labelGutter, textPx } from "./chartText";
 
-const ROW_PX = 12;
-const COL_PX = 11;
+const ROW_PX = 14;
+const COL_PX = 13;
 const COL_MAX = 120;
 
 export interface HeatCell {
@@ -22,23 +22,21 @@ export interface HeatmapProps {
   rowHeight?: number;
 }
 
-// Newsprint diverging ramp: vermillion (negative) → paper (mid) → olive-good (positive).
-const NEG = [183, 54, 25];    // --acc #b73619
-const MID = [241, 236, 223];  // --paper2 #f1ecdf
-const POS = [79, 107, 30];    // --good #4f6b1e
-const RAMP_MAX = 0.65;
+// Diverging ramp: red (negative), neutral grey (nothing in it), blue (positive). Both ends
+// stay dark enough for the light cell figures (4.5:1 or better).
+const NEG = [170, 58, 48];
+const MID = [58, 58, 58];
+const POS = [38, 104, 178];
 const lerp = (a: number[], b: number[], t: number) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
 function diverging(v: number, maxabs: number) {
-  const t = Math.max(0, Math.min(1, (v + maxabs) / (2 * maxabs)));
-  // Stops at a 65% tint of each end so ink cell numbers stay at 5.5:1 or better.
-  const c = t < 0.5 ? lerp(MID, NEG, RAMP_MAX * (1 - t / 0.5)) : lerp(MID, POS, RAMP_MAX * (t - 0.5) / 0.5);
-  return `rgb(${c[0]} ${c[1]} ${c[2]})`;
+  const t = Math.max(-1, Math.min(1, v / maxabs));
+  return `rgb(${lerp(MID, t < 0 ? NEG : POS, Math.abs(t)).join(" ")})`;
 }
 
-/** Diverging vermillion→paper→olive matrix — e.g. deck × lock win-probability lift. */
-export function Heatmap({ rows, cols, rowHeight = 30 }: HeatmapProps) {
+/** Diverging red / grey / blue matrix, e.g. deck by lock win-probability lift. */
+export function Heatmap({ rows, cols, rowHeight = 32 }: HeatmapProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
-  const left = labelGutter(rows.map((r) => r.label), width, ROW_PX, 96, 200, 0.4);
+  const left = labelGutter(rows.map((r) => r.label), width, ROW_PX, 96, 250, 0.4);
   const cw = Math.max(10, width - left - 14) / Math.max(1, cols.length);
   // Column headers that don't fit their column stand on end instead of overlapping.
   const upright = cols.some((c) => textPx(c, COL_PX) > cw - 6);

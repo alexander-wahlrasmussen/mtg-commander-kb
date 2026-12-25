@@ -13,7 +13,7 @@ const preview: Preview = {
     (Story) =>
       React.createElement(
         "div",
-        { style: { background: "var(--bg)", color: "var(--text)", padding: 24, minHeight: "100vh", fontFamily: "var(--font)" } },
+        { style: { background: "var(--ground)", color: "var(--text)", padding: 24, minHeight: "100vh", fontFamily: "var(--ui)" } },
         React.createElement(Story),
       ),
   ],

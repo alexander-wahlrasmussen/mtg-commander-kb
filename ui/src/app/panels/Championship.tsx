@@ -9,6 +9,8 @@ import { track } from "../inflight";
 import { kfmt } from "../hooks";
 import type { Status } from "../hooks";
 import L from "../App.module.css";
+import { useRosterDecks } from "../pagekit";
+import { ArtCredit, dyeProps, Painting } from "../podKit";
 
 const swapOpts = [
   { value: "0", label: "current" },
@@ -17,7 +19,7 @@ const swapOpts = [
 
 const seasonCols: Column<SeasonRow>[] = [
   { key: "seed", label: "Seed", mono: true, render: (r) => `#${r.seed}` },
-  { key: "name", label: "Deck", render: (r) => r.name + (r.swap ? " ←swap" : "") },
+  { key: "name", label: "Deck", render: (r) => r.name + (r.swap ? " (swapped)" : "") },
   { key: "table_med", label: "table", mono: true },
   { key: "never", label: "never", mono: true, render: (r) => `${r.never}%` },
   { key: "dura", label: "dura", mono: true, render: (r) => r.dura.toFixed(2) },
@@ -26,8 +28,8 @@ const seasonCols: Column<SeasonRow>[] = [
 
 function champNote(d: ChampDraw, swapped: boolean) {
   let n = `Runner-up: ${d.notes.runner_up.name} (#${d.notes.runner_up.seed}).`;
-  if (d.notes.upset) n += ` ⚡ UPSET — the #${d.champion.seed} seed took the crown.`;
-  if (d.notes.cinderella) n += ` ✨ Cinderella: ${d.notes.cinderella.name} (#${d.notes.cinderella.seed}).`;
+  if (d.notes.upset) n += ` An upset: the #${d.champion.seed} seed won it all.`;
+  if (d.notes.cinderella) n += ` Best run by a low seed: ${d.notes.cinderella.name} (#${d.notes.cinderella.seed}).`;
   if (swapped && d.notes.changed.length) n += ` Swaps: ${d.notes.changed.join(", ")}.`;
   return n;
 }
@@ -74,8 +76,11 @@ export function Championship() {
     }
   };
 
+  const decks = useRosterDecks();
   const idx = data ? Math.min(drawIdx, data.draws.length - 1) : 0;
   const cur: ChampDraw | null = data ? data.draws[idx] : null;
+
+  const champion = cur && decks?.find((d) => d.name === cur.champion.name);
 
   return (
     <div>
@@ -84,7 +89,7 @@ export function Championship() {
         <Slider label="Season trials" value={season} min={5000} max={120000} step={5000} display={kfmt(season)} onChange={setSeason} />
         <Slider label="T_grind" value={tg} min={6} max={14} step={1} display={String(tg)} onChange={setTg} />
         <SegmentedControl aria-label="pending swaps" options={swapOpts} value={swapped} onChange={setSwapped} />
-        <button className={L.run} onClick={run}>▶ Run the tournament</button>
+        <button className={L.run} onClick={run}>Run the tournament</button>
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>
         </div>
@@ -97,22 +102,25 @@ export function Championship() {
         </EmptyState>
       ) : (
         <>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
-            <button className={L.run} onClick={redraw}>🎲 Re-draw</button>
+          <div className={L.drawRow}>
+            <button className={L.run} onClick={redraw}>Draw again</button>
             <Badge>{`draw ${idx + 1} of ${data.draws.length} · seed ${cur.draw_seed}`}</Badge>
-            <span style={{ opacity: 0.7, fontSize: ".85em" }}>
-              {mode.static ? "baked sample draws — Re-draw cycles them" : "live — Re-draw reshuffles the pods"}
+            <span>
+              {mode.static ? "a fixed set of sample draws; drawing again steps through them" : "drawing again reshuffles the pods"}
             </span>
           </div>
           <div style={{ marginBottom: 16 }}>
-            <ChampionBanner name={cur.champion.name} seed={cur.champion.seed} note={champNote(cur, data.params.swapped)} />
+          <div {...(champion ? dyeProps(champion.slug, champion.pips) : {})}>
+            <ChampionBanner name={cur.champion.name} seed={cur.champion.seed} note={champNote(cur, data.params.swapped)}
+                            art={champion?.art && <Painting slug={champion.slug} art={champion.art} />} />
+          </div>
           </div>
           <div className={L.bracket}>
             {cur.groups.map((g) => (
               <BracketPod
                 key={g.pod}
                 title={`Pod ${g.pod}`}
-                hint="win share"
+                hint="the winner goes through"
                 seats={g.seats.map((s) => ({ name: s.name, seed: s.seed, share: s.share, advances: s.advances }))}
               />
             ))}
@@ -133,6 +141,7 @@ export function Championship() {
           <Card title="Regular season" hint="seeded by P(win | random 4-seat pod)">
             <StatTable columns={seasonCols} rows={data.season} rowKey={(r) => r.slug} />
           </Card>
+          <ArtCredit arts={[champion?.art]} />
         </>
       )}
     </div>

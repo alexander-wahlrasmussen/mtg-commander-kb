@@ -5,9 +5,9 @@ import { getRoster } from "../data";
 import type { RosterData } from "../data";
 import { usePageData } from "../hooks";
 import { LoadFailed } from "../pagekit";
-import { ManaPips } from "../archiveKit";
+import { ArtCredit, dyeProps, ManaPips, Painting } from "../podKit";
 import { deckHref, go, hashParam, setHashParam, useRoute } from "../router";
-import s from "../archive.module.css";
+import s from "../pod.module.css";
 
 type Deck = RosterData["decks"][number];
 
@@ -33,7 +33,7 @@ export function Decks() {
   useRoute(); // re-render when the sort in the address changes
   const { data, error } = usePageData<RosterData>(getRoster);
   if (error) return <LoadFailed what="deck list" error={error} />;
-  if (!data) return <div className={s.loading}>Opening the archive…</div>;
+  if (!data) return <div className={s.loading}>Loading the decks…</div>;
 
   // The sort lives in the address (#/decks?sort=table, "-table" reverses it),
   // so a sorted view can be shared and survives a refresh.
@@ -102,8 +102,13 @@ export function Decks() {
             <tr key={d.slug} className={s.row}
                 onClick={(e) => { if (!(e.target as HTMLElement).closest("a")) go(deckHref(d.slug)); }}>
               <td data-label="Deck">
-                <a className={s.rowName} href={deckHref(d.slug)}>{d.name}</a>
-                <span className={s.rowCmdr}>{d.commander}</span>
+                <span className={s.rowDeck} {...dyeProps(d.slug, d.pips)}>
+                  <span className={s.rowArt}><Painting slug={d.slug} art={d.art} /></span>
+                  <span>
+                    <a className={s.rowName} href={deckHref(d.slug)}>{d.name}</a>
+                    <span className={s.rowCmdr}>{d.commander}</span>
+                  </span>
+                </span>
               </td>
               <td data-label="Colours">
                 <span className={s.colours}>
@@ -114,12 +119,12 @@ export function Decks() {
               <td data-label="Plays as">{d.archetype || "—"}</td>
               <td data-label="Kills one player" className={`${s.num} ${s.turn}`}>{d.decap ?? "—"}</td>
               <td data-label="Kills the table" className={`${s.num} ${s.turn}`}>{d.table ?? "—"}</td>
-              <td data-label="Game Changers" className={s.num}>{d.gc == null ? "—" : `${d.gc} of 3`}</td>
+              <td data-label="Game Changers" className={s.num}>{d.gc == null ? "—" : `${d.gc} of ${d.gcMax}`}</td>
             </tr>
           ))}
         </tbody>
       </table>
-
+      <ArtCredit arts={decks.map((d) => d.art)} />
     </div>
   );
 }

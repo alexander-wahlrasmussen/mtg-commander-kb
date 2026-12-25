@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Slider, SegmentedControl, Badge, Card, BarChart, LineChart, StatTable } from "../../components";
 import type { Column } from "../../components";
-import { getGauntlet, PALETTE } from "../data";
+import { getGauntlet } from "../data";
 import type { GauntletData, GauntletRow } from "../data";
 import { useDebouncedData, kfmt } from "../hooks";
 import L from "../App.module.css";
@@ -25,7 +25,7 @@ const cols: Column<GauntletRow>[] = [
   { key: "table_med", label: "table", mono: true },
   { key: "pure", label: "pure", mono: true, render: (r) => `${(r.pure * 100).toFixed(0)}%` },
   { key: "disruption", label: "D@a", mono: true, render: (r) => `${(r.disruption * 100).toFixed(0)}%` },
-  { key: "win", label: "P(WIN)", mono: true, bar: (r) => r.win, render: (r) => `${(r.win * 100).toFixed(0)}%` },
+  { key: "win", label: "P(win)", mono: true, bar: (r) => r.win, render: (r) => `${(r.win * 100).toFixed(0)}%` },
 ];
 
 export function Gauntlet() {
@@ -58,28 +58,28 @@ export function Gauntlet() {
         <>
           <div className={L.grid2}>
             <Card
-              title="P(beat the T6-7 pod)"
-              hint={data.params.which === "table" ? "· TABLE clock" : "· DECAP clock"}
+              title="Beats the T6-7 pod"
+              hint={data.params.which === "table" ? "killing the whole table first" : "killing one player first"}
             >
               <BarChart
-                height={520}
+                height={620}
                 rows={data.rows.map((r) => ({ label: r.name, values: { win: r.win * 100, pure: r.pure * 100 } }))}
                 series={[
-                  { key: "win", label: "P(WIN)", color: "#c63a1b" },
-                  { key: "pure", label: "PURE RACE", color: "#5b544a" },
+                  { key: "win", label: "wins, disruption counted", color: "var(--mark)" },
+                  { key: "pure", label: "wins on speed alone", color: "oklch(0.5 0.012 90)" },
                 ]}
               />
             </Card>
-            <Card title="Abolisher sweep" hint="P(win) vs P(Abolisher out)">
+            <Card title="Abolisher sweep" hint="win chance as Grand Abolisher turns up more often">
               <LineChart
-                height={520}
-                series={data.rows.map((r, i) => ({
+                height={460}
+                series={data.rows.map((r) => ({
                   name: r.name,
-                  color: PALETTE[i % PALETTE.length],
                   points: r.band.map((b, j) => ({ x: data.params.a_sweep[j], y: b * 100 })),
                 }))}
                 xLabel="P(Abolisher out)"
-                yLabel="P(win) %"
+                yLabel="wins %"
+                unit="%"
               />
             </Card>
           </div>

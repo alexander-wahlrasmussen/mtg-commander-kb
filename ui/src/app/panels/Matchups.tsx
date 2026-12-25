@@ -27,7 +27,7 @@ export function Matchups() {
     (d) => `${d.rows.length} decks × ${d.opponents.length} opponents · ${kfmt(d.params.trials)} trials`,
   );
 
-  const cols = data ? [...data.opponents.map((o) => `${o.label} ${o.med}`), "BLEND"] : [];
+  const cols = data ? [...data.opponents.map((o) => `${o.label} ${o.med}`), "Blend"] : [];
   const rows = data
     ? data.rows.map((r) => ({
         label: r.name,
@@ -51,35 +51,35 @@ export function Matchups() {
       {!data &&
         (error ? <LoadFailed what="matchup table" error={error} /> : <div className={s.loading}>Running the matchups…</div>)}
       {data && (
-        <>
+        <div className={L.stack}>
           <Card
-            title="Who beats whom — his measured stable"
-            hint="cell = P(win) % · green = favoured, vermillion = unfavoured, paper ≈ coin flip"
+            title="Who beats whom"
+            hint="win chance, %. Blue is favoured, red is not, grey is close to a coin flip"
           >
-            <Heatmap rows={rows} cols={cols} rowHeight={28} />
+            <Heatmap rows={rows} cols={cols} rowHeight={32} />
           </Card>
 
-          <Card title="The stable" hint="per-opponent measured attempt curves (opp_*_lab) · weights = observed rotation">
-            <div style={{ display: "grid", gap: 10, padding: "4px 2px 6px" }}>
+          <Card title="The stable" hint="attempt curves measured per opponent (opp_*_lab); weights are how often he brings each">
+            <div className={s.stable}>
               {data.opponents.map((o) => (
-                <div key={o.key} style={{ display: "grid", gridTemplateColumns: "180px 64px 52px 1fr", gap: 12, alignItems: "baseline", fontSize: 12.5, lineHeight: 1.45 }}>
-                  <strong style={{ fontFamily: "var(--disp, inherit)", fontSize: 13 }}>{o.name}</strong>
-                  <span style={{ fontFamily: "var(--mono, monospace)", fontSize: 11, color: "var(--muted, #666)" }}>w {Math.round(o.weight * 100)}%</span>
-                  <span style={{ fontFamily: "var(--mono, monospace)", fontSize: 11, color: "var(--muted, #666)" }}>{o.med}</span>
-                  <span style={{ color: "var(--muted, #666)" }}>{o.note}</span>
+                <div key={o.key} className={s.stableRow}>
+                  <strong>{o.name}</strong>
+                  <span>weight {Math.round(o.weight * 100)}%</span>
+                  <span>{o.med}</span>
+                  <span>{o.note}</span>
                 </div>
               ))}
             </div>
           </Card>
 
-          <p style={{ fontSize: 12.5, lineHeight: 1.55, color: "var(--muted, #666)", maxWidth: "58ch", margin: "14px 2px 4px" }}>
-            <strong>Read the spread, not the blend</strong> — the rotation-weighted BLEND hides the
+          <p className={s.foot}>
+            <strong>Read the spread, not the blend</strong> — the rotation-weighted blend hides the
             stomp deck: pick your deck for the opponent he actually brings, and mind the H&K column.
             Opponent clocks are PROXY reconstructions (never citation-grade); the Ur-Dragon column is
             his <em>unblocked</em> goldfish ceiling — the defended, fair-game matchup inverts toward
             grind/wrath decks (vs_dragon_roster_lab owns that axis). Acererak's curve is a floor.
           </p>
-        </>
+        </div>
       )}
     </div>
   );

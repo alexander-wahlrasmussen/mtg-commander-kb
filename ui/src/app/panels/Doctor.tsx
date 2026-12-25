@@ -7,65 +7,52 @@ import { Fragment, useState } from "react";
 import { getDoctor } from "../data";
 import type { DoctorData, DoctorRow } from "../data";
 import { usePageData } from "../hooks";
-import { LoadFailed, Masthead } from "../pagekit";
+import { Caret, LoadFailed, Masthead } from "../pagekit";
 import s from "../pages.module.css";
 
 const TAG_COLOR: Record<string, string> = {
-  PASS: "var(--good)", WARN: "var(--gold)", FAIL: "var(--acc)", ERR: "var(--acc)",
+  PASS: "var(--good)", WARN: "var(--warn)", FAIL: "var(--bad)", ERR: "var(--bad)",
 };
 const SEV_COLOR: Record<string, string> = {
-  ERROR: "var(--acc)", WARN: "var(--gold)", INFO: "var(--ink3)",
+  ERROR: "var(--bad)", WARN: "var(--warn)", INFO: "var(--text-3)",
+};
+const WORD: Record<string, string> = {
+  PASS: "Pass", WARN: "Warn", FAIL: "Fail", ERR: "Error", ERROR: "Error", INFO: "Info",
 };
 
-const mono9 = {
-  fontFamily: "var(--mono)", fontSize: 11, letterSpacing: ".06em",
-  textTransform: "uppercase",
-} as const;
-
-function TagChip({ tag }: { tag: string }) {
-  const c = TAG_COLOR[tag] ?? "var(--ink)";
+/** A state: a coloured dot and its word. */
+function State({ tag, colors }: { tag: string; colors: Record<string, string> }) {
   return (
-    <span style={{ ...mono9, fontWeight: 600, color: c, border: `1.5px solid ${c}`, padding: "2px 7px" }}>
-      {tag}
+    <span className={s.state}>
+      <i className={s.stateDot} style={{ background: colors[tag] ?? "var(--text-3)" }} />
+      {WORD[tag] ?? tag}
     </span>
   );
 }
 
 /** A hard-check cell: all-clear renders as a quiet dot, a problem as a red count. */
 function Flag({ v, bad }: { v: number | undefined; bad: boolean }) {
-  if (v === undefined) return <td style={{ textAlign: "center", color: "var(--faint)" }}>—</td>;
-  return (
-    <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, fontWeight: bad ? 700 : 400, color: bad ? "var(--acc)" : "var(--faint)" }}>
-      {bad ? v : "·"}
-    </td>
-  );
+  return <td className={`${s.mid} ${bad ? s.isBad : s.quiet}`}>{v === undefined ? "—" : bad ? v : "·"}</td>;
 }
 
-/** An advisory cell: plain muted number (amber when flagged), never a verdict. */
+/** An advisory cell: a plain number (amber when flagged), never a verdict. */
 function Info({ text, amber }: { text: string; amber?: boolean }) {
-  return (
-    <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, color: amber ? "var(--gold)" : "var(--muted)" }}>
-      {text}
-    </td>
-  );
+  return <td className={`${s.mid} ${amber ? s.isWarn : ""}`}>{text}</td>;
 }
 
 function NotesRow({ row, cols }: { row: DoctorRow; cols: number }) {
-  const notes = row.notes.filter((n) => n.sev !== "INFO");
-  const info = row.notes.filter((n) => n.sev === "INFO");
+  const notes = [...row.notes.filter((n) => n.sev !== "INFO"), ...row.notes.filter((n) => n.sev === "INFO")];
   return (
-    <tr>
-      <td colSpan={cols} style={{ background: "var(--paper2)", padding: "12px 18px 14px", borderBottom: "1.5px solid var(--ink)" }}>
-        {[...notes, ...info].map((n, i) => (
-          <div key={i} style={{ display: "grid", gridTemplateColumns: "52px 172px 1fr", gap: 10, alignItems: "baseline", padding: "3px 0", fontSize: 12.5, lineHeight: 1.45 }}>
-            <span style={{ ...mono9, fontWeight: 600, color: SEV_COLOR[n.sev] ?? "var(--ink3)" }}>{n.sev}</span>
-            <span style={{ ...mono9, color: "var(--ink3)" }}>{n.sec}</span>
-            <span style={{ color: "var(--ink2)" }}>{n.msg}</span>
+    <tr className={s.notes}>
+      <td colSpan={cols}>
+        {notes.map((n, i) => (
+          <div key={i} className={s.note}>
+            <State tag={n.sev} colors={SEV_COLOR} />
+            <span className={s.noteSec}>{n.sec}</span>
+            <span className={s.noteMsg}>{n.msg}</span>
           </div>
         ))}
-        {row.notes.length === 0 && (
-          <span style={{ ...mono9, color: "var(--ink3)" }}>all checks clear — nothing to report</span>
-        )}
+        {notes.length === 0 && <span className={s.noteMsg}>Every check is clear; nothing to report.</span>}
       </td>
     </tr>
   );
@@ -75,46 +62,47 @@ export function Doctor() {
   const { data, error } = usePageData<DoctorData>(getDoctor);
   const [open, setOpen] = useState<string | null>(null);
   if (error) return <LoadFailed what="triage board" error={error} />;
-  if (!data) return <div className={s.loading}>examining the roster…</div>;
+  if (!data) return <div className={s.loading}>Examining the roster…</div>;
 
   const vitals = data.vitals;
   const nCols = 13 + (vitals ? 3 : 0);
   const th = (label: string, title?: string) => (
-    <th key={label} title={title} style={{ textAlign: "center", whiteSpace: "nowrap" }}>{label}</th>
+    <th key={label} title={title} className={s.mid}>{label}</th>
   );
 
   return (
     <div className={s.page}>
       <Masthead
-        kicker="Deck Doctor · pre-flight"
-        title="Health Board"
+        title="Deck doctor"
+        sub="The pre-flight check for every deck on the roster."
         right={
-          <div className={s.tierChips}>
+          <div className={s.counts}>
             {([["FAIL", data.counts.fail], ["WARN", data.counts.warn], ["PASS", data.counts.ok]] as const)
               .filter(([, n]) => n > 0)
-              .map(([t, n]) => (
-                <span key={t} className={s.tierChip} style={{ color: TAG_COLOR[t] }}>
-                  <i style={{ background: TAG_COLOR[t] }} />
-                  {t} {n}
+              .map(([tag, n]) => (
+                <span key={tag}>
+                  <i className={s.stateDot} style={{ background: TAG_COLOR[tag] }} />
+                  <b>{n}</b> {WORD[tag].toLowerCase()}
                 </span>
               ))}
           </div>
         }
       />
 
-      <p className={s.tierLede}>
-        The mechanical pre-flight (<code>deck_doctor.py --all</code>) over the active roster —
+      <p className={s.lede}>
+        The mechanical pre-flight (<code>deck_doctor.py --all</code>) over the active roster:
         size, singleton, banlist, colour identity, house rules, Game Changers and Summary
-        clock drift. <strong style={{ color: "var(--acc)" }}>Red = fix before the deck hits a table.</strong>{" "}
+        clock drift. <strong>Red means fix it before the deck hits a table.</strong>{" "}
         The right-hand columns are advisory context (interaction holes, engine footprint,
-        wipe fragility{vitals ? ", keepable hands, smoothness" : ""}) — screening lenses, not verdicts.
-        Click a row for the doctor's notes.
+        wipe fragility{vitals ? ", keepable hands, smoothness" : ""}): screening lenses, not verdicts.
+        Open a row for the doctor's notes.
       </p>
 
+      <div className={s.tableWrap}>
       <table className={s.deckTable}>
         <thead>
           <tr>
-            <th style={{ width: 66 }}>Verdict</th>
+            <th>Verdict</th>
             <th>Deck</th>
             {th("size", "100 cards exactly")}
             {th("sing", "singleton violations")}
@@ -139,25 +127,26 @@ export function Doctor() {
             return (
               <Fragment key={r.slug}>
                 <tr
-                  className={s.tierRow}
-                  style={{ cursor: "pointer", background: expanded ? "var(--paper2)" : undefined }}
+                  className={s.openRow}
+                  data-open={expanded || undefined}
                   onClick={() => setOpen(expanded ? null : r.slug)}
                 >
-                  <td><TagChip tag={r.tag} /></td>
+                  <td><State tag={r.tag} colors={TAG_COLOR} /></td>
                   <td>
-                    <div className={s.deckName}>
+                    {/* the row's click does the work; this is its keyboard and screen-reader handle */}
+                    <button type="button" className={s.openBtn} aria-expanded={expanded}>
+                      <Caret />
                       {r.name}
-                      <span style={{ ...mono9, color: "var(--ink3)", marginLeft: 8 }}>{expanded ? "▾" : "▸"}</span>
-                    </div>
+                    </button>
                   </td>
-                  <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, fontWeight: f.size === 100 ? 400 : 700, color: f.size === 100 ? "var(--faint)" : "var(--acc)" }}>
+                  <td className={`${s.mid} ${f.size === 100 ? s.quiet : s.isBad}`}>
                     {f.size === 100 ? "·" : f.size ?? "—"}
                   </td>
                   <Flag v={f.singleton ?? 0} bad={(f.singleton ?? 0) > 0} />
                   <Flag v={f.illegal ?? 0} bad={(f.illegal ?? 0) > 0} />
                   <Flag v={f.offcolor ?? 0} bad={(f.offcolor ?? 0) > 0} />
                   <Flag v={f.mld ?? 0} bad={(f.mld ?? 0) > 0} />
-                  <td style={{ textAlign: "center", fontFamily: "var(--mono)", fontSize: 12, fontWeight: (f.gc ?? 0) > (f.gc_max ?? 3) ? 700 : 400, color: (f.gc ?? 0) > (f.gc_max ?? 3) ? "var(--acc)" : "var(--muted)" }}>
+                  <td className={`${s.mid} ${(f.gc ?? 0) > (f.gc_max ?? 3) ? s.isBad : ""}`}>
                     {f.gc ?? "—"}/{f.gc_max ?? 3}
                   </td>
                   <Info text={String(f.target ?? f.bracket ?? "—")} />
@@ -175,9 +164,10 @@ export function Doctor() {
           })}
         </tbody>
       </table>
+      </div>
 
-      <p className={s.tierFoot}>
-        Same checks, same code path as the CLI (<code>Report(quiet=True)</code>) — a green board
+      <p className={s.foot}>
+        Same checks, same code path as the CLI (<code>Report(quiet=True)</code>): a green board
         here means <code>--all</code> prints PASS down the line. Buildability (owned / buy €) is
         deliberately absent: this page is publicly hosted and carries no collection data. Drill
         deeper: <code>python scripts/deck_doctor.py &lt;slug&gt; --deep</code>.

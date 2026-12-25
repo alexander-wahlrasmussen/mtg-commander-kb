@@ -15,10 +15,10 @@ export const ClockCurves: Story = {
     yLabel: "cum P(decap ≤ turn) %",
     refLineY: 50,
     series: [
-      { name: "Radiation Sickness", color: "#fe8019", points: curve(0) },
-      { name: "The Genome Project", color: "#fabd2f", points: curve(1) },
-      { name: "The Replication Crisis", color: "#b8bb26", points: curve(2) },
-      { name: "The Grand Design", color: "#fb4934", points: curve(4) },
+      { name: "Radiation Sickness", points: curve(0) },
+      { name: "The Genome Project", points: curve(1) },
+      { name: "The Replication Crisis", points: curve(2) },
+      { name: "The Grand Design", points: curve(4) },
     ],
   },
 };

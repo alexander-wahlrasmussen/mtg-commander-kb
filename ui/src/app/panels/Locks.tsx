@@ -57,7 +57,7 @@ export function Locks() {
         <SegmentedControl aria-label="win condition" options={strictOpts} value={strict} onChange={setStrict} />
         <SegmentedControl aria-label="pod speed" options={podOpts} value={pod} onChange={setPod} />
         <Slider label="Trials" value={trials} min={500} max={8000} step={500} display={kfmt(trials)} onChange={setTrials} />
-        <button className={L.run} onClick={run}>▶ Run lock sweep</button>
+        <button className={L.run} onClick={run}>Run lock sweep</button>
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>
         </div>
@@ -66,10 +66,10 @@ export function Locks() {
       {!data ? (
         <EmptyState title="No lock sweep run yet">
           Press <strong>Run lock sweep</strong> to measure what each persistent lock buys each deck vs
-          the pod (tutored-availability ceiling). Heavy compute in live mode — give it a few seconds.
+          the pod (tutored-availability ceiling). It is heavy compute in live mode, so give it a few seconds.
         </EmptyState>
       ) : (
-        <Card title="Lock-lift heatmap" hint="P(win) points added vs the no-lock baseline · ringed cell = deck already runs it">
+        <Card title="What each lock adds" hint="points of win chance added over no lock; a ringed cell means the deck already runs it">
           <Heatmap rows={rows} cols={cols} />
         </Card>
       )}

@@ -1,42 +1,12 @@
-.card {
-  position: relative;
-  background: var(--panel-2);
-  border: 1.5px solid var(--ink);
-  border-radius: 0;
-  padding: var(--s4) var(--s5);
-  box-shadow: none;
-  transition: border-color 0.2s var(--ease);
-}
-.card:hover {
-  border-color: var(--ink);
-  box-shadow: none;
-}
+.card { min-width: 0; padding: 18px 20px 20px; border-radius: var(--radius); background: var(--raised); }
 .head {
-  margin: 0 0 var(--s3);
-  font-family: var(--disp);
-  font-size: 17px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: 2px 12px;
+  margin: 0 0 var(--s4);
+  font: 700 var(--fs-lg)/1.25 var(--title);
+  letter-spacing: -0.01em;
 }
-.head::before {
-  content: "";
-  width: 9px;
-  height: 9px;
-  border-radius: 0;
-  background: var(--acc);
-  box-shadow: none;
-  flex: none;
-  align-self: center;
-}
-.hint {
-  color: var(--ink3);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
+.hint { color: var(--text-3); font: 400 var(--fs-sm)/1.4 var(--ui); letter-spacing: 0; }
+@media (max-width: 640px) { .card { padding: 14px 14px 16px; } }

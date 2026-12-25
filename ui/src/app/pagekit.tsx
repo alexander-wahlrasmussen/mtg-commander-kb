@@ -1,60 +1,59 @@
-// Shared newsprint chrome for the content pages — masthead, section rules, mana
-// pips, tier colours. Token-styled (Tale of the Tape); no component-library deps.
+// Shared pieces of the Lab's pages: headings, deck thumbnails, meters, and the
+// "didn't load" message the pod pages use too.
 import type { ReactNode } from "react";
+import { getRoster } from "./data";
+import type { Art, RosterDeck } from "./data";
+import { usePageData } from "./hooks";
+import { dyeProps, Painting } from "./podKit";
 import s from "./pages.module.css";
 import { tabHref } from "./router";
 
-/** WUBRG mana-pip fills (earthy newsprint inks, not screen-bright). */
-export const WUBRG: Record<string, string> = {
-  W: "#b08a1a", U: "#0a6c87", B: "#6f5577", R: "#b8331f", G: "#5f7510", C: "#7c6f64",
-};
-
-/** Tier → accent colour (good / vermillion / faint), used for score bars + dots. */
-export function tierColor(tier: string): string {
-  if (tier === "elite") return "var(--good)";
-  if (tier === "solid") return "var(--acc)";
-  return "var(--faint)";
+/** Page heading: the title, a plain line under it, and an optional slot on the right. */
+export function Masthead({ title, sub, right }: { title: string; sub?: ReactNode; right?: ReactNode }) {
+  return (
+    <div className={s.masthead}>
+      <div>
+        <h1 className={s.title}>{title}</h1>
+        {sub && <p className={s.titleSub}>{sub}</p>}
+      </div>
+      {right}
+    </div>
+  );
 }
 
-/** Colour-identity pip fills: the colours as players know them (white is cream, black is
- *  near-black), each ringed in ink so the pale ones hold on paper. WUBRG above stays the
- *  chart palette, where a cream fill would vanish. One pip system site-wide (critique F15). */
-const PIP_FILL: Record<string, string> = {
-  W: "#e8e0c8", U: "#0a6c87", B: "#3a3340", R: "#b8331f", G: "#4f6b1e", C: "#8b8273",
-};
-const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
-
-export function Pips({ letters, size = 14 }: { letters: string[]; size?: number }) {
+/** A section heading with an optional aside. */
+export function SectionRule({ title, right }: { title: string; right?: ReactNode }) {
   return (
-    <span className={s.pips} role="img" aria-label={letters.map((l) => COLOUR_WORD[l] ?? l).join(", ")}>
-      {letters.map((l, i) => (
-        <i key={i} style={{ width: size, height: size, background: PIP_FILL[l] ?? PIP_FILL.C }} />
-      ))}
+    <div className={s.sectionRule}>
+      <h2 className={s.sectionTitle}>{title}</h2>
+      {right && <span className={s.sectionRight}>{right}</span>}
+    </div>
+  );
+}
+
+/** The roster (small, cached), so a Lab page can show a deck's painting beside its name.
+ *  Null until it arrives, and if it never does the page just goes without. */
+export function useRosterDecks(): RosterDeck[] | null {
+  return usePageData(getRoster).data?.decks ?? null;
+}
+
+/** A deck's painting, small, on its dye. */
+export function DeckThumb({ slug, art }: { slug: string; art?: Art | null }) {
+  return <span className={s.thumb} {...dyeProps(slug)}><Painting slug={slug} art={art} /></span>;
+}
+
+/** A thin meter, `value` out of 100. */
+export function Bar({ value, color }: { value: number; color?: string }) {
+  return (
+    <span className={s.bar}>
+      <span className={s.barFill} style={{ width: `${Math.max(0, Math.min(100, value))}%`, background: color }} />
     </span>
   );
 }
 
-/** Page header — mono kicker over an Oswald title, optional right-aligned slot. */
-export function Masthead({ kicker, title, right }: { kicker: string; title: string; right?: ReactNode }) {
-  return (
-    <div className={s.masthead}>
-      <div>
-        <div className={s.kicker}>{kicker}</div>
-        <h2 className={s.title}>{title}</h2>
-      </div>
-      {right && <div className={s.mastheadRight}>{right}</div>}
-    </div>
-  );
-}
-
-/** The 2px-ink underlined section heading shared across the templates. */
-export function SectionRule({ title, right }: { title: string; right?: ReactNode }) {
-  return (
-    <div className={s.sectionRule}>
-      <h3 className={s.sectionTitle}>{title}</h3>
-      {right && <span className={s.sectionRight}>{right}</span>}
-    </div>
-  );
+/** The mark on anything that opens: points right, turns down when its button is expanded. */
+export function Caret() {
+  return <svg className={s.caret} viewBox="0 0 10 10" aria-hidden="true"><path d="M3 1l4 4-4 4" /></svg>;
 }
 
 /** A page that could not load: says what failed and offers a way on (F20).

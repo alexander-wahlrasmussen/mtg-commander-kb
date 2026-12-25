@@ -6,10 +6,10 @@ export default meta;
 type Story = StoryObj<typeof TabBar>;
 
 const tabs = [
-  { id: "gauntlet", label: "⚔️ Gauntlet" },
-  { id: "clocks", label: "⏱️ Clocks / Labs" },
-  { id: "locks", label: "🔒 Locks" },
-  { id: "championship", label: "🏆 Championship" },
+  { id: "gauntlet", label: "Gauntlet" },
+  { id: "clocks", label: "Clocks / Labs" },
+  { id: "locks", label: "Locks" },
+  { id: "championship", label: "Championship" },
 ];
 
 export const Default: Story = { args: { tabs, active: "gauntlet", onChange: () => {} } };

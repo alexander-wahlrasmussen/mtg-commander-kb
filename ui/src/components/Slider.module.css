@@ -1,57 +1,10 @@
-.ctrl {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-}
-.label {
-  font-size: var(--fs-xs);
-  font-family: var(--mono);
-  color: var(--muted);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.11em;
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-}
-.out {
-  color: var(--acc);
-  font-family: var(--mono);
-  font-weight: 600;
-}
-.range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 200px;
-  height: 6px;
-  border-radius: 0;
-  cursor: pointer;
-  background: var(--bg-3);
-  border: 1px solid var(--line-2);
-}
-.range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 0;
-  background: var(--acc);
-  border: 2px solid var(--paper);
-  box-shadow: none;
-  transition: transform 0.12s var(--ease);
-}
-.range::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-.range::-moz-range-thumb {
-  width: 14px;
-  height: 14px;
-  border-radius: 0;
-  background: var(--acc);
-  border: 2px solid var(--paper);
-  box-shadow: none;
-}
-.range:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+.ctrl { display: grid; gap: 4px; }
+.label { display: flex; justify-content: space-between; gap: 12px; color: var(--text-2); font: 500 var(--fs-sm)/1.4 var(--ui); }
+.out { color: var(--text); font-weight: 650; }
+.range { -webkit-appearance: none; appearance: none; width: 190px; height: 28px; margin: 0; background: none; cursor: pointer; }
+.range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--dye-2); }
+.range::-moz-range-track { height: 4px; border-radius: 2px; background: var(--dye-2); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; margin-top: -7px; border: 0; border-radius: 50%; background: var(--text); }
+.range::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--text); }
+.range:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (pointer: coarse) { .range { height: 44px; } }

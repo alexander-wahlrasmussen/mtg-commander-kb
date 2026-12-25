@@ -5,7 +5,7 @@ export interface Column<Row> {
   key: string;
   label: string;
   align?: "left" | "right";
-  /** Monospace, tabular figures (for numbers). */
+  /** A column of figures: right-aligned, tabular. */
   mono?: boolean;
   /** Custom cell content. Defaults to String(row[key]). */
   render?: (row: Row) => ReactNode;
@@ -21,7 +21,7 @@ export interface StatTableProps<Row> {
 
 const colAlign = <Row,>(c: Column<Row>) => c.align ?? (c.mono || c.bar ? "right" : "left");
 
-/** A dense data table; columns can render as monospace figures or in-cell bars. */
+/** A dense data table; columns can render as figures or in-cell bars. */
 export function StatTable<Row>({ columns, rows, rowKey }: StatTableProps<Row>) {
   const maxes = columns.map((c) =>
     c.bar ? Math.max(1e-9, ...rows.map((r) => c.bar!(r))) : 1,

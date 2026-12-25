@@ -1,49 +1,9 @@
-.banner {
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  gap: var(--s4);
-  background: var(--panel-2);
-  border: 1.5px solid var(--gold);
-  border-radius: 0;
-  padding: var(--s5);
-  box-shadow: none;
-}
-.banner::after {
-  display: none;
-}
-.trophy {
-  font-size: 52px;
-  filter: none;
-}
-.name {
-  margin: 0;
-  font-family: var(--disp);
-  font-size: var(--fs-2xl);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--gold);
-}
-.sub {
-  margin: 4px 0 0;
-  color: var(--text);
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: var(--fs-sm);
-  text-transform: uppercase;
-  letter-spacing: 0.09em;
-}
-.note {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-family: var(--serif);
-  font-size: var(--fs-sm);
-}
-@media (max-width: 640px) {
-  .banner {
-    flex-direction: column;
-    text-align: center;
-    padding: var(--s4);
-  }
-}
+/* the champion is a deck box laid on its side: painting, then name, on its dye */
+.banner { display: flex; align-items: stretch; min-height: 128px; border-radius: var(--radius); overflow: hidden; background: var(--dye); }
+.art { position: relative; flex: 0 0 min(32%, 260px); overflow: hidden; }
+.art img { position: absolute; inset: 0; }
+.words { align-self: center; min-width: 0; padding: 18px 24px; }
+.name { margin: 0; font: 750 30px/1.1 var(--title); letter-spacing: -0.02em; text-wrap: balance; }
+.sub { margin: 5px 0 0; font: 600 var(--fs-md)/1.4 var(--ui); }
+.note { margin: 3px 0 0; color: var(--text-2); font-size: var(--fs-base); }
+@media (max-width: 640px) { .words { padding: 14px 16px; } .name { font-size: 23px; } }

@@ -289,6 +289,7 @@ def roster():
         ix = idx.get(_norm(d["name"]).lower(), {})
         ck = clocks.get(slug, {})
         med = ck.get("med", [None, None])
+        bracket = deck_registry.BRACKET_TARGETS[slug]
         out.append(dict(
             slug=slug, name=d["name"], commander=d["commander"],
             colors=colour_name(ix.get("colors", "")),
@@ -296,7 +297,8 @@ def roster():
             score=d["cc"], archetype=ix.get("archetype", ""),
             tier=_tier(d["cc"]), status=ix.get("status", ""),
             decap=med[0], table=med[1], gc=_gc_count(d["stem"]),
-            idea=deck_idea(slug),
+            bracket=bracket, gcMax=brackets.LIMITS[bracket].max_gc,
+            idea=deck_idea(slug), art=commander_art(d["commander"]),
         ))
     out.sort(key=lambda r: (r["score"] is None, -(r["score"] or 0)))
     return out
@@ -636,6 +638,20 @@ def card_images(names):
         if url:
             out[n] = url
     return out
+
+
+def commander_art(commander):
+    """The commander's painting for the deck's box on the shelf: {src, artist}, or None
+    when the oracle bulk is absent (the page then shows the deck's colour alone). Scryfall
+    asks that whoever shows an art crop names the artist, so the two travel together. The
+    registry shortens some names ("Wise Mothman"), hence the retry with "The"."""
+    rec = _resolve(commander) or _resolve(f"The {commander}")
+    if not rec:
+        return None
+    face = rec if rec.get("image_uris") else (rec.get("card_faces") or [{}])[0]
+    src = (face.get("image_uris") or {}).get("art_crop")
+    artist = face.get("artist") or rec.get("artist")
+    return dict(src=src, artist=artist) if src and artist else None
 
 
 def _deck_images(decklist):
@@ -1338,6 +1354,7 @@ def deck(slug):
         composition=composition,
         decklist=dl,
         images=_deck_images(dl),
+        art=commander_art(d["commander"]),
         keep=keep,
         mull=dict(strategy=_mull_from_summary(secs) or _mull_strategy(keep)),
         killTree=kill_tree,
@@ -1482,7 +1499,8 @@ def home(gauntlet=None, champ=None):
         dict(label="Best vs pod", value=(f"{best['win']*100:.0f}%" if best else "—"),
              sub=(best["name"] if best else "")),
         dict(label="Top score", value=(f"{top_score}/20" if top_score else "—"),
-             sub=f"{sum(1 for r in rs if r['score'] == top_score)} decks" if top_score else ""),
+             sub=(lambda n: f"{n} deck{'' if n == 1 else 's'}")(sum(1 for r in rs if r['score'] == top_score))
+             if top_score else ""),
     ]
 
     # clock overlay: top racers by gauntlet win that have a curve (else top-score)

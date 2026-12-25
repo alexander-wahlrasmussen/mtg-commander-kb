@@ -15,35 +15,34 @@ export interface BracketPodProps {
   title: string;
   hint?: string;
   seats: Seat[];
-  /** Gold-accented styling for the final pod. */
+  /** The final pod: set on the dye. */
   final?: boolean;
 }
 
-const MEDALS: Record<Medal, string> = { gold: "🥇", silver: "🥈", bronze: "🥉" };
+const PLACE: Record<Medal, string> = { gold: "champion", silver: "runner-up", bronze: "third" };
 
-/** One tournament pod — a list of seats with win-share bars and advance/medal accents. */
+/** One tournament pod: its seats, each with a win-share meter and who goes through. */
 export function BracketPod({ title, hint, seats, final = false }: BracketPodProps) {
   const max = Math.max(1e-9, ...seats.map((s) => s.share));
   return (
     <div className={`${styles.pod} ${final ? styles.final : ""}`}>
-      <h3 className={styles.head}>
+      <h2 className={styles.head}>
         <span>{title}</span>
         {hint && <span className={styles.hint}>{hint}</span>}
-      </h3>
+      </h2>
       {seats.map((s, i) => (
         <div
           key={i}
-          className={[styles.seat, s.advances ? styles.adv : "", s.medal ? styles[s.medal] : ""]
+          className={[styles.seat, s.advances ? styles.adv : "", s.medal === "gold" ? styles.gold : ""]
             .filter(Boolean)
             .join(" ")}
         >
           <span className={styles.fill} style={{ width: `${(s.share / max) * 100}%` }} />
-          {s.medal && <span className={styles.medal}>{MEDALS[s.medal]}</span>}
           <span className={styles.nm}>
             {s.name}
-            {s.advances && <span className={styles.arrow}> ➜</span>}
+            {s.medal && <span className={styles.place}>{PLACE[s.medal]}</span>}
           </span>
-          {s.seed != null && <span className={styles.sd}>#{s.seed}</span>}
+          <span className={styles.sd}>{s.seed != null ? `#${s.seed}` : ""}</span>
           <span className={styles.pct}>{(s.share * 100).toFixed(1)}%</span>
         </div>
       ))}

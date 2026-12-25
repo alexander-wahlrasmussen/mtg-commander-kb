@@ -5,11 +5,11 @@ export type BadgeVariant = "default" | "busy" | "ok" | "err";
 
 export interface BadgeProps {
   children: ReactNode;
-  /** Status colour. `busy` pulses. */
+  /** Which state the dot shows. */
   variant?: BadgeVariant;
 }
 
-/** A small monospace status pill (ready / running / done / error). */
+/** A short status line with a coloured dot (ready / running / done / error). */
 export function Badge({ children, variant = "default" }: BadgeProps) {
   return <span className={`${styles.badge} ${styles[variant]}`}>{children}</span>;
 }

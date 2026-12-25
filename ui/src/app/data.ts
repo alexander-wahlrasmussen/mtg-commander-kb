@@ -1,12 +1,6 @@
 // Data layer — mirrors the vanilla dashboard: probe /api; if a live server answers
 // use it, else fall back to precomputed /data/*.json (static mode). ?live / ?static override.
 
-// Newsprint palette — inks / earth tones that read on cream paper (SVG fill needs real hex).
-export const PALETTE = [
-  "#c63a1b", "#5b544a", "#946112", "#6f5577", "#4f6b1e", "#076678", "#a8662e", "#8f3f71",
-  "#427b58", "#b57614", "#9d0006", "#7c6f64", "#3a5e6b", "#79740e", "#af3a03", "#5b6c8f",
-];
-
 export interface ClockDeck {
   slug: string; name: string; score: number | null;
   grid: number[]; decap: number[]; table: number[]; med: [string, string]; never: [number, number]; src: string;
@@ -155,7 +149,11 @@ export interface RosterDeck {
   score: number | null; archetype: string; tier: string; status: string;
   decap: string | null; table: string | null; gc: number | null;
   idea: string;   // the deck page's one-line Idea
+  bracket: number; gcMax: number;
+  art: Art | null;   // null when the Scryfall bulk was absent at bake time
 }
+/** A commander's painting (hot-linked from Scryfall) and who painted it. */
+export interface Art { src: string; artist: string; }
 export interface RosterData { decks: RosterDeck[]; }
 
 export interface HomeData {
@@ -218,6 +216,7 @@ export interface DeckPage {
   // name -> Scryfall 'normal' image URL for hover previews (decklist + mulligan hands);
   // null when the oracle bulk was absent at bake time (previews just don't render).
   images?: Record<string, string> | null;
+  art?: Art | null;
   killTree?: KillTree | null;
   mulligan?: Mulligan | null;
 }

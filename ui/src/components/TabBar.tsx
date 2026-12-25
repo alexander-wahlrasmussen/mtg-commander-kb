@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import styles from "./TabBar.module.css";
 
 export interface TabItem {
@@ -12,16 +13,23 @@ export interface TabBarProps {
   onChange?: (id: string) => void;
   /** Give each tab an address; tabs then render as links (shareable, open-in-new-tab). */
   hrefFor?: (id: string) => string;
-  /** "primary" = the main section pills; "sub" = a lighter row of pages inside a section. */
+  /** "sub" = the row of pages inside a section, set under the main header. */
   variant?: "primary" | "sub";
   /** Accessible name for the nav landmark when a page has more than one. */
   label?: string;
 }
 
-/** The top-level pill navigation between dashboard views. */
+/** A row of tabs, as links or buttons. */
 export function TabBar({ tabs, active, onChange, hrefFor, variant = "primary", label }: TabBarProps) {
+  const row = useRef<HTMLElement>(null);
+  // where the row scrolls (phones), keep the current tab in sight
+  useEffect(() => {
+    const nav = row.current;
+    const cur = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (nav && cur) nav.scrollLeft = cur.offsetLeft - nav.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+  }, [active]);
   return (
-    <nav className={`${styles.tabs} ${variant === "sub" ? styles.sub : ""}`} aria-label={label}>
+    <nav ref={row} className={`${styles.tabs} ${variant === "sub" ? styles.sub : ""}`} aria-label={label}>
       {tabs.map((t) => {
         const cls = `${styles.tab} ${active === t.id ? styles.active : ""}`;
         const current = active === t.id ? "page" : undefined;
