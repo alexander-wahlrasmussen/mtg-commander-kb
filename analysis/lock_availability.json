@@ -753,49 +753,6 @@
       }
     ]
   },
-  "crystal_sickness": {
-    "name": "Crystal Sickness",
-    "grid": [
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8
-    ],
-    "hl_drawn": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "hl_tut": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "tau": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "e": 0.0,
-    "tau_total": 0,
-    "median_online": "never",
-    "package": []
-  },
   "croak_and_dagger": {
     "name": "Croak and Dagger",
     "grid": [
@@ -841,6 +798,49 @@
   },
   "creative_destruction": {
     "name": "Creative Destruction",
+    "grid": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hl_drawn": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "hl_tut": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tau": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "e": 0.0,
+    "tau_total": 0,
+    "median_online": "never",
+    "package": []
+  },
+  "afterlife_insurance": {
+    "name": "Afterlife Insurance",
     "grid": [
       2,
       3,

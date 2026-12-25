@@ -19,7 +19,7 @@ export const LockLift: Story = {
       { label: "The Genome Project · 67%", cells: [cell(3), cell(3), cell(3), cell(2), cell(2)] },
       { label: "Kefka · 42%", cells: [cell(3, true), cell(6), cell(5), cell(3), cell(3)] },
       { label: "Zero-Sum Game · 33%", cells: [cell(6), cell(7), cell(6), cell(5), cell(4)] },
-      { label: "Crystal Sickness · 9%", cells: [cell(4), cell(4), cell(4), cell(3), cell(2)] },
+      { label: "Eldrazi Stampede Chaos · 21%", cells: [cell(4), cell(4), cell(4), cell(3), cell(2)] },
     ],
   },
 };

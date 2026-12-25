@@ -264,7 +264,7 @@ The structural pattern — 5 in Core Loop and Kill Reliability, 4 in Durability 
 
 Both lean on death triggers, but Lorehold returns creatures to the battlefield where Diminishing Returns drains opponents from the deaths themselves. Mechanically distinct.
 
-| | Lorehold Spirits (Quintorius HC) | Crystal Sickness (Golbez) |
+| | Lorehold Spirits (Quintorius HC) | Crystal Sickness (Golbez, retired 2026-12-25) |
 |---|---|---|
 | Engine | Graveyard cycling → tokens via static | Artifact ETBs → surveil → drain |
 | Color identity | RW | UB |

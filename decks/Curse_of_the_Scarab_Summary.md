@@ -274,7 +274,7 @@ The zombie tribal archetype has distinctive pod characteristics:
 
 ## Differentiation From Other Decks
 
-| | Scarab God (Curse of the Scarab) | Golbez (Crystal Sickness) |
+| | Scarab God (Curse of the Scarab) | Golbez (Crystal Sickness, retired 2026-12-25) |
 |---|---|---|
 | Engine | Zombie tribal → death triggers → drain | Artifact ETBs → surveil → threshold drain |
 | Token type | Zombie tokens (creature) | Thopters, Clues, Servos (artifact) |

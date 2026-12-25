@@ -13,10 +13,10 @@ const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black",
  *  commanders do. The last number lifts the dye (0.37 to 0.43) for a gold commander, because
  *  gold any darker is brown. A deck that isn't here still works: it falls back to its colour identity. */
 const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number, l?: number]> = {
+  afterlife_insurance: [145, 0.09, 43, 23],
   collateral_damage: [52, 0.075, 42],
   creative_destruction: [172, 0.075, 30],
   croak_and_dagger: [128, 0.065, 58],
-  crystal_sickness: [248, 0.055, 55],
   curse_of_the_scarab: [268, 0.055, 42],
   dark_lords_army: [40, 0.115, 50],
   eldrazi_stampede: [284, 0.065, 52],

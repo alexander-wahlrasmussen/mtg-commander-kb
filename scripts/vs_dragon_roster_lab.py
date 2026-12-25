@@ -105,8 +105,6 @@ KILL = {
         note="burn + copy-amplified X-spells (Comet Storm/Crackle/Banefire) = direct damage; chases a life total"),
     "zero_sum_game":      dict(axis="over", cdf="decap", race=False,
         note="life-loop closes on our triggers, board-independent (Summary L1: 'the kill doesn't care')"),
-    "crystal_sickness":   dict(axis="over", cdf="decap", race=False,
-        note="drain + Mirrodin Besieged Phyrexian alt-win; 'win conditions (drain, mill) don't rely on creatures'"),
     "dark_lords_army":    dict(axis="over", cdf="decap", race=False, late=1,
         note="combat, but one unblockable/shadow attacker is enough (Regalia, Minas Morgul, Rogue's Passage, Black Gate). "
              "MEASURED: against 80% flying blockers the decap median goes T7 -> T8 (dla_ring_lab --block 0.8 --fly 1), hence late=1"),
@@ -126,6 +124,8 @@ KILL = {
         note="Willbreaker theft + combat steal"),
     "creative_destruction": dict(axis="over", cdf="table", race=False,
         note="land-sac drain + Mazirek loop are board-independent → grinds the fair Ur-Dragon seat (PROP ~69%)"),
+    "afterlife_insurance": dict(axis="over", cdf="decap", race=False,
+        note="Soultrader / Plunderer / Ashaya sacrifice loops + a drain: infinite, no combat, goes over any board"),
 }
 
 # load-time invariant: every modelled deck needs a KILL axis/clock and vice versa.

@@ -62,7 +62,6 @@ SUMMARY = {
     "dark_lords_army": "The_Dark_Lord_s_Army_Summary.md",
     "lightning_war": "Lightning_War_Summary.md",
     "grand_design": "The_Grand_Design_Summary.md",
-    "crystal_sickness": "Crystal_Sickness_Summary.md",
     "croak_and_dagger": "Croak_And_Dagger_Summary.md",      # was calamity_tax (renamed)
     "forced_liquidation": "Forced_Liquidation_Summary.md",  # 17th deck, was missing
     "creative_destruction": "Creative_Destruction_Summary.md",  # promoted 2026-07-11
@@ -70,6 +69,7 @@ SUMMARY = {
     "gold_standard": "Gold_Standard_Summary.md",  # promoted 2026-12-20
     "foreign_aid": "Foreign_Aid_Summary.md",  # promoted 2026-12-20
     "collateral_damage": "Collateral_Damage_Summary.md",  # promoted 2026-12-20
+    "afterlife_insurance": "Afterlife_Insurance_Summary.md",  # promoted 2026-12-25
 }
 
 # Guard against the stale-slug drift the 2026-06-29 audit found (calamity_tax pointed at a

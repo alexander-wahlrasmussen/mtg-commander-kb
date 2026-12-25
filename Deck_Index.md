@@ -9,13 +9,12 @@ One-page view of the active roster. Scores reflect the most recent audit. Ground
 | Deck                   | Commander                   | Colors |     Score | Archetype                   | Status                                                            |
 | ---------------------- | --------------------------- | ------ | --------: | --------------------------- | ----------------------------------------------------------------- |
 | The Grand Design       | Atraxa, Grand Unifier       | WUBG   |     19/20 | Midrange / superfriends     | Elite (audited 2026-05-02)                                        |
-| Croak and Dagger       | Glarb, Calamity's Augur     | Sultai |     18/20 | Topdeck combo-control       | Elite (Clock T8 decap / T8 table, lab `glarb_inevitable_lab.py` 2026-12-21 — free Sensei's Top loop → Aetherflux Reservoir, counter-immune kill; Springheart Nantuko landfall combo if Top is exiled; eight swaps 2026-12-14, `croak-and-dagger-20261214.txt`; Mystic Forge + Etherium Sculptor to pull from Crystal Sickness) |
+| Croak and Dagger       | Glarb, Calamity's Augur     | Sultai |     18/20 | Topdeck combo-control       | Elite (Clock T8 decap / T8 table, lab `glarb_inevitable_lab.py` 2026-12-21 — free Sensei's Top loop → Aetherflux Reservoir, counter-immune kill; Springheart Nantuko landfall combo if Top is exiled; eight swaps 2026-12-14, `croak-and-dagger-20261214.txt`; Mystic Forge + Etherium Sculptor freed by the Crystal Sickness teardown 2026-12-25) |
 | Lightning War          | Fire Lord Azula             | Grixis |     19/20 | Spellslinger / burn         | Elite (Clock decap T8 / table T9 best-line — lab 2026-06-28; built + fully owned, `lightning-war-20260706` — Increasing Vengeance→Irma + Vedalken Orrery swap 2026-07-06) |
 | The Dark Lord's Army   | Sauron, the Dark Lord       | Grixis |     18/20 | Ring-tempt combat           | Elite (**REBUILT 2026-12-21** as "The Nine", 32 owned cards swapped, `the-dark-lords-army-20261221.txt`; 6/6 GC; Clock decap T7 / table T9, lab `dla_ring_lab.py --mode clock` 2026-12-22; T8 / T9 against normal blockers; physical swap owed) |
 | The Exile's Return     | Fire Lord Zuko              | Mardu  |     17/20 | Exile-matters / firebending | Elite                                                             |
 | The Replication Crisis | Satya, Aetherflux Genius    | Jeskai |     17/20 | Copy / clone                | Elite (rescored 2026-05-13)                                       |
 | Curse of the Scarab    | The Scarab God              | Dimir  |     17/20 | Zombie typal                | Elite (**Bracket 3, low to mid power** since 2026-12-23, `curse-of-the-scarab-20261223-214022.txt`; 2/3 GC; Clock T8 decap / T10 table, lab 2026-12-23; T9 / T10 against blockers; physical swap owed) |
-| Crystal Sickness       | Golbez, Crystal Collector   | Dimir  |     17/20 | Reanimator                  | Elite (Clock T11 decap / T13 table, lab 2026-06-13)              |
 | Lorehold Spirits       | Quintorius, History Chaser  | Boros  |     18/20 | Spirits / graveyard cycling | Elite (Clock T8 decap / T10 table, lab 2026-06-13)              |
 | The Genome Project     | Kuja, Genome Sorcerer       | Rakdos |     15/20 | Wizard-token burn           | Solid                                                             |
 | Ms. Bumbleflower       | Ms. Bumbleflower            | Bant   |     16/20 | Spellslinger / tempo-control | Solid (Clock T8 decap ceiling / T11 table, front edge doubled — lab 2026-12-21; **"quiet exits" package applied 2026-07-03**: +Approach +Intruder Alarm +Wizard Class, close-mixture 58/33/8, 0 GCs, KR 3→4; buy 2 cards ≈ €6) |
@@ -28,11 +27,13 @@ One-page view of the active roster. Scores reflect the most recent audit. Ground
 | Gold Standard          | Magda, Brazen Outlaw        | R      |     16/20 | Treasure-loop combo (Dwarves) | **Promoted 2026-12-20** (hybrid list from the Hobbit-set bake-off, `gold-standard-20261220-223731.txt`; 0 GC, Bracket 4 by speed; Clock T5 decap / T5 table, lab `hob_clock_lab.py --mode magda_hybrid_zhu` 2026-12-21; Magda arrived 2026-12-25, 100% owned — tell the pod before it lands) |
 | Foreign Aid            | Dack Fayden, Helping Hand   | W      |     16/20 | Stax + blink-chain combo    | **Promoted 2026-12-20** (Budget Pub Stomper $100 list, `foreign-aid-20261220.txt`; 0 GC, Bracket 4 for Resto + Felidar; Clock T5 decap / T5 table, lab `bps_clock_lab.py --mode dack` 2026-12-20; goldfish the chain by hand before sleeving; Dack is on WotC's ban/GC watch) |
 | Collateral Damage      | The Great Goblin            | Rakdos |     16/20 | Goblin persist / pile combo | **Promoted 2026-12-20** (tuned BPS list + 3 owned fast-mana GCs, `collateral-damage-20261220.txt`; Clock T7 decap / T7 table, lab `bps_clock_lab.py --mode goblin_owned_gc` 2026-12-20; Kiki-Jiki arrived 2026-12-25; short a 3rd Imperial Recruiter) |
+| Afterlife Insurance    | Meren of Clan Nel Toth      | Golgari |     14/20 | Aristocrats combo           | **Built & promoted 2026-12-25** in the seat Crystal Sickness left (**Bracket 3**, `afterlife-insurance-20261225.txt`; 3/3 GC, no fast mana, no two-card combos; Clock T7 decap / T7 table, lab `braids_lab.py --mode clock` 2026-12-25; T9 / T9 with moderate removal; 51% vs the pod model; weak to graveyard hate; score pre-pod) |
 
 ### Retired
 
 | Deck | Commander | Note |
 | --- | --- | --- |
+| Crystal Sickness | Golbez, Crystal Collector | Dismantled 2026-12-25 (was 17/20 Elite, Dimir artifact drain, the slowest closer at T11 / T13); its seat went to Afterlife Insurance (Meren); decklist + summary archived to `archive/old_decklists/`, cards returned to pool |
 | Earthbend the Meta | Toph, the First Metalbender | Retired 2026-07-11 (was 17/20 Elite, Naya artifact stompy); torn down, card pool redistributed in the teardown-swap pass (Lorehold +4, Exile's Return +2), lands-matter core reserved for the queued Creative Destruction (Hearthhull) seat, remainder returned to pool; decklist + summary archived to `archive/old_decklists/` |
 | Diminishing Returns | Teysa Karlov | Dismantled 2026-07-08 (was 17/20 Elite); torn down to physically source Zero-Sum Game (10 cards) + Forced Liquidation (Lightning Greaves); decklist + summary archived to `archive/old_decklists/`, remaining cards returned to pool |
 | The Loam Cycle | Teval, the Balanced Scale | Dismantled 2026-06-08; decklist archived 2026-06-11; cards returned to pool |
@@ -42,8 +43,8 @@ One-page view of the active roster. Scores reflect the most recent audit. Ground
 
 ## Tier summary
 
-- **Elite (17+):** 10 decks (Earthbend the Meta 17 left the roster — retired 2026-07-11; Diminishing Returns 17 dismantled 2026-07-08).
-- **Solid (13–16):** 10 decks (incl. **Gold Standard 16, Foreign Aid 16 and Collateral Damage 16**, promoted together 2026-12-20 as three NEW seats — no retirement, roster 17→20, scores pre-pod; Zero-Sum Game 16 + Forced Liquidation 16, built 2026-07-08, **Creative Destruction 15** built 2026-07-11, and **Mass Production 15** promoted 2026-07-11 — a NEW seat, no retirement; re-audit both after first pod games).
+- **Elite (17+):** 9 decks (Crystal Sickness 17 dismantled 2026-12-25; Earthbend the Meta 17 left the roster — retired 2026-07-11; Diminishing Returns 17 dismantled 2026-07-08).
+- **Solid (13–16):** 11 decks (incl. **Afterlife Insurance 14**, built 2026-12-25, score pre-pod; **Gold Standard 16, Foreign Aid 16 and Collateral Damage 16**, promoted together 2026-12-20 as three NEW seats — no retirement, roster 17→20, scores pre-pod; Zero-Sum Game 16 + Forced Liquidation 16, built 2026-07-08, **Creative Destruction 15** built 2026-07-11, and **Mass Production 15** promoted 2026-07-11 — a NEW seat, no retirement; re-audit both after first pod games).
 - **Developing (9–12):** 0.
 - **Unscored:** 0.
 - **Active roster:** 20 decks.

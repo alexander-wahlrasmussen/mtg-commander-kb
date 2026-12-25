@@ -18,7 +18,11 @@ three-card Pitiless Plunderer loops count as a win only with a drain card out.
 
   python scripts/braids_lab.py [--games 20000] [--list PATH]
 
-  python scripts/braids_lab.py --solo --list decks/considering/afterlife-insurance-meren-20261223-234937.txt
+  python scripts/braids_lab.py --solo --list decks/afterlife-insurance-20261225.txt
+  python scripts/braids_lab.py --mode clock [--trials 20000]
+
+--mode clock is the roster clock for Afterlife Insurance (Meren, MEREN_DECK below): a goldfish with no blockers
+and no interaction, like every other deck's clock. pod_gauntlet.py --refresh and the golden test read its rows.
 
 --solo runs a list under its own commander (Meren or Braids), models every Plunderer / Ashaya / Deathmantle
 loop it holds, tutors for the missing piece, and adds removal and answered-loop rows. NOTE: the Braids-vs-
@@ -33,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BR, TG = "Braids, Arisen Nightmare", "Tergrid, God of Fright // Tergrid's Lantern"
 MAXT = 16
+MEREN_DECK = "decks/afterlife-insurance-20261225.txt"      # the active-roster list (--mode clock)
 
 # name: (cost, kind, power, effects). kind C creature / A artifact / E enchantment / S spell / W walker
 K = {
@@ -878,7 +883,7 @@ class Game:
             miss = self.missing()[0]
             fallback = (ME, TG, "Grave Pact", "Dictate of Erebos", "Sheoldred, Whispering One", "The One Ring",
                         "Archon of Cruelty", "Kokusho, the Evening Star", GT, PP)
-            want = next((n for n in sorted(miss, key=lambda n: -K[n][0]) if n in ok), None) or \
+            want = next((n for n in sorted(miss, key=lambda n: (-K[n][0], n)) if n in ok), None) or \
                 next((n for n in fallback if n in ok), None)
             if not want:
                 return
@@ -980,7 +985,7 @@ class Game:
                 self.dies(p, T)
                 for _ in range(2):
                     miss = [n for n in self.missing()[0] if n in self.lib and K[n][1] == "C"]
-                    n = max(miss, key=lambda n: K[n][0], default=None) or next((x for x in (GT, "Kokusho, the Evening Star") if x in self.lib), None)
+                    n = max(miss, key=lambda n: (K[n][0], n), default=None) or next((x for x in (GT, "Kokusho, the Evening Star") if x in self.lib), None)
                     if n:
                         self.lib.remove(n)
                         self.enter(n, T)
@@ -1029,7 +1034,7 @@ class Game:
             miss = [n for n in self.missing()[0] if K[n][1] == "C" and n in self.lib and K[n][0] + 1 <= mana]
             f = [q for q in self.fodder("C") if q is not p]
             if miss and f:
-                n = max(miss, key=lambda n: K[n][0])
+                n = max(miss, key=lambda n: (K[n][0], n))
                 self.dies(f[0], T)
                 if n in self.lib:                       # the death may have milled or drawn it
                     self.lib.remove(n)
@@ -1130,7 +1135,7 @@ class Game:
                     self.gy.append(n)
             if "evo" in fx:
                 miss = [n for n in self.missing()[0] if n in self.lib and K[n][1] == "C" and K[n][0] <= 5]
-                n = max(miss, key=lambda n: K[n][0], default=None) or (GT if GT in self.lib and T >= 6 else None)
+                n = max(miss, key=lambda n: (K[n][0], n), default=None) or (GT if GT in self.lib and T >= 6 else None)
                 if n:
                     self.lib.remove(n)
                     self.enter(n, T)
@@ -1438,6 +1443,26 @@ def solo(deck, a):
               + f" | 0-1 cards at T6 {fl['e6'] / max(1, fl['n6']):.0%}, T8 {fl['e8'] / max(1, fl['n8']):.0%}")
 
 
+def clock(deck, trials):
+    """Roster clock: cumulative decap / table odds per turn, goldfish (no blockers, no interaction)."""
+    globals().update(COLOR=True, GOLDFISH=True, HATE=0, ANSWER=0)
+    load_colors(deck)
+    grid = (4, 5, 6, 7, 8, 9, 10, 12, 14)
+    dec, tab = [], []
+    for i in range(trials):
+        g = Game(deck, deck[-1], random.Random(11 * 1_000_003 + i), {}, True)
+        for T in range(1, MAXT + 1):
+            g.turn(T)
+            if g.table:
+                break
+        dec.append(g.decap or 99), tab.append(g.table or 99)
+    print(f"### CLOCK - {deck[-1]} goldfish   trials={trials}")
+    print(f"  {'cumulative %':28}" + "".join(f"{'T' + str(t):>6}" for t in grid))
+    for lab, v in (("decap (one opponent)", dec), ("table (all three)", tab)):
+        print(f"  {lab:28}" + "".join(f"{100 * sum(x <= t for x in v) / trials:6.0f}" for t in grid))
+        print(f"      median {fmt(v)}, never by T{MAXT} {sum(x > MAXT for x in v) / trials:.0%}")
+
+
 def fmt(v):
     m = st.median(v)
     return f">{MAXT}" if m > MAXT else f"T{m:.0f}"
@@ -1451,7 +1476,11 @@ def main():
     ap.add_argument("--quick", action="store_true", help="only the no-removal and middle removal rows")
     ap.add_argument("--solo", action="store_true", help="the list's own commander, with the combo report")
     ap.add_argument("--goldfish", action="store_true", help="opponents play nothing: no blockers")
+    ap.add_argument("--mode", choices=["clock"], help="clock = the roster goldfish clock for Meren")
+    ap.add_argument("--trials", type=int, default=20000, help="games for --mode clock")
     a = ap.parse_args()
+    if a.mode == "clock":
+        a.list, a.solo = MEREN_DECK, True
     globals().update(MATCH=a.match, GOLDFISH=a.goldfish)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -1469,6 +1498,8 @@ def main():
     if a.solo:
         unknown = {n for n in unknown if "Land" not in LANDTYPE(n)}
     assert not unknown, unknown
+    if a.mode == "clock":
+        return clock(deck, a.trials)
     if a.solo:
         return solo(deck, a)
     print(f"{a.games} games per row; same 100 cards, only the command zone differs\n")

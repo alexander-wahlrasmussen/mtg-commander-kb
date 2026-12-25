@@ -5,6 +5,30 @@
     "note": "EXACT tier asserts vs this only under py3.14; regenerate with: python tests/test_clock_golden.py --update"
   },
   "decks": {
+    "afterlife_insurance": {
+      "decap": [
+        1,
+        8,
+        28,
+        54,
+        83,
+        95,
+        99,
+        100,
+        100
+      ],
+      "table": [
+        1,
+        8,
+        28,
+        50,
+        69,
+        78,
+        86,
+        93,
+        98
+      ]
+    },
     "bumbleflower": {
       "decap": [
         0,
@@ -99,28 +123,6 @@
         88,
         96,
         98
-      ]
-    },
-    "crystal_sickness": {
-      "decap": [
-        0,
-        1,
-        6,
-        16,
-        35,
-        48,
-        70,
-        80
-      ],
-      "table": [
-        0,
-        0,
-        1,
-        6,
-        15,
-        28,
-        52,
-        66
       ]
     },
     "curse_of_the_scarab": {

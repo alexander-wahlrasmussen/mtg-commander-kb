@@ -920,56 +920,6 @@
       }
     ]
   },
-  "crystal_sickness": {
-    "name": "Crystal Sickness",
-    "grid": [
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      12,
-      14
-    ],
-    "split": false,
-    "lines": [
-      {
-        "line_id": "harvested",
-        "kind": "chip",
-        "decap": [
-          0,
-          1,
-          7,
-          19,
-          34,
-          48,
-          68,
-          79
-        ],
-        "table": [
-          0,
-          0,
-          1,
-          6,
-          15,
-          27,
-          50,
-          66
-        ],
-        "med": [
-          "T11",
-          "T13"
-        ],
-        "never": [
-          20,
-          34
-        ],
-        "disablers": [],
-        "note": "single harvested pod_gauntlet line (lab cs_clock_lab @8k); not yet split into per-line CDFs"
-      }
-    ]
-  },
   "croak_and_dagger": {
     "name": "Croak and Dagger",
     "grid": [
@@ -1123,6 +1073,59 @@
         ],
         "disablers": [],
         "note": "single harvested pod_gauntlet line (lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)); not yet split into per-line CDFs"
+      }
+    ]
+  },
+  "afterlife_insurance": {
+    "name": "Afterlife Insurance",
+    "grid": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14
+    ],
+    "split": false,
+    "lines": [
+      {
+        "line_id": "harvested",
+        "kind": "combo",
+        "decap": [
+          1,
+          7,
+          28,
+          56,
+          83,
+          96,
+          99,
+          100,
+          100
+        ],
+        "table": [
+          1,
+          7,
+          28,
+          51,
+          68,
+          79,
+          87,
+          95,
+          98
+        ],
+        "med": [
+          "T7",
+          "T7"
+        ],
+        "never": [
+          0,
+          0
+        ],
+        "disablers": [],
+        "note": "single harvested pod_gauntlet line (lab braids_lab --mode clock @20k on afterlife-insurance-20261225.txt (three-card sacrifice loops; promoted 2026-12-25)); not yet split into per-line CDFs"
       }
     ]
   }

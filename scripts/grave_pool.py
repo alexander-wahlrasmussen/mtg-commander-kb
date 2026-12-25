@@ -104,7 +104,7 @@ def deployed(roster, apart=(), exclude=None):
     return dep, where
 
 
-def pool(roster=ROOT / "decks", apart=("crystal-sickness",)):
+def pool(roster=ROOT / "decks", apart=()):
     """name key -> dict(card, own, free, where) for every owned, Commander-legal card."""
     own, (dep, where) = owned(), deployed(roster, apart)
     out = {}
@@ -119,7 +119,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ci", default="B")
     ap.add_argument("--roster", default=str(ROOT / "decks"))
-    ap.add_argument("--apart", default="crystal-sickness")
+    ap.add_argument("--apart", default="", help="comma-separated deck stems to treat as taken apart")
     ap.add_argument("--roles", action="store_true")
     ap.add_argument("--role")
     ap.add_argument("--check")

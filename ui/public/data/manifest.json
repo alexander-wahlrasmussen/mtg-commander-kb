@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23 22:08",
+  "generated": "2026-12-25 19:54",
   "clocks": true,
   "gauntlet": {
     "pod": [
@@ -97,7 +97,6 @@
       "replication_crisis",
       "exiles_return",
       "curse_of_the_scarab",
-      "crystal_sickness",
       "zero_sum_game",
       "bumbleflower",
       "forced_liquidation",
@@ -107,7 +106,8 @@
       "genome_project",
       "eldrazi_stampede",
       "creative_destruction",
-      "mass_production"
+      "mass_production",
+      "afterlife_insurance"
     ]
   },
   "matchup": {
