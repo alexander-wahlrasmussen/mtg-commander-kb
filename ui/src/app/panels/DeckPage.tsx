@@ -4,19 +4,19 @@
 //   head (name, commander, colours, kill turns) → How it wins → How to beat it →
 //   Decklist → Rulings → Mulligan (+ trainer) → Lab notes (folded, for the owner).
 // Every section has its own address. All deck content comes from the data layer.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { getDeck } from "../data";
 import type { DeckPage as DeckPageData, KillTree, MullHand } from "../data";
 import { usePageData } from "../hooks";
 import { LoadFailed } from "../pagekit";
 import { deckHref, replaceHash } from "../router";
 import a from "../pod.module.css";
-import { ArtCredit, dyePage, ManaPips, Painting, splitTurn } from "../podKit";
+import { ArtCredit, dyePage, mana, ManaPips, Painting, splitTurn } from "../podKit";
 
 /** Trusted KB strings carry `<br/>` line breaks: render them as real breaks. */
 function brk(text: string) {
   return text.split(/<br\s*\/?>/i).map((part, i, arr) => (
-    <span key={i}>{part}{i < arr.length - 1 && <br />}</span>
+    <span key={i}>{mana(part)}{i < arr.length - 1 && <br />}</span>
   ));
 }
 
@@ -30,8 +30,13 @@ function useCardPreview(images: Record<string, string> | null | undefined): { bi
   useEffect(() => {
     if (!preview) return;
     const close = () => setPreview(null);
+    const outside = (e: PointerEvent) => { if (!(e.target as Element).closest?.("[data-card]")) close(); };
     window.addEventListener("scroll", close, { passive: true, once: true });
-    return () => window.removeEventListener("scroll", close);
+    window.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("scroll", close);
+      window.removeEventListener("pointerdown", outside);
+    };
   }, [preview]);
   const bind: Bind = (name) => {
     const src = images?.[name];
@@ -46,12 +51,15 @@ function useCardPreview(images: Record<string, string> | null | undefined): { bi
       "aria-label": `${name} (show card)`,
       onPointerEnter: (e) => { if (e.pointerType === "mouse") setPreview({ src, name, x: e.clientX, y: e.clientY }); },
       onPointerMove: (e) => { if (e.pointerType === "mouse") setPreview({ src, name, x: e.clientX, y: e.clientY }); },
-      onPointerLeave: () => setPreview(null),
-      onPointerDown: (e) => {
+      // a finger "leaves" the moment it lifts, so only a mouse closes the card by leaving
+      onPointerLeave: (e) => { if (e.pointerType === "mouse") setPreview(null); },
+      // on lift, not on touch: a finger that starts a scroll never gets here
+      onPointerUp: (e) => {
         if (e.pointerType !== "mouse") setPreview((p) => (p?.src === src ? null : { src, name, x: e.clientX, y: e.clientY }));
       },
       onFocus: (e) => { if (e.currentTarget.matches(":focus-visible")) setPreview(atEl(e.currentTarget)); },
-      onBlur: () => setPreview(null),
+      // tapping another card blurs this one after that card has opened: close only our own
+      onBlur: () => setPreview((p) => (p?.src === src ? null : p)),
       onKeyDown: (e) => {
         if (e.key === "Escape") setPreview(null);
         else if (e.key === "Enter" || e.key === " ") {
@@ -132,7 +140,7 @@ function Head({ d }: { d: DeckPageData }) {
 const KEEP_CAPS = new Set(["ETB", "LTB", "MV", "CMC", "P/T", "GC", "AA", "X", "EOT"]);
 function emph(text: string) {
   return text.split(/\b([A-Z]{2,}(?:\/[A-Z]+)?)\b/).map((p, i) =>
-    i % 2 && !KEEP_CAPS.has(p) && !/\d/.test(p) ? <strong key={i}>{p.toLowerCase()}</strong> : p);
+    i % 2 && !KEEP_CAPS.has(p) && !/\d/.test(p) ? <strong key={i}>{p.toLowerCase()}</strong> : <Fragment key={i}>{mana(p)}</Fragment>);
 }
 
 /** How a ruling's bold lead runs into its note: a full stop or bracket needs only a space. */
@@ -150,7 +158,7 @@ function HowItWins({ d }: { d: DeckPageData }) {
   const note = d.killTree?.pod?.note;
   return (
     <Section id="kills" title="How it wins" tone="wins">
-      {d.idea && <p className={a.lead}>{d.idea}</p>}
+      {d.idea && <p className={a.lead}>{mana(d.idea)}</p>}
       {note && <p className={a.engine}><b>Worth knowing.</b> {brk(note)}</p>}
       <ol className={a.lines}>
         {d.briefKills.map((l, i) => (
@@ -164,7 +172,7 @@ function HowItWins({ d }: { d: DeckPageData }) {
                 <span className={a.lineWhen}>When it wins this way:</span> <Turns text={l.clock} />
               </p>
             )}
-            <p className={a.lineText}>{l.line}</p>
+            <p className={a.lineText}>{mana(l.line)}</p>
           </li>
         ))}
       </ol>
@@ -177,7 +185,7 @@ function HowToBeat({ d }: { d: DeckPageData }) {
   return (
     <Section id="beat" title="How to beat it" aside="when it's across the table" tone="beat">
       <ul className={a.beatList}>
-        {d.beat.map((b, i) => <li key={i}>{b}</li>)}
+        {d.beat.map((b, i) => <li key={i}>{mana(b)}</li>)}
       </ul>
     </Section>
   );
@@ -544,7 +552,7 @@ function LabNotes({ d, open, setOpen, bind }: { d: DeckPageData; open: boolean; 
 // section ids (on the page) and their nav labels; each has its own address,
 // #/decks/<slug>/<id>, so a section can be linked directly
 const NAV = [
-  ["kills", "Wins"], ["beat", "Beat it"], ["decklist", "List"], ["rulings", "Rulings"], ["mulligan", "Mulligan"],
+  ["kills", "Wins"], ["beat", "Beat it"], ["rulings", "Rulings"], ["decklist", "List"], ["mulligan", "Mulligan"],
 ];
 // ids inside the folded Lab notes: linking to one opens them
 const LAB_IDS = new Set(["lab", "clock", "build", "ladder"]);
@@ -628,8 +636,6 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
         <HowItWins d={d} />
         <HowToBeat d={d} />
       </div>
-      <Decklist d={d} bind={bind} />
-
       {d.rulings.length > 0 && (
         <Section id="rulings" title="Rulings" aside="the ones that decide games">
           <ul className={a.rulings}>
@@ -646,8 +652,10 @@ export function DeckPage({ slug, section }: { slug: string; section: string | nu
         </Section>
       )}
 
+      <Decklist d={d} bind={bind} />
+
       <Section id="mulligan" title="Mulligan" aside="what to keep">
-        <p className={a.p}>{d.mull.strategy}</p>
+        <p className={a.p}>{mana(d.mull.strategy)}</p>
         <MulliganTrainer d={d} bind={bind} />
       </Section>
 

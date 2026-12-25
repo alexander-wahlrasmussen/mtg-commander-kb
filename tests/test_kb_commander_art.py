@@ -44,3 +44,11 @@ def test_baked_roster_and_deck_pages_agree():
         assert row["art"] and row["art"]["artist"], row["slug"]
         assert row["art"] == page["art"], row["slug"]
         assert (row["bracket"], row["gcMax"]) == (page["bracket"], page["gcMax"]), row["slug"]
+
+
+def test_a_single_colour_label_is_a_word_not_a_letter():
+    """Compare showed "W" and "R" for mono-colour decks."""
+    assert kb.colour_name("W") == "Mono-white"
+    assert kb.colour_name("R") == "Mono-red"
+    assert kb.colour_name("Rakdos") == "Rakdos"
+    assert kb.colour_name("Colorless") == "Colorless"

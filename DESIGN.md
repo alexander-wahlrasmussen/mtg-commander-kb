@@ -141,7 +141,7 @@ components:
 
 **Creative North Star: "The Shelf"**
 
-Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from that painting. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.
+Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from the commander. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.
 
 It is read at arm's length, on a phone, in a dim room, in the middle of a game. Legibility comes first and the look gives way to it.
 
@@ -203,7 +203,7 @@ The serif at 700 to 750, slightly tightened, gives names the weight of print on 
 
 Phone first. Content sits in a 1320px column with a 20px gutter (36px from 760px), and the logo, deck title and body share the same left edge. The shelf goes from full-width rows with the painting on the left (phones) to three columns at 860px and four at 1140px. On a phone the deck head puts the painting on top; on desktop it bleeds off the right edge.
 
-On phones the site header scrolls away on deck pages and only the section tabs stay. Compare becomes labelled stacked rows under 900px, with a sort menu. Lab tables scroll sideways inside themselves; the page never does.
+On phones the site header scrolls away on deck pages and only the section tabs stay. Compare becomes labelled stacked rows under 980px, with a sort menu. Lab tables scroll sideways inside themselves; the page never does.
 
 ## Elevation & Depth
 
@@ -230,22 +230,23 @@ The one dyed panel in the body, so the opponent's side is found at a glance.
 At least 48px tall on pod pages. The primary button is bone on dark and appears once per view. The chosen segment is filled with the dye.
 
 ### Decklist
-38px rows in columns by role or type, with a mana curve. Card names show the card on hover, tap or keyboard focus. Game Changers carry a "GC" pill.
+38px rows in columns by role or type, with a mana curve. A card shows on hover, tap (the whole row) or keyboard focus, and a tapped card stays until the next tap or scroll. Rulings come before the list, so nobody scrolls past 100 cards to settle a rule. Game Changers carry a "GC" pill.
 
 ### Charts
 Hand-drawn SVG. Lines have a crosshair tooltip. More than eight series draw in grey and the reader picks which to colour. On phones, bar labels sit above their bars.
 
 ### Motion
-State changes only: 200 to 250ms colour, 600ms painting scale. `prefers-reduced-motion` removes them.
+One entrance: a deck page's painting uncovers over 700ms as it opens. Everything else is a state change: 200 to 250ms colour, 600ms painting scale. `prefers-reduced-motion` removes them.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** build a deck's surfaces from dyeProps(slug, pips), or dyePage while its page is open.
-- **Do** pick a new deck's dye by eye from its painting, add it to DYE in podKit.tsx, and keep alphabetical neighbours apart. Without one it falls back to its colour identity.
+- **Do** pick a new deck's dye from the commander itself (skin, armour, clothes, fire), not from the background, and add it to DYE in podKit.tsx. Matching the commander matters more than differing from other decks. Without one it falls back to its colour identity.
 - **Do** put text only in text or text-2 on a dye; text-3 is for the ground and raised tones.
 - **Do** keep every pod-page control at least 48px tall and decklist rows at 38px.
 - **Do** hot-link art and mana symbols from Scryfall and credit the artist.
+- **Do** draw mana codes in rules text as symbols, with mana() from podKit.tsx.
 - **Do** say in words what a colour says: verdicts and states carry a label.
 
 ### Don't:

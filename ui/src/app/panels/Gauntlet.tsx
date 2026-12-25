@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Slider, SegmentedControl, Badge, Card, BarChart, LineChart, StatTable } from "../../components";
 import type { Column } from "../../components";
-import { getGauntlet } from "../data";
+import { getGauntlet, mode } from "../data";
 import type { GauntletData, GauntletRow } from "../data";
 import { useDebouncedData, kfmt } from "../hooks";
 import L from "../App.module.css";
@@ -46,7 +46,7 @@ export function Gauntlet() {
         <Slider label="Abolisher P(out)" value={a} min={0} max={1} step={0.05} display={a.toFixed(2)} onChange={setA} />
         <SegmentedControl aria-label="pod speed" options={podOpts} value={pod} onChange={setPod} />
         <SegmentedControl aria-label="win condition" options={strictOpts} value={strict} onChange={setStrict} />
-        <Slider label="Trials" value={trials} min={2000} max={60000} step={2000} display={kfmt(trials)} onChange={setTrials} />
+        {!mode.static && <Slider label="Trials" value={trials} min={2000} max={60000} step={2000} display={kfmt(trials)} onChange={setTrials} />}
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>
         </div>

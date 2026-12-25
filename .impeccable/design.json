@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-24T14:09:50+00:00",
+  "generatedAt": "2026-12-25T07:47:47+00:00",
   "title": "Design System: The Pod Gauntlet",
   "extensions": {
     "colorMeta": {
@@ -189,7 +189,7 @@
       },
       {
         "name": "compare-table",
-        "value": "900px"
+        "value": "980px"
       },
       {
         "name": "shelf-4",
@@ -241,7 +241,7 @@
   ],
   "narrative": {
     "northStar": "The Shelf",
-    "overview": "Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from that painting. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.",
+    "overview": "Every deck is a box on a shelf, wrapped in its commander's painting and dyed one colour taken from the commander. The home page is the shelf. Opening a box dyes the whole interface: header, page, panels, scrollbar and the phone's browser bar. The painting and the dye carry the personality, so everything else stays quiet.",
     "keyCharacteristics": [
       "The commander's painting is the only picture, and it is always large enough to recognise.",
       "One dye per deck: a hue and a strength. Every surface tone derives from it at a fixed lightness.",
@@ -284,10 +284,11 @@
     ],
     "dos": [
       "Do build a deck's surfaces from dyeProps(slug, pips), or dyePage while its page is open.",
-      "Do pick a new deck's dye by eye from its painting, add it to DYE in podKit.tsx, and keep alphabetical neighbours apart. Without one it falls back to its colour identity.",
+      "Do pick a new deck's dye from the commander itself (skin, armour, clothes, fire), not from the background, and add it to DYE in podKit.tsx. Matching the commander matters more than differing from other decks. Without one it falls back to its colour identity.",
       "Do put text only in text or text-2 on a dye; text-3 is for the ground and raised tones.",
       "Do keep every pod-page control at least 48px tall and decklist rows at 38px.",
       "Do hot-link art and mana symbols from Scryfall and credit the artist.",
+      "Do draw mana codes in rules text as symbols, with mana() from podKit.tsx.",
       "Do say in words what a colour says: verdicts and states carry a label."
     ],
     "donts": [

@@ -216,11 +216,14 @@ _COLOR_WORD = {"W": "white", "U": "blue", "B": "black", "R": "red", "G": "green"
 def colour_name(label):
     """A colour label the pod can read. Guild/shard names and Colorless pass through; a raw
     letter string ('WUBG', from Deck_Index) becomes a name: four colours are named by the
-    one they leave out ("Four-colour, no red"), five are "Five-colour" (critique F25)."""
+    one they leave out ("Four-colour, no red"), five are "Five-colour" (critique F25), and
+    one is "Mono-white"."""
     key = (label or "").strip()
     if not key or key.lower() in ("colorless", "colourless"):
         return key
     pips = _label_pips(key)
+    if len(key) == 1 and len(pips) == 1:
+        return f"Mono-{_COLOR_WORD[pips[0]]}"
     if len(pips) == 5:
         return "Five-colour"
     if len(pips) == 4:

@@ -117,7 +117,7 @@
 .manaBtn[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tone); }
 .manaBtn:hover { opacity: 1; }
 .abRow { border-bottom: 1px solid var(--line); }
-.abHead { display: grid; grid-template-columns: 34px 112px minmax(0, 1fr) 112px 140px 104px 92px 10px; align-items: center; gap: 14px; width: 100%; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.abHead { display: grid; grid-template-columns: 34px 112px minmax(0, 1fr) 112px 140px 124px 92px 10px; align-items: center; gap: 14px; width: 100%; padding: 11px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
 @media (hover: hover) { .abHead:hover { background: var(--raised); } }
 .abRank { color: var(--text-3); text-align: right; }
 .abQuick { color: var(--text-2); font-size: var(--fs-sm); text-align: right; white-space: nowrap; }

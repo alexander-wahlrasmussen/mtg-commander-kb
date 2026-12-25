@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Slider, SegmentedControl, Badge, Card, EmptyState, Heatmap } from "../../components";
-import { getLocks } from "../data";
+import { getLocks, mode } from "../data";
 import type { LocksData } from "../data";
 import { track } from "../inflight";
 import { kfmt } from "../hooks";
@@ -56,7 +56,7 @@ export function Locks() {
         <Slider label="Pod removes lock /turn" value={r} min={0} max={1} step={0.05} display={r.toFixed(2)} onChange={setR} />
         <SegmentedControl aria-label="win condition" options={strictOpts} value={strict} onChange={setStrict} />
         <SegmentedControl aria-label="pod speed" options={podOpts} value={pod} onChange={setPod} />
-        <Slider label="Trials" value={trials} min={500} max={8000} step={500} display={kfmt(trials)} onChange={setTrials} />
+        {!mode.static && <Slider label="Trials" value={trials} min={500} max={8000} step={500} display={kfmt(trials)} onChange={setTrials} />}
         <button className={L.run} onClick={run}>Run lock sweep</button>
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>

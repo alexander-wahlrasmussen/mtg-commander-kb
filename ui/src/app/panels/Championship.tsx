@@ -85,8 +85,8 @@ export function Championship() {
   return (
     <div>
       <div className={L.controls}>
-        <Slider label="Playoff trials" value={trials} min={2000} max={60000} step={1000} display={kfmt(trials)} onChange={setTrials} />
-        <Slider label="Season trials" value={season} min={5000} max={120000} step={5000} display={kfmt(season)} onChange={setSeason} />
+        {!mode.static && <Slider label="Playoff trials" value={trials} min={2000} max={60000} step={1000} display={kfmt(trials)} onChange={setTrials} />}
+        {!mode.static && <Slider label="Season trials" value={season} min={5000} max={120000} step={5000} display={kfmt(season)} onChange={setSeason} />}
         <Slider label="T_grind" value={tg} min={6} max={14} step={1} display={String(tg)} onChange={setTg} />
         <SegmentedControl aria-label="pending swaps" options={swapOpts} value={swapped} onChange={setSwapped} />
         <button className={L.run} onClick={run}>Run the tournament</button>

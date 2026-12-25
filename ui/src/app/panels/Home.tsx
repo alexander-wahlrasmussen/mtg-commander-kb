@@ -17,8 +17,8 @@ function Turns({ decap, table }: { decap: string | null; table: string | null })
   return (
     <span className={a.boxTurns} role="img"
           aria-label={`kills one player ${decap ?? "unknown"}, kills the table ${table ?? "unknown"}`}>
-      {splitTurn(decap) && <span><b>{decap}</b> player</span>}
-      {splitTurn(table) && <span><b>{table}</b> table</span>}
+      {splitTurn(decap) && <span>Kills one <b>{decap}</b></span>}
+      {splitTurn(table) && <span>all <b>{table}</b></span>}
     </span>
   );
 }
@@ -35,9 +35,9 @@ export function Home() {
       <header className={a.intro}>
         <h1 className={a.pageTitle}>{decks.length} decks. Pick one.</h1>
         <p className={a.lede}>
-          Each deck page has how it wins, how to beat it, the full list and the rulings worth
-          knowing. The two figures are the turns it kills one player and the whole table in
-          simulated games; <a href={tabHref("decks")}>Compare</a> sorts them side by side.
+          See how each deck wins, how to beat it, its key rulings and the full list. Kill turns
+          come from simulated games. <a href={tabHref("decks")}>Compare</a> puts every deck in
+          one table.
         </p>
       </header>
 

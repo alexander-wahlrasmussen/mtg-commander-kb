@@ -1,37 +1,37 @@
 // Shared pieces of the shelf: each deck's dye, its commander's painting, the mana
 // symbols, and the turn figures.
 import { useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Art } from "./data";
 import a from "./pod.module.css";
 
 const COLOUR_WORD: Record<string, string> = { W: "white", U: "blue", B: "black", R: "red", G: "green", C: "colorless" };
 
-/** Each deck's dye, picked by eye from its commander's painting: OKLCH hue, strength,
- *  and where the face sits across the painting (%), for narrow crops. A deck that isn't
- *  here still works: its dye falls back to its colour identity. Neighbours in the
- *  alphabet should differ, since that is the order of the shelf. */
-const DYE: Record<string, [h: number, c: number, faceX?: number]> = {
+/** Each deck's dye: OKLCH hue, strength, and where the face sits across and down the
+ *  painting (%), for narrow crops. The colour comes from the commander itself (skin, armour,
+ *  clothes, fire), not from the sky or room behind it; two decks may share a colour if their
+ *  commanders do. A deck that isn't here still works: it falls back to its colour identity. */
+const DYE: Record<string, [h: number, c: number, faceX?: number, faceY?: number]> = {
   collateral_damage: [52, 0.075, 42],
-  creative_destruction: [318, 0.105, 30],
-  croak_and_dagger: [155, 0.07, 58],
-  crystal_sickness: [252, 0.06, 55],
-  curse_of_the_scarab: [92, 0.05, 42],
+  creative_destruction: [172, 0.075, 30],
+  croak_and_dagger: [128, 0.065, 58],
+  crystal_sickness: [248, 0.055, 55],
+  curse_of_the_scarab: [268, 0.055, 42],
   dark_lords_army: [40, 0.115, 50],
-  eldrazi_stampede: [292, 0.04, 52],
+  eldrazi_stampede: [284, 0.065, 52],
   exiles_return: [26, 0.12, 42],
-  forced_liquidation: [212, 0.075, 34],
+  forced_liquidation: [18, 0.115, 34],
   foreign_aid: [78, 0.085, 62],
-  genome_project: [274, 0.095, 52],
-  gold_standard: [108, 0.07, 42],
+  genome_project: [270, 0.095, 52],
+  gold_standard: [60, 0.09, 42, 0],
   grand_design: [300, 0.11, 48],
   lightning_war: [240, 0.11, 56],
-  lorehold_spirits: [68, 0.06, 50],
-  mass_production: [354, 0.09, 56],
+  lorehold_spirits: [44, 0.07, 50],
+  mass_production: [8, 0.085, 56],
   bumbleflower: [132, 0.065, 54],
-  radiation_sickness: [190, 0.06, 46],
+  radiation_sickness: [338, 0.06, 46],
   replication_crisis: [230, 0.09, 62],
-  zero_sum_game: [12, 0.085, 36],
+  zero_sum_game: [292, 0.055, 36],
 };
 const PIP_DYE: Record<string, [number, number]> = {
   W: [85, 0.06], U: [245, 0.1], B: [305, 0.05], R: [30, 0.12], G: [148, 0.08], C: [80, 0.02],
@@ -72,7 +72,8 @@ export function Painting({ slug, art, eager }: { slug: string; art?: Art | null;
   return (
     <img className={a.painting} src={art.src} alt="" width={626} height={457}
          loading={eager ? "eager" : "lazy"} decoding="async" onError={() => setFailed(true)}
-         style={{ objectPosition: `${DYE[slug]?.[2] ?? 50}% 20%` }} />
+         style={{ objectPosition: `${DYE[slug]?.[2] ?? 50}% ${DYE[slug]?.[3] ?? 20}%`,
+                  transformOrigin: DYE[slug]?.[3] === 0 ? "50% 0%" : undefined }} />
   );
 }
 
@@ -93,6 +94,18 @@ export function ManaPips({ letters, large }: { letters: string[]; large?: boolea
       ))}
     </span>
   );
+}
+
+const symbolName = (s: string) =>
+  COLOUR_WORD[s] ? `${COLOUR_WORD[s]} mana` : s === "T" ? "tap" : s === "E" ? "energy" : /^\d+$/.test(s) ? `${s} mana` : s;
+
+/** Rules text with its mana codes ("{2}{G}", "{T}") drawn as Magic's symbols. */
+export function mana(text: string): ReactNode {
+  if (!text.includes("{")) return text;
+  return text.split(/\{([0-9]{1,2}|[WUBRGCXTES](?:\/[WUBRGP])?)\}/).map((part, i) => (i % 2
+    ? <img key={i} className={a.sym} src={`https://svgs.scryfall.io/card-symbols/${part.replace("/", "")}.svg`}
+           alt={symbolName(part)} width={18} height={18} />
+    : part));
 }
 
 /** "T8" -> 8 (the figure), keeping any lead like ">" for ">T12". */

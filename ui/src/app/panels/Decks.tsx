@@ -26,6 +26,7 @@ const SORTS: { key: string; label: string; num?: boolean; cmp: (a: Deck, b: Deck
   { key: "plays", label: "Plays as", cmp: (a, b) => (a.archetype || "~").localeCompare(b.archetype || "~") },
   { key: "decap", label: "Kills one player", num: true, cmp: (a, b) => byTurn(a.decap) - byTurn(b.decap) },
   { key: "table", label: "Kills the table", num: true, cmp: (a, b) => byTurn(a.table) - byTurn(b.table) },
+  { key: "bracket", label: "Bracket", num: true, cmp: (a, b) => (a.bracket ?? 9) - (b.bracket ?? 9) },
   { key: "gc", label: "Game Changers", num: true, cmp: (a, b) => (b.gc ?? -1) - (a.gc ?? -1) },
 ];
 
@@ -119,6 +120,7 @@ export function Decks() {
               <td data-label="Plays as">{d.archetype || "—"}</td>
               <td data-label="Kills one player" className={`${s.num} ${s.turn}`}>{d.decap ?? "—"}</td>
               <td data-label="Kills the table" className={`${s.num} ${s.turn}`}>{d.table ?? "—"}</td>
+              <td data-label="Bracket" className={s.num}>{d.bracket ?? "—"}</td>
               <td data-label="Game Changers" className={s.num}>{d.gc == null ? "—" : `${d.gc} of ${d.gcMax}`}</td>
             </tr>
           ))}

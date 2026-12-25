@@ -5,7 +5,7 @@
 // a deck's H&K column can sit 20-45pp below its Acererak column.
 import { useState } from "react";
 import { SegmentedControl, Slider, Badge, Card, Heatmap } from "../../components";
-import { getMatchup } from "../data";
+import { getMatchup, mode } from "../data";
 import type { MatchupData } from "../data";
 import { useDebouncedData, kfmt } from "../hooks";
 import L from "../App.module.css";
@@ -42,7 +42,7 @@ export function Matchups() {
     <div>
       <div className={L.controls}>
         <SegmentedControl aria-label="win condition" options={strictOpts} value={strict} onChange={setStrict} />
-        <Slider label="Trials" value={trials} min={2000} max={40000} step={2000} display={kfmt(trials)} onChange={setTrials} />
+        {!mode.static && <Slider label="Trials" value={trials} min={2000} max={40000} step={2000} display={kfmt(trials)} onChange={setTrials} />}
         <div className={L.statusRight}>
           <Badge variant={status.variant}>{status.text}</Badge>
         </div>

@@ -86,7 +86,11 @@
   color: var(--text-3);
   font: 15px/1.55 var(--ui);
 }
-.foot a { color: var(--text-2); }
+.foot a { color: var(--text); padding: 14px 10px; margin: 0 -10px; }   /* a 48px target inside a line of text */
+.skip { position: fixed; z-index: 80; top: 8px; left: 8px; height: var(--tap); padding: 0 18px; border: 0; border-radius: var(--radius-sm); background: var(--text); color: var(--ground); font: 600 16px var(--ui); transform: translateY(-80px); }
+.skip:focus { transform: none; }
+main:focus { outline: none; }
+.sym { display: inline-block; width: 1.02em; height: 1.02em; margin: 0 0.06em; vertical-align: -0.14em; }
 .loading { padding: 48px var(--gutter); color: var(--text-2); font: 16px var(--ui); }
 .main .loading { padding-inline: 0; }
 
@@ -191,15 +195,16 @@
 .rowCmdr { display: block; margin-top: 2px; font-size: 15px; color: var(--text-2); }
 .colours { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
 
-@media (max-width: 1100px) {
+@media (max-width: 1160px) {
   .table th.num { white-space: normal; padding-left: 10px; }
   .table th, .table td { padding-right: 12px; }
   .rowDeck { grid-template-columns: 76px 1fr; gap: 13px; }
   .rowArt { height: 50px; }
 }
-@media (max-width: 899px) {
+@media (max-width: 979px) {
   .sortPhone { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; font: 16px var(--ui); color: var(--text-2); }
   .sortPhone select {
+    min-width: 0;
     flex: 1;
     max-width: 280px;
     min-height: var(--tap);
@@ -301,6 +306,8 @@
   .barLab .brand span { display: none; }   /* three tabs: the mark alone leads home */
 }
 
+@media (max-width: 374px) { .brand span { display: none; } }   /* no room for the name beside the tabs */
+
 /* sections */
 .body { max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter); }
 .section { margin-top: 44px; }
@@ -394,6 +401,11 @@
 
 /* a card name that shows its card: the line above the list says so, hover and focus confirm it */
 .deck [data-card] { cursor: zoom-in; text-underline-offset: 0.25em; }
+/* touch: the whole row is the target, not just the words */
+@media (hover: none) {
+  .cards li, .cmdr { position: relative; }
+  .cards [data-card]::after, .cmdrName[data-card]::after { content: ""; position: absolute; inset: 0; }
+}
 @media (hover: hover) { .cards [data-card]:hover, .cmdrName[data-card]:hover { text-decoration: underline 1px; } }
 .preview {
   position: fixed;

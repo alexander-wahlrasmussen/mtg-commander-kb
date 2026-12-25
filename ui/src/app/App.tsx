@@ -125,6 +125,8 @@ export function App() {
 
   return (
     <>
+      {/* a button, not an #anchor: the address's # belongs to the router */}
+      <button type="button" className={a.skip} onClick={() => document.querySelector("main")?.focus()}>Skip the menu</button>
       <ProgressBar active={busy} />
       <header ref={headerRef} data-shell="" className={`${a.bar} ${deck ? a.barDeck : inLab ? a.barLab : ""}`}>
         <div className={a.barRow}>
@@ -142,7 +144,7 @@ export function App() {
       </header>
 
       {inLab ? (
-        <main className={styles.main}>
+        <main className={styles.main} tabIndex={-1}>
           {!ownHeading && (
             <div className={styles.heading}>
               <h1 className={styles.h1}>{tab === "lab" ? "The Lab" : LAB_PAGES.find((t) => t.id === tab)?.label}</h1>
@@ -162,7 +164,7 @@ export function App() {
           {tab === "wishlist" && !mode.static && <Wishlist />}
         </main>
       ) : (
-        <main className={deck ? a.mainDeck : a.main}>
+        <main tabIndex={-1} className={deck ? a.mainDeck : a.main}>
           {deck ? <DeckPage key={deck} slug={deck} section={section} /> : tab === "decks" ? <Decks /> : <Home />}
         </main>
       )}
@@ -171,9 +173,10 @@ export function App() {
         <footer className={styles.discipline}>
           <strong>Read shapes, not decimals.</strong> Clock curves are unblocked goldfish ceilings;
           disruption is availability, not effectiveness; the durability tiebreak and T_grind are
-          judgment. Roster, clocks and scores are read from the knowledge base; the sim tabs run the
-          live lab stack.
-          {mode.static && mode.manifest?.generated && <> Static build, precomputed {mode.manifest.generated}.</>}
+          judgment. Roster, clocks and scores are read from the knowledge base.{" "}
+          {mode.static
+            ? <>The simulations here were run ahead of time{mode.manifest?.generated && <>, on {mode.manifest.generated}</>}.</>
+            : "The simulations run live."}
         </footer>
       ) : (
         <footer className={a.foot}>
