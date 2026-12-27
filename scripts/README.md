@@ -101,6 +101,7 @@ The per-deck tables below give the full mapping.
 |---|---|
 | Insider Trading (Yuriko) | `yrk_clock_lab.py` |
 | Forced Liquidation (Kefka — internal burn) | `kfk_clock_lab.py` |
+| Kefka combo (external budget list, vs Forced Liquidation) | `kefka_combo_lab.py` (`--mode stress`: one combo off, extra mana, counterspell held, colours) |
 | Winota, Joiner of Forces | `winota_clock_lab.py` |
 
 ## Removed labs (still in git history)

@@ -352,6 +352,8 @@ EXTRA_COMMANDERS = {
     # prefix invariant (an active stem may not also be an EXTRA key).
     "clive-external": "Clive, Ifrit's Dominant",
     "kefka-external": "Kefka, Court Mage",
+    # 2026-12-27 external budget Kefka combo list (decks/considering/), lab kefka_combo_lab.py
+    "kefka-combo-ext": "Kefka, Court Mage",
     # 2026-06-14 Hashaton benchmark (decks/considering/) — Esper Thoracle variant
     "hashaton-thoracle": "Hashaton, Scarab's Fist",
     # 2026-06-25 Urza mono-U artifact combo-control candidate (decks/considering/)
