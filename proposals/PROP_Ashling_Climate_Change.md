@@ -43,11 +43,11 @@ The four-drops are the engine: 20 in the owned list, 18 in the upgraded one. **K
 | Table dead by T8, two mana kept up | 58% | **78%** |
 | Table dead by T8, 80% of attacks blocked | 38% | **76%** |
 | Table dead by T8, 30% answers | 20% | **40%** |
-| Measured pod, first kill (rank among 20 decks) | 86% (8th) | **89% (4th)** |
-| Measured pod, whole table | 77% (7th) | **85% (3rd)** |
+| Measured pod, first kill (rank among 20 decks) | 86% (9th) | **89% (5th)** |
+| Measured pod, whole table | 77% (8th) | **85% (4th)** |
 | Worst pod matchup, first kill: Hidetsugu and Kairi | 69% | **75%** |
 | Ur-Dragon race | 94% | **96%** |
-| Four-player games against our own decks (25% is even) | 27% (9th) | **42% (4th)** |
+| Four-player games against our own decks (25% is even) | 24% (10th) | **40% (5th)** |
 
 The curve, from `scripts/ash_fair_lab.py --trials 12000 --seed 31`:
 
@@ -59,7 +59,7 @@ The curve, from `scripts/ash_fair_lab.py --trials 12000 --seed 31`:
 Differences under about 2 points are noise.
 
 - **The buys mostly add resilience.** With 80% of attacks blocked, the owned list falls to a T9 table kill, while the upgraded one stays at T7.
-- **Our three fastest decks stay ahead** in the four-player games: Foreign Aid, Gold Standard and Collateral Damage. The Grand Design is left out of that field because it is coming apart.
+- **Four of our decks stay ahead** in the four-player games: Foreign Aid, Gold Standard, Collateral Damage and the rebuilt Creative Destruction, though the last two are about level with the upgraded list. The Grand Design is left out of that field because it is coming apart.
 
 **What these labs cannot see:**
 - The 30% answer rate is a guess. Each turn, the first spell with mana value 5 or more is countered 30% of the time.
