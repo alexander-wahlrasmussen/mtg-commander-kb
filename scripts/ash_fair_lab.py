@@ -88,7 +88,9 @@ OTHER = {"Ashling's Command", "Inspired Tinkering", "Abstract Performance", "Sea
          "Summon: Esper Valigarmanda", "Pinnacle Monk", "Insurrection", "Commence the Endgame", "Rapturous Moment",
          "Mana Geyser", "Inner Fire", "Desolation of Smaug", "Nezahal, Primal Tide", "Cityscape Leveler",
          "Shadow of the Second Sun", "Trumpeting Carnosaur", "Combustible Gearhulk", "Archaeomancer",
-         "Dance with Calamity", "Goldspan Dragon"}
+         "Dance with Calamity", "Goldspan Dragon", "Jeska's Will"}
+NONCREATURE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Shark Typhoon", "Tellah, Great Sage",
+               "Shantotto, Tactician Magician", "Thor, God of Thunder"}   # "whenever you cast a noncreature spell"
 FX = set(RAMP) | ENGINE | set(STEAL) | set(DRAWN) | TURN | OTHER
 XSPELL = {"Crackle with Power", "Jaya's Immolating Inferno", "Expansion // Explosion", "Comet Storm"}
 BEST = ["Omniscience", "Expropriate", "Apex of Power", "Mnemonic Deluge", "Aminatou's Augury", "Call Forth the Tempest",
@@ -120,7 +122,7 @@ class Fair(A.Game):
 
     def __init__(self, lib, rng, hold=0):
         super().__init__(lib, rng, hold)
-        self.off = self.NOCOMBO; self.countered = False
+        self.off = self.NOCOMBO; self.rolled = False; self.now = None; self.copying = False
         self.life = [40, 40, 40]; self.board = []; self.eng = []; self.grow = []
         self.decap = None; self.mv_cast = 0; self.nspell = 0; self.copy_next = 0; self.burden = 0
         self.since = {}; self.first_is = False; self.exiled = []; self.depth = 0; self.stolen = 0; self.cerb = []; self.pend = []
@@ -208,6 +210,7 @@ class Fair(A.Game):
         self.nspell += 1
         if self.T <= 5: self.mv_cast += mv
         for e in list(self.eng):
+            if self.now in CRE and e in NONCREATURE: continue
             if e == "Ovika, Enigma Goliath": self.tok(1, 0, 1, 0, mv)
             elif e == "Manaform Hellkite": self.tok(spent, 1, 1, 1)
             elif e == "Shark Typhoon": self.tok(mv, 1)
@@ -245,7 +248,7 @@ class Fair(A.Game):
         """Cast c without paying (nested free casts stop after six levels)."""
         if self.depth > 6: self.yard.append(c); return False
         self.depth += 1
-        self.oncast(A.MV.get(c, 0), 0, self.instant(c))
+        self.now = c; self.oncast(A.MV.get(c, 0), 0, self.instant(c)); self.now = None
         w = self.go(c)
         self.depth -= 1
         return w
@@ -257,10 +260,12 @@ class Fair(A.Game):
         if self.instant(c): self.first_is = True
         w = False
         for i in range(n + 1):
+            self.copying = i > 0
             if c in FX: self.effect(c)
             elif c in XSPELL or c in A.FINISH: pass
             elif i == 0 or c in A.BIG or c in A.TREASURE4 or c in A.DIG:
                 w = super().resolve_free(c) or w
+        self.copying = False
         if c in FX and self.instant(c) and c not in ("Karn's Temporal Sundering", "Mnemonic Deluge", "Spelltwine",
                                                       "Volcanic Vision", "Temporal Mastery", "Alrund's Epiphany"):
             self.yard.append(c)
@@ -321,7 +326,12 @@ class Fair(A.Game):
         if c in TURN: self.extra = min(2, self.extra + 1)
         if c == "Alrund's Epiphany": self.tok(1, 1, 0, 0, 2)
         elif c == "Galazeth Prismari": self.add((D,))
-        elif c == "Intellectual Offering": self.add([k for k in self.rocks][:8])
+        elif c == "Intellectual Offering":                  # untaps rocks: only the tapped ones gain
+            left = list(self.pool); out = []
+            for k in self.rocks[:8]:
+                if left[k] > 0: left[k] -= 1
+                else: out.append(k)
+            self.add(out)
         elif c == "Prophetic Bolt": self.hit(4)
         elif c == "Chandra, Hope's Beacon": self.add((D, D))
         elif c == "Ashling's Command": self.draw(2); self.add((D, D)); self.t_made += 2
@@ -356,7 +366,7 @@ class Fair(A.Game):
             if x:
                 self.yard.remove(x)
                 for _ in range(3 if c == "Mnemonic Deluge" else 1): self.again(x)
-        elif c == "Apex of Power": self.draw(7); self.add((D,) * 10) if self.depth == 0 else None
+        elif c == "Apex of Power": self.draw(7); self.add((D,) * 10) if self.depth == 0 and not self.copying else None
         elif c == "Soulfire Eruption": self.draw(5); self.hit(4, True)
         elif c == "Furygale Flocking": self.hit(6, True)
         elif c == "Magma Opus": self.hit(4); self.tok(4); self.draw(2)
@@ -364,10 +374,11 @@ class Fair(A.Game):
         elif c == "Commence the Endgame": self.draw(2); self.tok(len(self.hand))
         elif c == "Rapturous Moment": self.draw(3); self.discard(2); self.add((U, U, R, R, R))
         elif c == "Mana Geyser": self.add((R,) * (3 * max(1, min(6, T - 2))))
+        elif c == "Jeska's Will": self.add((R,) * 5); self.draw(3)       # a five-card hand, both modes
         elif c == "Inner Fire": self.add((R,) * len(self.hand))
         elif c == "Maximum Carnage": self.pend.append((T + 1, "mana")); self.pend.append((T + 2, "dmg"))
         elif c in ("Relm's Sketching", "Flash Photography", "Clever Impersonator", "Rite of Replication"):
-            e = [x for x in self.eng if x in CRE and x in RANK and x not in ("Zaffai and the Tempests",)]
+            e = [x for x in self.eng if x in CRE and x in RANK and "Legendary" not in A.TYPE.get(x, "")]   # legend rule
             if c != "Rite of Replication" and self.rocks.count(C) >= 3 and self.power < 12:
                 self.rocks += [C, C, C]; self.power += 3
                 if c != "Clever Impersonator": self.add((C, C, C))
@@ -389,8 +400,10 @@ class Fair(A.Game):
         A_ = A.MV.get(c, 0)
         if A_ == 4 and not free: self.four()
         hand_cast = "Sunbird's Invocation" in self.eng
-        if free: self.oncast(A_, 0, self.instant(c))
-        if A_ >= 5 and not self.countered and self.answered(): self.countered = True; self.yard.append(c); return False
+        if free: self.now = c; self.oncast(A_, 0, self.instant(c)); self.now = None
+        if A_ >= 5 and not self.rolled:
+            self.rolled = True                              # one roll a turn, on the first such spell
+            if self.answered(): self.yard.append(c); return False
         w = self.go(c)
         if hand_cast and A_:
             seen = [self.lib.pop() for _ in range(min(A_, len(self.lib)))]
@@ -404,7 +417,8 @@ class Fair(A.Game):
         g, u, r = COST[c]
         if c == "Furygale Flocking": g = max(0, g - sum(self.instant(x) for x in self.yard))
         if c == "Treasure Cruise": g = max(0, g - len(self.yard))
-        return self.cast(g, u, r, A.MV[c], spell=self.instant(c))
+        self.now = c; ok = self.cast(g, u, r, A.MV[c], spell=self.instant(c)); self.now = None
+        return ok
 
     def finish(self):
         """X spells: only when they kill someone, or with mana to burn."""
@@ -437,6 +451,8 @@ class Fair(A.Game):
             if any(c in A.ROCKS and A.ROCKS[c][3] >= 4 for c in H) and super().act(): return True
             for c in sorted(ramp, key=lambda c: -len(RAMP[c][0])):
                 if self.castable(c): self.mine(c); return True
+        if "Jeska's Will" in H and self.ash and T >= 3 and any(A.MV.get(x, 0) >= 4 for x in H) and self.castable("Jeska's Will"):
+            self.mine("Jeska's Will"); return True
         if A.MASTERY in H and (x := self.best_yard()) and A.MV.get(x, 0) >= 6 and self.cast(3, 0, 1, 4, True):
             H.remove(A.MASTERY); self.yard.remove(x); self.m.setdefault("big", T); self.m.setdefault("cheat", T); self.again(x)
             return True
@@ -461,7 +477,7 @@ class Fair(A.Game):
 
     def turn(self, T):
         self.T = T; self.used = set(); self.nspell = 0; self.first_is = False; self.bull = 0
-        self.countered = False
+        self.rolled = False
         if self.P: self.upkeep_answers()
         for b in self.board: b[2] = 1                      # untapped since last turn: can attack
         for k in self.grow: self.rocks.append(k)
@@ -469,7 +485,7 @@ class Fair(A.Game):
         self.copy_next = sum(n for t, n in self.cerb if t == T)
         for e in list(self.eng):
             if e in ("Struggle for Project Purity", "The Theorist, Jace Beleren"): self.draw(3)
-            elif e == "Consecrated Sphinx": self.draw(6)
+            elif e == "Consecrated Sphinx": self.draw(0 if self.extra_now else 6)
             elif e == "The One Ring": self.burden += 1; self.draw(self.burden)
             elif e == "Skyline Despot": self.tok(5, 1); self.draw(1)
             elif e == "Mind's Dilation": self.spin(5); self.spin(5)
@@ -477,12 +493,13 @@ class Fair(A.Game):
         for t, k in self.pend:
             if t == T and k == "dmg": self.hit(5, True)
         self.free_now = "Triple Triad" in self.eng
+        self.multi_used = True                              # One with the Multiverse is played in act()
         w = super().turn(T)
         if w: self.life = [0, 0, 0]; self.decap = self.decap or T; return True
         if self.free_now: self.pool = (0, 0, 0, 0); self.spin(99)
         # combat, after the first main phase
         p = sum(b[0] if b[1] else 0 for b in self.board if b[2]) + sum(b[0] for b in self.board if b[2] and not b[1]) // 2
-        if "Renegade Bull" in self.eng:
+        if "Renegade Bull" in self.eng and self.since.setdefault("Renegade Bull", T) < T:      # no haste
             p += self.bull; x = self.best_yard()
             if x: self.yard.remove(x); self.again(x)
         for e in [e for e in self.eng if e in ("Etali, Primal Storm", "Drakuseth, Maw of Flames", "Scourge of the Throne")]:
@@ -496,7 +513,10 @@ class Fair(A.Game):
         if "Chimil, the Inner Sun" in self.eng: self.spin(5)
         if "Wondrous Crucible" in self.eng and (x := self.best_yard()): self.yard.remove(x); self.again(x)
         if self.dead(): self.via = "damage"; return True
+        super().cleanup()
         return False
+
+    def cleanup(self): pass                                # hand size waits until after combat
 
 
 def setup(path, swaps):

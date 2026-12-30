@@ -36,8 +36,8 @@ import vs_dragon_roster_lab as dr
 
 pg, sm, dl = im.pg, im.sm, im.sm.dl
 ROOT = Path(__file__).parent.parent
-CAND = {"ash_owned": ("Ashling owned", "decks/considering/ashling-bigspells-owned-20261230.txt"),
-        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-20261230.txt")}
+CAND = {"ash_owned": ("Ashling owned", "decks/considering/ashling-bigspells-owned-v2-20261230.txt"),
+        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-v2-20261230.txt")}
 OUT_OF_FIELD = {"grand_design"}
 PROTECT = 0.40          # six counters, two of them free; the kill is damage from creatures and triggers
 GRID = [4, 5, 6, 7, 8, 9, 10, 11, 12]

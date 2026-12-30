@@ -335,7 +335,7 @@ class Game:
             self.bf.add(c)
             if c == DRAKE: self.refund()
         elif c in ROCKS: self.rocks += ROCKS[c][4]; self.add(ROCKS[c][4] if not ROCKS[c][5] else ())
-        elif c in TREASURE4: self.draw(2); self.treasure += 2; self.add((D, D)); self.yard.append(c)
+        elif c in TREASURE4: self.draw(2); self.t_made += 2; self.add((D, D)); self.yard.append(c)
         elif c in BODY: self.tokens += BODY[c][4]
         elif c in DIG: self.dig(c)
         elif c in TUTOR: self.tutor(c)
@@ -474,10 +474,12 @@ class Game:
             self.free_mana()
             if self.can_win(): return self.won()
             if not self.act(): break
-        # hand size
-        while len(self.hand) > 7: self.discard()
+        self.cleanup()
         self.treasure += self.leftover_treasure()
         return False
+
+    def cleanup(self):
+        while len(self.hand) > 7: self.discard()
 
     def leftover_treasure(self):
         return min(self.t_made, self.pool[D]) if self.t_made else 0
