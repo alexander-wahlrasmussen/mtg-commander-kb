@@ -40,7 +40,7 @@ Medians are one opponent dead / whole table dead.
 | Radiation Sickness | T7 / T10 | T7 / T10 | T7 / T10 | 61% → 59% | 45% / 52% |
 | Ms. Bumbleflower | T8 / T11 | T8 / T11 | T8 / T11 | 34% → 32% | 44% / 58% |
 | Mass Production | T7 / T10 | T7 / T10 | T7 / T10 | 58% → 57% | 0% / 23% |
-| Creative Destruction | T9 / T11 | T9 / T11 | T9 / T11 | 6% → 5% | 28% / 28% |
+| Creative Destruction (2026-12-30 rebuild) | T7 / T7 | T7 / T7 | T7 / T7 | 74% → 71% | 13% / 23% |
 | The Dark Lord's Army | T7 / T9 | T7 / T9 | T7 / T9 | 68% → 66% | 49% / 62% |
 | Curse of the Scarab | T8 / T10 | T8 / T10 | T8 / T10 | 37% → 37% | 45% / 52% |
 

@@ -65,6 +65,7 @@ The deck spends its first turns on ramp and extra land drops while creatures cha
 | Graveyard exiled on turn 6 | T7 / T7 | 27% | 62% | 86% | 97% |
 
 - **With opponents who remove, sweep, counter and race** (the lab's `pod` scenario, 6,000 games, 2026-12-30): the new list won 72% and the old one 47%. How often opponents have an answer is a judgment, so trust the gap more than the percentages.
+- **With 2 mana kept up** (`scripts/protected_clock.py`, 4,000 games, 2026-12-30): still T7 decap / T7 table, and 71% of games kill one player by T7 instead of 74%. Holding mana is cheap here. Having something to spend it on is not: an answer to a counterspell is in hand for 13% of kills.
 - **Against the pod model** (2026-12-30): 67% against the combo pod (`pod_gauntlet.py`), 45% in a random four-deck pod of this collection (`self_meta_lab.py`, 3rd of 20). This lab plays the deck's combos more fully than some other decks' labs do, which flatters it a little.
 
 -----
@@ -102,7 +103,7 @@ Lands in the graveyard are a resource here. Crucible of Worlds, Ramunap Excavato
 
 - **A creature wipe before Hearthhull is charged.** The lab's worst case: T7 becomes T9.
 - **No counterspells.** A combo that goes off on turn 6 has to be stopped by killing a piece in response, or by winning first. A Grand Abolisher in play turns off every instant on that player's turn.
-- **All-in at the end.** Zuran Orb leaves no lands. If the mass return is countered, the game is usually over.
+- **All-in at the end.** Zuran Orb leaves no lands. If the mass return is countered, the game is usually over, and Deflecting Swat is the only card that protects it.
 - **Lifegain.** Every 2 life an opponent gains costs one more sacrificed land, so a lifegain player may need a second mass return.
 
 -----

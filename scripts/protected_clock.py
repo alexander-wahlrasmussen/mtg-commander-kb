@@ -179,10 +179,25 @@ def make_kfk(lab, index, aliases):
     return lab.DECK, lib, _play_trial(lambda rng: lab.Trial(lib, rng, combo=True), lab.TURNS)
 
 
-def make_ws(lab, index, aliases):
-    lib, _ = lab.slc.load_parsed(lab.DECK_CD, index, aliases)
-    pw = lab.slc.load_powers([n for n, r in lib if "Creature" in r.get("type_line", "")])
-    return lab.DECK_CD, lib, _play_trial(lambda rng: lab.Trial(lib, rng, pw), lab.TURNS)
+def make_cd(lab, index, aliases):
+    path = ROOT / lab.LISTS[0]                     # the active list
+    lib = lab.load(lab.LISTS[0], index, aliases)
+    pw, untap = lab.powers_of([lib]), lab.Goldfish.untap
+
+    def held(self, endless=False):                 # this lab has its own untap step: lands and
+        untap(self, endless)                       # rocks only, so saved Treasures stay spendable
+        self.turns = getattr(self, "turns", 0) + 1
+        self.avail -= HOLD(self.turns, self.avail)
+    lab.Goldfish.untap = held
+
+    def play(rng):
+        t = lab.Trial(lib, rng.getrandbits(48), pw, "gold")       # it seeds its own shuffle
+        for T in range(1, lab.TURNS + 1):
+            t.turn(T)
+            if t.table:
+                break
+        return t.decap, t.table
+    return path, lib, play
 
 
 def make_mp(lab, index, aliases):
@@ -311,7 +326,7 @@ ADAPTERS = {                                       # registry slug -> make(lab, 
     "lorehold_spirits": make_lor, "exiles_return": make_er, "zero_sum_game": make_wb,
     "curse_of_the_scarab": make_cos, "bumbleflower": make_bmf, "eldrazi_stampede": make_zhu,
     "dark_lords_army": make_dla, "lightning_war": make_lw, "grand_design": make_gd,
-    "croak_and_dagger": make_glarb, "forced_liquidation": make_kfk, "creative_destruction": make_ws,
+    "croak_and_dagger": make_glarb, "forced_liquidation": make_kfk, "creative_destruction": make_cd,
     "mass_production": make_mp, "gold_standard": make_hob, "afterlife_insurance": make_braids,
     "foreign_aid": lambda *a: make_bps(*a, key="dack"),
     "collateral_damage": lambda *a: make_bps(*a, key="goblin_owned_gc"),
