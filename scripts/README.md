@@ -64,6 +64,7 @@ The per-deck tables below give the full mapping.
 | `pod_championship.py` | Crown a champion of the 16 active decks. |
 | `self_meta_lab.py` | Quantify the self-meta ranking (roster as its own field). |
 | `delay_lab.py` | Answer-availability ("counter-clock") vs the pod's combo turn. |
+| `protected_clock.py` | Every deck's kill clock replayed with 1–2 mana kept up to protect the win, beside the goldfish; `--write` refreshes `analysis/protected_clocks.json`, which Deck Doctor prints. A new active deck needs an entry in its `ADAPTERS`. |
 | `interaction_meta_lab.py` | Interaction / durability overlay oracle. |
 | `lock_lab.py` | Persistent-lock availability (the honest "opponent-clock tax"). |
 | `framework_bakeoff.py` | Grade deck-evaluation frameworks against the outcome oracle. |
@@ -94,6 +95,7 @@ The per-deck tables below give the full mapping.
 | The Grand Design (Atraxa) | `gd_clock_lab.py` |
 | The Dark Lord's Army (Sauron) | `dla_ring_lab.py` (`--mode clock` = the deck's clock; also compares Sauron builds: Ring, blockers, colours, wipes; `--race` for the pod race), `dla_play_lab.py` (what each turn does: working / mana / waiting / nothing), `dla_resilience_lab.py` (Army removal, no attacks, Sauron countered or killed, wipes, a mixed pod), `dla_tune_lab.py` (paired swap tuner: same shuffles, scored on normal, countered and mixed games; `--blank` values every slot) |
 | Lorehold Spirits (Quintorius) | `lor_clock_lab.py` |
+| Collateral Damage (fast-mana slots) | `cd_fast_mana_lab.py` (paired: each fast-mana card vs a Swamp or a tutor, Chrome Mox's imprint charged; clock itself is `bps_clock_lab.py`) |
 
 ## Per-deck kill-turn labs — candidates / proposals (not built)
 
