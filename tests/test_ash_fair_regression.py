@@ -25,7 +25,7 @@ def game(monkeypatch):
     monkeypatch.setattr(F, "POWER", {"Ovika, Enigma Goliath": 6})
     g = F.Fair([ISLAND] * 60, random.Random(1))
     g.drum = g.vault = False; g.saga = None; g.multi_used = g.extra_now = False
-    g.s = g.t_made = g.power = g.spent = g.x = 0; g.T = 5; g.used = set(); g.bull = 0
+    g.pool = (0, 0, 0, 0); g.s = g.t_made = g.power = g.spent = g.x = 0; g.T = 5; g.used = set(); g.bull = 0
     return g
 
 
@@ -73,3 +73,29 @@ def test_intellectual_offering_only_untaps_tapped_rocks(game):
     game.rocks = [A.C, A.C, A.C]; game.pool = (0, 0, 0, 1)
     game.effect("Intellectual Offering")
     assert game.pool[A.C] == 3
+
+
+def test_twinflame_travelers_doubles_ashlings_triggers(game):
+    assert game.trig() == 1
+    game.eng = ["Twinflame Travelers"]
+    assert game.trig() == 2
+
+
+def test_flash_photography_can_copy_an_enchantment(game, monkeypatch):
+    monkeypatch.setattr(F, "CRE", set())
+    game.eng = ["Sunbird's Invocation"]
+    game.effect("Flash Photography")
+    assert game.eng.count("Sunbird's Invocation") == 2
+
+
+def test_hopes_beacon_makes_mana_every_turn(game):
+    game.effect("Chandra, Hope's Beacon")
+    assert game.rocks.count(D) == 2
+
+
+def test_torch_of_defiance_switches_from_mana_to_cards(game):
+    game.effect("Chandra, Torch of Defiance")
+    assert game.rocks.count(A.R) == 2
+    game.T = 7; game.power = 12; life = sum(game.life)
+    game.walker("Chandra, Torch of Defiance")              # library is all lands: two damage each
+    assert game.rocks.count(A.R) == 0 and sum(game.life) == life - 6

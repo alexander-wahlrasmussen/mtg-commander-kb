@@ -51,12 +51,15 @@ COST, POWER, CRE = {}, {}, set()
 RAMP = {"Ichor Elixir": ((C, C), 0), "Brass Infiniscope": ((C, C), 0), "Primal Amulet": ((C,), 0),
         "Empowered Autogenerator": ((D,), 1), "Mindsplice Apparatus": ((C,), 1), "Coin of Mastery": ((D,), 0),
         "Crystal Skull, Isu Spyglass": ((U,), 0), "Machine God's Effigy": ((U,), 0), "Glóin the Mighty": ((R, R), 1),
-        "Chandra, Torch of Defiance": ((R, R), 0), "Gilded Lotus": ((D, D, D), 0), "Pyromancer's Goggles": ((R,), 0),
+        "Chandra, Torch of Defiance": ((R, R), 0), "Chandra, Chill of Compliance": ((U,), 0), "Gilded Lotus": ((D, D, D), 0), "Pyromancer's Goggles": ((R,), 0),
         "Chromatic Orrery": ((C,) * 5, 0), "The Emperor of Palamecia": ((D,), 1), "Tablet of Discovery": ((R, R), 0),
         "Longshot, Rebel Bowman": ((C,), 1), "Thryx, the Sudden Storm": ((C,), 1), "Solemn Simulacrum": ((D,), 1),
         "Scampering Surveyor": ((D,), 1), "Galazeth Prismari": ((D,), 0), "The Regalia": ((D,), 1),
         "Moonsnare Prototype": ((C,), 0), "Coveted Jewel": ((D, D, D), 0), "Arcane Melee": ((C, C), 0),
         "Mizzix of the Izmagnus": ((C,), 1)}
+# planeswalkers: name -> mana a turn. With plenty of mana, the two cheap ones switch to their card ability.
+WALKER = {"Chandra, Torch of Defiance": (R, R), "Chandra, Chill of Compliance": (U,), "Chandra, Hope's Beacon": (D, D)}
+WALKER_TURNS = int(os.environ.get("WALKER_TURNS", 99))     # she is attacked and gone after this many turns
 GROW = {"Empowered Autogenerator": D, "Mindsplice Apparatus": C, "Mizzix of the Izmagnus": C}
 ENGINE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Shark Typhoon", "Tellah, Great Sage", "Thor, God of Thunder",
           "Shantotto, Tactician Magician", "Tanufel Rimespeaker", "Jin-Gitaxias", "Jin-Gitaxias, Progress Tyrant",
@@ -67,8 +70,8 @@ ENGINE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Shark Typhoon", "Tellah
           "Caldera Pyremaw", "Archmage Emeritus", "Longshot, Rebel Bowman", "Super State", "Consecrated Sphinx",
           "Summon: G.F. Cerberus", "Skyline Despot", "Rite of the Dragoncaller", "Etali, Primal Storm",
           "Mind's Dilation", "Court of Ire", "Drakuseth, Maw of Flames", "Scourge of the Throne",
-          "Storm-Kiln Artist", "Archmage of Runes"}
-EVADE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Thor, God of Thunder", "Prismari, the Inspiration",
+          "Storm-Kiln Artist", "Archmage of Runes", "Twinflame Travelers"}
+EVADE = {"Twinflame Travelers", "Ovika, Enigma Goliath", "Manaform Hellkite", "Thor, God of Thunder", "Prismari, the Inspiration",
          "Galazeth Prismari", "Thryx, the Sudden Storm", "Renegade Bull", "Caldera Pyremaw", "Consecrated Sphinx",
          "Emeritus of Ideation", "Marang River Regent", "Summon: Esper Valigarmanda", "Skyline Despot",
          "Cityscape Leveler", "Knuckles the Echidna", "Drakuseth, Maw of Flames", "Scourge of the Throne",
@@ -87,7 +90,7 @@ OTHER = {"Ashling's Command", "Inspired Tinkering", "Abstract Performance", "Sea
          "Flash Photography", "Clever Impersonator", "Rite of Replication", "Maximum Carnage", "Visionary's Dance",
          "Summon: Esper Valigarmanda", "Pinnacle Monk", "Insurrection", "Commence the Endgame", "Rapturous Moment",
          "Mana Geyser", "Inner Fire", "Desolation of Smaug", "Nezahal, Primal Tide", "Cityscape Leveler",
-         "Shadow of the Second Sun", "Trumpeting Carnosaur", "Combustible Gearhulk", "Archaeomancer",
+         "Shadow of the Second Sun", "Twinflame Travelers", "Trumpeting Carnosaur", "Combustible Gearhulk", "Archaeomancer",
          "Dance with Calamity", "Goldspan Dragon", "Jeska's Will"}
 NONCREATURE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Shark Typhoon", "Tellah, Great Sage",
                "Shantotto, Tactician Magician", "Thor, God of Thunder"}   # "whenever you cast a noncreature spell"
@@ -102,6 +105,8 @@ BEST = ["Omniscience", "Expropriate", "Apex of Power", "Mnemonic Deluge", "Amina
         "Mind's Dilation", "Scourge of the Throne", "Court of Ire",
         "Karn's Temporal Sundering", "Alrund's Epiphany", "Temporal Mastery", "Nexus of Fate", "One with the Multiverse"]
 RANK = {c: 60 - i for i, c in enumerate(BEST)}
+RANK["Twinflame Travelers"] = 45
+COPYABLE = {"Sunbird's Invocation", "Swarm Intelligence", "Shark Typhoon", "Struggle for Project Purity"}   # enchantments that stack
 
 
 def parse(cost):
@@ -122,7 +127,7 @@ class Fair(A.Game):
 
     def __init__(self, lib, rng, hold=0):
         super().__init__(lib, rng, hold)
-        self.off = self.NOCOMBO; self.rolled = False; self.now = None; self.copying = False
+        self.off = self.NOCOMBO; self.rolled = False; self.now = None; self.copying = False; self.jewel = False; self.walk = {}
         self.life = [40, 40, 40]; self.board = []; self.eng = []; self.grow = []
         self.decap = None; self.mv_cast = 0; self.nspell = 0; self.copy_next = 0; self.burden = 0
         self.since = {}; self.first_is = False; self.exiled = []; self.depth = 0; self.stolen = 0; self.cerb = []; self.pend = []
@@ -221,7 +226,7 @@ class Fair(A.Game):
             elif e == "Thor, God of Thunder": self.hit(mv)
             elif e == "Longshot, Rebel Bowman": self.hit(2, True)
             elif e == "Shantotto, Tactician Magician" and spent >= 4: self.draw(1)
-            elif e == "Tanufel Rimespeaker" and mv >= 4: self.draw(1)
+            elif e == "Tanufel Rimespeaker" and mv >= 4: self.draw(self.trig())
             elif e == "Jin-Gitaxias" and mv >= 3: self.draw(1)
             elif inst:
                 if e == "Ral, Storm Conduit": self.hit(1)
@@ -315,8 +320,9 @@ class Fair(A.Game):
     def effect(self, c):
         T = self.T
         if A.MV.get(c, 0) >= 6: self.m.setdefault("big", T)
-        if c in RAMP: self.add_ramp(c)
+        if c in RAMP: self.add_ramp(c); self.jewel = self.jewel or c == "Coveted Jewel"
         if c in ENGINE: self.eng.append(c)
+        if c in WALKER: self.walk[c] = [T, True]           # turn cast, still making mana
         if c in CRE or c == "The Regalia":
             b = [POWER.get(c, 0), 1 if c in EVADE else 0, 0, 0]
             if c == "Caldera Pyremaw": b.append("pyre")
@@ -333,7 +339,7 @@ class Fair(A.Game):
                 else: out.append(k)
             self.add(out)
         elif c == "Prophetic Bolt": self.hit(4)
-        elif c == "Chandra, Hope's Beacon": self.add((D, D))
+        elif c == "Chandra, Hope's Beacon": self.add((D, D)); self.rocks += (D, D); self.power += 2
         elif c == "Ashling's Command": self.draw(2); self.add((D, D)); self.t_made += 2
         elif c == "Inspired Tinkering": self.draw(3); self.add((D,) * 3); self.t_made += 3
         elif c == "Abstract Performance":
@@ -379,10 +385,15 @@ class Fair(A.Game):
         elif c == "Maximum Carnage": self.pend.append((T + 1, "mana")); self.pend.append((T + 2, "dmg"))
         elif c in ("Relm's Sketching", "Flash Photography", "Clever Impersonator", "Rite of Replication"):
             e = [x for x in self.eng if x in CRE and x in RANK and "Legendary" not in A.TYPE.get(x, "")]   # legend rule
-            if c != "Rite of Replication" and self.rocks.count(C) >= 3 and self.power < 12:
+            if c == "Flash Photography": e += [x for x in self.eng if x in COPYABLE]
+            if c != "Rite of Replication" and self.jewel:            # Coveted Jewel: three cards and three mana
+                self.rocks += [D, D, D]; self.power += 3; self.draw(3); self.add((D, D, D))
+            elif c != "Rite of Replication" and self.rocks.count(C) >= 3 and self.power < 12:
                 self.rocks += [C, C, C]; self.power += 3
                 if c != "Clever Impersonator": self.add((C, C, C))
-            elif e and c != "Clever Impersonator": x = max(e, key=RANK.get); self.eng.append(x); self.tok(POWER.get(x, 0), x in EVADE)
+            elif e and c != "Clever Impersonator":
+                x = max(e, key=lambda z: RANK.get(z, 0)); self.eng.append(x)
+                if x in CRE: self.tok(POWER.get(x, 0), x in EVADE)
             else: self.steal_board(1)
         elif c == "Insurrection": self.hit(3 * (T - 1) + sum(b[0] for b in self.board if not b[2]))
         elif c == "Summon: G.F. Cerberus": self.cerb += [(T + 1, 1), (T + 2, 2)]
@@ -399,13 +410,13 @@ class Fair(A.Game):
         self.hand.remove(c)
         A_ = A.MV.get(c, 0)
         if A_ == 4 and not free: self.four()
-        hand_cast = "Sunbird's Invocation" in self.eng
+        hand_cast = self.eng.count("Sunbird's Invocation")
         if free: self.now = c; self.oncast(A_, 0, self.instant(c)); self.now = None
         if A_ >= 5 and not self.rolled:
             self.rolled = True                              # one roll a turn, on the first such spell
             if self.answered(): self.yard.append(c); return False
         w = self.go(c)
-        if hand_cast and A_:
+        for _ in range(hand_cast if A_ else 0):
             seen = [self.lib.pop() for _ in range(min(A_, len(self.lib)))]
             s = [x for x in seen if x not in A.LANDS and A.MV.get(x, 0) <= A_]
             x = max(s, key=lambda z: (RANK.get(z, 0), A.MV.get(z, 0)), default=None)
@@ -471,6 +482,10 @@ class Fair(A.Game):
             if c in MDFC2 and len(self.lands) < 5: continue
             if self.castable(c): self.mine(c); return True
         if super().act(): return True
+        if "Flash Photography" in self.yard and self.cast(4, 2, 0, 4, True):       # flashback
+            self.yard.remove("Flash Photography"); n = len(self.yard); self.go("Flash Photography")
+            if "Flash Photography" in self.yard[n:]: self.yard.remove("Flash Photography")
+            return True
         for c in [c for c in H if c in FX and A.MV.get(c, 0) < 4 or c in ramp]:
             if self.castable(c): self.mine(c); return True
         return False
@@ -490,6 +505,7 @@ class Fair(A.Game):
             elif e == "Skyline Despot": self.tok(5, 1); self.draw(1)
             elif e == "Mind's Dilation": self.spin(5); self.spin(5)
             elif e == "Court of Ire": self.hit(7); self.draw(1)
+        for e in list(self.walk): self.walker(e)
         for t, k in self.pend:
             if t == T and k == "dmg": self.hit(5, True)
         self.free_now = "Triple Triad" in self.eng
@@ -515,6 +531,28 @@ class Fair(A.Game):
         if self.dead(): self.via = "damage"; return True
         super().cleanup()
         return False
+
+    def walker(self, e):
+        since, mana = self.walk[e]
+        gone = self.T - since >= WALKER_TURNS
+        if mana and (gone or self.power >= 10 and e != "Chandra, Hope's Beacon"):
+            for k in WALKER[e]:
+                if k in self.rocks: self.rocks.remove(k)
+            self.walk[e][1] = mana = False
+        if gone:
+            del self.walk[e]
+            if e in self.eng: self.eng.remove(e)
+        elif not mana and self.lib:
+            x = self.lib[-1]
+            if e == "Chandra, Chill of Compliance":        # surveil 1: keep a noncreature, nonland card
+                if x not in A.LANDS and x not in CRE: self.hand.append(self.lib.pop())
+                elif x in A.LANDS and len(self.lands) >= 7: self.yard.append(self.lib.pop())
+            else:                                          # cast it now or two damage to each opponent
+                self.lib.pop()
+                if x not in A.LANDS and A.MV.get(x, 0) <= self.power / 2: self.hand.append(x)
+                else: self.hit(2, True)
+
+    def trig(self): return 1 + self.eng.count("Twinflame Travelers")      # Ashling and Rimespeaker are Elementals
 
     def cleanup(self): pass                                # hand size waits until after combat
 

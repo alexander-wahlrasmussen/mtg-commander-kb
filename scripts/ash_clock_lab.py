@@ -451,12 +451,12 @@ class Game:
         for k in kinds: p[k] += 1
         self.pool = tuple(p); self.s = 0
         self.x = len(self.lands)
-        self.power = sum(p) + 1 + (2 if self.ash else 0)
+        self.power = sum(p) + 1 + (2 * self.trig() if self.ash else 0)
         # Ashling's trigger resolves before the land drop
         if self.ash == 1:
             q = pay(self.pool, 0, 0, 1, 0, 0)
-            if q: self.pool = q[0]; self.spent += 1; self.ash = 2; self.s = 2
-        elif self.ash == 2: self.s = 2
+            if q: self.pool = q[0]; self.spent += 1; self.ash = 2; self.s = 2 * self.trig()
+        elif self.ash == 2: self.s = 2 * self.trig()
         if self.saga is not None and T >= self.saga + 2:      # chapter III: Sol Ring, else Drum
             for x in ("Sol Ring", "Mana Vault", "Springleaf Drum"):
                 if x in self.lib:
@@ -477,6 +477,8 @@ class Game:
         self.cleanup()
         self.treasure += self.leftover_treasure()
         return False
+
+    def trig(self): return 1          # how often Ashling's own triggers happen
 
     def cleanup(self):
         while len(self.hand) > 7: self.discard()
