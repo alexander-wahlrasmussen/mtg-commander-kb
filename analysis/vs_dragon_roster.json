@@ -172,19 +172,20 @@
   "creative_destruction": {
     "name": "Creative Destruction",
     "axis": "over",
-    "p_win": 0.7373,
+    "p_win": 0.9888,
     "wraths": [
-      "Blasphemous Act",
       "The Meathook Massacre"
     ],
-    "fogs": [],
+    "fogs": [
+      "Obscuring Haze"
+    ],
     "taxes": [],
-    "spot": 9,
+    "spot": 5,
     "maze": [],
-    "lifegain": 8,
+    "lifegain": 6,
     "protect": 0.25,
     "race": false,
-    "note": "land-sac drain + Mazirek loop are board-independent \u2192 grinds the fair Ur-Dragon seat (PROP ~69%)"
+    "note": "one big land-sacrifice turn drains the table; needs no combat, so it goes over any board"
   },
   "mass_production": {
     "name": "Mass Production",

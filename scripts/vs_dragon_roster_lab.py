@@ -123,7 +123,7 @@ KILL = {
     "bumbleflower":       dict(axis="combat", cdf="decap", race=False,
         note="Willbreaker theft + combat steal"),
     "creative_destruction": dict(axis="over", cdf="table", race=False,
-        note="land-sac drain + Mazirek loop are board-independent → grinds the fair Ur-Dragon seat (PROP ~69%)"),
+        note="one big land-sacrifice turn drains the table; needs no combat, so it goes over any board"),
     "afterlife_insurance": dict(axis="over", cdf="decap", race=False,
         note="Soultrader / Plunderer / Ashaya sacrifice loops + a drain: infinite, no combat, goes over any board"),
 }

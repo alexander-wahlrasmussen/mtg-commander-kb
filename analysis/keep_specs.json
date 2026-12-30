@@ -787,41 +787,47 @@
     "cmdr": "hearthhull, the worldseed",
     "cmdr_cmc": 4.0,
     "key_cards": [
-      "basking broodscale",
-      "mazirek, kraul death priest"
+      "aftermath analyst",
+      "splendid reclamation",
+      "sylvan safekeeper",
+      "will of the sultai",
+      "zuran orb"
     ],
     "key_extra": [],
     "n_key_needed": 1,
     "tutors": [
+      "curse-marred demon",
+      "formidable speaker",
       "gamble",
-      "natural order"
+      "tezzeret, cruel captain"
     ],
     "tutors_unbridged": [],
     "ramp": [
       "arcane signet",
-      "basking broodscale",
       "crop rotation",
       "cultivate",
-      "entish restoration",
+      "evendo brushrazer",
       "farseek",
       "harrow",
+      "jeska's will",
+      "koth, the geomancer",
       "lotus cobra",
       "nature's lore",
-      "orcish lumberjack",
-      "roiling regrowth",
+      "skittering precursor",
       "skyshroud claim",
       "sol ring",
       "tireless provisioner"
     ],
     "selection": [
+      "explore",
       "korvold, fae-cursed king",
       "night's whisper",
       "tannuk, memorial ensign",
       "the gitrog monster",
-      "veil of summer"
+      "the one ring"
     ],
     "n_selection_needed": 2,
-    "mixed": "ramp-gated land-sac value; combo (Mazirek+Broodscale) a FINDING side line (~23% of kills)",
+    "mixed": "ramp first: keep mana and land drops; a sacrifice outlet or a mass return is a bonus",
     "key_missing": []
   },
   "mass-production-owned": {

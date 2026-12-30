@@ -57,6 +57,11 @@ standing upgrade swap, with sourcing for each card.*
 > Demonic Tutor, Bone Miser, Buried Alive. In: Loyal Subordinate, Prophet of the Scarab, Bladestitched Skaab, Liliana, the Last Hope and Gleaming Overseer
 > (all owned and free; an earlier version the same day had Diregraf Captain, which is not owned). Clock T8 decap / T10 table (`cos_clock_lab.py` 2026-12-23,
 > no blockers), T9 / T10 with them. **Physical swap under way.** Freed: Warren Soultrader and Buried Alive (for the Meren proposal), one Entomb, one Demonic Tutor, Bone Miser.
+> **2026-12-30 — Creative Destruction REBUILT around one big land-sacrifice turn** → `decks/creative-destruction-20261230.txt`. 28 cards out, 28 in, €0.
+> Out: Mazirek + Basking Broodscale and their payoffs, Natural Order, five removal spells, eight lands. In: extra land drops, Will of the Sultai, three tutors,
+> Jeska's Will, The One Ring, Heroic Intervention, Obscuring Haze, three fetch lands, nine basics. Clock T7 decap / T7 table (`cd_rebuild_lab.py` 2026-12-30;
+> the old list measures T8 / T8 there). **Physical swap owed:** `Assembly_Guide_2026-12-30.md`. It takes the last free Azusa, Exploration, Awaken the Woods,
+> Heroic Intervention, The One Ring, Marsh Flats and Misty Rainforest. Freed: Natural Order, Mazirek, Syr Konrad, Szarel, All Will Be One, Lotus Field, Dakmor Salvage and more.
 > **2026-07-11 — Creative Destruction BUILT** (Hearthhull, World Shapers precon + Earthbend retirement
 > pool) — the precon arrived; promoted to the active roster (`creative-destruction-20260711.txt`, 100% owned,
 > 16-deck roster). See §1c. *(Was: queued as a proposal 2026-07-05 pending the precon.)*

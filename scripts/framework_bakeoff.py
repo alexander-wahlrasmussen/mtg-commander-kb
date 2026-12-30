@@ -89,30 +89,32 @@ WIN_LINE = deck_registry.win_lines()
 # the four decks noted inline (each a list/lab change since the 2026-06-29 harvest).
 # 2026-12-25: Afterlife Insurance replaced Crystal Sickness, so self_meta and the interaction column
 # below were re-harvested for all 20 @120k; pod_gauntlet added for the new deck only.
+# 2026-12-30: Creative Destruction rebuilt; self_meta and interaction re-harvested for all 20 @120k,
+# pod_gauntlet for that deck only.
 # CAVEAT: pod_gauntlet P(win) is partly DERIVED from the decap clock (+ disruption) and
 # self_meta from the TABLE clock (+ durability), so pure_clock correlates with them partly by
 # construction — flagged in --bakeoff. CC/Disciple/BDD are independent of both.
 RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta P(win))
-    "genome_project":      (67, 40),
-    "radiation_sickness":  (59, 10),
-    "replication_crisis":  (61, 10),
-    "lorehold_spirits":    (42, 10),
-    "exiles_return":       (48, 12),
-    "zero_sum_game":       (46, 41),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
-    "curse_of_the_scarab": (44, 10),  # 12-23 Zombie-typal swaps, table T11->T10: pod 36->44, self-meta 9->12
-    "bumbleflower":        (47, 6),
+    "genome_project":      (67, 36),
+    "radiation_sickness":  (59, 8),
+    "replication_crisis":  (61, 8),
+    "lorehold_spirits":    (42, 8),
+    "exiles_return":       (48, 10),
+    "zero_sum_game":       (46, 39),  # 12-07 lab fix + Tooth and Nail (T9->T7): pod 35->46
+    "curse_of_the_scarab": (44, 8),  # 12-23 Zombie-typal swaps, table T11->T10: pod 36->44, self-meta 9->12
+    "bumbleflower":        (47, 5),
     "eldrazi_stampede":    (21, 3),   # Zhulodok rebuild: delay suite is Kozilek's Command only, pod 28->21
-    "dark_lords_army":     (64, 20),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24
-    "lightning_war":       (52, 30),
+    "dark_lords_army":     (64, 16),  # 12-21 The Nine rebuild T9/T12->T7/T9: pod 24->64, self-meta 8->24
+    "lightning_war":       (52, 28),
     "grand_design":        (31, 1),
-    "forced_liquidation":  (39, 16),  # 07-02 Kefka sickness fix (T8/T9->T9/T10) postdated the 06-29 harvest: pod 49->38
-    "croak_and_dagger":    (42, 32),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
-    "creative_destruction": (24, 7),
-    "mass_production":     (57, 14),
-    "gold_standard":       (92, 75),  # T5 Treasure loop; #1-2 vs the pod, #2/20 self-meta
-    "foreign_aid":         (91, 78),  # T5 one-card Dack kill; #1/20 self-meta
-    "collateral_damage":   (57, 45),  # T7 six-infinite Goblin pile; #3/20 self-meta
-    "afterlife_insurance": (51, 40),  # 12-25 Meren sacrifice loops, T7; took Crystal Sickness's seat
+    "forced_liquidation":  (39, 14),  # 07-02 Kefka sickness fix (T8/T9->T9/T10) postdated the 06-29 harvest: pod 49->38
+    "croak_and_dagger":    (42, 28),  # 12-14 rebuild T11->T8: pod 7->42, self-meta 8->36; 12-21 lab audit -1 each
+    "creative_destruction": (67, 45),  # 12-30 28-card rebuild + new lab (T9/T11->T7/T7): pod 24->67, self-meta 7->45
+    "mass_production":     (57, 11),
+    "gold_standard":       (92, 73),  # T5 Treasure loop; #1-2 vs the pod, #2/20 self-meta
+    "foreign_aid":         (91, 77),  # T5 one-card Dack kill; #1/20 self-meta
+    "collateral_damage":   (57, 43),  # T7 six-infinite Goblin pile; #3/20 self-meta
+    "afterlife_insurance": (51, 37),  # 12-25 Meren sacrifice loops, T7; took Crystal Sickness's seat
 }
 
 # Backlog #6 — the INTERACTION/durability overlay oracle (interaction_meta_lab.py): self_meta's
@@ -123,26 +125,26 @@ RICHER_ORACLE = {                       # slug: (pod_gauntlet P(win), self_meta 
 # pool dependence (Genome 65->40). Higher = better. TAX=0 reduces this column EXACTLY to
 # oracle_selfmeta.
 INTERACTION_ORACLE = {                  # slug: interaction_meta_lab INTERACTIVE P(win)
-    "genome_project":       36,       # lab delta -5
-    "radiation_sickness":   12,
-    "replication_crisis":   11,
-    "lorehold_spirits":     8,       # lab delta -3
-    "exiles_return":        13,
-    "zero_sum_game":        40,
-    "curse_of_the_scarab": 10,       # 12-23 swaps; was 9
+    "genome_project":       33,       # lab delta -5
+    "radiation_sickness":   10,
+    "replication_crisis":   10,
+    "lorehold_spirits":     7,       # lab delta -3
+    "exiles_return":        11,
+    "zero_sum_game":        38,
+    "curse_of_the_scarab": 9,       # 12-23 swaps; was 9
     "bumbleflower":          5,
-    "eldrazi_stampede":      3,
-    "dark_lords_army":      23,       # lab delta +2 (12-21 rebuild; was 11)
-    "lightning_war":        32,       # lab delta +2
-    "grand_design":          2,
-    "forced_liquidation":   15,
-    "croak_and_dagger":     33,
-    "creative_destruction": 9,
-    "mass_production":      14,
-    "gold_standard":        73,
-    "foreign_aid":          78,
-    "collateral_damage":    46,
-    "afterlife_insurance":  38,
+    "eldrazi_stampede":      2,
+    "dark_lords_army":      19,       # lab delta +2 (12-21 rebuild; was 11)
+    "lightning_war":        31,       # lab delta +2
+    "grand_design":          1,
+    "forced_liquidation":   13,
+    "croak_and_dagger":     30,
+    "creative_destruction": 43,
+    "mass_production":      12,
+    "gold_standard":        72,
+    "foreign_aid":          77,
+    "collateral_damage":    44,
+    "afterlife_insurance":  35,
 }
 
 # Recurrence guard (2026-06-29 audit): the SIM oracles are computable for EVERY active deck, so

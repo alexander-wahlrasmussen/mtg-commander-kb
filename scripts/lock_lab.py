@@ -165,7 +165,7 @@ DECKS = {
     "lightning_war":      "decks/lightning-war-20260706.txt",
     "grand_design":       "decks/the-grand-design-20260623.txt",
     "croak_and_dagger":       "decks/croak-and-dagger-20261214.txt",
-    "creative_destruction": "decks/creative-destruction-20260720.txt",
+    "creative_destruction": "decks/creative-destruction-20261230.txt",
     "afterlife_insurance": "decks/afterlife-insurance-20261225.txt",   # promoted 2026-12-25
     "kefka":              "decks/forced-liquidation-20260707.txt",
 }

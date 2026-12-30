@@ -121,7 +121,7 @@ out the version before it:
 | Earthbend the Meta | `ebm_clock_lab` |
 | Berta, Najeela, Sephiroth, Yawgmoth, Hashaton candidates | `berta_clock_lab`, `naj_clock_lab`, `sephiroth_clock_lab`, `yawgmoth_clock_lab`, `hsh_clock_lab` |
 | Zero-Sum Game: Diminishing Returns raid, token rebuild and mana engine questions | `wb_raid_lab`, `wb_rebuild_vs_dragon`, `wb_mana_engine_lab` |
-| Creative Destruction: choosing between the candidate lists | `ws_combo_lab`, `ws_place` |
+| Creative Destruction: the list before 2026-12-30, and choosing between the candidate lists | `ws_clock_lab`, `ws_combo_lab`, `ws_place` |
 | The Grand Design: before/after, ramp and proposed-combo questions | `gd_speed_lab`, `gd_ramp_lab`, `gd_combo_lab` |
 | Lightning War: one-cast burn wipe (replaced by `lw_clock_lab`) | `lw_speed_lab` |
 | Gold Standard: external vs hybrid list | `magda_play_lab` |

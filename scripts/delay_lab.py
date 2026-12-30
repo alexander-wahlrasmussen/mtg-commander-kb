@@ -453,18 +453,13 @@ AFTERLIFE = _A(  # Meren (BG sacrifice loops) - two instant removal spells and a
     ("Putrefy", ({"R", "P"}, 3, {"ios"})),
     ("Toxic Deluge", ({"P"}, 3, {"ios"})))
 
-CREATIVE = _A(  # Hearthhull (Jund land-sac) — deep targeted removal + a sweeper, no counters
-    ("Abrade", ({"R", "P"}, 2, {"ios"})),
-    ("Infernal Grasp", ({"R", "P"}, 2, {"ios"})),
+CREATIVE = _A(  # Hearthhull (Jund land-sac) — targeted removal only, no counters
+    ("Infernal Grasp", ({"R", "P"}, 2, {"ios"})),               # 2026-12-30 rebuild: 11 answers -> 6
     ("Bitter Triumph", ({"R", "P"}, 2, {"ios"})),
-    ("Putrefy", ({"R", "P"}, 3, {"ios"})),
     ("Beast Within", ({"R", "P"}, 3, {"ios"})),
     ("Tear Asunder", ({"R", "P"}, 2, {"ios"})),
-    ("Murderous Rider", ({"R", "P"}, 3, {"ios", "inst"})),      # Swift End, instant removal
     ("Rakdos Charm", ({"R", "P"}, 2, {"ios", "inst"})),
-    ("Windgrace's Judgment", ({"R", "P"}, 5, {"ios"})),
-    ("Deflecting Swat", ({"R", "P"}, 3, {"ios", "inst"})),      # redirect an opponent's targeted kill
-    ("Blasphemous Act", ({"P"}, 5, {"ios"})))                   # sweeper
+    ("Deflecting Swat", ({"R", "P"}, 3, {"ios", "inst"})))      # redirect an opponent's targeted kill
 
 # gauntlet slug -> (decklist filename under decks/, config). All 15 active decks
 # (Creative Destruction promoted 2026-07-11; Earthbend the Meta retired 2026-07-11;
@@ -548,7 +543,7 @@ ROSTER = {
     "croak_and_dagger": ("croak-and-dagger-20261214.txt", CROAK),
     "grand_design": ("the-grand-design-20260623.txt", GRAND_DESIGN),
     "forced_liquidation": ("forced-liquidation-20260707.txt", FORCED_LIQUIDATION),
-    "creative_destruction": ("creative-destruction-20260720.txt", CREATIVE),
+    "creative_destruction": ("creative-destruction-20261230.txt", CREATIVE),
     "mass_production": ("mass-production-owned-20260717.txt", MASS_PRODUCTION),
     "gold_standard": ("gold-standard-20261220-223731.txt", GOLD_STANDARD),
     "foreign_aid": ("foreign-aid-20261220.txt", FOREIGN_AID),
