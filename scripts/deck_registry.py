@@ -406,6 +406,8 @@ EXTRA_COMMANDERS = {
     # afterlife-insurance-meren PROMOTED to the active roster 2026-12-25 (now a DECKS row)
     # 2026-12-25: dismantled; archived decklist still parses
     "crystal-sickness": "Golbez, Crystal Collector",
+    # 2026-12-30 Izzet "2-4-7" candidate (decks/considering/), labs ash_fair_lab.py + ash_matchup_lab.py; unnamed
+    "ashling-": "Ashling, Rekindled // Ashling, Rimebound",
 }
 
 # Display names for non-roster decks that deck_sim labels (the rest fall back to the stem).
