@@ -244,16 +244,16 @@ DECKS = {
     },
     "creative_destruction": {
         "name": "Creative Destruction", "stem": "creative-destruction",
-        "commander": "Hearthhull, the Worldseed", "lab": ("ws_clock_lab", "creative"),
-        "cc": 15, "cc_axes": (4, 3, 4, 4),   # judged 2026-07-04 (PROP_World_Shapers_Hearthhull); built + promoted 2026-07-11
-        "win_line": {"pieces": ["Mazirek, Kraul Death Priest", "Basking Broodscale"], "needs_cmdr": False,
-                     "line": "Mazirek + Basking Broodscale infinite sac loop -> Exsanguinate / Jarad / "
-                             "Mayhem Devil table (converters), or a pumped Spawn alpha next combat"},
-        # Jund land-sac ramp/value: the fast, reliable clock is land-sac drain + battlecruiser combat
-        # (MANA-gated ramp; stationed Hearthhull drains 2/opp per land sac). The Mazirek+Broodscale
-        # 2-card infinite is the Abolisher-proof FINDING upside (~23% of kills, lab ws_clock_lab 2026-07-11).
+        "commander": "Hearthhull, the Worldseed", "lab": ("cd_rebuild_lab", "creative"),
+        "cc": 16, "cc_axes": (5, 4, 4, 3),   # self-assessed 2026-12-30 after the 28-card rebuild (was 15, 4/3/4/4)
+        "win_line": {"pieces": ["Zuran Orb", "Sylvan Safekeeper", "Splendid Reclamation",
+                                "Aftermath Analyst", "Will of the Sultai"], "needs_cmdr": True, "fuzzy": True,
+                     "line": "Hearthhull at 8 charge -> sacrifice every land (Zuran Orb / Sylvan Safekeeper), "
+                             "return them all, sacrifice them again: 2 life per land from each opponent"},
+        # Jund land-sac: one big turn of sacrifice, mass return, sacrifice again closes 87% of games
+        # (cd_rebuild_lab 2026-12-30). Mana and land drops gate it; an outlet or a return is the FINDING half.
         "bottleneck": "MANA", "min_lands": 2, "max_lands": 5, "hi_curve": True,
-        "mixed": "ramp-gated land-sac value; combo (Mazirek+Broodscale) a FINDING side line (~23% of kills)",
+        "mixed": "ramp first: keep mana and land drops; a sacrifice outlet or a mass return is a bonus",
         "also": ["FINDING"],
     },
     "mass_production": {
@@ -711,21 +711,21 @@ KILL_TREES = {
         "title": "Creative Destruction — Hearthhull, the Worldseed",
         "root": "Jund land-sac value — sacrifice your OWN lands for draw / ramp / drain, then rebuy them bigger<br/>Hearthhull stationed to 8+ → every land you sacrifice makes each opponent lose 2",
         "background": ("stationed Hearthhull (8+) + a land-sac engine<br/>(Splendid Reclamation / Crucible / Ramunap rebuys)",
-                       "2 to each opponent per land sacrifice", "table ~T11", "table"),
+                       "2 to each opponent per land sacrifice", "table ~T7", "table"),
         "lines": [
-            ("drain", "stationed Hearthhull + repeated land sacs<br/>+ landfall slugs (Tannuk / Sabotender / Ob Nixilis)",
-             "2/opp per land sac + 1/opp per landfall → passive all-table drain", "table T11 (32% of closes)", "table"),
-            ("combat", "Titania / Scute Swarm / land-token board + Syr Konrad / All Will Be One<br/>(death / counter pings)",
-             "wide land-creature board + death / counter pings → focus one opponent", "decap T9–10 (31% of closes)", "combat"),
-            ("combo", "Mazirek, Kraul Death Priest + Basking Broodscale<br/>(any sac ignites; Natural Order / Gamble / Victimize tutor a half)",
-             "infinite {C} + infinite sac/death + infinite +1/+1 → Exsanguinate / Jarad / Mayhem Devil / Syr Konrad drains the table", "table T9–11 (23% of closes)", "combo"),
-            ("springheart", "Springheart Nantuko + Lotus Cobra / Tireless Provisioner<br/>+ Ashaya / Badgermole (lands are creatures)",
-             "infinite landfall → infinite tokens / mana / drain triggers", "table (later)", "combo"),
-            ("gitrog", "The Gitrog Monster + Dakmor Salvage<br/>(discard-loop self-mill) (enabler)",
-             "bottomless card advantage + yard-fill → fuels Splendid Reclamation mass returns", "enabler", "enabler"),
+            ("drain", "stationed Hearthhull + Zuran Orb / Sylvan Safekeeper<br/>+ a mass return (Splendid Reclamation / Aftermath Analyst / Will of the Sultai)",
+             "sacrifice every land, return them all, sacrifice them again → 2 to each opponent per land", "table T7 (87% of closes)", "table"),
+            ("combat", "Titania's Elementals / Scute Swarm / Hearthhull in the air<br/>(6/7 flying, vigilance, haste at 8 charge)",
+             "a board made of lands attacks → focus one opponent", "decap T7 (5% of closes)", "combat"),
+            ("pings", "Tannuk / Sabotender / Koth / Valakut Exploration<br/>+ extra land drops and fetch lands",
+             "1 to each opponent per land that enters", "table T7 (2% of closes)", "table"),
+            ("ashaya", "Ashaya + Badgermole Cub + Zuran Orb / Sylvan Safekeeper<br/>(the Cub earthbends itself and comes back)",
+             "endless land sacrifices and landfall → Hearthhull or any ping drains the table", "table T7 (2% of closes)", "combo"),
+            ("springheart", "Springheart Nantuko on a creature land (Badgermole Cub / Ba Sing Se)<br/>+ Lotus Cobra / Tireless Provisioner",
+             "endless landfall → pings drain the table", "table T7 (1% of closes)", "combo"),
         ],
-        "stall": "ramp + develop lands, station Hearthhull toward 8, and dig with the land engine —<br/>the drain and combat close most games; the combo is the fast Abolisher-proof line",
-        "src": "ws_clock_lab.py + Creative_Destruction_Summary.md",
+        "stall": "ramp, make extra land drops, and charge Hearthhull to 8;<br/>hold the mass return until an outlet is ready, then do it all in one turn",
+        "src": "cd_rebuild_lab.py + Creative_Destruction_Summary.md",
     },
     "mass-production": {
         "reg_slug": "mass_production",
@@ -836,11 +836,11 @@ KILL_TREE_POD = {
     },
     "creative_destruction": {
         "lines": [
-            "Once Hearthhull is stationed to 8, every land you sacrifice makes each opponent lose 2 life, and landfall creatures like Tannuk and Ob Nixilis add more. The deck keeps bringing its lands back to do it again.",
+            "Once Hearthhull is stationed to 8, every land you sacrifice makes each opponent lose 2 life. Zuran Orb or Sylvan Safekeeper sacrifices every land at once, Splendid Reclamation or a card like it brings them all back, and then you sacrifice them again.",
             "Titania makes a 5/3 Elemental whenever one of your lands goes to the graveyard, and Scute Swarm copies itself with each land that enters once you have six. That board attacks one player at a time.",
-            "Mazirek and Basking Broodscale together make endless mana, sacrifices and +1/+1 counters; a payoff such as Exsanguinate or Syr Konrad then drains the whole table.",
+            "Tannuk, Sabotender and Koth each deal 1 damage to every opponent when a land enters. A turn with several land drops and fetch lands adds up.",
         ],
-        "titles": ["Hearthhull's land drain", "A board made of lands", "Mazirek + Basking Broodscale"],
+        "titles": ["The big sacrifice turn", "A board made of lands", "Damage from every land"],
     },
     "croak_and_dagger": {
         "note": "Sensei's Divining Top draws a card and puts itself back on top of your library; a card that lets you cast from the top of your library lets you recast it again and again, drawing the whole deck.",
@@ -1005,9 +1005,9 @@ HOW_TO_BEAT = {
         "It holds several counterspells. Make it spend them before you commit your real threat.",
     ],
     "creative_destruction": [
-        "Race it. The drain only starts once Hearthhull is fully stationed, which takes several turns.",
-        "Its instant win is two single copies, Mazirek and Basking Broodscale. Exile either one and that line is gone.",
-        "Board wipes barely hurt it, but graveyard hate slows the land recursion (Splendid Reclamation, Life from the Loam) its fair plan leans on.",
+        "Destroy Hearthhull before it is fully stationed. The big drain needs it at 8 charge counters, and it starts again from zero.",
+        "Counter the card that returns the lands, or exile the graveyard in response. That is when the deck has the most to lose: its lands are already sacrificed.",
+        "Kill its creatures early. They charge Hearthhull, so a board wipe before the big turn costs it about two turns.",
     ],
     "croak_and_dagger": [
         "Nearly every win runs through Sensei's Divining Top. Exile it and the deck falls back on a slower lands combo. Respond when Top is tapped to draw: tapping it is also how it dodges removal.",

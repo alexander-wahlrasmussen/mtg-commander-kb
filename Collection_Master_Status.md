@@ -113,18 +113,18 @@ Source: `collection/moxfield_haves_2026-12-25-1809Z.csv` — DeckSafe run agains
 | Digitized decks tracked | 20 |
 | Decks at 100% owned | 17 of 20 (Collateral Damage 99%, Foreign Aid 99%, This Bunny Goes to Market 98%) |
 | Cards with insufficient copies | 6 unique / 6 copies |
-| Shared cards (2+ decks) | 272 |
+| Shared cards (2+ decks) | 266 |
 
 ---
 
 ## Per-deck completion
 
-Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-25 DeckSafe run.
+Decks with `.txt` files in `decks/` and tracked by DeckSafe. Completion is physical ownership — a shared card counts for whichever deck holds it. Percentages are the 2026-12-30 DeckSafe run.
 
 | Deck                      | Commander                   | % Complete | Notes                              |
 | ------------------------- | --------------------------- | ---------- | ---------------------------------- |
 | Afterlife Insurance       | Meren of Clan Nel Toth      | 100%       | **Built 2026-12-25** (`-20261225.txt`); 20 zero-surplus shares |
-| Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Built & physically assembled 2026-07-11** (precon + free pool + Earthbend retirement pool); DeckSafe-verified. Purphoros is a zero-surplus share (own 2; Lorehold + Exile's also want it) |
+| Creative Destruction      | Hearthhull, the Worldseed   | 100%       | **Rebuilt 2026-12-30** (`-20261230.txt`, 28 swaps, all from free copies; physical swap owed, `Assembly_Guide_2026-12-30.md`). Llanowar Wastes and Woodland Cemetery may be over-counted by one: confirm at the box |
 | Croak and Dagger          | Glarb, Calamity's Augur     | 100%       | `-20261214.txt` (eight swaps). Mystic Forge + Etherium Sculptor (own 1 each) are free since Crystal Sickness was taken apart 2026-12-25 |
 | Collateral Damage         | The Great Goblin            | 99%        | **Promoted 2026-12-20.** Kiki-Jiki arrived 2026-12-25; Imperial Recruiter needs a 3rd copy; S.H.I.E.L.D. Spy Satellite is an alias gap (owned as Fellwar Stone) |
 | Curse of the Scarab       | The Scarab God              | 100%       | **Zombie-typal swaps 2026-12-23** (`-20261223-214022.txt`, 5 cards, all owned and free; physical swap under way) |

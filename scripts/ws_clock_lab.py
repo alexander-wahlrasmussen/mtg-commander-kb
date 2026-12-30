@@ -78,8 +78,8 @@ DECK_EX = ROOT / "decks" / "considering" / "world-shapers-external-20260704.txt"
 DECK_MG = ROOT / "decks" / "considering" / "world-shapers-merged-20260704.txt"
 DECK_TUNED = ROOT / "decks" / "considering" / "world-shapers-tuned-20260709.txt"
 # Promoted to the active roster 2026-07-11 as "Creative Destruction" (built from the tuned
-# list). The `creative` mode is the harvested active-deck clock (deck_registry lab pointer).
-DECK_CD = ROOT / "decks" / "creative-destruction-20260720.txt"
+# list). The `creative` mode was the active-deck clock until 2026-12-30; cd_rebuild_lab replaced it.
+DECK_CD = ROOT / "archive" / "old_decklists" / "creative-destruction-20260720.txt"
 SEED = 20260704
 TURNS = 16
 SHOW = [5, 6, 7, 8, 9, 10, 12, 14, 16]
