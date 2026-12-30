@@ -1,8 +1,8 @@
-# Proposal: Burn Rate (Ashling, Rekindled)
+# Proposal: Climate Change (Ashling, Rekindled)
 
-*Status: **LIVE, undecided, 2026-12-30.** Not built. The name is a suggestion.*
+*Status: **LIVE, undecided, 2026-12-30.** Not built. Alex picked the name.*
 
-**The name:** burn rate is how fast a company spends its money. Ashling is the fire, and the deck spends all its mana on something huge every turn.
+**The name:** Ashling flips between fire and ice.
 
 | | Owned v4 | Upgraded v4 |
 |---|---|---|
@@ -99,7 +99,7 @@ Omniscience is the first one to buy.
 ## If it is accepted
 
 1. Take The Grand Design apart in the repo: archive its list and Summary, and update `Deck_Index.md` and `Collection_Master_Status.md`.
-2. Move the chosen list to `decks/burn-rate-<date>.txt`, and point the deck registry and `ash_matchup_lab.py` at it.
+2. Move the chosen list to `decks/climate-change-<date>.txt`, and point the deck registry and `ash_matchup_lab.py` at it.
 3. Write the deck Summary from `TPL_Deck_Summary.md`, with a Conversion Check score.
 4. Add the roster clock and the matchup rows, and bake the deck page.
 5. Rebuild DeckSafe and make a pull sheet.
