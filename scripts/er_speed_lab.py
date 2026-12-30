@@ -88,6 +88,7 @@ ds = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ds)
 
 DECK = ROOT / "decks" / "the-exiles-return-20260710.txt"
 SEED = 12345
+HOLD = None      # protected_clock.py sets f(turn, mana) -> mana kept unspent; None = goldfish
 TURNS = 12
 SHOW = [4, 5, 6, 7, 8, 10, 12]
 
@@ -365,6 +366,8 @@ def kill_turns(library, powers, rng, levers=frozenset(), with_kiki=False):
             if nm == FNP:
                 fnp = True
         avail = lands + rock_out
+        if HOLD:
+            avail -= HOLD(T, avail)
         # rocks / rituals, cheapest first
         changed = True
         while changed:

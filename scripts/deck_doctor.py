@@ -44,6 +44,7 @@ tooling rather than re-deriving anything:
              INFO-only  [NEW — REF_Multiplayer_Card_Eval.md, "500 decks" lesson 2b]
   clock      cached lab decap/table medians (analysis/pod_gauntlet_clocks.json)
              + does the Summary's Clock: line still match it?   [clock_check.py]
+             + the protected clock: the same kill with 2 mana kept up  [protected_clock.py]
   framework  the deck's Conversion Check score (a datum from deck_registry — the CC
              is judged by hand, not computed; deck_doctor reports it, doesn't grade)
   --run-lab  ALSO run the deck's *_clock_lab.py live and echo the fresh clock grid
@@ -92,6 +93,7 @@ from deck_sim import (  # noqa: E402
 )
 import deck_registry as reg          # noqa: E402
 import clock_check as cc             # noqa: E402  (SUMMARY map + Clock-line parsers)
+import protected_clock as pc         # noqa: E402  (stored goldfish-vs-protected clocks)
 import card_lookup                   # noqa: E402  (full oracle records: legality + CI)
 import brackets                                              # noqa: E402
 from validate import load_game_changers, load_fast_mana, DECK_SIZE  # noqa: E402
@@ -1178,6 +1180,12 @@ def doctor(arg, run_lab=False, lab_override=None, trials=LAB_TRIALS,
     else:
         rpt.line(INFO, "candidate deck — not in the harvested clock set; "
                        "run its bespoke *_clock_lab.py (see --run-lab --lab)")
+    prot = pc.stored(slug) if slug else None
+    if prot:
+        rpt.line(INFO, pc.line(prot))
+        if prot["list"] != path.name:
+            rpt.note(f"measured on {prot['list']} ({prot['date']}); "
+                     f"`python scripts/protected_clock.py --decks {slug} --write` replays its lab's list")
 
     # --- 9. framework datum (Conversion Check) --------------------------
     rpt.section("Conversion Check (reported, not computed)")

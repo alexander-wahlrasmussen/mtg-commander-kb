@@ -78,6 +78,7 @@ ds = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(ds)
 # rebuild the variant logic to model the reverse swap).
 DECK = ROOT / "archive" / "old_decklists" / "the-replication-crisis-20260622.txt"
 SEED = 12345
+HOLD = None      # protected_clock.py sets f(turn, mana) -> mana kept unspent; None = goldfish
 TURNS = 12
 SHOW = [3, 4, 5, 6, 7, 8, 10, 12]
 
@@ -325,6 +326,8 @@ def kill_turns(library, powers, rng, squad_only, with_kiki=False, with_lr=False)
         if li is not None:
             hand.pop(li); lands += 1
         avail = lands + rock_out
+        if HOLD:
+            avail -= HOLD(T, avail)
         changed = True
         while changed:                                       # rocks, cheapest first
             changed = False
