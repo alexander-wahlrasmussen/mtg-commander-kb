@@ -207,7 +207,7 @@ PROTECT = {
     "afterlife_insurance": 0.25,  # Heroic Intervention + loops made of abilities (Stridehangar / Quina need no recast); no counters
     "exiles_return":       0.30,  # 1 counter + its OWN Grand Abolisher (protect-own) + Kiki/combat kill
     "zero_sum_game":       0.30,  # board-independent, Abolisher-proof lifeloop kill + Veil
-    "creative_destruction": 0.25,  # Veil of Summer + Deflecting Swat protect the Mazirek combo; land-sac drain (ability) is counter-immune
+    "creative_destruction": 0.25,  # Deflecting Swat + Heroic Intervention; the land-sac drain is an ability, the mass returns can be countered
     "bumbleflower":        0.15,  # 1 counter, combat-steal kill
     "eldrazi_stampede":    0.10,  # combat kill (counter-immune) but no counters
     "genome_project":      0.05,  # BR burn/storm: kill is counterable spells, ~no counters
@@ -410,12 +410,12 @@ CLOCKS = {
         med=("T9", "T10"), never=(8, 18),
         src="lab kfk_clock_lab @40k · lethal-or-bust >=2-punisher gate + Kefka summoning-sickness fix 2026-07-02 (was T8/T9; +1 turn)"),
     "creative_destruction": dict(
-        name="Creative Destruction", score="15", disrupt_class="warn",
-        lab=("ws_clock_lab", "creative"), sel=("decap (one opponent", "table (all three)"),
-        grid=[5, 6, 7, 8, 9, 10, 12, 14, 16],
-        decap=[0, 1, 6, 24, 53, 75, 93, 98, 99], table=[0, 1, 3, 7, 17, 35, 76, 93, 98],
-        med=("T9", "T11"), never=(1, 2),
-        src="lab ws_clock_lab @40k on creative-destruction-20260720.txt (Mazirek combo + land-sac drain; Syr Konrad swap 2026-07-20)"),
+        name="Creative Destruction", score="16", disrupt_class="warn",
+        lab=("cd_rebuild_lab", "creative"), sel=("decap (one opponent", "table (all three)"),
+        grid=[4, 5, 6, 7, 8, 9, 10, 12, 14],
+        decap=[0, 5, 34, 74, 91, 96, 98, 100, 100], table=[0, 4, 28, 68, 89, 96, 98, 100, 100],
+        med=("T7", "T7"), never=(0, 0),
+        src="lab cd_rebuild_lab --mode creative @40k on creative-destruction-20261230.txt (big sacrifice turn 87%; 28-card rebuild 2026-12-30)"),
     "afterlife_insurance": dict(
         name="Afterlife Insurance", score="14", disrupt_class="warn",
         lab=("braids_lab", "clock"), sel=("decap (one opponent", "table (all three)"),
