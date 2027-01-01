@@ -6,7 +6,7 @@ deck tried there has come up short. What can it actually do?
 **Answer.** The pool is deep. The earlier decks fell short because of their commanders, not their cards:
 each one still had to find two or three specific singletons. Choosing commanders that are themselves
 half of the kill gives one clear winner, **The Gitrog Monster combo: T7 decap = T7 table, about EUR 6**.
-Proposal: `proposals/PROP_Gitrog_Compound_Interest.md`.
+Proposal: `archive/proposals/PROP_Gitrog_Compound_Interest.md`.
 
 ## Why the earlier decks came up short
 

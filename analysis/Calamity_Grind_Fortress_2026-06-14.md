@@ -1,6 +1,6 @@
 # Calamity Tax (Glarb) — Grind Fortress + Isochron lab + Strong-Glarb aspirational target (2026-06-14)
 
-**Supersedes the Thoracle-hybrid direction** in `proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`.
+**Supersedes the Thoracle-hybrid direction** in `archive/proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`.
 Context shift: with **Hashaton** now the roster's Thassa's Oracle deck and **Kefka** the
 Abolisher answer, Calamity no longer needs to race the pod — it's freed to be the **grind /
 inevitability pillar** nothing else covers. User chose: a $0 owned grind upgrade now + the

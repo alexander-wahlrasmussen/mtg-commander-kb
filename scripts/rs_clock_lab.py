@@ -308,7 +308,7 @@ def mode_clock(index, aliases, trials):
 # −Guardian Project/+Sidisi, Brood Tyrant) was APPLIED to the committed list 2026-06-15, so
 # DECK above already IS the fixed deck — `mode_clock` now goldfishes it directly (Hedron Crab
 # and Sidisi auto-activate via the mills=True producer flags). The former `--mode upgrade` A/B
-# is retired; the original comparison lives in proposals/Radiation_Sickness_Upgrade_2026-06-13.md.
+# is retired; the original comparison lives in archive/proposals/Radiation_Sickness_Upgrade_2026-06-13.md.
 
 
 def _variant(index, aliases, swaps):

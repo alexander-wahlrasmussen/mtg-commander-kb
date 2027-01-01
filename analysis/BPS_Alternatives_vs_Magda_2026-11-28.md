@@ -1,6 +1,6 @@
 # Budget Pub Stomper alternatives vs Magda (2026-11-28)
 
-The user found three more ~$100 lists while the Magda proposal (`../proposals/PROP_Magda_Gold_Standard.md`) was open. The question was whether to buy one of them instead. All three come from **Budget Pub Stomper**, the same creator as the external Magda list. Each has 0 Game Changers and is built for the creator's $100-budget cEDH Discord meta (Simic value piles), not for our pod.
+The user found three more ~$100 lists while the Magda proposal (`../archive/proposals/PROP_Magda_Gold_Standard.md`) was open. The question was whether to buy one of them instead. All three come from **Budget Pub Stomper**, the same creator as the external Magda list. Each has 0 Game Changers and is built for the creator's $100-budget cEDH Discord meta (Simic value piles), not for our pod.
 
 | Deck | Commander | Colours | Video | List |
 |---|---|---|---|---|
@@ -253,7 +253,7 @@ Shared cards:
 - Red Elemental Blast and Springleaf Drum: one spare copy each, so one more of each is bought.
 - Metallic Mimic, Lightning Bolt and Ricochet Trap: bought twice.
 
-The list is `Buy_List_Magda_and_Great_Goblin_2026-11-28.txt`; the proposal is `../proposals/PROP_Great_Goblin_Collateral_Damage.md`.
+The list is `Buy_List_Magda_and_Great_Goblin_2026-11-28.txt`; the proposal is `../archive/proposals/PROP_Great_Goblin_Collateral_Damage.md`.
 
 ### Not added, and why
 

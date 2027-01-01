@@ -1,7 +1,7 @@
 # External "Yd Freehold" Glarb vs The Calamity Tax — head-to-head (2026-06-16)
 
 *Experiment (branch `experiment/external-glarb-vs-calamity`). Ranks the external budget
-Glarb list the user added (`proposals/External Glarb.md`, the "Yd Freehold" / Palladium
+Glarb list the user added (`archive/proposals/External Glarb.md`, the "Yd Freehold" / Palladium
 Reef primer) against our own Glarb deck, **The Calamity Tax**. Same commander, same
 archetype — a clean apples-to-apples.*
 

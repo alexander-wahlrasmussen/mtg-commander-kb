@@ -17,7 +17,7 @@ _Generated 2026-07-08. Where to physically pull each card when you sleeve these 
 
 ## Read this first — the four sources plus Earthbend
 
-Alongside the precon, Loam pile, DR pile and the collection, **Earthbend the Meta is raided too** (confirmed) — it is retired *into* this deck, per the plan of record (`Build_And_Swap_Tracker.md` + `proposals/PROP_World_Shapers_Hearthhull.md`). Unlike Loam and DR (already torn down, loose in the pool), Earthbend is still a **built Elite deck** (Toph, 17/20) and holds the archetype's proxy-heavy combo core, so its teardown is its own bucket below.
+Alongside the precon, Loam pile, DR pile and the collection, **Earthbend the Meta is raided too** (confirmed) — it is retired *into* this deck, per the plan of record (`Build_And_Swap_Tracker.md` + `archive/proposals/PROP_World_Shapers_Hearthhull.md`). Unlike Loam and DR (already torn down, loose in the pool), Earthbend is still a **built Elite deck** (Toph, 17/20) and holds the archetype's proxy-heavy combo core, so its teardown is its own bucket below.
 
 - **11 cards come *only* from the Earthbend teardown** — you own just the single Earthbend copy of each, so pulling them is what physically frees them (the Earthbend bucket below).
 - **13 further ex-Earthbend cards** (Ashaya, Zuran Orb, Sylvan Safekeeper, Scute Swarm, Badgermole Cub, All Will Be One, Urza's Saga, Arid Mesa/Windswept Heath/Wooded Foothills, Deflecting Swat, Entish Restoration, Stomping Ground) you own a **loose spare** of — they'd come from the pool even if Earthbend stayed built, so they're filed under Collection.

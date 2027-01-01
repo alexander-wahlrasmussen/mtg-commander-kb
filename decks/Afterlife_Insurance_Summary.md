@@ -13,7 +13,7 @@
 | **Conversion Check** | **14/20 (5/4/3/2)** · self-assessed 2026-12-25 from the list (pre-pod; re-audit after first games) |
 | **Kill Window** | Clock: **T7 decap / T7 table** (lab `braids_lab.py --mode clock`, 2026-12-25). With 35% removal a round, T9 / T9. |
 | **Ramp** | 14 sources (2 burst / 12 repeatable) · 51 mana sources, 37 land cards with Boggart Trawler · in band (`ramp_audit.py` 2026-12-25) |
-| **Status** | Built 2026-12-25; 100% owned. Ground truth: `decks/afterlife-insurance-20261225.txt`. Proposal: `proposals/PROP_Meren_Afterlife_Insurance.md`. |
+| **Status** | Built 2026-12-25; 100% owned. Ground truth: `decks/afterlife-insurance-20261225.txt`. Proposal: `archive/proposals/PROP_Meren_Afterlife_Insurance.md`. |
 
 -----
 

@@ -31,7 +31,7 @@ standing upgrade swap, with sourcing for each card.*
 > Croak and Dagger (ex-Calamity Tax) **REBUILT again 2026-07-01** — the grind/lands fortress was
 > replaced by the **"Glarb Inevitable" topdeck-combo** (Sensei's Top → Aetherflux, T9, counter-immune):
 > `archive/old_decklists/croak-and-dagger-20260701.txt`. Clock T13→T9, P(beat pod) ~7–8%→~30%. 8 buys ≈ €32 (+ a 2nd
-> Aetherflux; Sensei's Top was owned/free). See `proposals/Glarb_Inevitable_Topdeck_Combo_2026-06-30.md`.
+> Aetherflux; Sensei's Top was owned/free). See `archive/proposals/Glarb_Inevitable_Topdeck_Combo_2026-06-30.md`.
 > **2026-12-14 — Croak and Dagger, eight swaps** → `decks/croak-and-dagger-20261214.txt`, clock T8/T8 (the old list re-measures at T11/T11).
 > See §2. **Mystic Forge + Etherium Sculptor** are free since Crystal Sickness was taken apart 2026-12-25; sleeve them if you haven't yet.
 > **2026-12-20 — Gold Standard, Foreign Aid, Collateral Damage PROMOTED** (Magda / Dack Fayden / The Great Goblin) —

@@ -77,7 +77,7 @@ The coach's GC reasoning is itself a lesson:
 **Correction (per the user):** the coach's own **Glarb deck ("Garb")** that he holds up as the
 template *is* the **"strong glarb" external list already in our repo** —
 `decks/considering/glarb-strong-ext-20260613.txt`, one of the five external Glarb lists evaluated in
-`proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`. The two are unmistakably the same
+`archive/proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`. The two are unmistakably the same
 author/template: Cabal Coffers + Urborg + Field of the Dead + Crop Rotation + the same landfall draw
 (Lotus Cobra / Icetill Explorer / Blossoming Tortoise) + Tidal Barracuda + Talon Gates + "We Want…
 A SHRUBBERY!". The Atraxa video deck is literally **"strong glarb + white + Atraxa."**

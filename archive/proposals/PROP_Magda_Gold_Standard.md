@@ -1,6 +1,6 @@
 # Proposal: "Gold Standard": Magda, Brazen Outlaw (mono-R Treasure loop combo)
 
-*Status: **BUILT, promoted 2026-12-20** as Gold Standard — list `../decks/gold-standard-20261220-223731.txt`, Summary `../decks/Gold_Standard_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
+*Status: **BUILT, promoted 2026-12-20** as Gold Standard — list `../../decks/gold-standard-20261220-223731.txt`, Summary `../../decks/Gold_Standard_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked the **hybrid** list, together with the tuned Great Goblin (`PROP_Great_Goblin_Collateral_Damage.md`). Nothing is ordered or built yet. The combined shopping list is `../../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt` (`scripts/buy_list.py`).*
 
 *Named 2026-12-20: **Gold Standard** (working name was "Dwarven Hoard"; the `dwarven-hoard-*` list files keep their names).*
 
@@ -13,7 +13,7 @@
 | `decks/considering/dwarven-hoard-magda-hybrid-hate-20261205.txt` | Optional: the build list −Storm-Kiln Artist −Strike It Rich +Spine of Ish Sah +Disruptor Flute. A wash in this pod; keep in mind if the pod speeds up. |
 | `decks/considering/dwarven-hoard-magda-external-20261128.txt` | Budget Pub Stomper's "Magda Budget Comp 2026" (YouTube `2XtkdPyWWdo`, guide `l-C0QXRWx7k`). More engaging, slower. |
 
-The evidence and full tables are in `../analysis/Magda_External_Budget_Eval_2026-11-28.md`. That doc covers the clock, the roster overlay, the hybrid build, the play analysis, the turn-by-turn traces, English-only prices and the video check. How Magda was picked is in `../analysis/Hobbit_Candidate_Bakeoff_2026-11-23.md`.
+The evidence and full tables are in `../../analysis/Magda_External_Budget_Eval_2026-11-28.md`. That doc covers the clock, the roster overlay, the hybrid build, the play analysis, the turn-by-turn traces, English-only prices and the video check. How Magda was picked is in `../../analysis/Hobbit_Candidate_Bakeoff_2026-11-23.md`.
 
 ## The deck
 
@@ -41,7 +41,7 @@ The two lists share 90 of 100 cards.
 
 **Fetching after combat (lab 2026-11-30):** Attack with the Dwarves first, then fetch again in main phase 2. With that pass the hybrid is **52→61% by T5 and 95% by T7**, and the external list is 36→47% by T5. Both medians are unchanged (T5 / T6), so the ranking holds. See `hob_clock_lab.py --mode video_levers`.
 
-Labs, all in `../scripts/`: `hob_clock_lab.py --mode magda_hybrid|magda_ext|hybrid_gc|video_levers`, `magda_meta_lab.py`, `magda_play_lab.py [--turns|--mull]`, `deck_price_en.py`. The tap-engine fix is pinned by `../tests/test_magda_tap_engine_regression.py`.
+Labs, all in `../../scripts/`: `hob_clock_lab.py --mode magda_hybrid|magda_ext|hybrid_gc|video_levers`, `magda_meta_lab.py`, `magda_play_lab.py [--turns|--mull]`, `deck_price_en.py`. The tap-engine fix is pinned by `../tests/test_magda_tap_engine_regression.py`.
 
 ## Pilot notes (from the creator's guide; both lists)
 
@@ -54,7 +54,7 @@ Labs, all in `../scripts/`: `hob_clock_lab.py --mode magda_hybrid|magda_ext|hybr
 
 ## Video check (2026-11-30): Nitpicking Nerds, "7 Commanders That Win Immediately"
 
-YouTube `xvpp5r3xe6k`, Magda segment. The full table is in `../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`. Card text was read for every named card.
+YouTube `xvpp5r3xe6k`, Magda segment. The full table is in `../../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`. Card text was read for every named card.
 - **Already in the hybrid:** Dwarven Grunt (a vanilla 1/1 mountainwalker; it taps by attacking), Axgard Cavalry, High-Speed Hoverbike, Roaming Throne and Maskwood Nexus. The video backs the list.
 - **Adopted (pilot pattern, no card change):** fetch at instant speed, including after combat. Worth +9pp by T5; see the pilot notes above.
 - **Tested and rejected:**
@@ -74,7 +74,7 @@ YouTube `xvpp5r3xe6k`, Magda segment. The full table is in `../analysis/Video_Le
 
 **Clock: T6 decap / T6 table (lab 2026-12-05)**, with 49% by T5 (the median is just under the T5 line). Buying Inventors' Fair back (about €13) restores the T5 median (50%); Roaming Throne (about €39) adds only about 2 points. Neither is on the buy list.
 
-**Does the external list's hate matter?** Measured 2026-12-05 (`magda_meta_lab.py --fetch floor|bank`): credited properly, with Magda fetching Spine or Flute at instant speed, the external list's interaction rises from 75% to 84–89%. But its roster win rate stays at 81% (build list: 87%), and vs the real pod it goes 96% → 97% (build list 98%). Magda is the fastest deck at every table here, so the speed package beats the hate. Full write-up: `../analysis/Magda_External_Budget_Eval_2026-11-28.md`, last section.
+**Does the external list's hate matter?** Measured 2026-12-05 (`magda_meta_lab.py --fetch floor|bank`): credited properly, with Magda fetching Spine or Flute at instant speed, the external list's interaction rises from 75% to 84–89%. But its roster win rate stays at 81% (build list: 87%), and vs the real pod it goes 96% → 97% (build list 98%). Magda is the fastest deck at every table here, so the speed package beats the hate. Full write-up: `../../analysis/Magda_External_Budget_Eval_2026-11-28.md`, last section.
 
 ## Before building
 

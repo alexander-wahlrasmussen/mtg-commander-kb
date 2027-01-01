@@ -1,6 +1,6 @@
 # Curse of the Scarab — Swap Proposal 2026-05-10
 
-**Status:** Proposal, not yet applied. `.txt` unchanged pending confirmation.
+**Status:** Applied 2026-05-10 (see the deck's Summary).
 
 ## Context
 

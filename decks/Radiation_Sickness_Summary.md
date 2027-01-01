@@ -155,7 +155,7 @@ The deck graduates from "17/20, multiple deterministic lines with cheap combo as
 > below plus Survival of the Fittest (GC #45), which an earlier version mislabeled as a non-GC
 > tutor. The 3-for-3 GC-fix (−Survival of the Fittest +Sylvan Library, −Generous Patron +Hedron
 > Crab, −Guardian Project +Sidisi, Brood Tyrant; all owned/proxy, $0) restores a legal **3/3**.
-> Applied in `radiation-sickness-20260622.txt`; per `proposals/Radiation_Sickness_Upgrade_2026-06-13.md`.
+> Applied in `radiation-sickness-20260622.txt`; per `archive/proposals/Radiation_Sickness_Upgrade_2026-06-13.md`.
 
 **Game Changers (3 of 6, no fast mana):**
 1. Seedborn Muse — untaps all permanents on each opponent's turn; enables Contagion Engine/Viral Drake/Karn's Bastion activation 3x per turn cycle

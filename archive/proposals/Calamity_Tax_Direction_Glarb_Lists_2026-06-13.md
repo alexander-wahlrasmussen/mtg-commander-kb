@@ -7,7 +7,7 @@ brought five online Glarb (Calamity's Augur) lists to evaluate on four axes: how
 how **quick**, how often it **has an answer**, how **smooth**.
 
 Ownership ignored per the user. Win-cons card-text-verified via `card_lookup.py`. Lists
-saved at `decks/considering/glarb-*-20260613.txt`. Labs: `glarb_compare_lab.py` (cross-deck
+saved as `glarb-*-20260613.txt` in `decks/considering/` and `archive/old_decklists/`. Labs: `glarb_compare_lab.py` (cross-deck
 availability) + `glarb_hybrid_clock_lab.py` (real combo kill-turn with Glarb's dig modelled).
 
 ---

@@ -1,7 +1,7 @@
 # Glarb, Calamity's Augur — Pod-Targeted Swaps (2026-05-31)
 
 > **RETIRED 2026-06-13.** Superseded by the chosen rebuild — the Thoracle-combo **Hybrid**
-> (`proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`). The clock sweep showed this
+> (`archive/proposals/Calamity_Tax_Direction_Glarb_Lists_2026-06-13.md`). The clock sweep showed this
 > oppression swap (like all swap-versions) didn't fix the deck's clock. Kept for history.
 
 **Deck:** The Calamity Tax (`calamity-tax-20260405-061741.txt`)

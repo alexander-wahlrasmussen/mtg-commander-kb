@@ -1,15 +1,15 @@
 # Proposal: "Collateral Damage": The Great Goblin (BR Redcap-persist / Goblin-pile combo)
 
-*Name confirmed 2026-12-20: **Collateral Damage**. Build list since 2026-12-06: `decks/collateral-damage-20261220.txt` (was the considering list great-goblin-owned-gc-20261206) (see `../analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`).*
+*Name confirmed 2026-12-20: **Collateral Damage**. Build list since 2026-12-06: `decks/collateral-damage-20261220.txt` (was the considering list great-goblin-owned-gc-20261206) (see `../../analysis/BPS_Second_Deck_Dack_Brago_TBW_2026-12-06.md`).*
 
-*Status: **BUILT, promoted 2026-12-20** as Collateral Damage — list `../decks/collateral-damage-20261220.txt` (the owned-GC list), Summary `../decks/Collateral_Damage_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked Magda hybrid + this tuned Goblin as the next two builds. Nothing is ordered or built yet.*
+*Status: **BUILT, promoted 2026-12-20** as Collateral Damage — list `../../decks/collateral-damage-20261220.txt` (the owned-GC list), Summary `../../decks/Collateral_Damage_Summary.md`. History: **PIPELINE, BUY DECIDED 2026-11-28**. The user picked Magda hybrid + this tuned Goblin as the next two builds. Nothing is ordered or built yet.*
 
 | List | Role |
 |---|---|
 | `decks/considering/great-goblin-tuned-20261128.txt` | **The build.** Budget Pub Stomper's list with 12 lab-tested swaps. |
 | `decks/considering/great-goblin-ext-20261128.txt` | The source list: Budget Pub Stomper, "The Great Goblin Budget deck" (YouTube `f3B-1IG10sI`). |
 
-The evidence and full tables are in `../analysis/BPS_Alternatives_vs_Magda_2026-11-28.md`, section "Tuned Great Goblin". The combined shopping list for this deck and Magda is `../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt`, produced by `../scripts/buy_list.py`.
+The evidence and full tables are in `../../analysis/BPS_Alternatives_vs_Magda_2026-11-28.md`, section "Tuned Great Goblin". The combined shopping list for this deck and Magda is `../../analysis/Buy_List_Magda_and_Great_Goblin_2026-11-28.txt`, produced by `../../scripts/buy_list.py`.
 
 ## The deck
 
@@ -46,7 +46,7 @@ The Great Goblin: "Whenever you put one or more counters on a Goblin, Orc, or Ar
 How to read these:
 - The two-deck combined buy is about **€222**: Magda hybrid plus this deck, with shared cards counted once. See the buy list.
 - The labs are a goldfish with no fair combat damage, so the never-kill tail is pessimistic. Compare the numbers to the other candidates, not to the roster rows (roster top 4 vs the pod: 85–89%).
-- Labs, all in `../scripts/`: `bps_clock_lab.py --mode goblin_tuned`, `resilience_lab.py --decks goblin,goblin_tuned`, `magda_meta_lab.py --pod --cands goblin,goblin_tuned`.
+- Labs, all in `../../scripts/`: `bps_clock_lab.py --mode goblin_tuned`, `resilience_lab.py --decks goblin,goblin_tuned`, `magda_meta_lab.py --pod --cands goblin,goblin_tuned`.
 
 ## Pilot notes (judgment, from the lab traces and card text)
 

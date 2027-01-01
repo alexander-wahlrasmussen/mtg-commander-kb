@@ -1,13 +1,13 @@
 # Proposal: Hashaton, Scarab's Fist
 
-Status: **not built** (candidate). The original "Esper discard value" framing below is **superseded by the 2026-06-14 cEDH reframe + clock benchmark** in the addendum directly under this line.
+Status: **DROPPED 2026-06-27, not built.** The original "Esper discard value" framing below is **superseded by the 2026-06-14 cEDH reframe + clock benchmark** in the addendum directly under this line.
 Drafted: 2026-05-02. Revised 2026-05-03 — v1 was authored without local Scryfall data and rested on hallucinated commander text. Re-verified card text and rebuilt from scratch.
 
 ---
 
 ## 2026-11-30: video check, a Thoracle-free closer (status unchanged: DROPPED 2026-06-27)
 
-Nitpicking Nerds' "7 Commanders That Win Immediately" (YouTube `xvpp5r3xe6k`) suggests running Leveler + Lab Maniac rather than Thoracle/Consult. Thoracle is why this deck was dropped, so I labbed it with `hsh_clock_lab.py --mode video_closer`. Card text read for every piece. Full table in `../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`.
+Nitpicking Nerds' "7 Commanders That Win Immediately" (YouTube `xvpp5r3xe6k`) suggests running Leveler + Lab Maniac rather than Thoracle/Consult. Thoracle is why this deck was dropped, so I labbed it with `hsh_clock_lab.py --mode video_closer`. Card text read for every piece. Full table in `../../analysis/Video_Levers_Nitpicking_Nerds_2026-11-30.md`.
 
 | Closer | ≤T6 | ≤T7 | median |
 |---|---|---|---|
