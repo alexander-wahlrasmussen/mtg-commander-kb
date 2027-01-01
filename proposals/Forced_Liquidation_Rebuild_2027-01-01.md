@@ -55,12 +55,12 @@ Commander Spellbook lists both: [2384-6574](https://commanderspellbook.com/combo
 | **Magmakin Artillerist** | Second payoff | buy €0.22 |
 | Transit Mage, Brainspoil (transmute), Scour for Scrap, Diabolic Tutor | Find Crawler. Scour also returns it from the graveyard. | buy €1.83 |
 | Reckless Handling | Finds Crawler for 2 | owned, but in Gold Standard (€0.20) |
-| Thran Dynamo, Hedron Archive, Fellwar Stone, Coldsteel Heart, Prismatic Lens, Jeska's Will | Pay the {8} | free copies |
+| Thran Dynamo, Hedron Archive, Fellwar Stone, Liquimetal Torque, Prismatic Lens, Jeska's Will | Pay the {8} | free copies |
 | Fierce Guardianship, Malakir Rebirth | Protect the win | free copies |
 | Dispel | Protect the win | buy €0.61 |
 | Morphic Pool, Training Center, Shipwreck Marsh, Haunted Ridge, Sulfurous Springs | Replace Reliquary Tower and four basics | free copies |
 
-Coloured sources go from U24 / B20 / R18 to **U29 / B26 / R23**, and the deck needs fewer coloured symbols. Prices are Scryfall, 2027-01-01. Free copies are by the 2026-12-25 export, so check them in hand.
+Coloured sources go from U24 / B20 / R18 to **U28 / B25 / R22**, and the deck needs fewer coloured symbols. Prices are Scryfall, 2027-01-01. Free copies are by the 2026-12-25 export, so check them in hand. Coldsteel Heart was in the first draft, but the only copy is in The Dark Lord's Army; Liquimetal Torque measures the same. Don't use Thought Vessel: with no hand limit, the Artillerist discard kill stops working.
 
 ## What opponents can do about it
 

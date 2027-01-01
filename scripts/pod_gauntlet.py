@@ -367,10 +367,10 @@ CLOCKS = {
         name="The Dark Lord's Army", score="18", disrupt_class="warn",
         lab=("dla_ring_lab", "clock"), sel=("no blockers: decap", "no blockers: table"),
         grid=[5, 6, 7, 8, 9, 10, 12, 14],
-        decap=[4, 27, 68, 88, 96, 98, 100, 100], table=[0, 0, 6, 36, 73, 89, 98, 100],
+        decap=[4, 27, 68, 89, 96, 99, 100, 100], table=[0, 0, 6, 36, 73, 90, 98, 100],
         med=("T7", "T9"), never=(0, 0),
-        src="lab dla_ring_lab @40k (2026-12-21 The Nine rebuild on the-dark-lords-army-20261221.txt; "
-            "no blockers, like every lab here. Against normal blockers it is T8/T9)"),
+        src="lab dla_ring_lab @40k (2026-12-22 The Nine on the-dark-lords-army-20261222.txt; "
+            "no blockers, like every lab here. Against normal blockers it is T8/T10)"),
     "lightning_war": dict(
         name="Lightning War", score="19", disrupt_class="warn",
         lab=("lw_clock_lab", "bestline"), sel=("decap (one opponent", "table (all three)"),

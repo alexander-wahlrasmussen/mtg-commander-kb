@@ -44,6 +44,10 @@ Converter, Horn of the Mark, Palantir of Orthanc (first trigger = damage, later 
 the Side-Door, Professional Face-Breaker, Relic of Legends (+1 mana the turn Sauron lands), Lightning
 Greaves / Swiftfoot Boots (haste for Sauron or a fresh Army). Rocks that enter tapped now do.
 
+EQUIPMENT PASS 2026-12-22 (the Proft's slot): Mask of Memory, Wizard's Staff (on Sauron: his triggers happen
+twice), Scytheclaw, Aggravated Assault, and a Cloak or Shadowspear the Army does not need goes on Sauron.
+Lifelink, prowess and the Germ token are left out. By default equip costs are paid from leftover mana; --gear pays them first.
+
 PRESSURE OPTIONS: --hold N keeps N mana unspent each turn once Sauron is out; --home attacks with
 only the Army and Orcish Siegemaster; dla_resilience_lab.py adds removal, wipes and a mixed pod.
 --race turns each decap curve into P(that opponent is dead before they win), via pod_gauntlet.
@@ -75,7 +79,7 @@ ds = slc.ds
 
 SEED, TURNS, SHOW = 20261221, 14, [5, 6, 7, 8, 9, 10, 12]
 CMDR = "Sauron, the Dark Lord"
-DECK = ROOT / "decks" / "the-dark-lords-army-20261221.txt"
+DECK = ROOT / "decks" / "the-dark-lords-army-20261222.txt"
 GRID, CHUNKS = [5, 6, 7, 8, 9, 10, 12, 14], 8
 
 ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Talisman of Dominance": (2, 1),
@@ -85,8 +89,9 @@ ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Talisman of Dominance": (
          "Chromatic Lantern": (3, 1), "Relic of Sauron": (4, 2), "Coalition Relic": (3, 1),
          "Worn Powerstone": (3, 2), "Liquimetal Torque": (2, 1), "Cursed Mirror": (3, 1),
          "The Soul Stone": (2, 1), "Crowded Crypt": (3, 1), "Relic of Legends": (3, 1),
-         "Coldsteel Heart": (2, 1), "Fractured Powerstone": (2, 1), "Prismatic Lens": (2, 1), "Thran Dynamo": (4, 3)}
-TAPPED_ROCKS = {"Coldsteel Heart", "Worn Powerstone"}
+         "Coldsteel Heart": (2, 1), "Fractured Powerstone": (2, 1), "Prismatic Lens": (2, 1), "Thran Dynamo": (4, 3),
+         "Ornithopter of Paradise": (2, 1), "The Irencrag": (2, 1)}
+TAPPED_ROCKS = {"Coldsteel Heart", "Worn Powerstone", "Ornithopter of Paradise"}   # the Ornithopter is summoning sick
 ONE_SHOT = {"Lotus Petal": (0, 1), "Dark Ritual": (1, 3), "Jeska's Will": (3, 5)}
 
 # permanent evasion: name -> (cast cost, attach cost, kind)
@@ -96,7 +101,9 @@ EVASION = {"Whispersilk Cloak": (3, 2, "unblock"), "My Precious": (3, 2, "unbloc
            "Mask of Riddles": (2, 2, "fear"), "Gleaming Overseer": (3, 0, "menace"),
            "Eternal Skylord": (5, 0, "flying"), "Shadowspear": (1, 2, "trample"),
            "The Reaver Cleaver": (3, 3, "trample")}
-ATTACH = {k: v[1] for k, v in EVASION.items()}
+# equipment that pays when the Army connects, not evasion: name -> attach cost
+GEAR = {"Mask of Memory": 1, "Scytheclaw": 3}
+ATTACH = {**{k: v[1] for k, v in EVASION.items()}, **GEAR}
 # per-turn evasion: name -> (total mana incl. the land itself, kind)
 ACTIVATED = {"Shizo, Death's Storehouse": (2, "fear"), "The Black Gate": (3, "unblock"),
              "Rogue's Passage": (5, "unblock")}
@@ -136,7 +143,7 @@ REACTIVE = {"Counterspell", "It'll Quench Ya!", "Swan Song", "Mana Drain", "Forc
             "Soul Shatter", "Blasphemous Edict", "Sink into Stupor", "Snapcaster Mage", "Solve the Equation",
             "Spiteful Banditry", "Expedition Map", "World Map"}
 HASTE = {"Lightning Greaves": 0, "Swiftfoot Boots": 1}      # name -> equip cost
-PRIO = {"Hexing Squelcher": 93, "Proft's Eidetic Memory": 88, "Bone Miser": 75, "Currency Converter": 82, "Horn of the Mark": 71,
+PRIO = {"Mask of Memory": 81, "Wizard's Staff": 81, "Scytheclaw": 70, "Aggravated Assault": 70, "Hexing Squelcher": 93, "Proft's Eidetic Memory": 88, "Bone Miser": 75, "Currency Converter": 82, "Horn of the Mark": 71,
         "Palantír of Orthanc": 80, "Key to the Side-Door": 77, "Professional Face-Breaker": 72, "Lightning Greaves": 63,
         "Swiftfoot Boots": 63, "Mauhúr, Uruk-hai Captain": 60, "Nazgûl": 88, "Call of the Ring": 86, "The One Ring": 92,
         "Black Market Connections": 80, "Monument to Endurance": 84, "Saruman, the White Hand": 78,
@@ -221,6 +228,9 @@ class Game:
         self.palantir = 0
         self.legend_relic = 0
         self.sauron = False; self.sauron_ready = False; self.tax = 0
+        self.on_sauron = set()         # equipment on Sauron (Wizard's Staff, or a Cloak/Spear the Army does not need)
+        self.mask_other = False        # Mask of Memory on a creature other than the Army
+        self.combats = 0; self.turn_k = set()
         self.tempts = 0; self.treas = 0; self.burden = 0
         self.drawn = 0; self.countered = False; self.oz = 0; self.loops = 0; self.yawg = 0; self.remora = 0
         self.modes = set()
@@ -367,6 +377,10 @@ class Game:
         return sum(1 for nm, r in self.g.hand
                    if nm not in REACTIVE and not ds.is_land(r) and r["cmc"] <= av + 1)
 
+    def staffed(self):
+        """Wizard's Staff on Sauron: each of his triggered abilities triggers an additional time."""
+        return self.sauron and "Wizard's Staff" in self.on_sauron
+
     def tempt(self):
         self.tempts += 1
         w = sum(self.bf[x] for x in WRAITHS)
@@ -378,12 +392,13 @@ class Game:
             self.draw(1)
         if self.sauron:
             pay = self.bf["Monument to Endurance"] or self.bf["Archfiend of Ifnir"] or self.bf["Lazotep Chancellor"]
-            if len(self.g.hand) <= 3 or self.useful() <= (3 if pay else 2):
-                n = len(self.g.hand)
-                gone = self.g.hand
-                self.g.yard.extend(gone); self.g.hand = []
-                self.draw(4)
-                self.discard(n, gone)
+            for _ in range(1 + self.staffed()):
+                if len(self.g.hand) <= 3 or self.useful() <= (3 if pay else 2):
+                    n = len(self.g.hand)
+                    gone = self.g.hand
+                    self.g.yard.extend(gone); self.g.hand = []
+                    self.draw(4)
+                    self.discard(n, gone)
 
     # ---- mana ------------------------------------------------------------
     def pay(self, c):
@@ -578,7 +593,10 @@ class Game:
         before = Counter(n for n, _ in self.g.hand if n in ROCKS)
         self.g.deploy_rocks()
         for n in (before - Counter(n for n, _ in self.g.hand if n in ROCKS)).elements():
-            self.colours.append(frozenset(self.cfg["recs"][n]["produced_mana"]) & UBR)
+            made = frozenset(self.cfg["recs"][n]["produced_mana"]) & UBR
+            if n == "Coldsteel Heart":       # one colour, chosen as it enters: the one we have least of
+                made = frozenset(min("RUB", key=lambda c: sum(c in x for x in self.colours)))
+            self.colours.append(made)
             if n == "Relic of Legends": self.legend_relic = 1
             if n == "Relic of Sauron": self.colours.append(UBR)       # makes two coloured mana
             if n in TAPPED_ROCKS: self.g.avail = max(0, self.g.avail - ROCKS[n][1])
@@ -598,12 +616,14 @@ class Game:
     def main(self):
         for _ in range(40):
             self.rocks()
+            if self.cfg.get("gear") and not self.combats and (self.sauron or self.funds() < 6 + self.tax):
+                self.equip()             # --gear: equip before casting the rest of the hand
             if not self.sauron and self.funds() >= 6 + self.tax and self.pips_ok("UBR"):
                 self.pay(6 + self.tax); self.spent += "UBR"
                 if self.cfg["counter"] and not self.countered and not self.bf["Hexing Squelcher"]:   # first Sauron is countered
                     self.countered = True; self.tax += 2
                     continue
-                self.sauron = True; self.sauron_ready = False
+                self.sauron = True; self.sauron_ready = False; self.on_sauron = set()
                 self.g.avail += self.legend_relic        # Relic of Legends taps him at once
                 continue
             best = None
@@ -649,14 +669,24 @@ class Game:
         return any(self.bf[n] for n, v in EVASION.items() if v[2] in ("unblock", "fear", "flying"))
 
     def equip(self):
+        if self.bf["Wizard's Staff"] and self.sauron and not self.staffed() and self.pay(3):
+            self.on_sauron.add("Wizard's Staff")
+        if not self.army_ready: return
         for n, c in ATTACH.items():
-            if self.bf[n] and n not in self.attached:
+            if self.bf[n] and n not in self.attached and n not in self.on_sauron:
+                kinds = self.army_kinds()
+                spare = (n == "Whispersilk Cloak" and "unblock" in kinds) or \
+                        (n == "Shadowspear" and kinds & {"unblock", "trample"})
+                if spare:                # the Army does not need it: give it to Sauron
+                    if self.sauron and self.sauron_ready and self.pay(c): self.on_sauron.add(n)
+                    continue
                 c2 = c if (n != "Brotherhood Regalia" or self.tempts) else 3
                 if c == 0 or self.pay(c2):
                     self.attached.add(n)
+                    if n == "Mask of Memory": self.mask_other = False
 
     def army_kinds(self):
-        k = {EVASION[n][2] for n in self.attached if n != "Cover of Darkness" or self.orc}
+        k = {EVASION[n][2] for n in self.attached if n in EVASION and (n != "Cover of Darkness" or self.orc)}
         if self.shadow: k.add("unblock")
         if self.wonder(): k.add("flying")
         if self.bf["Orcish Siegemaster"] and self.orc: k.add("trample")
@@ -686,7 +716,7 @@ class Game:
         arm = self.army if self.army_ready else 0
         if arm:
             self.equip()
-            k = self.army_kinds()
+            k = self.army_kinds() | self.turn_k
             board = sum(self.crea[i] for i in self.alive()) and self.cfg["block"] > 0
             if board and "unblock" not in k:
                 if "Minas Morgul, Dark Fortress" in self.lands and not self.shadow and self.pay(5):
@@ -704,7 +734,7 @@ class Game:
                         if l in self.lands and (kind != "fear" or ("fear" not in k and self.tempts)) and self.pay(c):
                             if l == "The Black Gate":      # only stops a player with the most life blocking
                                 k.add("gate"); continue
-                            k.add(kind); break
+                            k.add(kind); self.turn_k.add(kind); break
             if self.bf["March from the Black Gate"]:
                 self.amass(1)
             if self.bf["Berserkers' Onslaught"]: dbl = 2
@@ -715,10 +745,12 @@ class Game:
             arm = self.army + ("The Reaver Cleaver" in self.attached) + ("Shadowspear" in self.attached) + (self.bf["Goblin Plate Mail"] > 0)
         else:
             k = set()
+            if self.bf["Wizard's Staff"]: self.equip()
         if self.table: return
         atk = []                                # (power, name, kinds)
         if arm: atk.append((arm, "army", k))
-        if self.sauron and self.sauron_ready: atk.append((7, "sauron", set()))
+        if self.sauron and self.sauron_ready: atk.append((7 + ("Shadowspear" in self.on_sauron), "sauron",
+                                                             {EVASION[n][2] for n in self.on_sauron if n in EVASION}))
         for n, c in self.bf.items():
             p = self.power.get(n)
             c -= self.sick[n]
@@ -745,10 +777,15 @@ class Game:
             k5 = len(top) - bool(hit)
             self.g.deck += self.g.deck[self.g.ptr:self.g.ptr + k5]; del self.g.deck[self.g.ptr:self.g.ptr + k5]
         atk.sort(key=lambda a: -a[0])
+        mask = None                             # who carries Mask of Memory in this combat
+        if self.bf["Mask of Memory"]:
+            if arm and "Mask of Memory" in self.attached: mask = "army"
+            elif not arm and (self.mask_other or self.pay(1)):
+                self.attached.discard("Mask of Memory"); self.mask_other = True; mask = atk[0][1]
         def attack(i):                          # one roll of the blocks if we attack player i
             nb = sum(self.rng.random() < self.cfg["block"] for _ in range(self.crea[i]))
             bl = [(self.rng.random() < .35, self.rng.random() < self.cfg.get("fly", .25)) for _ in range(nb)]
-            tot, conn, cmd = 0, 0, 0
+            tot, conn, cmd, mk = 0, 0, 0, 0
             for p, n, kk in atk:
                 legal = [b for b in bl if "unblock" not in kk and not ("gate" in kk and self.life[i] == max(self.life)) and not ("fear" in kk and not b[0]) and not ("flying" in kk and not b[1])]
                 need = 2 if "menace" in kk else 1
@@ -759,13 +796,14 @@ class Game:
                     d = p
                 m = dbl if (n == "army" or self.bf["Berserkers' Onslaught"]) else 1
                 tot += d * m
+                if n == mask and d: mk = m
                 if n == "army" and d: conn = (d, m)
                 if n == "sauron" and d: cmd = d * m
             val = min(tot, self.life[i]) + (8 if conn else 0) + (30 if tot >= self.life[i] or self.cdmg[i] + cmd >= 21 else 0) - self.life[i] * .05
-            return val, tot, conn, cmd
+            return val, tot, conn, cmd, mk
         # choose the target on expected value, THEN see the real blocks
         i = max(self.alive(), key=lambda j: sum(attack(j)[0] for _ in range(6)))
-        _, tot, conn, cmd = attack(i)
+        _, tot, conn, cmd, mk = attack(i)
         if self.tempts >= 2 and arm:            # level 2 loot on attack
             self.draw(1)
             if self.g.hand:
@@ -782,9 +820,16 @@ class Game:
                 if self.tempts >= 4: self.each(3, "ring4")
                 if "The Reaver Cleaver" in self.attached: self.treasure(d)
                 if self.bf["Starwinder"]: self.draw(min(d, 10))
+                if "Scytheclaw" in self.attached: self.hurt(i, (self.life[i] + 1) // 2, "claw")
                 if self.sauron:
-                    self.tempt()
+                    for _ in range(1 + self.staffed()): self.tempt()
                     if self.bf["Strionic Resonator"] and m == 1 and self.pay(2): self.tempt()
+
+        for _ in range(mk):                     # Mask of Memory: stacked to resolve after Sauron's draw-four
+            self.draw(2)
+            if not self.g.hand: break           # library empty
+            j = max(range(len(self.g.hand)), key=lambda x: (ds.is_land(self.g.hand[x][1]) and self.g.lands > 6, self.g.hand[x][0] in REACTIVE, self.g.hand[x][1]["cmc"]))
+            self.g.yard.append(self.g.hand.pop(j)); self.discard(1, self.g.yard[-1:])
 
     # ---- turn ------------------------------------------------------------
     def opp_cycle(self):
@@ -796,7 +841,7 @@ class Game:
         self.yawg = 0
         if self.sauron:
             for j in range(n):
-                self.amass(1)
+                for _ in range(1 + self.staffed()): self.amass(1)
                 if j < n - 1 and self.army and self.want_sac(): self.army_dies()   # keep the last Army
                 if self.table: return
         if self.bf["Rhystic Study"]: self.draw(sum(self.rng.random() < .3 for _ in range(n)))
@@ -844,12 +889,20 @@ class Game:
         if self.bf["Currency Converter"] and self.bank:          # one exiled card a turn: Treasure or a 2/2
             if self.bank.pop(self.bank.index(True) if True in self.bank else 0): self.treasure(1)
             else: self.bf["2/2 token"] += 1; self.sick["2/2 token"] += 1
+        self.combats = 0; self.turn_k = set()
+        keep = 5 if self.bf["Aggravated Assault"] and self.army_ready and self.g.avail >= 5 else 0
+        self.g.avail -= keep                     # Aggravated Assault: save {3}{R}{R} for a second combat
         self.main_phase = True; self.main(); self.main_phase = False
+        self.g.avail += keep
         if self.oz and self.army and not self.table:
             self.army += self.oz; n, self.oz = self.oz, 0   # The Ozolith: counters move at combat
             if self.bf["All Will Be One"]: self.focus(n, "awbo")
             if self.bf["The Great Goblin"]: self.focus(2, "goblin")
         if not self.table: self.combat()
+        self.combats = 1
+        while not self.table and self.bf["Aggravated Assault"] and self.army_ready and self.combats < 6 \
+                and self.funds() >= 5 and self.pips_ok("RR"):
+            self.pay(5); self.spent += "RR"; self.combats += 1; self.combat()
         if not self.table: self.main_phase = True; self.main(); self.main_phase = False
         if not self.table and self.army and self.want_sac(): self.army_dies()
         a = self.alive()
@@ -936,6 +989,7 @@ def main():
     ap.add_argument("--sac", type=float, default=3, help="sacrifice the Army when a death is worth this much opposing life")
     ap.add_argument("--counter", action="store_true", help="the first Sauron is countered (recast at +2)")
     ap.add_argument("--hold", type=int, default=0, help="mana kept unspent each turn once Sauron is out")
+    ap.add_argument("--gear", action="store_true", help="equip before casting the rest of the hand")
     ap.add_argument("--home", action="store_true", help="only the Army and Orcish Siegemaster attack")
     ap.add_argument("--fly", type=float, default=.25, help="share of blockers that can block flyers")
     ap.add_argument("--race", action="store_true", help="also race each decap curve against the pod (pod_gauntlet)")
@@ -952,7 +1006,7 @@ def main():
     libs = annotate(libs)
     power = powers(libs)
     jobs = [(nm, l, power, dict(block=b, wipe=w, spells=a.spells, draws=a.draws, sac=a.sac, counter=a.counter,
-                                  hold=a.hold, home=a.home, fly=a.fly), a.trials)
+                                  hold=a.hold, home=a.home, fly=a.fly, gear=a.gear), a.trials)
             for b in a.block for w in a.wipe for nm, l in libs]
     print(f"spells/cycle {a.spells} · draws/cycle {a.draws} · {a.trials} games · seed {SEED}")
     print(f"{'list':62}{'blk':>4}{'wipe':>5}  " + "".join(f"T{t:<4}" for t in SHOW) + " median   seen@T7 tempts@T7  damage mix")

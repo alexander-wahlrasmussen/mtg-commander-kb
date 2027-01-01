@@ -50,9 +50,11 @@ standing upgrade swap, with sourcing for each card.*
 > if they turn up. Óin, Dori and the Dragon are all spares; nothing to pull from another deck.
 > **2026-12-21 — The Dark Lord's Army REBUILT as "The Nine"** → `decks/the-dark-lords-army-20261221.txt`. 32 cards out, 32 in, €0: the drain,
 > sacrifice and reanimation packages leave; five more Nazgûl, evasion, discard payoffs and more mana come in. Clock T9/T12 → T7 decap / T9 table
-> (`dla_ring_lab.py --mode clock` 2026-12-22, no blockers; T8/T9 with them). P(win) vs the combo pod 24% → 64%. **Assembled**
+> (`dla_ring_lab.py --mode clock` 2026-12-22, no blockers; T8/T10 with them). P(win) vs the combo pod 24% → 64%. **Assembled**
 > (confirmed 2027-01-01). It takes the last free Worn Powerstone. Freed: Underworld Dreams, Dauthi Voidwalker, Yawgmoth, Reanimate, Diabolic Intent
 > and the rest of the old engine.
+> **2026-12-22 — The Dark Lord's Army: −Izzet Signet, +Coldsteel Heart** → `decks/the-dark-lords-army-20261222.txt`. The third Izzet Signet in the export never existed;
+> the two real copies are in Forced Liquidation and The Replication Crisis. Clock unchanged without blockers (T7/T9).
 > **2026-12-23 — Curse of the Scarab becomes Zombie typal, Bracket 3** → `decks/curse-of-the-scarab-20261223-214022.txt`. Out: Warren Soultrader, Entomb,
 > Demonic Tutor, Bone Miser, Buried Alive. In: Loyal Subordinate, Prophet of the Scarab, Bladestitched Skaab, Liliana, the Last Hope and Gleaming Overseer
 > (all owned and free; an earlier version the same day had Diregraf Captain, which is not owned). Clock T8 decap / T10 table (`cos_clock_lab.py` 2026-12-23,

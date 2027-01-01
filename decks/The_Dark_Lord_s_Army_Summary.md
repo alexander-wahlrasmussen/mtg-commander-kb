@@ -11,8 +11,8 @@
 | **Bracket** | 4 (6 of 6 Game Changers, none of them fast mana). No combos, no MLD, no extra turns. |
 | **Game Changers** | Cyclonic Rift, Demonic Tutor, Fierce Guardianship, Jeska's Will, Mana Drain, Orcish Bowmasters (6 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/4/4/5)** · audited 2026-12-21 from the list (re-audit after first games) |
-| **Kill Window** | Clock: **T7 decap / T9 table** without blockers, like every lab here (lab 2026-12-22, `dla_ring_lab.py --mode clock`). Against normal blockers: T8 / T9, with T9 right on the line. |
-| **Status** | Rebuilt 2026-12-21 from owned cards, €0; assembled. Ground truth: `decks/the-dark-lords-army-20261221.txt`. |
+| **Kill Window** | Clock: **T7 decap / T9 table** without blockers, like every lab here (lab 2026-12-22, `dla_ring_lab.py --mode clock`). Against normal blockers: T8 / T10, with T9 right on the line (50%). |
+| **Status** | Rebuilt 2026-12-21 from owned cards, €0; assembled; Izzet Signet replaced by Coldsteel Heart 2026-12-22. Ground truth: `decks/the-dark-lords-army-20261222.txt`. |
 
 -----
 
@@ -51,12 +51,12 @@ The Dark Lord's Army turns Ring temptations into cards and board size. Sauron gr
 
 ## Kill Window
 
-- **Goldfish:** Clock **T7 decap / T9 table** without blockers (lab 2026-12-22, `scripts/dla_ring_lab.py --mode clock`, 40k trials). First opponent dead by T7 68%, T8 88%; table by T8 36%, T9 73%, T10 89%. This is the figure to compare with other decks.
-- **Against normal blockers: T8 / T9** (same lab and run). First opponent dead by T7 44%, T8 72%, T9 88%; table by T9 50%, T10 76%, T12 95%. T9 is right on the line, so expect the table to die on T9 or T10.
+- **Goldfish:** Clock **T7 decap / T9 table** without blockers (lab 2026-12-22, `scripts/dla_ring_lab.py --mode clock`, 40k trials). First opponent dead by T7 68%, T8 89%; table by T8 36%, T9 73%, T10 90%. This is the figure to compare with other decks.
+- **Against normal blockers: T8 / T10** (same lab and run). First opponent dead by T7 44%, T8 72%, T9 88%; table by T9 50%, T10 75%, T12 94%. T9 is right on the line, so expect the table to die on T9 or T10.
 - **Through interaction** (with blockers, `dla_ring_lab.py` and `dla_resilience_lab.py`, 2026-12-22): first Sauron countered → T9 / T11. Board wipe on T6 → T9 / T11. A mixed pod (some counterspells, removal, one possible wipe, 2 mana held up) → table dead by T12 in about 65% of games.
 - **Against a T6–7 combo player:** kills them in time in about 39–45% of games while holding up 2 mana, so plan to counter that deck, not outrun it.
 - **Against the pod combo model** (no blockers, like every deck's row): P(win) 64%, #4 of 20, up from 24% (`pod_gauntlet.py`, 2026-12-22).
-- **Assumes** opponents cast 6 spells and draw 4 cards per turn cycle. A slow table (3 and 3) changes little: T8 / T10, with the table dead by T9 in 42% of games instead of 50%. The lab does not count damage you take.
+- **Assumes** opponents cast 6 spells and draw 4 cards per turn cycle. A slow table (3 and 3) changes little: T8 / T10, with the table dead by T9 in 41% of games instead of 50%. The lab does not count damage you take.
 
 -----
 
@@ -77,7 +77,7 @@ Scored from the list per `reference/REF_The_Conversion_Check.md`. Four judged ax
 
 ## Durability
 
-A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Army on the next opposing spell, and any tempt draws a fresh four. In the lab, a wipe on T6 moves the clock from T8 / T9 to T9 / T11. A countered or killed Sauron costs about the same; the four rocks that make two or three mana help pay for the recast. The deck is weakest when the Army is removed every single turn: then the table dies by T12 in only about 44% of games.
+A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Army on the next opposing spell, and any tempt draws a fresh four. In the lab, a wipe on T6 moves the clock from T8 / T10 to T9 / T11. A countered or killed Sauron costs about the same; the four rocks that make two or three mana help pay for the recast. The deck is weakest when the Army is removed every single turn: then the table dies by T12 in only about 44% of games.
 
 -----
 
@@ -177,11 +177,11 @@ A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Ar
 
 ### Ramp & Rocks (15)
 - Arcane Signet
+- Coldsteel Heart
 - Dark Ritual
 - Dimir Signet
 - Fellwar Stone
 - Inherited Envelope
-- Izzet Signet
 - Jeska's Will  *(GC)*
 - Lotus Petal
 - Prismatic Lens
@@ -251,6 +251,7 @@ A wipe takes the Army and the Nazgûl, but not the engine: Sauron makes a new Ar
 
 ## Changelog
 
+- **2026-12-22 (later):** −Izzet Signet, +Coldsteel Heart. The collection export listed one Izzet Signet too many, and both real copies are in other decks. Name red with Coldsteel Heart unless you are short of another colour. Speed is unchanged within a point; the table clock against blockers sits on the 50% line at T9 and now reads T10. Equipment was tested in the Proft's Eidetic Memory slot (`dla_tune_lab.py`): Shadowspear and Whispersilk Cloak tie it, Mask of Memory is slightly slower. Proft's stays.
 - **2026-12-22:** No card changes. Lab figures re-run after a fix to the card index: Demonic Tutor had been simulated as a four-mana creature. The table clock against normal blockers moves from T10 to T9, by about one point; the clock without blockers holds.
 - **2026-12-21:** Rebuilt as "The Nine": 32 cards out, 32 in, all owned. Out: the drain, sacrifice and reanimation packages. In: five more Nazgûl, evasion, discard payoffs and more mana. Against normal blockers the clock went from T10 / T12 to T8 / T9. Evidence: `archive/proposals/PROP_Dark_Lords_Army_The_Nine.md`.
 - **2026-06-30:** −Sensei's Divining Top, +Dauthi Voidwalker.

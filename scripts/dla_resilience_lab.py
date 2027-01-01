@@ -17,9 +17,9 @@ class R(L.Game):
         if self.T==1 and 'wipep' in c: c['wipe']=self.rng.randint(5,9) if self.rng.random()<c['wipep'] else 0
         super().opp_cycle()
         if self.table: return
-        if self.army and self.rng.random()<c.get('spot',0):
+        if self.army and self.rng.random()<c.get('spot',0) and 'Whispersilk Cloak' not in self.attached:   # shroud: counted as full protection
             self.army_dies(sacrificed=bool(self.outlet()))        # sacrifice in response if possible
-        if self.sauron and self.rng.random()<c.get('kill',0): self.sauron=False; self.tax+=2
+        if self.sauron and self.rng.random()<c.get('kill',0) and 'Whispersilk Cloak' not in self.on_sauron: self.sauron=False; self.tax+=2
         if self.T==c.get('wipe2'):
             self.wipe()
 def job(a):

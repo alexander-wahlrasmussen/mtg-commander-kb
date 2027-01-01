@@ -538,7 +538,7 @@ ROSTER = {
     "curse_of_the_scarab": ("curse-of-the-scarab-20261223-214022.txt", CURSE),
     "bumbleflower": ("this-bunny-goes-to-market-20260703.txt", BUMBLE),
     "eldrazi_stampede": ("eldrazi-stampede-chaos-20261205.txt", ELDRAZI),
-    "dark_lords_army": ("the-dark-lords-army-20261221.txt", DARKLORD),
+    "dark_lords_army": ("the-dark-lords-army-20261222.txt", DARKLORD),
     "lightning_war": ("lightning-war-20260706.txt", LIGHTNING_WAR),
     "croak_and_dagger": ("croak-and-dagger-20261214.txt", CROAK),
     "grand_design": ("the-grand-design-20260623.txt", GRAND_DESIGN),

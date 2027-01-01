@@ -617,7 +617,7 @@ KILL_TREES = {
                        "a fresh hand of four, and a +1/+1 counter on every Wraith", "every turn once Sauron is out", "enabler"),
         "lines": [
             ("army", "An Army plus evasion:<br/>Brotherhood Regalia, Minas Morgul, Rogue's Passage or The Black Gate",
-             "the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next", "decap T7 / table T9 without blockers, T8 / T9 with them", "combat"),
+             "the Army connects → the Ring tempts → draw four → repeat; one opponent dies first, then the next", "decap T7 / table T9 without blockers, T8 / T10 with them", "combat"),
             ("wraiths", "Two or more Nazgûl and a few tempts<br/>(Wonder in the graveyard gives everyone flying)",
              "every tempt grows every Wraith; the swarm attacks beside the Army, with or without Sauron", "same clock; the backup when Sauron is countered", "combat"),
             ("burn", "All Will Be One with Nazgûl or an Army<br/>(each counter placement is damage)",

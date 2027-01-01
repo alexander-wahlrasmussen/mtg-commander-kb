@@ -59,7 +59,7 @@ def load(path):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('deck'); ap.add_argument('--swap',action='append',default=[]); ap.add_argument('--blank',action='store_true')
-    ap.add_argument('--fly',type=float,default=.25,help='share of blockers that can block flyers'); ap.add_argument('--trials',type=int,default=4000); ap.add_argument('--seed',type=int,default=1); a=ap.parse_args(); BASE['fly']=a.fly
+    ap.add_argument('--fly',type=float,default=.25,help='share of blockers that can block flyers'); ap.add_argument('--gear',action='store_true',help='equip before casting the rest of the hand'); ap.add_argument('--trials',type=int,default=4000); ap.add_argument('--seed',type=int,default=1); a=ap.parse_args(); BASE['fly']=a.fly; BASE['gear']=a.gear
     ix,lib=load(a.deck); ls=[('BASE',lib)]
     if a.blank:
         for c in dict.fromkeys(n for n,r in lib if not ds.is_land(r) and n not in L.REACTIVE): ls.append(('- '+c,swap(lib,[c],[BLANK],ix)))
