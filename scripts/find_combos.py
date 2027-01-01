@@ -187,6 +187,18 @@ def _fmt_combo(combo, deck_lower=None, indent="    "):
     return "\n".join(lines)
 
 
+def full_names(path=None):
+    """front face -> "Front // Back". Commander Spellbook only matches the full name, so a
+    front-only name silently hides every combo that uses the card (found 2027-01-01: Kefka)."""
+    path = path or DECKS_DIR.parent / "collection" / "oracle-cards.json"
+    if not path.exists():
+        return {}
+    junk = {"art_series", "double_faced_token", "token", "emblem"}
+    return {c["name"].split(" // ")[0].lower(): c["name"]
+            for c in json.loads(path.read_text(encoding="utf-8"))
+            if " // " in c["name"] and c.get("layout") not in junk}
+
+
 def query_deck(path):
     """Parse a decklist, resolve reskins, and ask Commander Spellbook what combos
     it holds. Returns a dict {identity, included, almost, changing, deck_lower,
@@ -194,6 +206,7 @@ def query_deck(path):
     handle). The reusable core of main() — also used by deck_doctor's combo audit."""
     commanders, main, meta = parse_decklist(path)
     aliases = deck_sim.load_reskin_aliases()
+    full = full_names()
     aliased = []
 
     def card_objs(entries):
@@ -202,7 +215,7 @@ def query_deck(path):
             real = aliases.get(name.lower(), name)
             if real != name:
                 aliased.append(f"{name} -> {real}")
-            objs.append({"card": real, "quantity": qty})
+            objs.append({"card": full.get(real.lower(), real), "quantity": qty})
         return objs
 
     payload = {"commanders": card_objs(commanders), "main": card_objs(main)}
