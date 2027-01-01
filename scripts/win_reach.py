@@ -75,6 +75,9 @@ LINES = {
     # Kefka flips himself from the command zone, so each loop is one slot
     "forced_liquidation_rebuild": {"path": EXT / "forced-liquidation-rebuild-20270101.txt", "lines": {
         "flipped Kefka": ["Psychosis Crawler|Magmakin Artillerist"]}},
+    # the big-spell finish needs no finder; this is only the compact ending
+    "climate_change": {"path": EXT / "ashling-bigspells-upgraded-v6-20270101.txt", "lines": {
+        "Dualcaster": ["Dualcaster Mage", "Twinflame|Kindle the Inner Flame|Electroduplicate"]}},
     "afterlife_insurance": {"yard": True, "lines": {
         "Soultrader": ["Warren Soultrader", _BODY, _DRAIN],
         "Plunderer": ["Pitiless Plunderer", _OUT, _BODY, _DRAIN],

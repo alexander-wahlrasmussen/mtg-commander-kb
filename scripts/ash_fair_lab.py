@@ -13,7 +13,16 @@ ASSUMPTIONS, the same for every list (this is a comparison tool, not a promise):
     is 3 x (T-1), which is what Insurrection swings with. Theft takes the best creature.
   - Expropriate: your vote is time, the others vote money (one extra turn, three permanents).
   - No opposing interaction. Interaction, bounce and sweepers are blanks for every list.
-  - Impulse draws count as draws. Copies re-run the spell's effect.
+  - Impulse draws count as draws. Copies re-run the spell's effect, except that Insurrection
+    swings once a turn: a copy takes the same creatures.
+  - Drawing from an empty library loses. Optional draws stop at DIG_FLOOR cards.
+  - DUALCASTER: Dualcaster Mage copying Twinflame, Heat Shimmer, Kindle the Inner Flame or
+    Electroduplicate (also flashed back) makes endless hasty copies of itself and kills the table,
+    blockers or not. Ashling's mana can pay for Kindle, and for nothing else here. --answers stops it with chance P and both cards are lost. The pieces score
+    nothing on their own, which undersells them: Dualcaster could copy Expropriate.
+  - SAKASHIMA copies Ashling, Rimebound: two more mana each first main phase, from the next turn.
+    She is assumed to go when Ashling does, which is harsh. Hullbreaker Horror is only a 7/8 body:
+    its bounce and its Sol Ring loops are not modelled.
 MV5 = total mana value of the spells cast through turn 5: raw output, no effect assumptions.
 
 ANSWERS (--answers P, default 0). The goldfish flatters a two-card combo, so this row lets the
@@ -75,7 +84,7 @@ EVADE = {"Twinflame Travelers", "Ovika, Enigma Goliath", "Manaform Hellkite", "T
          "Galazeth Prismari", "Thryx, the Sudden Storm", "Renegade Bull", "Caldera Pyremaw", "Consecrated Sphinx",
          "Emeritus of Ideation", "Marang River Regent", "Summon: Esper Valigarmanda", "Skyline Despot",
          "Cityscape Leveler", "Knuckles the Echidna", "Drakuseth, Maw of Flames", "Scourge of the Throne",
-         "Trumpeting Carnosaur", "Goldspan Dragon", "Impulsivity"}
+         "Trumpeting Carnosaur", "Goldspan Dragon", "Impulsivity", "Curse-Marred Demon"}
 STEAL = {"Blatant Thievery": 3, "Elminster's Simulacrum": 3, "Take Possession": 1, "Tempted by the Oriq": 3,
          "Subjugate the Hobbits": 5}
 DRAWN = {"Ignite the Future": 3, "Splatter Technique": 4, "Mystic Confluence": 3, "Intellectual Offering": 3,
@@ -91,7 +100,7 @@ OTHER = {"Ashling's Command", "Inspired Tinkering", "Abstract Performance", "Sea
          "Summon: Esper Valigarmanda", "Pinnacle Monk", "Insurrection", "Commence the Endgame", "Rapturous Moment",
          "Mana Geyser", "Inner Fire", "Desolation of Smaug", "Nezahal, Primal Tide", "Cityscape Leveler",
          "Shadow of the Second Sun", "Twinflame Travelers", "Trumpeting Carnosaur", "Combustible Gearhulk", "Archaeomancer",
-         "Dance with Calamity", "Goldspan Dragon", "Jeska's Will"}
+         "Dance with Calamity", "Goldspan Dragon", "Jeska's Will", "Curse-Marred Demon", "Hullbreaker Horror"}
 NONCREATURE = {"Ovika, Enigma Goliath", "Manaform Hellkite", "Shark Typhoon", "Tellah, Great Sage",
                "Shantotto, Tactician Magician", "Thor, God of Thunder"}   # "whenever you cast a noncreature spell"
 FX = set(RAMP) | ENGINE | set(STEAL) | set(DRAWN) | TURN | OTHER
@@ -108,6 +117,16 @@ RANK = {c: 60 - i for i, c in enumerate(BEST)}
 RANK["Twinflame Travelers"] = 45
 COPYABLE = {"Sunbird's Invocation", "Swarm Intelligence", "Shark Typhoon", "Struggle for Project Purity"}   # enchantments that stack
 
+DIG_FLOOR = 20
+DUAL_MAGE = "Dualcaster Mage"
+SAKASHIMA, KINDLE = "Sakashima of a Thousand Faces", "Kindle the Inner Flame"
+HASTE = {"Twinflame": (1, 0, 1), "Heat Shimmer": (2, 0, 1), "Electroduplicate": (2, 0, 1), KINDLE: (3, 0, 1)}     # copy spells that give haste
+FLASHBACK = {"Electroduplicate": (2, 0, 2)}
+# what a tutor looks for when it isn't completing the Dualcaster kill
+FIND = {"Omniscience": 10, "Expropriate": 9, "Caldera Pyremaw": 8, "Aminatou's Augury": 7, "Improvisation Capstone": 6.5,
+        "Apex of Power": 6, "Prismari, the Inspiration": 6, "Creative Technique": 5, "Sunbird's Invocation": 5,
+        "Scourge of the Throne": 5, "Manaform Hellkite": 4.5, "Jeska's Will": 4, "Insurrection": 3}
+
 
 def parse(cost):
     g = u = r = 0
@@ -123,7 +142,8 @@ class Fair(A.Game):
     P, NOCOMBO, WALL, KEEP, KEEP_FROM = 0.0, False, 0.0, 0, 99
     SHIELD = {"Force of Will": (0, 0, 0), "Fierce Guardianship": (0, 0, 0), "Swan Song": (0, 1, 0),
               "An Offer You Can't Refuse": (0, 1, 0), "Mana Drain": (0, 2, 0), "Counterspell": (0, 2, 0),
-              "Arcane Denial": (1, 1, 0), "Deflecting Swat": (0, 0, 0)}
+              "Arcane Denial": (1, 1, 0), "Deflecting Swat": (0, 0, 0), "Commandeer": (0, 0, 0), "Flare of Denial": (1, 2, 0),
+              "Transcendent Dragon": (4, 2, 0)}
 
     def __init__(self, lib, rng, hold=0):
         super().__init__(lib, rng, hold)
@@ -131,8 +151,62 @@ class Fair(A.Game):
         self.life = [40, 40, 40]; self.board = []; self.eng = []; self.grow = []
         self.decap = None; self.mv_cast = 0; self.nspell = 0; self.copy_next = 0; self.burden = 0
         self.since = {}; self.first_is = False; self.exiled = []; self.depth = 0; self.stolen = 0; self.cerb = []; self.pend = []
+        self.lost = None; self.raided = False; self.saka = 0
+
+    def draw(self, k=1, must=False):
+        if must and len(self.lib) < k: self.lost = self.lost or self.T
+        super().draw(k if must else max(0, min(k, len(self.lib) - DIG_FLOOR)))
+
+    # -- Dualcaster Mage and the tutors ------------------------------------------
+    def copy_spell(self): return any(c in self.hand for c in HASTE) or any(c in self.yard for c in FLASHBACK)
+
+    def dualcast(self):
+        """Cast a copy spell on any creature, flash in Dualcaster in response. True if it was tried."""
+        if DUAL_MAGE not in self.hand or not (self.ash or self.board): return False
+        opts = [(HASTE[c], c, self.hand) for c in HASTE if c in self.hand] + [(FLASHBACK[c], c, self.yard) for c in FLASHBACK if c in self.yard]
+        help_ = lambda c: self.s if c == KINDLE else 0               # mana value 4: Ashling's mana pays
+        for (g, u, r), c, zone in sorted(opts, key=lambda o: sum(o[0]) - help_(o[1])):
+            red = min(help_(c), r); free = min(help_(c) - red, g)     # she makes red for it; Dualcaster needs real mana
+            res = A.pay(self.pool, 0, g - free + 1, u, r - red + 2, 0)
+            if not res or self.T >= self.KEEP_FROM and sum(res[0]) < self.KEEP: continue
+            self.pool = res[0]
+            self.s -= red + free
+            zone.remove(c); self.hand.remove(DUAL_MAGE)
+            if not self.answered(): self.life = [0, 0, 0]; self.decap = self.decap or self.T; self.via = "combo"
+            return True
+        return False
+
+    def copy_ashling(self):
+        """Sakashima enters as a second Rimebound (her legend rule text makes that legal)."""
+        if SAKASHIMA not in self.hand or self.ash != 2 or self.T > 4 and DUAL_MAGE in self.hand and self.copy_spell(): return False
+        if not self.cast(3, 1, 0, 4): return False
+        self.hand.remove(SAKASHIMA); self.saka += 1; self.four(); self.board.append([1, 0, 0, 0]); self.power += 2
+        return True
+
+    def tutor_now(self):
+        """A three-mana tutor waits while there is a four-drop to cast on the curve."""
+        return self.T > 3 or not any(A.MV.get(c, 0) == 4 for c in self.hand)
+
+    def fetch(self, spells_only):
+        ok = [c for c in set(self.lib) if not spells_only or self.instant(c)]
+        x = None
+        if DUAL_MAGE in self.hand and not self.copy_spell(): x = next((c for c in HASTE if c in ok), None)
+        elif self.copy_spell() and DUAL_MAGE in ok: x = DUAL_MAGE
+        if not x:
+            x = max((c for c in ok if c in FIND and c not in self.eng and c not in self.hand),
+                    key=lambda c: (FIND[c] - 2 * max(0, A.MV.get(c, 0) - self.power - 1), c), default=None)
+        if x: self.lib.remove(x); self.hand.append(x)
+        self.shuffle()
+
+    def tutor(self, c):
+        if c != "Solve the Equation": return super().tutor(c)
+        self.fetch(True); self.yard.append(c)
 
     def want(self, c):
+        if c == DUAL_MAGE: return 70 if self.copy_spell() else 47
+        if c in HASTE: return 70 if DUAL_MAGE in self.hand else (10 if any(x in self.hand for x in HASTE if x != c) else 44)
+        if c == "Solve the Equation": return 55
+        if c == SAKASHIMA: return 66 if len(self.lands) < 6 else 34
         if c in RAMP and A.MV.get(c, 9) <= 5: return 66 if len(self.lands) < 6 else 34
         if c in MDFC2: return 80 if len(self.lands) + sum(x in A.LANDS for x in self.hand) < 4 else 40
         if c in FX: return (46 if self.power >= A.MV.get(c, 0) - 1 else 26) + RANK.get(c, 0) / 10
@@ -146,10 +220,15 @@ class Fair(A.Game):
             if c not in self.hand: continue
             if c in ("Fierce Guardianship", "Deflecting Swat") and not self.ash: continue
             if c == "Force of Will" and sum(x in A.BLUE for x in self.hand) < 2: continue
+            if c == "Commandeer" and sum(x in A.BLUE for x in self.hand) < 3: continue
             res = A.pay(self.pool, 0, g, u, r, 0)
+            if not res and c == "Flare of Denial" and self.ash == 2:       # flipped Ashling is blue: sacrifice her
+                self.hand.remove(c); self.yard.append(c); self.ash = self.saka = self.s = 0; self.tax += 2; return False
             if res:
-                self.pool = res[0]; self.hand.remove(c); self.yard.append(c)
-                if c == "Force of Will": self.hand.remove(min((x for x in self.hand if x in A.BLUE), key=self.want))
+                self.pool = res[0]; self.hand.remove(c)
+                if c == "Transcendent Dragon": self.board.append([4, 1, 0, 0]); return False
+                self.yard.append(c)
+                for _ in range({"Force of Will": 1, "Commandeer": 2}.get(c, 0)): self.hand.remove(min((x for x in self.hand if x in A.BLUE), key=self.want))
                 return False
         return True
 
@@ -177,10 +256,10 @@ class Fair(A.Game):
                         k = next((x for x in self.board if x[0] == POWER.get(e, 0)), None)
                         if k: self.board.remove(k)
                 elif b: self.board.remove(b); self.tokens = max(0, self.tokens - 1)
-                elif self.ash: self.ash = 0; self.tax += 2
+                elif self.ash: self.ash = self.saka = 0; self.tax += 2
         if self.T >= 4 and self.rng.random() < self.P / 4:
             self.board = []; self.eng = [e for e in self.eng if e not in CRE]; self.tokens = 0
-            if self.ash: self.ash = 0; self.tax += 2
+            if self.ash: self.ash = self.saka = 0; self.tax += 2
             if self.bf: self.off = True; self.bf = set()
 
     # -- damage --------------------------------------------------------------
@@ -226,7 +305,7 @@ class Fair(A.Game):
             elif e == "Thor, God of Thunder": self.hit(mv)
             elif e == "Longshot, Rebel Bowman": self.hit(2, True)
             elif e == "Shantotto, Tactician Magician" and spent >= 4: self.draw(1)
-            elif e == "Tanufel Rimespeaker" and mv >= 4: self.draw(self.trig())
+            elif e == "Tanufel Rimespeaker" and mv >= 4: self.draw(self.doubled())
             elif e == "Jin-Gitaxias" and mv >= 3: self.draw(1)
             elif inst:
                 if e == "Ral, Storm Conduit": self.hit(1)
@@ -395,7 +474,10 @@ class Fair(A.Game):
                 x = max(e, key=lambda z: RANK.get(z, 0)); self.eng.append(x)
                 if x in CRE: self.tok(POWER.get(x, 0), x in EVADE)
             else: self.steal_board(1)
-        elif c == "Insurrection": self.hit(3 * (T - 1) + sum(b[0] for b in self.board if not b[2]))
+        elif c == "Curse-Marred Demon":
+            self.fetch(False)
+            if self.hand: self.yard.append(self.hand.pop(self.rng.randrange(len(self.hand))))
+        elif c == "Insurrection" and not self.raided: self.raided = True; self.hit(3 * (T - 1) + sum(b[0] for b in self.board if not b[2]))
         elif c == "Summon: G.F. Cerberus": self.cerb += [(T + 1, 1), (T + 2, 2)]
 
     def big(self, c):
@@ -456,7 +538,7 @@ class Fair(A.Game):
         H, T = self.hand, self.T
         if self.dead(): return False
         if self.ash == 0 and T >= 2 or T == 1: return super().act()
-        if self.finish(): return True
+        if self.finish() or self.dualcast() or self.copy_ashling(): return True
         ramp = [c for c in H if c in RAMP and A.MV.get(c, 0) <= 5]
         if self.power < 11:
             if any(c in A.ROCKS and A.ROCKS[c][3] >= 4 for c in H) and super().act(): return True
@@ -491,7 +573,8 @@ class Fair(A.Game):
         return False
 
     def turn(self, T):
-        self.T = T; self.used = set(); self.nspell = 0; self.first_is = False; self.bull = 0
+        if self.lost: return False
+        self.T = T; self.raided = False; self.used = set(); self.nspell = 0; self.first_is = False; self.bull = 0
         self.rolled = False
         if self.P: self.upkeep_answers()
         for b in self.board: b[2] = 1                      # untapped since last turn: can attack
@@ -499,16 +582,17 @@ class Fair(A.Game):
         self.treasure += getattr(self, "treasure_late", 0); self.treasure_late = 0; self.t_made = self.treasure
         self.copy_next = sum(n for t, n in self.cerb if t == T)
         for e in list(self.eng):
-            if e in ("Struggle for Project Purity", "The Theorist, Jace Beleren"): self.draw(3)
+            if e in ("Struggle for Project Purity", "The Theorist, Jace Beleren"): self.draw(3, must=True)
             elif e == "Consecrated Sphinx": self.draw(0 if self.extra_now else 6)
-            elif e == "The One Ring": self.burden += 1; self.draw(self.burden)
-            elif e == "Skyline Despot": self.tok(5, 1); self.draw(1)
+            elif e == "The One Ring": self.burden += 1; self.draw(self.burden, must=True)
+            elif e == "Skyline Despot": self.tok(5, 1); self.draw(1, must=True)
             elif e == "Mind's Dilation": self.spin(5); self.spin(5)
             elif e == "Court of Ire": self.hit(7); self.draw(1)
         for e in list(self.walk): self.walker(e)
         for t, k in self.pend:
             if t == T and k == "dmg": self.hit(5, True)
         self.free_now = "Triple Triad" in self.eng
+        if self.lost or not self.lib and (T > 1 or self.extra_now): self.lost = self.lost or T; return False
         self.multi_used = True                              # One with the Multiverse is played in act()
         w = super().turn(T)
         if w: self.life = [0, 0, 0]; self.decap = self.decap or T; return True
@@ -528,7 +612,7 @@ class Fair(A.Game):
         self.board = [b for b in self.board if not b[3]]
         if "Chimil, the Inner Sun" in self.eng: self.spin(5)
         if "Wondrous Crucible" in self.eng and (x := self.best_yard()): self.yard.remove(x); self.again(x)
-        if self.dead(): self.via = "damage"; return True
+        if self.dead(): self.via = self.via or "damage"; return True
         super().cleanup()
         return False
 
@@ -552,7 +636,9 @@ class Fair(A.Game):
                 if x not in A.LANDS and A.MV.get(x, 0) <= self.power / 2: self.hand.append(x)
                 else: self.hit(2, True)
 
-    def trig(self): return 1 + self.eng.count("Twinflame Travelers")      # Ashling and Rimespeaker are Elementals
+    def trig(self): return (1 + self.saka) * self.doubled()                # Ashling, and Sakashima copying her
+
+    def doubled(self): return 1 + self.eng.count("Twinflame Travelers")      # Ashling and Rimespeaker are Elementals
 
     def cleanup(self): pass                                # hand size waits until after combat
 
@@ -563,7 +649,7 @@ def setup(path, swaps):
     if swaps: lib = A.slc.build_lib(lib, index, [a for a, _ in swaps], [b for _, b in swaps])
     A.MDFC.update(MDFC2); CRE.clear()
     known = {A.DRAKE, A.EYE, A.STAFF, A.LUKKA, A.MASTERY, "Rhystic Study", "Mox Amber", "Chrome Mox",
-             "Springleaf Drum", "Resonating Lute"} | FX | XSPELL
+             "Springleaf Drum", "Resonating Lute", DUAL_MAGE, SAKASHIMA} | FX | XSPELL | set(HASTE)
     for nm, rec in lib:
         f = A.front(nm); A.MV[f] = int(rec["cmc"]); ty = rec.get("type_line", ""); A.TYPE[f] = ty.split(" // ")[0]
         cost, power = CARDS.get(nm) or CARDS.get(f) or ("", 0)
@@ -611,7 +697,7 @@ def run(args):
         s = rng.random(); g = Fair(lib, random.Random(s), hold).play()
         if Fair.KEEP and g.decap:
             Fair.KEEP_FROM = g.decap; g = Fair(lib, random.Random(s), hold).play(); Fair.KEEP_FROM = 99
-        out.append((g.win, g.decap, g.m, g.mv_cast, g.via))
+        out.append((g.win, g.decap, g.m, g.mv_cast, g.via, g.lost))
     return out, len(lib), blanks, un
 
 
@@ -648,7 +734,7 @@ def main():
         print(f"{lab[:58]:58s} " + "".join(f"{100 * sum(x <= t for x in w) / N:<5.0f}" for t in show)
               + f"| {med(w)}/{med(dc)} | {pc(lambda x: x[2].get('four', 99) <= 3 or (x[0] or 99) <= 3):.0f} · {pc(lambda x: x[2].get('mana4', 0) >= 7):.0f} · "
               f"{pc(lambda x: x[2].get('big', 99) <= 5 or (x[0] or 99) <= 5):.0f} · {sum(x[3] for x in out) / N:.1f} | "
-              f"{pc(lambda x: bool(x[0]) and x[4] != 'damage'):.0f}/{pc(lambda x: x[4] == 'damage'):.0f}" + (f"  ({ch[0][1]}+1)" if ch[0][1] != 99 else "") + (f" UNRESOLVED {ch[0][3]}" if ch[0][3] else ""))
+              f"{pc(lambda x: bool(x[0]) and x[4] != 'damage'):.0f}/{pc(lambda x: x[4] == 'damage'):.0f} | decked {pc(lambda x: bool(x[5]) and not x[0]):.0f}" + (f"  ({ch[0][1]}+1)" if ch[0][1] != 99 else "") + (f" UNRESOLVED {ch[0][3]}" if ch[0][3] else ""))
         if a.blanks: print("     blanks:", ", ".join(ch[0][2]))
 
 

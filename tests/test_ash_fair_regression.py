@@ -99,3 +99,91 @@ def test_torch_of_defiance_switches_from_mana_to_cards(game):
     game.T = 7; game.power = 12; life = sum(game.life)
     game.walker("Chandra, Torch of Defiance")              # library is all lands: two damage each
     assert game.rocks.count(A.R) == 0 and sum(game.life) == life - 6
+
+
+# 2027-01-01: three errors that flattered or undersold the v4 lists, and the Dualcaster kill added for v5
+def test_empty_library_loses(game):
+    game.lib = []; game.turn(6)
+    assert game.lost == 6 and not game.dead()
+    game.lost = None; game.lib = ["Island"] * 2; game.eng = ["Struggle for Project Purity"]
+    game.turn(7); assert game.lost == 7                    # its three draws are not optional
+
+
+def test_optional_draws_stop_before_the_library_runs_out(game):
+    game.lib = ["Island"] * (F.DIG_FLOOR + 1); game.draw(5)
+    assert len(game.lib) == F.DIG_FLOOR and game.lost is None
+
+
+def test_copied_insurrection_swings_once(game):
+    game.T = 5
+    game.effect("Insurrection"); left = sum(game.life)
+    game.effect("Insurrection"); assert sum(game.life) == left
+
+
+@pytest.fixture
+def mage(game):
+    game.ash = 1; game.hand = ["Dualcaster Mage", "Twinflame"]; game.pool = (0, 3, 0, 2)
+    return game
+
+
+def test_dualcaster_kills_the_table(mage):
+    assert mage.dualcast() and mage.dead() and mage.via == "combo" and mage.decap == 5
+
+
+def test_dualcaster_needs_real_mana_and_a_creature(mage):
+    mage.pool = (0, 2, 0, 1); mage.s = 4                   # Ashling's mana only casts mana value 4+
+    assert not mage.dualcast()
+    mage.pool = (0, 3, 0, 2); mage.ash = 0
+    assert not mage.dualcast() and len(mage.hand) == 2
+
+
+def test_dualcaster_respects_mana_kept_up(mage):
+    mage.KEEP, mage.KEEP_FROM = 2, 5
+    assert not mage.dualcast()
+
+
+def test_answered_dualcaster_loses_both_cards(mage):
+    mage.answered = lambda: True
+    assert mage.dualcast() and not mage.dead() and mage.hand == []
+
+
+def test_solve_the_equation_finds_the_missing_half(game, monkeypatch):
+    monkeypatch.setattr(A, "TYPE", {**A.TYPE, "Twinflame": "Sorcery", "Dualcaster Mage": "Creature"})
+    game.hand = ["Dualcaster Mage"]; game.lib = ["Island", "Twinflame", "Big Sorcery"]
+    game.tutor("Solve the Equation")
+    assert "Twinflame" in game.hand
+    game.hand = ["Twinflame"]; game.lib = ["Island", "Dualcaster Mage"]
+    game.tutor("Solve the Equation")
+    assert game.hand == ["Twinflame"]                      # Dualcaster is a creature: it can't be found
+
+
+def test_ashlings_mana_pays_for_kindle_but_not_for_dualcaster(mage):
+    mage.hand = ["Dualcaster Mage", F.KINDLE]; mage.pool = (0, 2, 0, 3); mage.s = 2
+    assert mage.dualcast() and mage.dead() and mage.s == 0
+    mage.life = [40, 40, 40]; mage.hand = ["Dualcaster Mage", F.KINDLE]; mage.pool = (0, 1, 0, 1); mage.s = 5
+    assert not mage.dualcast() and len(mage.hand) == 2
+
+
+def test_sakashima_copies_only_a_flipped_ashling(game):
+    game.hand = [F.SAKASHIMA]; game.pool = (1, 0, 0, 3); game.ash = 1
+    assert not game.copy_ashling()
+    game.ash = 2
+    assert game.copy_ashling() and game.trig() == 2
+    assert game.doubled() == 1                             # she doesn't double Tanufel Rimespeaker
+    game.eng = ["Twinflame Travelers"]
+    assert game.trig() == 4 and game.doubled() == 2
+
+
+def test_flare_of_denial_can_sacrifice_flipped_ashling(game):
+    game.P = 1.0; game.hand = ["Flare of Denial"]; game.ash = 1
+    assert game.answered()                                 # the red side isn't blue
+    game.ash = 2
+    assert not game.answered() and game.ash == 0 and game.tax == 2
+
+
+def test_commandeer_needs_two_other_blue_cards(game, monkeypatch):
+    monkeypatch.setattr(A, "BLUE", {"Commandeer", "Blue A", "Blue B"}); game.P = 1.0
+    game.hand = ["Commandeer", "Blue A"]
+    assert game.answered()
+    game.hand = ["Commandeer", "Blue A", "Blue B"]
+    assert not game.answered() and game.hand == []

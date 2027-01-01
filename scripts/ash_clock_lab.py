@@ -162,7 +162,7 @@ class Game:
         self.via = None
 
     # -- zones -------------------------------------------------------------
-    def draw(self, k=1):
+    def draw(self, k=1, must=False):
         for _ in range(k):
             if self.lib:
                 self.hand.append(self.lib.pop())
@@ -441,7 +441,7 @@ class Game:
     # -- one turn -------------------------------------------------------------
     def turn(self, T):
         self.T = T; self.spent = 0; self.staff_used = self.lukka_used = False
-        if T > 1 or self.extra_now: self.draw()
+        if T > 1 or self.extra_now: self.draw(must=True)
         if self.rhystic: self.draw()
         kinds = list(self.lands) + list(self.rocks) + [D] * self.treasure
         if self.drum and (self.ash or self.tokens): kinds.append(D)
@@ -515,7 +515,7 @@ class Game:
         if early:
             for c in ("Tidings of War",):
                 if c in H and self.cast(*BODY[c][:4]): H.remove(c); self.tokens += 1; return True
-        if not poly:
+        if not poly and self.tutor_now():
             for c in TUTOR:
                 if c in H and self.cast(*TUTOR[c], spell=True):
                     H.remove(c); self.tutor(c); return True
@@ -603,6 +603,8 @@ class Game:
                 return True
         if EYE in H and self.cast(4, 2, 0, 6): H.remove(EYE); self.bf.add(EYE); return True
         return False
+
+    def tutor_now(self): return True
 
     def four(self):
         self.m.setdefault("four", self.T)

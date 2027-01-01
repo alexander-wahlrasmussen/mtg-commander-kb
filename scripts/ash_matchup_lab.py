@@ -37,16 +37,21 @@ import vs_dragon_roster_lab as dr
 pg, sm, dl = im.pg, im.sm, im.sm.dl
 ROOT = Path(__file__).parent.parent
 CAND = {"ash_owned": ("Ashling owned", "decks/considering/ashling-bigspells-owned-v4-20261230.txt"),
-        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-v4-20261230.txt")}
+        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-v6-20270101.txt")}
 OUT_OF_FIELD = {"grand_design"}
 PROTECT = 0.40          # six counters, two of them free; the kill is damage from creatures and triggers
 GRID = [4, 5, 6, 7, 8, 9, 10, 11, 12]
 CTR = {"ios", "ublue"}
-SUITE = {"answers": {   # delay_lab's conventions; both lists run the same interaction
+SUITE = {"answers": {   # delay_lab's conventions: the owned list
     "Force of Will": ({"C"}, 0, CTR | {"inst"}), "Fierce Guardianship": ({"C"}, 0, CTR | {"inst"}),
     "Swan Song": ({"C"}, 1, CTR), "An Offer You Can't Refuse": ({"C"}, 1, CTR),
     "Mana Drain": ({"C"}, 2, CTR), "Counterspell": ({"C"}, 2, CTR),
     "Cyclonic Rift": ({"R", "P"}, 2, {"ios"}), "Blasphemous Act": ({"P"}, 5, {"ios"})}, "tutors": {}}
+ONE_GC = {"tutors": {}, "answers": {k: v for k, v in SUITE["answers"].items()       # the upgraded list, one Game Changer
+                                    if k not in ("Force of Will", "Fierce Guardianship", "Mana Drain", "Cyclonic Rift")} | {
+    "Commandeer": ({"C"}, 0, CTR | {"inst"}), "Flare of Denial": ({"C"}, 0, CTR | {"inst"}),
+    "Transcendent Dragon": ({"C"}, 6, CTR | {"inst"}), "Hullbreaker Horror": ({"C", "R", "P"}, 7, CTR | {"inst"})}}
+SUITES = {"ash_owned": SUITE, "ash_upgraded": ONE_GC}
 SCEN = {"goldfish": (0.0, 0, 0.0), "two mana kept up": (0.0, 2, 0.0), "80% of attacks blocked": (0.8, 0, 0.0),
         "30% answers": (0.0, 0, 0.3), "blocked + 30% answers": (0.8, 0, 0.3)}     # ash_fair_lab --answers
 NOT_A_SWEEPER = {"Ashling's Command", "Splatter Technique"}      # 2 and 4 damage: Dragons live
@@ -89,9 +94,9 @@ def main():
     # answers in hand, measured the way every roster deck was
     index = dl.ds.load_oracle_index(); al = dl.ds.load_reskin_aliases(); libs = {}
     for s, (_, f) in CAND.items():
-        libs[s], _ = dl.slc.load_parsed(ROOT / f, index, al, warn=False); dl.check_names(s, libs[s], SUITE)
+        libs[s], _ = dl.slc.load_parsed(ROOT / f, index, al, warn=False); dl.check_names(s, libs[s], SUITES[s])
         with contextlib.redirect_stdout(io.StringIO()):
-            comp = dl.simulate(s, libs[s], SUITE, N, random.Random(dl.SEED), 0.5)
+            comp = dl.simulate(s, libs[s], SUITES[s], N, random.Random(dl.SEED), 0.5)
         pg.MEASURED[s] = {k: [100 * comp[k][x][0] / N for x in dl.A_SWEEP] for k in (6, 7)}
         pg.PROTECT[s] = PROTECT
     C = {k: v for k, v in pg.merged_clocks().items() if k not in OUT_OF_FIELD}
