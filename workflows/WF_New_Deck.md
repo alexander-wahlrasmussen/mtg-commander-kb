@@ -6,6 +6,8 @@ work and no drift. After the 2026-06-17 consolidation the per-deck facts live in
 (`scripts/deck_registry.py`), so adding a deck is **one registry row + one kill lab**, not an
 edit in five files.
 
+No decklist yet? Start with `WF_Build_A_Deck.md`.
+
 Distinct from `WF_Candidate_Bakeoff.md` (choose one of many *un-built* candidates) and
 `WF_Kill_Window_Lab.md` (build the clock lab — Stage 2 here delegates to it). Use this when a
 candidate has *won* and is becoming a real, tracked roster deck.

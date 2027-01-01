@@ -43,6 +43,7 @@ Read in this order if you're new to the project:
 | Generate a deck summary | `WF_Summary_Generation.md` + `TPL_Deck_Summary.md` |
 | Rebuild the collection spreadsheet | `WF_Deck_Safe_Collection.md` |
 | Measure a deck's kill-turn clock | `WF_Kill_Window_Lab.md` |
+| Build a deck from an idea, or rebuild one | `WF_Build_A_Deck.md` |
 | Pick one deck to build from candidates | `WF_Candidate_Bakeoff.md` |
 
 ---
@@ -94,7 +95,8 @@ mtg-commander-kb/
 │   ├── WF_Deck_Audit.md          WF_Card_Swap_Evaluation.md
 │   ├── WF_GC_Verification.md     WF_Summary_Generation.md
 │   ├── WF_Deck_Safe_Collection.md
-│   └── WF_Kill_Window_Lab.md     WF_Candidate_Bakeoff.md
+│   ├── WF_Kill_Window_Lab.md     WF_Candidate_Bakeoff.md
+│   └── WF_Build_A_Deck.md
 │
 ├── templates/        # TPL_Deck_Summary.md
 │

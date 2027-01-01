@@ -1,0 +1,101 @@
+1 An Offer You Can't Refuse
+1 Arid Mesa
+1 Avacyn's Pilgrim
+1 Birds of Paradise
+1 Bloom Tender
+1 Bolt Bend
+1 Bountiful Promenade
+1 Brainstorm
+1 Breeding Pool
+1 Bridgeworks Battle // Tanglespan Bridgeworks
+1 Chain of Vapor
+1 Collective Resistance
+1 Command Tower
+1 Coruscation Mage
+1 Curiosity
+1 Decisive Denial
+1 Deflecting Swat
+1 Delighted Halfling
+1 Domri's Ambush
+1 Dovin's Veto
+1 Eladamri's Call
+1 Enlightened Tutor
+1 Exotic Orchard
+1 Faeburrow Elder
+1 Farseek
+1 Finale of Devastation
+1 Flame of Anor
+1 Flooded Strand
+1 Forest
+1 Formidable Speaker
+1 Friendly Rivalry
+1 Growth Spiral
+1 Guttersnipe
+1 Hallowed Fountain
+1 Harmonic Prodigy
+1 Hinterland Harbor
+1 Hull Breach
+1 Hushwood Verge
+1 Idyllic Tutor
+1 Imperial Recruiter
+1 Impulse
+1 Into the Flood Maw
+1 Jetmir's Garden
+1 Keen Sense
+1 Kessig Flamebreather
+1 Ketria Triome
+1 Legion Leadership // Legion Stronghold
+1 Misty Rainforest
+1 Mountain
+1 Nature's Lore
+1 Negate
+1 Noble Hierarch
+1 Ojer Axonil, Deepest Might // Temple of Power
+1 Ophidian Eye
+1 Path to Exile
+1 Permission Denied
+1 Pia, Aether Ascetic
+1 Planar Genesis
+1 Ponder
+1 Raugrin Triome
+1 Redirect Lightning
+1 Rejuvenating Springs
+1 Rhystic Study
+1 Riverpyre Verge
+1 Rootbound Crag
+1 Sacred Foundry
+1 Scalding Tarn
+1 Sea of Clouds
+1 Selvala, Heart of the Wilds
+1 Simic Charm
+1 Sink into Stupor // Soporific Springs
+1 Spara's Headquarters
+1 Spectator Seating
+1 Spire Garden
+1 Steam Vents
+1 Sterling Grove
+1 Stomping Ground
+1 Stump Stomp // Burnwillow Clearing
+1 Sulfur Falls
+1 Sunbillow Verge
+1 Swan Song
+1 Swift Reconfiguration
+1 Swords to Plowshares
+1 Sylvan Library
+1 Tandem Lookout
+1 Temple Garden
+1 The Queen of Dale
+1 Thornspire Verge
+1 Three Visits
+1 Trace of Abundance
+1 Training Center
+1 Untimely Malfunction
+1 Veyran, Voice of Duality
+1 Vivi Ornitier
+1 Wan Shi Tong, Librarian
+1 Willowrush Verge
+1 Windswept Heath
+1 Wooded Foothills
+1 Worldly Tutor
+
+1 Aragorn, the Uniter

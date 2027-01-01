@@ -38,6 +38,7 @@ The per-deck tables below give the full mapping.
 |---|---|
 | `deck_registry.py` | Single source of truth for per-deck static metadata + lab pointers. |
 | `deck_sim.py` | Monte-Carlo consistency + combo-assembly simulator (not a rules engine). |
+| `win_reach.py` | Can a deck find its own win? Copies + tutors for each slot of each win line, and how often a full line is drawn by T5/T7/T9. Ignores mana, so it compares builds and is not a clock. Used by `WF_Build_A_Deck.md`; add a deck's slots to its `LINES`. |
 | `speed_lab_core.py` | Shared harness the per-deck speed/clock labs build on. |
 | `clock_lab_template.py` | Copy to start a new `<deck>` kill-turn lab. |
 | `card_lookup.py` | Look up Scryfall oracle data + rulings by card name (`--fuzzy`); shows Tagger function-tags when the index exists. |
@@ -65,6 +66,7 @@ The per-deck tables below give the full mapping.
 | `self_meta_lab.py` | Quantify the self-meta ranking (roster as its own field). |
 | `delay_lab.py` | Answer-availability ("counter-clock") vs the pod's combo turn. |
 | `protected_clock.py` | Every deck's kill clock replayed with 1–2 mana kept up to protect the win, beside the goldfish; `--write` refreshes `analysis/protected_clocks.json`, which Deck Doctor prints. A new active deck needs an entry in its `ADAPTERS`. |
+| `protection_swap_lab.py` | Swap a slot for a protection card and count the kills that come with protection drawn and paid for (Foreign Aid, Zero-Sum Game). |
 | `interaction_meta_lab.py` | Interaction / durability overlay oracle. |
 | `lock_lab.py` | Persistent-lock availability (the honest "opponent-clock tax"). |
 | `framework_bakeoff.py` | Grade deck-evaluation frameworks against the outcome oracle. |
@@ -103,6 +105,7 @@ The per-deck tables below give the full mapping.
 |---|---|
 | Insider Trading (Yuriko) | `yrk_clock_lab.py` |
 | Forced Liquidation (Kefka — internal burn) | `kfk_clock_lab.py` |
+| Forced Liquidation rebuild (Kefka's flip loops) | `kfk_rebuild_lab.py` (one pilot plays the current list and the rebuild; `--answer`, `--blocked`, `--hold`, `--slots`) |
 | Winota, Joiner of Forces | `winota_clock_lab.py` |
 
 ## Removed labs (still in git history)
