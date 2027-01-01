@@ -51,7 +51,7 @@ if [ -n "$decklists" ] || [ -n "$refs" ]; then
         fi
     done
     # Repo-wide checks Deck Doctor's single-deck pass can't see (filename
-    # collisions in the sync set). --no-oracle: size + GC + uniqueness need no bulk.
+    # collisions). --no-oracle: size + GC + uniqueness need no bulk.
     if ! out=$("$PY" scripts/validate.py --no-oracle 2>&1); then
         echo "  FAIL  validate.py (size / GC / filename-collision)"
         printf '%s\n' "$out" | tail -n 30 | sed 's/^/        /'

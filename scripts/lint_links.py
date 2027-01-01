@@ -81,6 +81,7 @@ REMOVED_LABS = {
     "ws_place.py", "gd_speed_lab.py", "gd_ramp_lab.py", "gd_combo_lab.py",
     "lw_speed_lab.py", "magda_play_lab.py",
     "smoothness_sweep.py", "assemble_buy_list.py", "cs_clock_lab.py",
+    "sync_to_project.py", "test_sync_to_project.py",
 }
 # dated Moxfield exports: only the latest is kept in collection/. Older docs cite the
 # export they were computed against; git history has every one.

@@ -4,8 +4,7 @@ Cross-deck **process** docs: the framework rationale that started the clock-lab 
 the roster-wide sweep + ranking, and the pick-one candidate bake-off. These are
 multi-session trackers — they hold queues, session logs, and verdicts that are
 appended over time, not one-shot writeups. Per-deck lab evidence lives in
-`../analysis/`; forward-looking build proposals in `../proposals/`. **Not synced to
-the Claude Project.**
+`../analysis/`; forward-looking build proposals in `../proposals/`.
 
 | File | Status | What it is |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 Local working tooling: Scryfall lookups, deck validation, the Monte-Carlo sim
 stack, the per-deck kill-turn labs, the pod/meta models, and the dashboard
-back-end. **Not synced to the Claude Project** (the sync script skips `scripts/`).
+back-end.
 
 Discipline (inherited by every lab): clock curves are **unblocked goldfish
 ceilings**, disruption is *availability* not effectiveness, and the durability
@@ -48,7 +48,6 @@ The per-deck tables below give the full mapping.
 | `availability_check.py` | Check a candidate decklist against ownership + deployed decks. |
 | `unlock_optimizer.py` | Rank cross-deck card contention and one-purchase unlocks. |
 | `collection_by_tag.py` | Group the owned collection by Scryfall function-tag → `collection/collection_by_tag.md` (deck-building shortlist: "what ramp/draw do I own?"). Derived, deterministic; `--tags ramp,draw` filtered stdout; gap-fill cuts `--color`, `--exclude-deck`, `--max-cmc`, `--permanents`, `--no-lands`. |
-| `sync_to_project.py` | Flatten the KB into `_sync_drop/` for Claude Project upload. |
 | `build-collection.ps1` | Build the DeckSafe collection from the latest Moxfield export. |
 | `validate.py` | Read-only linter for the KB hard rules (100 cards, bracket limits…). |
 | `clock_check.py` | Flag Summary `Clock:` citations that drifted from the labs. |
@@ -133,6 +132,8 @@ out the version before it:
 | Whole roster: mulligan vs card draw (use `deck_sim.py --flow` per deck) | `smoothness_sweep` |
 | 2026-06-25 buy list (replaced by `buy_list.py`) | `assemble_buy_list` |
 | Crystal Sickness (removed 2026-12-25) | `cs_clock_lab` |
+
+Also removed: `sync_to_project` (2027-01-01), which packed files for upload to a Claude Project.
 
 When a lab is removed, add it here and to `REMOVED_LABS` in `lint_links.py`.
 

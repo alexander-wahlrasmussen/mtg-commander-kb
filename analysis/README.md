@@ -9,8 +9,7 @@ its writeup here by path.
 rewrite the `analysis/<name>` reference in the Summary (and any dashboard) in the same
 change. Methodology and the cross-deck ranking live in `../campaigns/`; the scripts
 that produced these numbers live in `../scripts/` (`*_clock_lab.py`, `*_speed_lab.py`,
-shared harness `speed_lab_core.py`). **Not synced to the Claude Project** (the sync
-script walks only `decks/` + `collection/`).
+shared harness `speed_lab_core.py`).
 
 ## Clock labs — measured decap/table kill-turn (the current metric)
 

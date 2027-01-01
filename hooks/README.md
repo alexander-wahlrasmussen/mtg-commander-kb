@@ -19,7 +19,7 @@ staged, so doc/markdown commits pass instantly:
 | Staged | Runs | Blocks on |
 |---|---|---|
 | `decks/*.txt` (active) | `deck_doctor.py <file> --no-build` per file | size ≠ 100 · illegal/banned · off-colour · > 3 GC · singleton · MLD/house-rule |
-| `decks/*.txt` or the GC/alias ref docs | `validate.py --no-oracle` | size · GC · **filename collision** in the sync set |
+| `decks/*.txt` or the GC/alias ref docs | `validate.py --no-oracle` | size · GC · **filename collision** |
 | `scripts/*.py` / `tests/*.py` | `pytest -q` (hermetic, ~1s) | any test failure |
 
 Notes:

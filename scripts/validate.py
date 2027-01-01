@@ -11,14 +11,14 @@ Checks
                       fast mana; see brackets.py), cross-referenced to the
                       'Full List' section of reference/REF_Game_Changers_List.md
                       (the 'Cards Removed' section is deliberately excluded).
-  3. Filename unique — no basename collisions in the sync set (the sync script
-                      flattens decks/ + collection/ + two top-level files).
+  3. Filename unique — no two files in decks/ + collection/ + the two status files
+                      share a name; docs cite files by bare name.
   4. Clock claims   — every 'Tx-y' kill-window in a Summary/proposal cites a
                       'lab YYYY-MM-DD' or carries an explicit '(unverified)' flag.
 
-Reuses the canonical decklist parser (deck_sim.parse_deck), the reskin-alias
-table, and the sync script's own collision detector, so the linter agrees with
-the rest of the tooling rather than re-deriving any of it.
+Reuses the canonical decklist parser (deck_sim.parse_deck) and the reskin-alias
+table, so the linter agrees with the rest of the tooling rather than re-deriving
+any of it.
 
 Usage
     python scripts/validate.py                # all checks, human report
@@ -39,7 +39,6 @@ from deck_sim import (  # noqa: E402
 )
 import brackets  # noqa: E402
 from deck_registry import bracket_for  # noqa: E402
-from sync_to_project import collect_candidate_files, detect_collisions  # noqa: E402
 
 # Windows consoles default to cp1252; the docs we echo contain en-dashes and
 # minus signs (turn ranges like "T7-9"). Force UTF-8 so echoing arbitrary lines
@@ -153,6 +152,32 @@ def report_deck(path, total, commander, gc_hits, issues):
           f"GC {len(gc_hits)}/{brackets.LIMITS[b].max_gc} | {commander or '?'})")
     for s, m in issues:
         print(f"           {s}: {m}")
+
+
+# ---------------------------------------------------------------------------
+# Filename uniqueness
+# ---------------------------------------------------------------------------
+
+NAMED_FILES = ("Deck_Index.md", "Collection_Master_Status.md")
+NAMED_DIRS = ("decks", "collection")
+NAMED_SUFFIXES = {".md", ".txt", ".csv", ".xlsx"}
+
+
+def files_cited_by_name(root=ROOT):
+    """Every file whose bare name must be unique, because docs cite it by that name."""
+    files = [root / n for n in NAMED_FILES if (root / n).is_file()]
+    for d in NAMED_DIRS:
+        files += sorted(p for p in (root / d).rglob("*")
+                        if p.is_file() and p.suffix.lower() in NAMED_SUFFIXES)
+    return files
+
+
+def name_collisions(files):
+    """{basename: [paths]} for every basename used more than once."""
+    by_name = {}
+    for f in files:
+        by_name.setdefault(f.name, []).append(f)
+    return {name: paths for name, paths in by_name.items() if len(paths) > 1}
 
 
 # ---------------------------------------------------------------------------
@@ -298,9 +323,9 @@ def main():
         print("\n--- Candidate decklists (decks/considering/) — advisory ---")
         run_decks(considering, candidate=True)
 
-    print("\n--- Filename uniqueness (sync set) ---")
-    synced = collect_candidate_files()
-    collisions = detect_collisions(synced)
+    print("\n--- Filename uniqueness ---")
+    named = files_cited_by_name()
+    collisions = name_collisions(named)
     if collisions:
         for name, paths in collisions.items():
             print(f"  [ERROR] {name}")
@@ -308,7 +333,7 @@ def main():
                 print(f"            - {p.relative_to(ROOT)}")
             errors += 1
     else:
-        print(f"  [OK] no basename collisions among {len(synced)} synced files")
+        print(f"  [OK] no basename collisions among {len(named)} files")
 
     print("\n--- Clock-claim citations (Summaries + proposals) ---")
     docs = summary_and_proposal_docs(args.all_docs)

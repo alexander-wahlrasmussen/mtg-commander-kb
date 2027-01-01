@@ -4,7 +4,6 @@
 direction docs, and external-build comparisons. The permanent lab evidence (clock
 labs, speed-curve analyses) now lives in `../analysis/`; multi-session campaigns
 (the kill-window sweep, the candidate bake-off, the framework doc) in `../campaigns/`.
-**Not synced to the Claude Project** — local working material.
 
 Status tags:
 

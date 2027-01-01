@@ -31,7 +31,6 @@ If Haiku starts making evaluative claims ("this would be better than…", "this 
 - Drafting a `*_Summary.md` from a **finalized** decklist using `TPL_Deck_Summary.md` — facts already settled, only transcription remains
 - Changelog appends on existing summaries
 - Filling in `Collection_Master_Status.md` from the spreadsheet
-- Running the sync script and reporting results
 - Navigational Q&A ("where is X documented?", "which decks run card Y?")
 
 Sonnet's sweet spot is narrow in this KB: the judgment has already happened elsewhere; the task is transcription, templating, or navigation.
