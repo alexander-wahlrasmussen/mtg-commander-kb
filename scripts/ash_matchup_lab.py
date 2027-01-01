@@ -37,7 +37,7 @@ import vs_dragon_roster_lab as dr
 pg, sm, dl = im.pg, im.sm, im.sm.dl
 ROOT = Path(__file__).parent.parent
 CAND = {"ash_owned": ("Ashling owned", "decks/considering/ashling-bigspells-owned-v4-20261230.txt"),
-        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-v6-20270101.txt")}
+        "ash_upgraded": ("Ashling upgraded", "decks/considering/ashling-bigspells-upgraded-v7-20270101.txt")}
 OUT_OF_FIELD = {"grand_design"}
 PROTECT = 0.40          # six counters, two of them free; the kill is damage from creatures and triggers
 GRID = [4, 5, 6, 7, 8, 9, 10, 11, 12]
@@ -49,7 +49,7 @@ SUITE = {"answers": {   # delay_lab's conventions: the owned list
     "Cyclonic Rift": ({"R", "P"}, 2, {"ios"}), "Blasphemous Act": ({"P"}, 5, {"ios"})}, "tutors": {}}
 ONE_GC = {"tutors": {}, "answers": {k: v for k, v in SUITE["answers"].items()       # the upgraded list, one Game Changer
                                     if k not in ("Force of Will", "Fierce Guardianship", "Mana Drain", "Cyclonic Rift")} | {
-    "Commandeer": ({"C"}, 0, CTR | {"inst"}), "Flare of Denial": ({"C"}, 0, CTR | {"inst"}),
+    "Arcane Denial": ({"C"}, 2, CTR), "Long River's Pull": ({"C"}, 2, CTR), "Flare of Denial": ({"C"}, 0, CTR | {"inst"}),
     "Transcendent Dragon": ({"C"}, 6, CTR | {"inst"}), "Hullbreaker Horror": ({"C", "R", "P"}, 7, CTR | {"inst"})}}
 SUITES = {"ash_owned": SUITE, "ash_upgraded": ONE_GC}
 SCEN = {"goldfish": (0.0, 0, 0.0), "two mana kept up": (0.0, 2, 0.0), "80% of attacks blocked": (0.8, 0, 0.0),

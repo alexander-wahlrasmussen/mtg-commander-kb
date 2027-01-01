@@ -1,19 +1,19 @@
 # Proposal: Climate Change (Ashling, Rekindled)
 
-*Status: **LIVE, undecided, 2026-12-30; upgraded list rebuilt as v6 on 2027-01-01.** Not built. Alex picked the name.*
+*Status: **LIVE, undecided, 2026-12-30; upgraded list now v7 (2027-01-01).** Not built. Alex picked the name.*
 
 **The name:** Ashling flips between fire and ice.
 
-| | Owned v4 | Upgraded v6 |
+| | Owned v4 | Upgraded v7 |
 |---|---|---|
-| List | `decks/considering/ashling-bigspells-owned-v4-20261230.txt` | `decks/considering/ashling-bigspells-upgraded-v6-20270101.txt` |
+| List | `decks/considering/ashling-bigspells-owned-v4-20261230.txt` | `decks/considering/ashling-bigspells-upgraded-v7-20270101.txt` |
 | Cost | €0 | about €20 (nine cards) |
 | Bracket | 4 | 4 |
 | Game Changers | 6/6 | **1: Jeska's Will** |
 | Clock, goldfish | **T7 first kill / T8 table** | **T7 / T7** |
 | Clock, two mana kept up | T7 / T8 | T7 / T7 |
 | Clock, 80% of attacks blocked | T8 / T9 | T7 / T7 |
-| Clock, 30% answers | T9 / T10 | T8 / T10 |
+| Clock, 30% answers | T9 / T10 | T8 / T9 |
 
 Clock: T7 decap / T8 table owned, T7 / T7 upgraded (lab 2027-01-01, `scripts/ash_matchup_lab.py`). The owned list's Game Changers: Cyclonic Rift, Fierce Guardianship, Force of Will, Jeska's Will, Mana Drain, Rhystic Study. One extra-turn card (Expropriate). The upgraded list has a two-card combo (Dualcaster Mage), so it is Bracket 4 only.
 
@@ -30,9 +30,9 @@ Ashling makes that curve herself. On turn 3 you pay {U} to flip her, and her Rim
 - **T4 on:** one huge spell a turn. Improvisation Capstone, Aminatou's Augury, One with the Multiverse, Sunbird's Invocation and Expropriate all lead to more free spells, extra permanents or extra turns.
 - **Finish, upgraded list:** cast Twinflame, Kindle the Inner Flame or Electroduplicate on any creature, then flash in **Dualcaster Mage** to copy it onto herself. Each copy copies the spell again: endless hasty attackers, all three opponents dead. It costs 5–7 mana, and Ashling's mana can pay for Kindle.
 - **Finish, both lists:** big fliers and stolen creatures. Manaform Hellkite and Caldera Pyremaw turn every big spell into damage, and Insurrection borrows everyone's creatures for one attack.
-- **Protection:** six counterspells, two of them free, plus Blasphemous Act and either Cyclonic Rift (owned) or Hullbreaker Horror (upgraded).
+- **Protection:** six counterspells in the owned list, two of them free, plus Cyclonic Rift. Seven in the upgraded one, where the only free one (Flare of Denial) costs you Ashling, plus Hullbreaker Horror. Both run Blasphemous Act.
 
-The four-drops are the engine: 20 in the owned list, 18 in the upgraded one. **Keep that count when swapping cards.**
+The four-drops are the engine: 20 in the owned list, 19 in the upgraded one. **Keep that count when swapping cards.**
 
 ## Why the upgraded list changed
 
@@ -62,11 +62,22 @@ Built with `WF_Build_A_Deck.md` (2027-01-01), which starts from how the deck win
 | By T8, 80% of attacks blocked | 57% | 73% | 70% |
 | By T8, 30% answers | 32% | 42% | 37% |
 | Four-player games against our own decks | 33% (7th) | 40% (5th) | 39% (5th) |
-| Usable answer in hand by T6 | 34% | 34% | **24%** |
+| Answer score by T6 (not a % of games, see v7) | 34 | 34 | **24** |
 
-**What v6 gives up is early defence.** The Dragon costs six and the Horror seven, which is slow against combos that go off around T6–7. If that hurts in real games, put Fierce Guardianship back over Flare of Denial first.
+**3. A second finder and better early answers (v7).** From a review against `WF_Build_A_Deck.md`. All three cards are free copies.
 
-**The thin slot is Dualcaster herself:** one copy, and only Curse-Marred Demon finds her. Solve the Equation finds only the copy spells. Imperial Recruiter would be a second finder (€9.50, both copies in use).
+| Out | In | Why |
+|---|---|---|
+| Sakashima of a Thousand Faces | Step Through | Pay {2} to find a Wizard: Dualcaster Mage, Emeritus of Ideation, Tanufel Rimespeaker or The Emperor of Palamecia. Solve the Equation can find it. |
+| 1 Island | Arcane Denial | Two mana, counters anything. 38 lands plus Pinnacle Monk. |
+| Commandeer | Long River's Pull | Two mana, counters a creature spell, or anything if an opponent draws a card. Commandeer couldn't stop creatures. |
+
+- **Dualcaster was the thin slot:** one copy, and only Curse-Marred Demon found her. Step Through adds about 7 points to the T7 table kill.
+- **Insurrection stays because Alex finds it hilarious.** The review first suggested cutting it. Cutting Sakashima instead is just as fast, but costs about 4 points of 7+ mana on T4.
+- **The combo now ends about 73% of games,** up from 59%.
+- **Creature spells were the hole in the defence,** and Acererak is one. With all your mana unspent, v7 can counter a creature spell after turn 6 in 41% of games, up from 30%. For noncreature spells it is 50%, from 48%. (Scratch version of the lab, not in the repo.)
+- **The old "usable answer" row was misread.** The delay lab counts a counterspell as half an answer and removal as nine tenths. The plain chance of a castable counterspell by T6 was 53% in v5 and 48% in v6. v7 scores 28.
+- **Don't swap Flare of Denial for Fierce Guardianship.** In v6 that cut the chance to stop a creature spell from 30% to 24%, gained nothing else, and adds a Game Changer.
 
 **Collateral Damage runs the same Dualcaster kill,** so the two decks can end games the same way.
 
@@ -82,29 +93,29 @@ Worked out from the card text, not simulated, and a bonus rather than the plan. 
 
 `scripts/ash_matchup_lab.py --trials 12000`:
 
-| | Owned v4 | Upgraded v6 |
+| | Owned v4 | Upgraded v7 |
 |---|---:|---:|
-| First player dead by T7 / T8 | 60 / 86% | **75 / 90%** |
-| Table dead by T7 / T8 / T9 | 25 / 60 / 82% | **58 / 76 / 85%** |
-| Table dead by T8, two mana kept up | 56% | **72%** |
-| Table dead by T8, 80% of attacks blocked | 34% | **70%** |
-| Table dead by T8, 30% answers | 19% | **37%** |
-| Measured pod, first kill (rank among 20 decks) | 86% (9th) | **88% (8th)** |
-| Measured pod, whole table | 75% (9th) | **80% (6th)** |
-| Worst pod matchup, first kill: Hidetsugu and Kairi | 68% | **74%** |
-| Ur-Dragon race | 92% | **93%** |
-| Four-player games against our own decks (25% is even) | 23% (10th) | **39% (5th)** |
+| First player dead by T7 / T8 | 60 / 86% | **78 / 91%** |
+| Table dead by T7 / T8 / T9 | 25 / 60 / 82% | **65 / 80 / 88%** |
+| Table dead by T8, two mana kept up | 56% | **77%** |
+| Table dead by T8, 80% of attacks blocked | 34% | **77%** |
+| Table dead by T8, 30% answers | 19% | **45%** |
+| Measured pod, first kill (rank among 20 decks) | 86% (9th) | **90% (5th)** |
+| Measured pod, whole table | 75% (9th) | **83% (4th)** |
+| Worst pod matchup, first kill: Hidetsugu and Kairi | 68% | **77%** |
+| Ur-Dragon race | 92% | **94%** |
+| Four-player games against our own decks (25% is even) | 23% (10th) | **44% (3rd)** |
 
 The curve, from `scripts/ash_fair_lab.py --trials 12000 --seed 31`:
 
-| | Owned v4 | Upgraded v6 |
+| | Owned v4 | Upgraded v7 |
 |---|---:|---:|
-| Four-drop by T3 | 70% | 69% |
-| 7+ mana on T4 | 56% | 59% |
+| Four-drop by T3 | 70% | 66% |
+| 7+ mana on T4 | 56% | 55% |
 
 Differences under about 2 points are noise.
 
-- **Four of our decks stay ahead** in the four-player games: Foreign Aid, Gold Standard, Collateral Damage and Creative Destruction, though the last two are about level with v6. The Grand Design is left out of that field because it is coming apart.
+- **Only Foreign Aid and Gold Standard stay ahead** in the four-player games. Collateral Damage and Creative Destruction are just behind. The Grand Design is left out of that field because it is coming apart.
 
 **What these labs cannot see:**
 - The 30% answer rate is a guess. Each turn, the first spell with mana value 5 or more is countered 30% of the time, and each Dualcaster attempt is stopped 30% of the time.
@@ -138,7 +149,10 @@ Prices are Scryfall, 2026-12-25. "In" and "out" are against the owned list.
 | Consult the Star Charts | Solve the Equation | €3.02 | Lightning War |
 | Plan the Heist | Curse-Marred Demon | €0.61 | Creative Destruction |
 
-**And six free swaps:** the five Game Changer swaps above, plus Splatter Technique out for Kindle the Inner Flame.
+**And seven free swaps** against the owned list:
+
+- **Out:** Rhystic Study, Force of Will, Fierce Guardianship, Mana Drain, Cyclonic Rift, Splatter Technique and one Island.
+- **In:** Step Through, Long River's Pull, Flare of Denial, Transcendent Dragon, Hullbreaker Horror, Kindle the Inner Flame and Arcane Denial.
 
 Omniscience is the first one to buy. Buy the five ending cards together: the finders do nothing without the combo.
 

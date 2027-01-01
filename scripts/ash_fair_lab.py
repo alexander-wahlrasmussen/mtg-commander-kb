@@ -20,6 +20,9 @@ ASSUMPTIONS, the same for every list (this is a comparison tool, not a promise):
     Electroduplicate (also flashed back) makes endless hasty copies of itself and kills the table,
     blockers or not. Ashling's mana can pay for Kindle, and for nothing else here. --answers stops it with chance P and both cards are lost. The pieces score
     nothing on their own, which undersells them: Dualcaster could copy Expropriate.
+  - STEP THROUGH is only its wizardcycling: {2} finds Dualcaster Mage, at once if a copy spell is
+    ready, otherwise with mana left at the end of a turn. Ashling's mana can't pay, it isn't a cast,
+    and Solve the Equation can find it. Bouncing two creatures and finding other Wizards score nothing.
   - SAKASHIMA copies Ashling, Rimebound: two more mana each first main phase, from the next turn.
     She is assumed to go when Ashling does, which is harsh. Hullbreaker Horror is only a 7/8 body:
     its bounce and its Sol Ring loops are not modelled.
@@ -119,6 +122,7 @@ COPYABLE = {"Sunbird's Invocation", "Swarm Intelligence", "Shark Typhoon", "Stru
 
 DIG_FLOOR = 20
 DUAL_MAGE = "Dualcaster Mage"
+STEP = "Step Through"
 SAKASHIMA, KINDLE = "Sakashima of a Thousand Faces", "Kindle the Inner Flame"
 HASTE = {"Twinflame": (1, 0, 1), "Heat Shimmer": (2, 0, 1), "Electroduplicate": (2, 0, 1), KINDLE: (3, 0, 1)}     # copy spells that give haste
 FLASHBACK = {"Electroduplicate": (2, 0, 2)}
@@ -142,7 +146,7 @@ class Fair(A.Game):
     P, NOCOMBO, WALL, KEEP, KEEP_FROM = 0.0, False, 0.0, 0, 99
     SHIELD = {"Force of Will": (0, 0, 0), "Fierce Guardianship": (0, 0, 0), "Swan Song": (0, 1, 0),
               "An Offer You Can't Refuse": (0, 1, 0), "Mana Drain": (0, 2, 0), "Counterspell": (0, 2, 0),
-              "Arcane Denial": (1, 1, 0), "Deflecting Swat": (0, 0, 0), "Commandeer": (0, 0, 0), "Flare of Denial": (1, 2, 0),
+              "Arcane Denial": (1, 1, 0), "Long River's Pull": (0, 2, 0), "Deflecting Swat": (0, 0, 0), "Commandeer": (0, 0, 0), "Flare of Denial": (1, 2, 0),
               "Transcendent Dragon": (4, 2, 0)}
 
     def __init__(self, lib, rng, hold=0):
@@ -187,11 +191,21 @@ class Fair(A.Game):
         """A three-mana tutor waits while there is a four-drop to cast on the curve."""
         return self.T > 3 or not any(A.MV.get(c, 0) == 4 for c in self.hand)
 
+    def cycle_step(self):
+        """Step Through: pay {2} and discard it to find Dualcaster, the Wizard that wins."""
+        if STEP not in self.hand or DUAL_MAGE not in self.lib or not self.ash or self.T < 3: return False
+        res = A.pay(self.pool, 0, 2, 0, 0, 0)
+        if not res or self.T >= self.KEEP_FROM and sum(res[0]) < self.KEEP: return False
+        self.pool = res[0]; self.hand.remove(STEP); self.yard.append(STEP)
+        self.lib.remove(DUAL_MAGE); self.hand.append(DUAL_MAGE); self.shuffle()
+        return True
+
     def fetch(self, spells_only):
         ok = [c for c in set(self.lib) if not spells_only or self.instant(c)]
         x = None
         if DUAL_MAGE in self.hand and not self.copy_spell(): x = next((c for c in HASTE if c in ok), None)
         elif self.copy_spell() and DUAL_MAGE in ok: x = DUAL_MAGE
+        elif self.copy_spell() and DUAL_MAGE in self.lib and STEP in ok: x = STEP
         if not x:
             x = max((c for c in ok if c in FIND and c not in self.eng and c not in self.hand),
                     key=lambda c: (FIND[c] - 2 * max(0, A.MV.get(c, 0) - self.power - 1), c), default=None)
@@ -206,6 +220,7 @@ class Fair(A.Game):
         if c == DUAL_MAGE: return 70 if self.copy_spell() else 47
         if c in HASTE: return 70 if DUAL_MAGE in self.hand else (10 if any(x in self.hand for x in HASTE if x != c) else 44)
         if c == "Solve the Equation": return 55
+        if c == STEP: return 66 if self.copy_spell() and DUAL_MAGE in self.lib else 45
         if c == SAKASHIMA: return 66 if len(self.lands) < 6 else 34
         if c in RAMP and A.MV.get(c, 9) <= 5: return 66 if len(self.lands) < 6 else 34
         if c in MDFC2: return 80 if len(self.lands) + sum(x in A.LANDS for x in self.hand) < 4 else 40
@@ -538,6 +553,7 @@ class Fair(A.Game):
         H, T = self.hand, self.T
         if self.dead(): return False
         if self.ash == 0 and T >= 2 or T == 1: return super().act()
+        if self.copy_spell() and self.tutor_now() and self.cycle_step(): return True
         if self.finish() or self.dualcast() or self.copy_ashling(): return True
         ramp = [c for c in H if c in RAMP and A.MV.get(c, 0) <= 5]
         if self.power < 11:
@@ -570,7 +586,7 @@ class Fair(A.Game):
             return True
         for c in [c for c in H if c in FX and A.MV.get(c, 0) < 4 or c in ramp]:
             if self.castable(c): self.mine(c); return True
-        return False
+        return self.cycle_step()                           # mana to spare: find her anyway
 
     def turn(self, T):
         if self.lost: return False
@@ -649,7 +665,7 @@ def setup(path, swaps):
     if swaps: lib = A.slc.build_lib(lib, index, [a for a, _ in swaps], [b for _, b in swaps])
     A.MDFC.update(MDFC2); CRE.clear()
     known = {A.DRAKE, A.EYE, A.STAFF, A.LUKKA, A.MASTERY, "Rhystic Study", "Mox Amber", "Chrome Mox",
-             "Springleaf Drum", "Resonating Lute", DUAL_MAGE, SAKASHIMA} | FX | XSPELL | set(HASTE)
+             "Springleaf Drum", "Resonating Lute", DUAL_MAGE, SAKASHIMA, STEP} | FX | XSPELL | set(HASTE)
     for nm, rec in lib:
         f = A.front(nm); A.MV[f] = int(rec["cmc"]); ty = rec.get("type_line", ""); A.TYPE[f] = ty.split(" // ")[0]
         cost, power = CARDS.get(nm) or CARDS.get(f) or ("", 0)

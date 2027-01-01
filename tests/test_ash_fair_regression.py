@@ -187,3 +187,22 @@ def test_commandeer_needs_two_other_blue_cards(game, monkeypatch):
     assert game.answered()
     game.hand = ["Commandeer", "Blue A", "Blue B"]
     assert not game.answered() and game.hand == []
+
+
+# 2027-01-01, v7: Step Through finds Dualcaster, and only with real mana
+def test_step_through_finds_dualcaster(mage):
+    mage.hand = ["Step Through", "Twinflame"]; mage.lib = ["Island", "Dualcaster Mage"]; mage.pool = (0, 0, 0, 2)
+    assert mage.cycle_step() and "Dualcaster Mage" in mage.hand and mage.yard == ["Step Through"]
+    assert sum(mage.pool) == 0 and mage.nspell == 0        # cycling isn't casting
+
+
+def test_step_through_cannot_use_ashlings_mana(mage):
+    mage.hand = ["Step Through"]; mage.lib = ["Dualcaster Mage"]; mage.pool = (0, 0, 0, 1); mage.s = 4
+    assert not mage.cycle_step() and mage.hand == ["Step Through"]
+
+
+def test_solve_the_equation_can_find_step_through(game, monkeypatch):
+    monkeypatch.setattr(A, "TYPE", {**A.TYPE, "Step Through": "Sorcery", "Dualcaster Mage": "Creature"})
+    game.hand = ["Twinflame"]; game.lib = ["Island", "Dualcaster Mage", "Step Through"]
+    game.tutor("Solve the Equation")
+    assert "Step Through" in game.hand
