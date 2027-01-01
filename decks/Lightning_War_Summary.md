@@ -12,7 +12,7 @@
 | **Game Changers** | Fierce Guardianship, Gemstone Caverns, Gifts Ungiven, Mystical Tutor (4 of 6; fast mana 1 of 3) |
 | **Conversion Check** | **19/20 (A)** · audited 2026-06-28 |
 | **Kill Window** | Clock: **T8 decap / T9 table** best-line goldfish · burn race ∪ Reiterate/Seething Song combo raced on ONE game (lw_clock_lab.py --mode bestline, 2026-06-28). Race-only was T10/>T14; the combo (CAST ~T9) is the fast table kill. Per-line clocks in Kill Window below. |
-| **Status** | built — `lightning-war-20260706.txt` (ground truth) |
+| **Status** | built — `lightning-war-20260706.txt` (ground truth). Pending proposal, not applied: −Untimely Malfunction +Traumatic Critique (`proposals/Lightning_War_Traumatic_Critique_2026-12-23.md`; burn table-by-T10 47→54%, headline clock unchanged) |
 
 -----
 

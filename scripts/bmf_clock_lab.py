@@ -87,6 +87,14 @@ LOOP_DORKS = ("Paradise Chocobo", "Incubation Druid")  # repeatable any-colour d
 ROCKS = {"Sol Ring": (1, 2), "Arcane Signet": (2, 1), "Bender's Waterskin": (2, 1),
          "Paradise Chocobo": (1, 1), "Incubation Druid": (2, 1), "Hardbristle Bandit": (2, 1)}
 TRIG_CAP = 5                      # Bumbleflower triggers/turn (free-spell loop guard)
+# Zoney 2026 test card (2026-12-23). INERT unless the list runs it, so the shipped curve
+# is unchanged. Wizard's Staff ({1}{U}, equip {3} — Bumbleflower isn't a Wizard): "If a
+# triggered ability of equipped creature triggers, that ability triggers an additional
+# time" (card_lookup.py 2026-12-23). On Bumbleflower each cast = TWO resolutions: two
+# counters, and the "second time this turn" draw-2 arrives on the FIRST cast (no extra
+# draws later — only the 2nd resolution draws). Not modelled: opponents draw twice as
+# many cards (a real cost), prowess.
+STAFF = "Wizard's Staff"
 
 
 def _powmap(library, commander):
@@ -106,6 +114,8 @@ def goldfish_kill(library, commander, powmap, rng, why=None):
     has_approach = APPROACH in names        # line-live flags: gate ALL new logic,
     has_alarm = ALARM in names              # so a list without the cards runs the
     has_wiz = WIZCLASS in names             # original model bit-for-bit.
+    has_staff = STAFF in names
+    staff_out = staff_on = False
 
     g = slc.Goldfish(library, rng, rocks=ROCKS)
     tbl = slc.Table()
@@ -136,10 +146,11 @@ def goldfish_kill(library, commander, powmap, rng, why=None):
             g.avail -= 4; bumble = True; ncre += 1; base_pow += 1   # 1/5
 
         trig = 0
+        res = 0                         # Bumbleflower resolutions this turn (= trig w/o Staff)
 
         def bumble_trig(is_cre_body=False, nm=None, r=None):
             """Shared per-cast bookkeeping: body/cantrip effect + Bumbleflower."""
-            nonlocal trig, ncre, base_pow, counters, jolrael, fathom
+            nonlocal trig, res, ncre, base_pow, counters, jolrael, fathom
             if r is not None and is_cre_body:
                 ncre += 1; base_pow += pw(nm)
                 if nm == JOLRAEL:
@@ -150,11 +161,13 @@ def goldfish_kill(library, commander, powmap, rng, why=None):
                 g.draw(1)                       # cantrip / selection proxy
             trig += 1
             if bumble:
-                counters += 1
-                if trig == 2:                   # 2nd resolution -> draw two
-                    g.draw(2)
-                    if jolrael:                 # 2nd draw -> 2/2 Cat
-                        ncre += 1; base_pow += 2
+                for _ in range(2 if staff_on else 1):
+                    res += 1
+                    counters += 1
+                    if res == 2:                # 2nd resolution -> draw two
+                        g.draw(2)
+                        if jolrael:             # 2nd draw -> 2/2 Cat
+                            ncre += 1; base_pow += 2
 
         # ---- combo actions first (the win outranks chain velocity) -------------
         if has_approach or has_alarm or has_wiz:
@@ -203,6 +216,14 @@ def goldfish_kill(library, commander, powmap, rng, why=None):
                 why[closer] = why.get(closer, 0) + 1
             return tbl.decap, tbl.table
 
+        # ---- Wizard's Staff onto Bumbleflower before the chain (doubles every cast) --
+        if has_staff and bumble and not staff_on:
+            if not staff_out and g.has(STAFF) and g.avail >= 5 and g.cast(STAFF, 2):
+                staff_out = True
+                bumble_trig()                   # casting the Staff is itself a spell
+            if staff_out and g.pay(3):
+                staff_on = True
+
         # ---- spell-velocity chain: cast nonlands cheapest-first ----------------
         reserved = set()
         if has_approach:
@@ -217,7 +238,8 @@ def goldfish_kill(library, commander, powmap, rng, why=None):
             reserved.add(WIZCLASS)
         while trig < TRIG_CAP:
             cand = sorted(((i, r["cmc"], nm, r) for i, (nm, r) in enumerate(g.hand)
-                           if not ds.is_land(r) and nm not in ROCKS and nm not in reserved),
+                           if not ds.is_land(r) and nm not in ROCKS and nm not in reserved
+                           and not (has_staff and nm == STAFF)),
                           key=lambda x: x[1])
             cast = None
             for i, cmc, nm, r in cand:
@@ -275,5 +297,34 @@ def mode_clock(index, aliases, trials, deck=None):
     print("\n  Claimed in Summary: Goldfish T8-10. Front-edge odds are the test.")
 
 
+def _variant(index, aliases, swaps):
+    """The pinned list with each (add, cut) applied, via a same-named temp decklist (the
+    parser keys the commander on the filename). Library size stays 99."""
+    import tempfile
+    lines = DECK.read_text(encoding="utf-8").splitlines()
+    for add, cut in swaps:
+        lines[lines.index(f"1 {cut}")] = f"1 {add}"
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d) / DECK.name
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return slc.load_parsed(tmp, index, aliases)
+
+
+ZONEY_SWAPS = [(STAFF, "Lion Sash")]
+
+
+def mode_zoney(index, aliases, trials):
+    """Zoney 2026: Wizard's Staff on Bumbleflower vs the shipped list (paired seeds)."""
+    print(f"\n### ZONEY — +Wizard's Staff -Lion Sash   trials={trials} seed={SEED}")
+    for label, swaps in (("baseline (current deck)", []), ("+Wizard's Staff", ZONEY_SWAPS)):
+        library, commander = _variant(index, aliases, swaps)
+        powmap = _powmap(library, commander)
+        rng = random.Random(SEED)
+        why = {}
+        res = [goldfish_kill(library, commander, powmap, rng, why=why) for _ in range(trials)]
+        print(f"\n  -- {label}")
+        slc.report_clock(res, SHOW, TURNS, trials)
+
+
 if __name__ == "__main__":
-    slc.run_cli(__doc__, {"clock": mode_clock}, default_trials=40000)
+    slc.run_cli(__doc__, {"clock": mode_clock, "zoney": mode_zoney}, default_trials=40000)

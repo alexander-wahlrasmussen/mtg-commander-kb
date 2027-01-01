@@ -135,6 +135,18 @@ CTR_CAP = 8
 M_CAP = 12
 TOK_CAP = 50
 
+# Zoney 2026 test card (2026-12-23). INERT unless the list runs it, so the shipped curve
+# is unchanged. Belladonna Took ({1}{W} 2/2, card_lookup.py 2026-12-23): "Whenever a token
+# you control enters": 1st resolution this turn gain 1 life, 2nd draw a card, 3rd a +1/+1
+# counter on EACH creature you control. Modelled on our turn only: >=2 tokens -> draw 1,
+# >=3 tokens -> +1 counter (x counter doublers) on every creature, permanent.
+# Welcoming Vampire (the natural cut — also a token-draw engine) is NOT modelled in the
+# shipped lab (never cast); MODEL_VAMPIRE turns on its once-a-turn draw so the A/B is
+# fair (zoney mode only). Its nontoken-creature trigger is ignored.
+BELLA = "Belladonna Took"
+VAMP = "Welcoming Vampire"
+MODEL_VAMPIRE = False
+
 
 def trample_distribute(tbl, P, T):
     remaining = P
@@ -175,6 +187,8 @@ def goldfish_kill(library, commander, index, rng, use_combo=True, wipe_turns=())
     # Walking Ballista axis (only live when the variant list actually runs it)
     ballista_in_deck = any(nm == "Walking Ballista" for nm, _ in library)
     ballista_ctrs = 0
+    has_bella = any(nm == BELLA for nm, _ in library)
+    vamp_live = MODEL_VAMPIRE and any(nm == VAMP for nm, _ in library)
 
     def token_mult():
         f = 1
@@ -257,6 +271,12 @@ def goldfish_kill(library, commander, index, rng, use_combo=True, wipe_turns=())
                 g.cast(dn, DOUBLER_COST[dn]); onb.add(dn)
                 if dn == "Ojer Taq, Deepest Foundation":
                     new_pow += 6; new_cre += 1; etb += 1   # 6/6 body ETB
+        # token-draw engines (Zoney test; both inert in the shipped run)
+        for en, cost, pw_ in ((BELLA, 2, 2), (VAMP, 3, 2)):
+            live = has_bella if en == BELLA else vamp_live
+            if live and en not in onb and g.has(en) and g.avail >= cost:
+                g.cast(en, cost); onb.add(en)
+                new_pow += pw_; new_cre += 1; etb += 1
         # counter-doublers: only worth mana when the Ballista axis is live (keeps baseline identical)
         if ballista_in_deck:
             for dn, dc in CTR_DOUBLERS.items():
@@ -349,6 +369,16 @@ def goldfish_kill(library, commander, index, rng, use_combo=True, wipe_turns=())
             before = tbl.decap; tbl.hit_all(3 * (2 if "Twinflame Tyrant" in onb else 1), T)
             if tbl.decap is not None and before is None:
                 note("burn")
+
+        # ---- token-draw engines pay out (Belladonna / modelled Vampire) ----
+        if BELLA in onb:
+            if toks_made >= 2:
+                g.draw(1)
+            if toks_made >= 3:
+                cm = ctr_mult()
+                board_pow += ncre * cm; new_pow += new_cre * cm; haste_pow += haste_cre * cm
+        if VAMP in onb and toks_made >= 1:
+            g.draw(1)
 
         # ---- BURN axis (all ETBs this turn) ----
         apply_burn(etb, T)
@@ -566,7 +596,31 @@ def mode_ballista(index, aliases, trials, deck=None):
     print("\n  Read the DELTA rows (baseline vs +Ballista, with and without a T6 wrath).")
 
 
+def mode_zoney(index, aliases, trials, deck=None):
+    """Zoney 2026: Belladonna Took vs the shipped list. Rows share the seed (paired draws).
+    Welcoming Vampire's draw is modelled in every row but the first (see MODEL_VAMPIRE)."""
+    global MODEL_VAMPIRE
+    library, commander = slc.load_parsed(deck or DECK, index, aliases)
+    print(f"\n### ZONEY — Belladonna Took   deck={(deck or DECK).name}   trials={trials} seed={SEED}")
+    rows = [("shipped model (Vampire not modelled)", library, False),
+            ("baseline, Vampire's draw modelled", library, True),
+            ("+Belladonna -Welcoming Vampire", slc.build_lib(library, index, [VAMP], [BELLA]), True),
+            ("+Belladonna -Hop to It", slc.build_lib(library, index, ["Hop to It"], [BELLA]), True)]
+    try:
+        for label, lib, mv in rows:
+            MODEL_VAMPIRE = mv
+            for wlabel, wt in (("", ()), (" · wipe@T6", (6,))):
+                rng = random.Random(SEED)
+                raw = [goldfish_kill(lib, commander, index, rng, use_combo=True, wipe_turns=wt)
+                       for _ in range(trials)]
+                res = [(d, t) for d, t, _ in raw]
+                print(f"\n  -- {label}{wlabel}")
+                slc.report_clock(res, SHOW, TURNS, trials)
+    finally:
+        MODEL_VAMPIRE = False
+
+
 if __name__ == "__main__":
     slc.run_cli(__doc__, {"clock": mode_clock, "nocombo": mode_nocombo, "wipe": mode_wipe,
-                          "ballista": mode_ballista},
+                          "ballista": mode_ballista, "zoney": mode_zoney},
                 default_trials=40000)

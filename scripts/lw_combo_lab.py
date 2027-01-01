@@ -104,6 +104,16 @@ IS_PIECES = {NARSET, REIT, SS, "Frantic Search", "Turnabout"}     # tutorable by
 COMBO_PIECES = IS_PIECES | {BF}    # never spend these as cantrips (Frantic Search overlaps)
 NEED_A, NEED_B = 5, 7
 
+# Zoney 2026 package (lw_clock_lab mode zoney, 2026-12-23). Inert unless in the list.
+#   Wizard's Staff on Azula: Firebending triggers twice (+2 combat mana); her copy trigger
+#     fires twice, so a copyable tutor cast in her combat fetches THREE pieces, not two.
+#   Resonating Lute: lands tap for two for instants/sorceries — every combo piece is one —
+#     so +1 per unspent land when going off.
+# Deployed with mana left after the turn's tutoring/selection (main phase 2), live next
+# turn; PKG_PRE=True deploys them first in main phase 1 instead.
+STAFF, LUTE = "Wizard's Staff", "Resonating Lute"
+PKG_PRE = False
+
 
 def deck_rocks(library):
     names = {nm for nm, _ in library}
@@ -121,6 +131,17 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
     bf_play = stormkiln = goldspan = False
     has_ss_card = any(nm == SS for nm, _ in library)              # standalone Seething Song?
     treasure = 0
+    staff_out = staff_on = lute = False              # Zoney package (inert if absent)
+
+    def deploy_pkg():
+        nonlocal staff_out, staff_on, lute
+        if not lute and g.has(LUTE) and g.cast(LUTE, 4):
+            lute = True
+        if not staff_out and g.has(STAFF) and g.cast(STAFF, 2):
+            staff_out = True
+        if staff_out and not staff_on and azula_turn is not None and g.pay(3):
+            staff_on = True
+
     yard = set()                                                 # I/S combo pieces in graveyard
     seen_turn = cast_turn = None
 
@@ -151,6 +172,10 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
         b_seen = have(REIT) and (ss_ready() or have("Turnabout"))   # CSB 3368-4276
         total = g.avail + 2 + treasure * (2 if goldspan else 1) \
             + sum(v for r, v in RITUALS.items() if g.has(r))
+        if staff_on:
+            total += 2                                           # Firebending twice
+        if lute:
+            total += min(g.lands, g.avail)                       # unspent lands tap for 2
         return (a_seen or b_seen), ((a_seen and total >= NEED_A) or (b_seen and total >= NEED_B))
 
     def bin_to_yard(m):                                          # move a piece library->graveyard
@@ -180,7 +205,7 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
                 for m in miss_is[2:4]:
                     g.fetch(m)
             else:
-                for m in miss_is[:2]:
+                for m in miss_is[:3 if staff_on else 2]:         # Staff: two copies
                     g.fetch(m)
             return
         if g.has("Emeritus of Woe") and g.avail >= 2:
@@ -199,6 +224,8 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
         if azula_turn is None and g.avail >= 4:
             g.avail -= 4; azula_turn = T
         online = azula_turn is not None and T > azula_turn
+        if PKG_PRE:
+            deploy_pkg()
 
         if not bf_play and g.has(BF) and g.avail >= 3:
             g.cast(BF, 3); bf_play = True
@@ -237,6 +264,8 @@ def assembly_turn(library, rng, rocks, g=None, dig_on=True, use_added=True, recu
                 ncast += 1
         if stormkiln:
             treasure += ncast
+        if not PKG_PRE:
+            deploy_pkg()                     # main phase 2: only mana nothing else used
 
     return seen_turn, cast_turn
 

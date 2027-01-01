@@ -65,6 +65,12 @@ RAMP = {"Farseek": (2, 1), "Nature's Lore": (2, 1), "Three Visits": (2, 1)}
 PROLIF_PERM = {"Inexorable Tide", "Evolution Sage", "Viral Drake", "Contagion Engine",
                "Sword of Truth and Justice"}
 COMMANDER = "The Wise Mothman"
+# Zoney 2026 test card (2026-12-23). INERT unless the list runs it, so the shipped curve
+# is unchanged. Wizard's Staff ({1}{U} equipment, equip {3} — Mothman isn't a Wizard):
+# "If a triggered ability of equipped creature triggers, that ability triggers an
+# additional time." On Mothman: the mill->counters trigger and the attack rad trigger
+# each fire twice (oracle-verified card_lookup.py 2026-12-23). Prowess is not modelled.
+STAFF = "Wizard's Staff"
 
 
 def _powmap(library, commander):
@@ -105,6 +111,8 @@ def goldfish_kill(library, commander, index, powmap, rng, mills=False):
     ncre = 0
     new_board = 0.0
     new_cre = 0
+    has_staff = any(nm == STAFF for nm, _ in library)
+    staff_out = staff_on = False
 
     def deploy(nm, rec):
         nonlocal tekuthal, doubling, seedborn, simic, bloodchief, mindcrank
@@ -189,6 +197,14 @@ def goldfish_kill(library, commander, index, powmap, rng, mills=False):
                     deploy(nm, rec); more = True
                     break
 
+        # Wizard's Staff: cast + equip Mothman with what's left after the turn's deploys
+        if has_staff and mothman and not staff_on:
+            if not staff_out and g.has(STAFF) and g.cast(STAFF, 2):
+                staff_out = True
+            if staff_out and g.pay(3):
+                staff_on = True
+        trig_x = 2 if staff_on else 1    # Mothman's own triggers fire this many times
+
         vorx = 1   # Vorinclex (rad/counter doubler) cut 2026-06-22 — no doubler left in deck
         m_perm = (2 if doubling else 1) * vorx
         m_cre = vorx * (2 ** min(3, n_mult)) if n_mult else vorx
@@ -197,7 +213,7 @@ def goldfish_kill(library, commander, index, powmap, rng, mills=False):
         # PRIOR turn (no haste). The ETB rad already fired the turn it entered; the old
         # `T > 1` proxy let a freshly-cast Mothman swing the same turn (2026-06-29 audit).
         if mothman and mothman_turn is not None and T > mothman_turn:
-            rad += 1 * vorx
+            rad += 1 * vorx * trig_x
 
         # proliferate step
         pevents = len(prolif)
@@ -225,7 +241,7 @@ def goldfish_kill(library, commander, index, powmap, rng, mills=False):
             life_each *= MINDCRANK_AMP
         nonland_milled = 3 * life_each
         if mothman and ncre:
-            placed = min(ncre, nonland_milled)
+            placed = min(ncre, nonland_milled) * trig_x
             board += placed * m_cre
             if simic:
                 growth += placed * m_perm
@@ -240,7 +256,7 @@ def goldfish_kill(library, commander, index, powmap, rng, mills=False):
             if altar:              extra += 1.5      # ~perm-ETB/turn, mills each opp 1
             if sidisi and T > 1:   extra += 3        # ETB + attack self-mill 3 (proposed add)
             en = extra * NONLAND
-            placed_x = min(ncre, en)
+            placed_x = min(ncre, en) * trig_x
             board += placed_x * m_cre
             if simic:
                 growth += placed_x * m_perm
@@ -295,5 +311,33 @@ def mode_clock(index, aliases, trials):
 # is retired; the original comparison lives in proposals/Radiation_Sickness_Upgrade_2026-06-13.md.
 
 
+def _variant(index, aliases, swaps):
+    """The pinned list with each (add, cut) applied, via a same-named temp decklist (the
+    parser keys the commander on the filename). Library size stays 99."""
+    import tempfile
+    lines = DECK.read_text(encoding="utf-8").splitlines()
+    for add, cut in swaps:
+        lines[lines.index(f"1 {cut}")] = f"1 {add}"
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d) / DECK.name
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return slc.load_parsed(tmp, index, aliases)
+
+
+ZONEY_SWAPS = [(STAFF, "Tato Farmer")]   # not Morgul-Knife: that is the Shadowspear alias (lifelink, kept)
+
+
+def mode_zoney(index, aliases, trials):
+    """Zoney 2026: Wizard's Staff on Mothman vs the shipped list (same seed = paired draws)."""
+    print(f"\n### ZONEY — +Wizard's Staff -Tato Farmer   trials={trials} seed={SEED}")
+    for label, swaps in (("baseline (current deck)", []), ("+Wizard's Staff", ZONEY_SWAPS)):
+        library, commander = _variant(index, aliases, swaps)
+        powmap = _powmap(library, commander)
+        rng = random.Random(SEED)
+        res = [goldfish_kill(library, commander, index, powmap, rng) for _ in range(trials)]
+        print(f"\n  -- {label}")
+        slc.report_clock(res, SHOW, TURNS, trials)
+
+
 if __name__ == "__main__":
-    slc.run_cli(__doc__, {"clock": mode_clock}, default_trials=40000)
+    slc.run_cli(__doc__, {"clock": mode_clock, "zoney": mode_zoney}, default_trials=40000)

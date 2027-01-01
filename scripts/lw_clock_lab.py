@@ -92,6 +92,24 @@ CANTRIPS = {"Consider": 1, "Faithless Looting": 1, "Frantic Search": 0, "Sink in
             "Brainstorm": 1, "Ponder": 1, "Preordain": 1}   # selection package maindeck 20260621
 RITUALS = {"Dark Ritual": 2, "Desperate Ritual": 1, "Seething Song": 2}   # net mana; SS standalone is maindeck
 
+# Zoney 2026 package (mode zoney, 2026-12-23; card_lookup-verified). Inert unless the card
+# is in the list, so the shipped deck's curves are unchanged.
+#   Wizard's Staff {1}{U}, equip {3} (Azula isn't a Wizard): a triggered ability of the
+#     equipped creature triggers an additional time -> Firebending adds {R}{R} twice (+2
+#     combat mana) and the copy trigger fires twice (+1 finisher instance). Twinning Staff
+#     would make that +2, but amps stay a flat +1 each (lab convention) — conservative.
+#   Resonating Lute {2}{U}{R}: lands tap for TWO mana for instants/sorceries. Every
+#     finisher and combo piece is an instant/sorcery -> +1 per UNSPENT land this turn
+#     (min(lands, avail)); its 7-card draw clause is ignored.
+#   Traumatic Critique {X}{U}{R}: INSTANT, X to any target -> single-target finisher with
+#     Electrodominance's cost shape (X+2); its draw-2/discard-1 is ignored.
+# Both permanents are deployed with mana LEFT OVER after the turn's plays (post-combat
+# main phase), so they never steal the turn's creatures/cantrips/finisher mana; the
+# Staff is live from the next combat. PKG_PRE=True instead deploys them first thing in
+# main phase 1 (the greedy-pilot bracket).
+STAFF, LUTE, CRITIQUE = "Wizard's Staff", "Resonating Lute", "Traumatic Critique"
+PKG_PRE = False
+
 
 def _powmap(library, commander):
     names = [nm for nm, r in library if "creature" in r["type_line"].lower()]
@@ -130,6 +148,17 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
     board = ncre = 0
     new_pow = new_cre = 0
     live_xp = 0                                      # realistic "Extra Pinger*" in play
+    staff_out = staff_on = lute = False              # Zoney package (inert if absent)
+    has_critique = any(nm == CRITIQUE for nm, _ in library)
+
+    def deploy_pkg():
+        nonlocal staff_out, staff_on, lute
+        if not lute and g.has(LUTE) and g.cast(LUTE, 4):
+            lute = True
+        if not staff_out and g.has(STAFF) and g.cast(STAFF, 2):
+            staff_out = True
+        if staff_out and not staff_on and azula_turn is not None and g.pay(3):
+            staff_on = True
 
     for T in range(1, TURNS + 1):
         board += new_pow; ncre += new_cre; new_pow = new_cre = 0
@@ -154,6 +183,8 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
         # Vivi taps for its (grown) power, once per turn
         if vivi and vivi_pow > 0:
             g.avail += vivi_pow
+        if PKG_PRE:
+            deploy_pkg()
 
         # deploy creatures cheapest-first (race line: develop the board)
         more = True
@@ -213,10 +244,14 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
             tre_mana = treasure_bank * (2 if goldspan else 1)
             rit = sum(v for r, v in rituals.items() if g.has(r))
             cm = g.avail + 2 + tre_mana + rit
+            if staff_on:
+                cm += 2                                      # Firebending triggers twice
+            if lute:
+                cm += min(g.lands, g.avail)                  # unspent lands tap for 2 (I/S only)
             enabler = enabler_always or any(g.has(e) for e in ENABLERS)
             n_amp = (sum(1 for a in AMPS if g.has(a))
                      + sum(1 for nm, _ in g.hand if nm.startswith("Extra Amp")))
-            inst = 2 + n_amp                                 # Azula copy + amps
+            inst = 2 + n_amp + (1 if staff_on else 0)        # Azula copy (+Staff) + amps
             # A held tutor (Mystical Teachings {3}{U}=4, Emeritus of Woe {3}{B}=4,
             # Sanar/Wild Idea {U}{R}=2; card_lookup 2026-06-29) lets us FIND a
             # finisher, but casting it the SAME turn must also pay the tutor's own
@@ -255,7 +290,9 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
                     X += 1
                 if fin_cm(g.has("Comet Storm") or has_xfin) >= X + 2 + (len(living) - 1):
                     killed_table = True
-            for fin, base in (("Electrodominance", 2), ("Banefire", 1)):
+            singles = (("Electrodominance", 2), ("Banefire", 1)) + (
+                ((CRITIQUE, 2),) if has_critique else ())
+            for fin, base in singles:
                 if castable(fin):
                     X = 1
                     while (X + amp) * inst < need_one:
@@ -269,6 +306,11 @@ def goldfish_kill(library, commander, index, powmap, rng, g=None,
                 tbl.dmg[lo] = tbl.life; tbl._update(T)
             if tbl.done:
                 return tbl.decap, tbl.table
+            if killed_one:
+                continue                     # the finisher spent this turn's mana
+
+        if not PKG_PRE:
+            deploy_pkg()                     # main phase 2: only mana nothing else used
 
     return tbl.decap, tbl.table
 
@@ -524,8 +566,65 @@ def mode_amp(index, aliases, trials):
         _report("   ", _run(lib, commander, pm, trials, chip_rate=3, **kw), trials)
 
 
+ZONEY_SWAPS = [          # (add, cut) — cuts from FILLER_POOL's low-impact slots
+    (STAFF, "Thunderdrum Soloist"),
+    (CRITIQUE, "Untimely Malfunction"),
+    (LUTE, "March of Swirling Mist"),
+]
+
+
+def _variant(index, aliases, swaps):
+    """The current list with each (add, cut) applied, parsed through a temp decklist so
+    the adds get their real oracle records. Library size stays 99."""
+    import tempfile
+    lines = DECK.read_text(encoding="utf-8").splitlines()
+    for add, cut in swaps:
+        k = lines.index(f"1 {cut}")
+        lines[k] = f"1 {add}"
+    with tempfile.TemporaryDirectory() as d:
+        tmp = Path(d) / DECK.name                # same filename: the parser keys the commander on it
+        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return slc.load_parsed(tmp, index, aliases)
+
+
+def mode_zoney(index, aliases, trials):
+    """Zoney 2026 owned-card package: Wizard's Staff / Traumatic Critique / Resonating Lute,
+    one at a time and together, vs the shipped list. Same seed per row (paired draws)."""
+    global PKG_PRE
+    print(f"\n### ZONEY PACKAGE — Staff / Critique / Lute vs current   trials={trials} seed={SEED}")
+    print("    BESTLINE = burn race ∪ Reiterate/SS combo on one game, from 40 (the harvested")
+    print("    clock). BURN@chip3 = race only, pod chips 3/turn. COMBO = assembly CAST turn.")
+    print("    post = Staff/Lute deployed with spare mana after the turn's plays; pre = first.\n")
+    rows = [("baseline (current deck)", [])]
+    rows += [(f"+{a} -{c}", [(a, c)]) for a, c in ZONEY_SWAPS]
+    rows += [("+all three", ZONEY_SWAPS)]
+    print("  P(kill <= turn T) %".ljust(42) + "".join(f"{t:>6}" for t in SHOW))
+    for pre in (False, True):
+        PKG_PRE = lcl.PKG_PRE = pre
+        for tag, swaps in rows:
+            if pre and not swaps:
+                continue
+            if pre and swaps == [(CRITIQUE, "Untimely Malfunction")]:
+                continue                     # Critique has no deploy timing
+            lib, cmd = _variant(index, aliases, swaps)
+            pm = _powmap(lib, cmd)
+            rk = lcl.deck_rocks(lib)
+            rng = random.Random(SEED)
+            per = [perline_kill(lib, cmd, pm, rk, rng) for _ in range(trials)]
+            best = [(min([x for x in (r["burn"][0], r["combo"][0]) if x is not None], default=None),
+                     min([x for x in (r["burn"][1], r["combo"][1]) if x is not None], default=None))
+                    for r in per]
+            label = tag + ("  [pre]" if pre else "")
+            print(f"  -- {label} " + "-" * max(2, 42 - len(label)))
+            _report("   BESTLINE", best, trials)
+            _report("   BURN@chip3", _run(lib, cmd, pm, trials, chip_rate=3), trials)
+            _report("   COMBO", [r["combo"] for r in per], trials)
+    PKG_PRE = lcl.PKG_PRE = False
+
+
 if __name__ == "__main__":
-    slc.run_cli(__doc__, {"clock": mode_clock, "bestline": mode_bestline,
+    slc.run_cli(__doc__, {"zoney": mode_zoney,
+                          "clock": mode_clock, "bestline": mode_bestline,
                           "perline": mode_perline, "chipsweep": mode_chipsweep,
                           "optimize": mode_optimize, "avail": mode_avail,
                           "finlever": mode_finlever, "amp": mode_amp}, default_trials=40000)
