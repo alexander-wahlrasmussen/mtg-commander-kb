@@ -12,7 +12,7 @@
 | **Game Changers** | Cyclonic Rift, Demonic Tutor, Fierce Guardianship, Jeska's Will, Mana Drain, Orcish Bowmasters (6 of 6; fast mana 0 of 3) |
 | **Conversion Check** | **18/20 (5/4/4/5)** · audited 2026-12-21 from the list (re-audit after first games) |
 | **Kill Window** | Clock: **T7 decap / T9 table** without blockers, like every lab here (lab 2026-12-22, `dla_ring_lab.py --mode clock`). Against normal blockers: T8 / T9, with T9 right on the line. |
-| **Status** | Rebuilt 2026-12-21 from owned cards, €0; physical swap owed. Ground truth: `decks/the-dark-lords-army-20261221.txt`. Pull sheet: `Assembly_Guide_2026-12-21.md`. |
+| **Status** | Rebuilt 2026-12-21 from owned cards, €0; assembled. Ground truth: `decks/the-dark-lords-army-20261221.txt`. |
 
 -----
 
